@@ -1,4 +1,4 @@
-"""CLI: build-db / serve / summary / team generate."""
+"""CLI: setup / build-db / serve / summary / team generate."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from .config import ROOT
-from .db import connect
+from .db import connect, display_path, ensure_db
 from .services import BattleService, DataService, TeamService
 
 
@@ -20,7 +20,22 @@ def cmd_build_db(args) -> None:
     raise SystemExit(subprocess.call(cmd))
 
 
+def cmd_setup(args) -> None:
+    """首次初始化：建库或校验 schema，并打印可用的下一步。"""
+    db = ensure_db(Path(args.db) if args.db else None, force=args.force)
+    conn = connect(db)
+    try:
+        health = DataService(conn).health()
+    finally:
+        conn.close()
+    print(json.dumps({"database": display_path(db), **health},
+                     ensure_ascii=False, indent=2))
+    print("\n下一步: .venv/bin/python -m roco_arena serve --port 8765")
+
+
 def cmd_serve(args) -> None:
+    # 首次启动自动建库；Web 请求不会因为缺库而 500。
+    ensure_db()
     import uvicorn
     uvicorn.run("roco_arena.app:app", host=args.host, port=args.port, reload=args.reload)
 
@@ -170,6 +185,11 @@ def main() -> None:
     p = sub.add_parser("build-db", help="rebuild data/roco.db from data/game")
     p.add_argument("--db")
     p.set_defaults(func=cmd_build_db)
+
+    p = sub.add_parser("setup", help="create/verify the local DB and print status")
+    p.add_argument("--db")
+    p.add_argument("--force", action="store_true", help="rebuild even if the DB is ready")
+    p.set_defaults(func=cmd_setup)
 
     p = sub.add_parser("serve", help="start the local web app")
     p.add_argument("--host", default="127.0.0.1")

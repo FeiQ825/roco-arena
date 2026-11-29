@@ -28,6 +28,7 @@ import json
 import os
 import re
 import sqlite3
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,15 +36,28 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+# 允许直接 `python data_import/build_db.py`（未安装包时也能拿到 schema 版本）
+sys.path.insert(0, str(ROOT / "src"))
+from roco_arena.schema import SCHEMA_VERSION  # noqa: E402
+
 DEFAULT_DB = ROOT / "data" / "roco.db"
 SCHEMA = ROOT / "data" / "schema" / "schema.sql"
 
+# 构建实际读取的输入文件；写入 meta.data_inputs，供 connect() 判断 DB 是否过期。
+INPUTS: set[Path] = set()
+
+
+def record_input(path: Path) -> None:
+    INPUTS.add(path)
+
 
 def read_json(path: Path) -> dict:
+    record_input(path)
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def read_yaml(path: Path) -> dict:
+    record_input(path)
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
@@ -71,6 +85,7 @@ def main() -> None:
     args.db.parent.mkdir(parents=True, exist_ok=True)
 
     conn = sqlite3.connect(args.db)
+    record_input(SCHEMA)
     conn.executescript(SCHEMA.read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc).isoformat()
 
@@ -89,6 +104,7 @@ def main() -> None:
     weight_rows: dict[str, tuple[float | None, float | None, float | None, float | None]] = {}
     csv_path = ROOT / "data" / "raw" / "spirit_evolution.csv"
     if csv_path.exists():
+        record_input(csv_path)
         with csv_path.open(encoding="utf-8-sig", newline="") as fh:
             for row in csv.DictReader(fh):
                 name = (row.get("名字") or "").strip()
@@ -251,6 +267,7 @@ def main() -> None:
         if not p.exists():
             print(f"  (skip missing {p})")
             return None
+        record_input(p)
         if p.suffix == ".yaml":
             return yaml.safe_load(p.read_text(encoding="utf-8"))
         return read_json(p)
@@ -362,10 +379,24 @@ def main() -> None:
             )
 
     # ---- meta ------------------------------------------------------------
+    # 记录所有输入的 mtime_ns + size；connect() 用 stat 快速判断 DB 是否过期。
+    input_stats: dict[str, list[int]] = {}
+    for p in sorted(INPUTS, key=lambda x: str(x)):
+        try:
+            st = p.stat()
+        except OSError:
+            continue
+        try:
+            name = str(p.relative_to(ROOT))
+        except ValueError:
+            name = str(p)
+        input_stats[name] = [st.st_mtime_ns, st.st_size]
+
     for key, value in {
-        "schema_version": "1",
+        "schema_version": SCHEMA_VERSION,
         "built_at": now,
         "game_data_version": "community-2026-11-27",
+        "data_inputs": json.dumps(input_stats, sort_keys=True, ensure_ascii=False),
         "species_count": str(conn.execute("SELECT count(*) FROM species").fetchone()[0]),
         "move_count": str(conn.execute("SELECT count(*) FROM moves").fetchone()[0]),
     }.items():

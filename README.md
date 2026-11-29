@@ -12,7 +12,7 @@
 > 明确记录在 [docs/未解事项.md](docs/未解事项.md)，不把推测写成默认规则。
 
 **测试基线：以 `pytest -q` 实际输出为准** —— 当前：
-**693 passed, 1 skipped**。
+**697 passed, 1 skipped**。
 
 ## 覆盖率（两套口径）
 
@@ -31,15 +31,31 @@
 
 ## 快速开始
 
-要求 Python 3.12+。
+要求 Python 3.12+。克隆后一条命令完成虚拟环境、依赖和数据库：
 
 ```bash
 cd roco-arena
+python3 scripts/bootstrap.py
+
+.venv/bin/python -m roco_arena serve --port 8765   # http://127.0.0.1:8765/
+```
+
+`bootstrap.py` 会创建 `.venv`（有 `uv` 优先用 `uv`）、安装 `.[dev]`、调用
+`roco_arena setup` 建库并打印计数；加 `--test` 会顺带跑全量测试。
+Windows 用 `python scripts/bootstrap.py`，并把 `.venv/bin/python` 换成
+`.venv\Scripts\python.exe`。
+
+`serve` 和 CLI 在首次运行、数据库缺失或 `schema_version` 过期时会自动重建
+`data/roco.db`（约 1 秒），不需要手动 `build-db`。CI/只读环境可设
+`ROCO_ARENA_NO_AUTO_BUILD=1` 关闭隐式构建。
+
+手动流程（与一键脚本等价）：
+
+```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
-
-.venv/bin/python -m roco_arena build-db
-.venv/bin/python -m roco_arena serve --port 8765   # http://127.0.0.1:8765/
+.venv/bin/python -m roco_arena setup       # 建库/校验；--force 强制重建
+.venv/bin/python -m roco_arena serve --port 8765
 .venv/bin/python -m pytest -q
 ```
 
@@ -48,6 +64,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 ```bash
 python3.12 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m roco_arena setup
 ```
 
 ## 现在能做什么
@@ -72,7 +89,8 @@ python3.12 -m venv .venv
 ## 主要命令
 
 ```bash
-.venv/bin/python -m roco_arena build-db
+.venv/bin/python -m roco_arena setup          # 建库/校验（--force 强制重建）
+.venv/bin/python -m roco_arena build-db       # 强制重建
 .venv/bin/python -m roco_arena serve --port 8765
 .venv/bin/python -m roco_arena summary
 .venv/bin/python -m roco_arena team generate --seed 7 --size 6

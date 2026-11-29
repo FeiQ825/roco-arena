@@ -18,10 +18,16 @@
 git clone <repo-url>
 cd roco-arena
 
+python3 scripts/bootstrap.py        # venv + 依赖 + 建库
+python3 scripts/bootstrap.py --test # 再跑全量测试
+```
+
+也可以手动：
+
+```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
-
-.venv/bin/python -m roco_arena build-db
+.venv/bin/python -m roco_arena setup
 .venv/bin/python -m pytest -q
 ```
 
@@ -31,6 +37,9 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/python -m roco_arena serve --port 8765
 # http://127.0.0.1:8765/
 ```
+
+`serve`/CLI 在数据库缺失或 `schema_version` 过期时会自动重建
+`data/roco.db`；CI/只读环境可设 `ROCO_ARENA_NO_AUTO_BUILD=1` 关闭。
 
 仓库只保留可复现的数据与代码；`data/device/`、`data/roco.db`、`data/replays/`
 等本机或可再生成内容不入库。
