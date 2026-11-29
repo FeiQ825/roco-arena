@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: 版本/提交
-      description: `git rev-parse --short HEAD` 或 Release 版本
+      description: "`git rev-parse --short HEAD` 或 Release 版本"
       placeholder: 4c6840c
     validations:
       required: true
