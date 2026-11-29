@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import repositories as repo
-from .config import WEB_DIR
+from .config import ROOT, WEB_DIR
 from .core.stats import apply_nature, load_natures
 from .db import connect
 from .services import BattleService, DataService, MoveService, SpeciesService, TeamService, ValidationError
@@ -221,13 +221,23 @@ def player_magics():
     } for row in pm.selectable_options(data)]
 
 
+def _public_path(path: Any) -> str | None:
+    """API 只暴露仓库内相对路径，避免泄露本机绝对路径/用户名。"""
+    if not path:
+        return None
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return path.name
+
+
 @app.get("/api/pvp-configs")
 def pvp_configs():
     """列出 PVP 配置（config0_official 锁死 + 玩家自定义）。"""
     from .pvp.config import list_configs
     return [{"id": c.id, "name": c.name, "locked": c.locked,
              "schema_version": c.schema_version,
-             "path": str(c.path) if c.path else None,
+             "path": _public_path(c.path),
              "description": c.get("description", "")}
             for c in list_configs()]
 

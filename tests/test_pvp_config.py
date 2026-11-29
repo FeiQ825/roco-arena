@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from roco_arena.engine import EngineData
@@ -110,6 +112,8 @@ def test_battle_rejects_non_config_level(db_file):
 def test_pvp_config_api_create_and_delete(client):
     rows = client.get("/api/pvp-configs").json()
     assert any(r["id"] == "config0_official" and r["locked"] for r in rows)
+    # API 不得返回本机绝对路径（会泄露用户名/目录结构）。
+    assert all(not Path(r["path"]).is_absolute() for r in rows if r.get("path"))
     cfg = client.get("/api/pvp-configs/config0_official").json()
     doc = cfg["data"]
     doc["id"] = "api_custom_test"
