@@ -29,6 +29,22 @@
   boss/测试/剧情技能；玩家技能子集与 220 个玩家额外项全部 ok。
 - 首领形态计入玩家口径（首领血脉+首领信物变身），但自动队初始只取 `legal_petbase=1`。
 
+## 部署前置条件
+
+| 需要 | 说明 |
+|---|---|
+| Git 或 ZIP | 用于获取仓库；没有 Git 可下载 ZIP 解压 |
+| Python 3.12+ 或 [uv](https://docs.astral.sh/uv/) | `bootstrap.py` 优先用 uv，uv 可自动安装 Python 3.12 |
+| 首次联网 | 从 PyPI 安装依赖（pydantic/FastAPI/numpy/gymnasium 等） |
+| 磁盘约 250 MB | 仓库约 71 MB + `.venv` 约 69 MB + SQLite 约 13 MB |
+
+**不需要额外数据**：游戏表、技能/特性产物、匿名协议样例都在仓库内；
+不需要游戏客户端、OBB/pak、外置盘、已有 `roco.db` 或 pcap。
+只有“重新解码官方表”才需要 `$ROCO_EXTERNAL_DATA`，只有“解析自己的抓包”才需要 pcap。
+
+macOS 已实测；Linux 由 CI 覆盖。Windows 使用纯 Python/pathlib 路径，bootstrap
+会走 `.venv\Scripts\python.exe`，但暂未纳入 CI 矩阵。
+
 ## 快速开始
 
 要求 Python 3.12+。克隆后一条命令完成虚拟环境、依赖和数据库：

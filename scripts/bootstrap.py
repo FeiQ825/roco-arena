@@ -38,6 +38,15 @@ def run(cmd: list[str], *, cwd: Path = ROOT) -> None:
     subprocess.check_call(cmd, cwd=str(cwd))
 
 
+def python_version(py: Path) -> tuple[int, int]:
+    out = subprocess.check_output(
+        [str(py), "-c", "import sys; print(f'{sys.version_info[0]}.{sys.version_info[1]}')"],
+        text=True,
+    ).strip()
+    major, minor = out.split(".")[:2]
+    return int(major), int(minor)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="roco-arena one-command setup")
     ap.add_argument("--skip-install", action="store_true", help="reuse the existing venv/deps")
@@ -47,7 +56,13 @@ def main() -> int:
 
     uv = shutil.which("uv")
     if sys.version_info < (3, 12) and not uv:
-        raise SystemExit("需要 Python 3.12+，或先安装 uv（https://docs.astral.sh/uv/）")
+        raise SystemExit(
+            "需要 Python 3.12+，或先安装 uv：\n"
+            "  macOS:   brew install uv\n"
+            "  Windows: winget install astral-sh.uv\n"
+            "  Linux:   curl -LsSf https://astral.sh/uv/install.sh | sh\n"
+            "安装后重新运行: python3 scripts/bootstrap.py"
+        )
 
     if args.force_venv and venv_dir().exists():
         shutil.rmtree(venv_dir())
@@ -63,6 +78,13 @@ def main() -> int:
 
     if not py.exists():
         raise SystemExit(f"虚拟环境创建失败: {py}")
+
+    version = python_version(py)
+    if version < (3, 12):
+        raise SystemExit(
+            f"现有 .venv 是 Python {version[0]}.{version[1]}，项目要求 3.12+；"
+            "运行 python3 scripts/bootstrap.py --force-venv 重建"
+        )
 
     if not args.skip_install:
         if uv:
