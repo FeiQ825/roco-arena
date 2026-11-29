@@ -56,6 +56,12 @@ python3 scripts/bootstrap.py
 .venv/bin/python -m roco_arena serve --port 8765   # http://127.0.0.1:8765/
 ```
 
+机器上只有 `uv`、没有可用的 Python 3.12 时：
+
+```bash
+uv run --python 3.12 python scripts/bootstrap.py --test
+```
+
 `bootstrap.py` 会创建 `.venv`（有 `uv` 优先用 `uv`）、安装 `.[dev]`、调用
 `roco_arena setup` 建库并打印计数；加 `--test` 会顺带跑全量测试。
 Windows 用 `python scripts/bootstrap.py`，并把 `.venv/bin/python` 换成
