@@ -1,0 +1,67 @@
+name: 数据纠错
+description: 官方表、机制、覆盖率或文档数字与证据不符
+title: "[data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        数据问题请尽量附**证据等级**：E0 客户端表/枚举、E1 官方公告/客服、
+        E2 多源一致或可复现实测、E3 单源逆向/社区拟合、E4 无证据假设。
+        项目默认只把 E0–E2 写成规则，E3/E4 记入 `docs/未解事项.md`。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 精灵/形态数据
+        - 技能/效果/Buff
+        - 特性
+        - 伤害/面板公式
+        - 属性克制
+        - 协议字段
+        - 覆盖率/审计数字
+        - 文档表述
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 当前实现/数据
+      description: 引用表名、ID、文件与行号
+      placeholder: data/game/official/skills.json 中 skill_id=...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 应为
+      description: 给出正确值与来源
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: 证据等级
+      options:
+        - E0 客户端表/枚举/官方文本
+        - E1 官方公告/客服
+        - E2 多源一致或可复现实测
+        - E3 单源逆向/社区拟合
+        - E4 无证据假设
+    validations:
+      required: true
+  - type: textarea
+    id: evidence_detail
+    attributes:
+      label: 证据说明
+      description: 表名/字段、截图（脱敏）、对局样本或复现命令
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 内容不含真实玩家 UID、昵称、设备序列号或抓包原文
+          required: true

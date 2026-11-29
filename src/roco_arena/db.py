@@ -118,7 +118,9 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
         p = path
         if not p.exists():
             raise _missing_error(p)
-    conn = sqlite3.connect(p)
+    # FastAPI 的同步生成器依赖在 yield 后可能被调度到另一个线程执行
+    # finalizer；连接不会跨请求共享，因此关闭线程检查是安全的。
+    conn = sqlite3.connect(p, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

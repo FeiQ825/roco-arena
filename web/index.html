@@ -174,9 +174,9 @@
     <p>SQLite 静态数据 + 个体数据 + FastAPI + 本地 Web + CLI。战斗引擎、协议、视觉是同一进程里的模块，不另起服务。</p>
     <ul>
       <li>数据库：<code>data/roco.db</code>，由 <code>python -m roco_arena build-db</code> 自动导入。</li>
-      <li>技能插件规范：<code>docs/技能插件规范.md</code>；技能 = 数据 + 效果 + 公式 + 钩子。</li>
-      <li>术语规范：<code>docs/术语与用词规范.md</code>；身份覆盖：<code>docs/身份与初始状态.md</code>。</li>
-      <li>当前战斗接口明确返回 501，不伪造结果；引擎接入后替换。</li>
+      <li>扩展规范：<code>docs/架构与扩展.md</code>；技能 = 数据 + 效果 + 公式 + 钩子。</li>
+      <li>术语：<code>docs/术语.md</code>；协议与面板：<code>docs/协议与面板.md</code>。</li>
+      <li>战斗走 <code>POST /api/battles</code>，事件落库并可按回放导出。</li>
     </ul>
   </section>
 </main>

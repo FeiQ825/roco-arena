@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用与部署问题
+    url: https://github.com/FeiQ825/roco-arena/blob/main/docs/运行与验收.md
+    about: 先看运行与验收文档；数据库缺失会在首次运行时自动重建。
+  - name: 隐私/安全问题
+    url: https://github.com/FeiQ825/roco-arena/security/advisories/new
+    about: 涉及真实玩家数据、凭证或可利用漏洞时，请走私密报告。

@@ -1,9 +1,16 @@
 # roco-arena
 
+[![CI](https://github.com/FeiQ825/roco-arena/actions/workflows/ci.yml/badge.svg)](https://github.com/FeiQ825/roco-arena/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB.svg)](https://www.python.org/)
 
 《洛克王国：世界》PVP/PVE 的本地 1:1 仿真引擎：官方数据驱动、同 seed 可复现、
 生产对局走同一套 `BattleEngine`。
+
+> A local, data-driven battle simulator for *Roco Kingdom: World*: reproducible
+> 1:1 PvP/PvE engine, SQLite data layer, FastAPI service, and browser UI.
+
+![本地 Web：精灵图鉴、面板与技能表](docs/assets/web-species.png)
 
 **一个进程**：SQLite 静态/个体库 + FastAPI + 本地 Web + CLI；
 协议、数据解码、战斗引擎都是同一进程里的模块。
@@ -12,7 +19,7 @@
 > 明确记录在 [docs/未解事项.md](docs/未解事项.md)，不把推测写成默认规则。
 
 **测试基线：以 `pytest -q` 实际输出为准** —— 当前：
-**697 passed, 1 skipped**。
+**698 passed, 1 skipped**。
 
 ## 覆盖率（两套口径）
 

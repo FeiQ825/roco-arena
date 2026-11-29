@@ -15,7 +15,7 @@
 要求 Python 3.12+。
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/FeiQ825/roco-arena.git
 cd roco-arena
 
 python3 scripts/bootstrap.py        # venv + 依赖 + 建库

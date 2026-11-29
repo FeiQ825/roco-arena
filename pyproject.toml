@@ -19,6 +19,11 @@ dependencies = [
   "pycryptodome>=3.20",
 ]
 
+[project.urls]
+Homepage = "https://github.com/FeiQ825/roco-arena"
+Repository = "https://github.com/FeiQ825/roco-arena"
+Issues = "https://github.com/FeiQ825/roco-arena/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "httpx>=0.27"]
 train = ["stable-baselines3>=2.3", "torch>=2.3"]
