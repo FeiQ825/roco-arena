@@ -1,0 +1,59 @@
+# config0_official：官方 PVP 基准（锁死，不允许修改/删除）
+# 证据：BATTLE_CONF/PVP_CONF/NATURE_CONF/BAG_ITEM_CONF + 真机抓包（E0/E2）。
+# 这是“百分百模拟真实 PVP 环境”的配置；自定义实验请复制成新 id。
+schema_version: 1
+id: config0_official
+name: 官方 PVP 基准（锁死）
+locked: true
+evidence: E0/E2
+description: >
+  6v6/3v3 官方 PVP：60 级、5 星、50 回合、换人占本回合指令、
+  力竭强制换人由玩家选择、玩家魔法仅 3 个已发布共鸣魔法。
+
+team:
+  level: 60          # BATTLE_GLOBAL_CONFIG.battle_pvp_level=60
+  star: 5            # NATURE_CONF 5 星正向 1000+5*200=2000bp
+  growth_level: null # 角色成长等级不在这里强制（PVP 面板由 Enter/公式决定）
+  effort: {hp: 100, attack: 50, defense: 50, special_attack: 50,
+           special_defense: 50, speed: 50}   # 协议 PVP effort_add
+
+turn:
+  max_turns: 50
+  switch_ends_turn: false
+  forced_switch_selection: true   # 官方 EnterSelectRidPet：玩家选择替补
+  can_switch: true
+  can_escape: true
+  can_use_item: false
+
+energy:
+  gather_amount: 5
+  initial: 10
+  max: 10
+
+order:
+  tie_weights: [3, 2]   # BATTLE_GLOBAL_CONFIG.battle_Random_speed
+
+marks:
+  max_positive: 1
+  max_negative: 1
+
+damage:
+  crit_enabled: false       # SKILL_CONF 无暴击字段
+  accuracy_enabled: false   # SKILL_CONF 无命中字段
+  stab: 1.0                 # 本系加成由 PETBASE.*_enhance 承担
+
+status:
+  # 官方抓包：中毒 tick damage.dam_type=0（无系别），desc 的“毒系伤害”是文案。
+  typed_damage: false
+
+magic:
+  allowed: ['7010010', '7010020', '7010070']
+  allow_unreleased: false
+  wish_uses: 2
+  wish_cooldown: 3
+
+features:
+  allow_nonplayer_skills: false
+  allow_boss_forms: true
+
+plugins: []

@@ -1,0 +1,31 @@
+# 已实现的「效果族」（effect_order = 客户端 Enum.EffectType，E0）
+#
+# 为什么单独一张表：buffbase_order（BuffType）决定 buff 的含义，
+# effect_order（EffectType）决定**即时效果**的含义，两者是不同轴。
+# buff_family_schemas.yaml 只覆盖前者；这张表记录后者在引擎里的落点。
+schema_version: 1
+evidence: E0（Enum.EffectType 枚举名 + EFFECT_CONF 参数结构 + desc 锚定）
+families:
+  '1':   {name: ET_DAM,                    module: effects 直接伤害（damage 管线）}
+  '4':   {name: ET_PURIFY,                 module: effects 1004xxx 驱散}
+  '5':   {name: ET_RECOVER,                module: effects 1005xxx 治疗}
+  '11':  {name: ET_SUCKBLOOD,              module: effects 1011xxx 吸血}
+  '16':  {name: ET_RANDOM,                 module: effects 1016xxx 随机池}
+  '18':  {name: ET_STEAL_ENERGY,           module: effects 1018xxx 偷能量}
+  '19':  {name: ET_CHANGE_ENERGY,          module: effects 1019xxx 能量增减}
+  '23':  {name: ET_BUFF_BY_PACK_PET_THRES, module: effects 1023xxx 队伍系别}
+  '31':  {name: ET_COUNTER,                module: effects 1031xxx 应对变体/联动}
+  '32':  {name: ET_MULTIPLE,               module: effects 1032xxx 连击数}
+  '33':  {name: ET_USEALL,                 module: 部分（turn 内多段结算）}
+  '34':  {name: ET_HERO,                   module: effects 1034xxx 队伍行动历史}
+  '38':  {name: ET_ADD_BUFF_BY_BLOOD,      module: effects 1038xxx 血脉强化}
+  '43':  {name: ET_BUFF_BY_HP,             module: buff_orders.order43_hp_rule + turn}
+  '42':  {name: ET_BUFF_CONVERT,           module: buff_orders.order42_convert_rule（仅 mode1「所有增益→单一buff」，毒雾）}
+  '53':  {name: ET_BUFF_BY_STACK,          module: effects 1053xxx 层数换算}
+  '63':  {name: ET_SET_ENERGY,             module: effects 1063xxx 设置能量（1063002 = 初始能量0）}
+  '64':  {name: ET_BUFF_BY_EQUIP_SKILL_NUM, module: effects 1064xxx 携带技能数}
+not_implemented:
+  '35':  {name: ET_SERIES_SKILL, note: 48 处引用全部是世界 Boss 遮蔽技能占位（7800551–7800598），非 PVP 可达}
+  '51':  {name: ET_FAST_SKILL, note: effect 1051001 仅被世界 Boss 7880036 羽化加速引用，非 PVP 可达}
+  '62':  {name: ET_FORBID_ENTER_BATTLE, note: 仅 200196 剧情被动（非 legal 形态）}
+  '67':  {name: ET_RUN, note: 仅 7800380 超级咆哮（世界 Boss）}

@@ -1,0 +1,1520 @@
+[
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "406"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717020000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "52"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "52"
+  ],
+  "hp_change": [
+   "-52"
+  ],
+  "hp_result": [
+   "341"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "406"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "20940010"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "-1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "0"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "6"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "6"
+  ],
+  "hp_change": [
+   "-6"
+  ],
+  "hp_result": [
+   "335"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "406"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717020000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "52"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "52"
+  ],
+  "hp_change": [
+   "-52"
+  ],
+  "hp_result": [
+   "283"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "406"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "20940010"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "-1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "0"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "6"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "6"
+  ],
+  "hp_change": [
+   "-6"
+  ],
+  "hp_result": [
+   "277"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "6"
+  ],
+  "target_id": [
+   "406"
+  ],
+  "source_id": [
+   "20580010"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "0"
+  ],
+  "pet_id": [
+   "406",
+   "406"
+  ],
+  "original_damage": [
+   "486"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "486"
+  ],
+  "hp_change": [
+   "-486"
+  ],
+  "hp_result": [
+   "0"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "64"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "64"
+  ],
+  "hp_change": [
+   "-64"
+  ],
+  "hp_result": [
+   "213"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "64"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "64"
+  ],
+  "hp_change": [
+   "-64"
+  ],
+  "hp_result": [
+   "149"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "64"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "64"
+  ],
+  "hp_change": [
+   "-64"
+  ],
+  "hp_result": [
+   "85"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "64"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "64"
+  ],
+  "hp_change": [
+   "-64"
+  ],
+  "hp_result": [
+   "21"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "6"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "6",
+   "6"
+  ],
+  "original_damage": [
+   "64"
+  ],
+  "damage_change": [
+   "-43"
+  ],
+  "damage_result": [
+   "64"
+  ],
+  "hp_change": [
+   "-21"
+  ],
+  "hp_result": [
+   "0"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "68"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "68"
+  ],
+  "hp_change": [
+   "-68"
+  ],
+  "hp_result": [
+   "306"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "68"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "68"
+  ],
+  "hp_change": [
+   "-68"
+  ],
+  "hp_result": [
+   "238"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "68"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "68"
+  ],
+  "hp_change": [
+   "-68"
+  ],
+  "hp_result": [
+   "170"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "68"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "68"
+  ],
+  "hp_change": [
+   "-68"
+  ],
+  "hp_result": [
+   "102"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "717021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "17"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "68"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "68"
+  ],
+  "hp_change": [
+   "-68"
+  ],
+  "hp_result": [
+   "34"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "402"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "20940010"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "-1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "0"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "19"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "19"
+  ],
+  "hp_change": [
+   "-19"
+  ],
+  "hp_result": [
+   "15"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "2"
+  ],
+  "target_id": [
+   "402"
+  ],
+  "source_id": [
+   "706018000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "6"
+  ],
+  "pet_id": [
+   "402",
+   "402"
+  ],
+  "original_damage": [
+   "295"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "295"
+  ],
+  "hp_change": [
+   "-295"
+  ],
+  "hp_result": [
+   "48"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "2"
+  ],
+  "target_id": [
+   "402"
+  ],
+  "source_id": [
+   "706018000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "6"
+  ],
+  "pet_id": [
+   "402",
+   "402"
+  ],
+  "original_damage": [
+   "354"
+  ],
+  "damage_change": [
+   "-306"
+  ],
+  "damage_result": [
+   "354"
+  ],
+  "hp_change": [
+   "-48"
+  ],
+  "hp_result": [
+   "0"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "2"
+  ],
+  "target_id": [
+   "405"
+  ],
+  "source_id": [
+   "706018000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "6"
+  ],
+  "pet_id": [
+   "405",
+   "405"
+  ],
+  "original_damage": [
+   "175"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "175"
+  ],
+  "hp_change": [
+   "-175"
+  ],
+  "hp_result": [
+   "177"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "405"
+  ],
+  "target_id": [
+   "2"
+  ],
+  "source_id": [
+   "706018000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "6"
+  ],
+  "pet_id": [
+   "2",
+   "2"
+  ],
+  "original_damage": [
+   "129"
+  ],
+  "damage_change": [
+   "-114"
+  ],
+  "damage_result": [
+   "129"
+  ],
+  "hp_change": [
+   "-15"
+  ],
+  "hp_result": [
+   "0"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "405"
+  ],
+  "target_id": [
+   "5"
+  ],
+  "source_id": [
+   "719037000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "20"
+  ],
+  "pet_id": [
+   "5",
+   "5"
+  ],
+  "original_damage": [
+   "142"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "142"
+  ],
+  "hp_change": [
+   "-142"
+  ],
+  "hp_result": [
+   "152"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "5"
+  ],
+  "target_id": [
+   "405"
+  ],
+  "source_id": [
+   "709028000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "9"
+  ],
+  "pet_id": [
+   "405",
+   "405"
+  ],
+  "original_damage": [
+   "165"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "165"
+  ],
+  "hp_change": [
+   "-165"
+  ],
+  "hp_result": [
+   "12"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "5"
+  ],
+  "target_id": [
+   "404"
+  ],
+  "source_id": [
+   "709028000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "9"
+  ],
+  "pet_id": [
+   "404",
+   "404"
+  ],
+  "original_damage": [
+   "172"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "172"
+  ],
+  "hp_change": [
+   "-172"
+  ],
+  "hp_result": [
+   "316"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "5"
+  ],
+  "target_id": [
+   "404"
+  ],
+  "source_id": [
+   "709028000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "9"
+  ],
+  "pet_id": [
+   "404",
+   "404"
+  ],
+  "original_damage": [
+   "172"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "172"
+  ],
+  "hp_change": [
+   "-172"
+  ],
+  "hp_result": [
+   "144"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "404"
+  ],
+  "target_id": [
+   "5"
+  ],
+  "source_id": [
+   "716026000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "16"
+  ],
+  "pet_id": [
+   "5",
+   "5"
+  ],
+  "original_damage": [
+   "145"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "145"
+  ],
+  "hp_change": [
+   "-145"
+  ],
+  "hp_result": [
+   "7"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "404"
+  ],
+  "target_id": [
+   "5"
+  ],
+  "source_id": [
+   "716026000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "16"
+  ],
+  "pet_id": [
+   "5",
+   "5"
+  ],
+  "original_damage": [
+   "145"
+  ],
+  "damage_change": [
+   "-138"
+  ],
+  "damage_result": [
+   "145"
+  ],
+  "hp_change": [
+   "-7"
+  ],
+  "hp_result": [
+   "0"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "4"
+  ],
+  "target_id": [
+   "401"
+  ],
+  "source_id": [
+   "706020000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "6"
+  ],
+  "pet_id": [
+   "401",
+   "401"
+  ],
+  "original_damage": [
+   "88"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "88"
+  ],
+  "hp_change": [
+   "-88"
+  ],
+  "hp_result": [
+   "335"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "401"
+  ],
+  "target_id": [
+   "4"
+  ],
+  "source_id": [
+   "705021000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "1"
+  ],
+  "has_shield": [
+   "true"
+  ],
+  "dam_type": [
+   "5"
+  ],
+  "pet_id": [
+   "4",
+   "4"
+  ],
+  "original_damage": [
+   "39"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "39"
+  ],
+  "hp_change": [
+   "-39"
+  ],
+  "hp_result": [
+   "279"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "1"
+  ],
+  "target_id": [
+   "401"
+  ],
+  "source_id": [
+   "705016000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "5"
+  ],
+  "pet_id": [
+   "401",
+   "401"
+  ],
+  "original_damage": [
+   "29"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "29"
+  ],
+  "hp_change": [
+   "-29"
+  ],
+  "hp_result": [
+   "306"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "401"
+  ],
+  "target_id": [
+   "1"
+  ],
+  "source_id": [
+   "705019000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "true"
+  ],
+  "dam_type": [
+   "5"
+  ],
+  "pet_id": [
+   "1",
+   "1"
+  ],
+  "original_damage": [
+   "31"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "31"
+  ],
+  "hp_change": [
+   "-31"
+  ],
+  "hp_result": [
+   "397"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "1"
+  ],
+  "target_id": [
+   "401"
+  ],
+  "source_id": [
+   "705016000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "5"
+  ],
+  "pet_id": [
+   "401",
+   "401"
+  ],
+  "original_damage": [
+   "49"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "49"
+  ],
+  "hp_change": [
+   "-49"
+  ],
+  "hp_result": [
+   "257"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "1"
+  ],
+  "target_id": [
+   "401"
+  ],
+  "source_id": [
+   "705016000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "5"
+  ],
+  "pet_id": [
+   "401",
+   "401"
+  ],
+  "original_damage": [
+   "49"
+  ],
+  "damage_change": [
+   "0"
+  ],
+  "damage_result": [
+   "49"
+  ],
+  "hp_change": [
+   "-49"
+  ],
+  "hp_result": [
+   "208"
+  ]
+ },
+ {
+  "type": "DAMAGE",
+  "caster_id": [
+   "401"
+  ],
+  "target_id": [
+   "1"
+  ],
+  "source_id": [
+   "705019000"
+  ],
+  "is_critical": [
+   "false"
+  ],
+  "is_hit": [
+   "true"
+  ],
+  "restraint_type": [
+   "0"
+  ],
+  "has_shield": [
+   "false"
+  ],
+  "dam_type": [
+   "5"
+  ],
+  "pet_id": [
+   "1",
+   "1"
+  ],
+  "original_damage": [
+   "458"
+  ],
+  "damage_change": [
+   "-61"
+  ],
+  "damage_result": [
+   "458"
+  ],
+  "hp_change": [
+   "-397"
+  ],
+  "hp_result": [
+   "0"
+  ]
+ }
+]

@@ -1,0 +1,7619 @@
+{
+ "schema_version": 2,
+ "source": "当前版本 SKILL_CONF（E0）",
+ "note": "应对配对：'应对！X'↔'X' 同名；counter_types 来自官方 desc 标签。",
+ "counts": {
+  "counter_variants": 209,
+  "paired": 203
+ },
+ "skills": {
+  "200000": {
+   "skill_feature": 1
+  },
+  "200001": {
+   "skill_feature": 1
+  },
+  "200059": {
+   "skill_feature": 1
+  },
+  "200060": {
+   "skill_feature": 1
+  },
+  "200074": {
+   "skill_feature": 1
+  },
+  "200075": {
+   "skill_feature": 1
+  },
+  "200077": {
+   "skill_feature": 1
+  },
+  "200080": {
+   "skill_feature": 1
+  },
+  "200081": {
+   "skill_feature": 1
+  },
+  "200083": {
+   "skill_feature": 1
+  },
+  "200084": {
+   "skill_feature": 1
+  },
+  "200085": {
+   "skill_feature": 1
+  },
+  "200086": {
+   "skill_feature": 1
+  },
+  "200087": {
+   "skill_feature": 1
+  },
+  "200088": {
+   "skill_feature": 1
+  },
+  "200093": {
+   "skill_feature": 1
+  },
+  "200095": {
+   "skill_feature": 1
+  },
+  "200098": {
+   "skill_feature": 1
+  },
+  "200099": {
+   "skill_feature": 1
+  },
+  "200101": {
+   "skill_feature": 1
+  },
+  "200102": {
+   "skill_feature": 1
+  },
+  "200108": {
+   "skill_feature": 1
+  },
+  "200109": {
+   "skill_feature": 1
+  },
+  "200110": {
+   "skill_feature": 1
+  },
+  "200112": {
+   "skill_feature": 1
+  },
+  "200113": {
+   "skill_feature": 1
+  },
+  "200116": {
+   "skill_feature": 1
+  },
+  "200117": {
+   "skill_feature": 1
+  },
+  "200118": {
+   "skill_feature": 1
+  },
+  "200121": {
+   "skill_feature": 1
+  },
+  "200123": {
+   "skill_feature": 1
+  },
+  "200126": {
+   "skill_feature": 1
+  },
+  "200127": {
+   "skill_feature": 1
+  },
+  "200129": {
+   "skill_feature": 1
+  },
+  "200130": {
+   "skill_feature": 1
+  },
+  "200131": {
+   "skill_feature": 1
+  },
+  "200134": {
+   "skill_feature": 1
+  },
+  "200136": {
+   "skill_feature": 1
+  },
+  "200137": {
+   "skill_feature": 1
+  },
+  "200143": {
+   "skill_feature": 1
+  },
+  "200144": {
+   "skill_feature": 1
+  },
+  "200147": {
+   "skill_feature": 1
+  },
+  "200149": {
+   "skill_feature": 1
+  },
+  "200154": {
+   "skill_feature": 1
+  },
+  "200155": {
+   "skill_feature": 1
+  },
+  "200156": {
+   "skill_feature": 1
+  },
+  "200157": {
+   "skill_feature": 1
+  },
+  "200158": {
+   "skill_feature": 1
+  },
+  "200160": {
+   "skill_feature": 1
+  },
+  "200162": {
+   "skill_feature": 1
+  },
+  "200164": {
+   "skill_feature": 1
+  },
+  "200167": {
+   "skill_feature": 1
+  },
+  "200168": {
+   "skill_feature": 1
+  },
+  "200170": {
+   "skill_feature": 1
+  },
+  "200171": {
+   "skill_feature": 1
+  },
+  "200173": {
+   "skill_feature": 1
+  },
+  "200175": {
+   "skill_feature": 1
+  },
+  "200177": {
+   "skill_feature": 1
+  },
+  "200182": {
+   "skill_feature": 1
+  },
+  "200186": {
+   "skill_feature": 1
+  },
+  "200188": {
+   "skill_feature": 1
+  },
+  "200189": {
+   "skill_feature": 1
+  },
+  "200191": {
+   "skill_feature": 1
+  },
+  "200192": {
+   "skill_feature": 1
+  },
+  "200193": {
+   "skill_feature": 1
+  },
+  "200203": {
+   "skill_feature": 1
+  },
+  "200208": {
+   "skill_feature": 1
+  },
+  "200211": {
+   "skill_feature": 1
+  },
+  "200216": {
+   "skill_feature": 1
+  },
+  "200217": {
+   "skill_feature": 1
+  },
+  "200219": {
+   "skill_feature": 1
+  },
+  "200220": {
+   "skill_feature": 1
+  },
+  "200223": {
+   "skill_feature": 1
+  },
+  "200224": {
+   "skill_feature": 1
+  },
+  "200228": {
+   "skill_feature": 1
+  },
+  "200229": {
+   "skill_feature": 1
+  },
+  "200231": {
+   "skill_feature": 1
+  },
+  "200232": {
+   "skill_feature": 1
+  },
+  "200233": {
+   "skill_feature": 1
+  },
+  "200234": {
+   "skill_feature": 1
+  },
+  "200241": {
+   "skill_feature": 1
+  },
+  "200242": {
+   "skill_feature": 1
+  },
+  "200246": {
+   "skill_feature": 1
+  },
+  "200251": {
+   "skill_feature": 1
+  },
+  "200252": {
+   "skill_feature": 1
+  },
+  "200255": {
+   "skill_feature": 1
+  },
+  "200256": {
+   "skill_feature": 1
+  },
+  "200263": {
+   "skill_feature": 1
+  },
+  "200267": {
+   "skill_feature": 1
+  },
+  "200270": {
+   "skill_feature": 1
+  },
+  "200271": {
+   "skill_feature": 1
+  },
+  "200272": {
+   "skill_feature": 1
+  },
+  "200273": {
+   "skill_feature": 1
+  },
+  "200274": {
+   "skill_feature": 1
+  },
+  "200275": {
+   "skill_feature": 1
+  },
+  "200276": {
+   "skill_feature": 1
+  },
+  "200277": {
+   "skill_feature": 1
+  },
+  "200278": {
+   "skill_feature": 1
+  },
+  "200279": {
+   "skill_feature": 1
+  },
+  "200280": {
+   "skill_feature": 1
+  },
+  "200286": {
+   "skill_feature": 1
+  },
+  "200287": {
+   "skill_feature": 1
+  },
+  "200299": {
+   "skill_feature": 1
+  },
+  "200300": {
+   "skill_feature": 1
+  },
+  "200301": {
+   "skill_feature": 1
+  },
+  "200302": {
+   "skill_feature": 1
+  },
+  "200303": {
+   "skill_feature": 1
+  },
+  "200312": {
+   "skill_feature": 1
+  },
+  "200313": {
+   "skill_feature": 1
+  },
+  "200314": {
+   "skill_feature": 1
+  },
+  "200315": {
+   "skill_feature": 1
+  },
+  "200316": {
+   "skill_feature": 1
+  },
+  "200317": {
+   "skill_feature": 1
+  },
+  "200318": {
+   "skill_feature": 1
+  },
+  "200319": {
+   "skill_feature": 1
+  },
+  "200320": {
+   "skill_feature": 1
+  },
+  "200321": {
+   "skill_feature": 1
+  },
+  "200322": {
+   "skill_feature": 1
+  },
+  "200323": {
+   "skill_feature": 1
+  },
+  "200324": {
+   "skill_feature": 1
+  },
+  "200325": {
+   "skill_feature": 1
+  },
+  "200326": {
+   "skill_feature": 1
+  },
+  "200327": {
+   "skill_feature": 1
+  },
+  "200328": {
+   "skill_feature": 1
+  },
+  "200329": {
+   "skill_feature": 1
+  },
+  "200330": {
+   "skill_feature": 1
+  },
+  "200331": {
+   "skill_feature": 1
+  },
+  "200332": {
+   "skill_feature": 1
+  },
+  "200333": {
+   "skill_feature": 1
+  },
+  "200334": {
+   "skill_feature": 1
+  },
+  "200335": {
+   "skill_feature": 1
+  },
+  "200336": {
+   "skill_feature": 1
+  },
+  "200337": {
+   "skill_feature": 1
+  },
+  "200338": {
+   "skill_feature": 1
+  },
+  "200339": {
+   "skill_feature": 1
+  },
+  "200340": {
+   "skill_feature": 1
+  },
+  "270001": {
+   "skill_feature": 1
+  },
+  "280004": {
+   "skill_feature": 1
+  },
+  "280005": {
+   "skill_feature": 1
+  },
+  "280007": {
+   "skill_feature": 1
+  },
+  "280010": {
+   "skill_feature": 1
+  },
+  "280012": {
+   "skill_feature": 1
+  },
+  "280013": {
+   "skill_feature": 1
+  },
+  "280014": {
+   "skill_feature": 1
+  },
+  "280015": {
+   "skill_feature": 1
+  },
+  "280017": {
+   "skill_feature": 1
+  },
+  "280025": {
+   "skill_feature": 1
+  },
+  "280026": {
+   "skill_feature": 1
+  },
+  "280027": {
+   "skill_feature": 1
+  },
+  "280028": {
+   "skill_feature": 1
+  },
+  "280029": {
+   "skill_feature": 1
+  },
+  "280033": {
+   "skill_feature": 1
+  },
+  "280034": {
+   "skill_feature": 1
+  },
+  "280037": {
+   "skill_feature": 1
+  },
+  "280041": {
+   "skill_feature": 1
+  },
+  "281001": {
+   "skill_feature": 1
+  },
+  "281002": {
+   "skill_feature": 1
+  },
+  "288006": {
+   "skill_feature": 1
+  },
+  "288018": {
+   "skill_feature": 1
+  },
+  "288019": {
+   "skill_feature": 1
+  },
+  "288020": {
+   "skill_feature": 1
+  },
+  "288021": {
+   "skill_feature": 1
+  },
+  "288022": {
+   "skill_feature": 1
+  },
+  "288023": {
+   "skill_feature": 1
+  },
+  "288025": {
+   "skill_feature": 1
+  },
+  "288026": {
+   "skill_feature": 1
+  },
+  "288027": {
+   "skill_feature": 1
+  },
+  "288028": {
+   "skill_feature": 1
+  },
+  "288029": {
+   "skill_feature": 1
+  },
+  "288030": {
+   "skill_feature": 1
+  },
+  "288034": {
+   "skill_feature": 1
+  },
+  "288036": {
+   "skill_feature": 1
+  },
+  "288038": {
+   "skill_feature": 1
+  },
+  "288039": {
+   "skill_feature": 1
+  },
+  "288041": {
+   "skill_feature": 1
+  },
+  "288045": {
+   "skill_feature": 1
+  },
+  "288046": {
+   "skill_feature": 1
+  },
+  "288047": {
+   "skill_feature": 1
+  },
+  "288048": {
+   "skill_feature": 1
+  },
+  "288049": {
+   "skill_feature": 1
+  },
+  "288051": {
+   "skill_feature": 1
+  },
+  "288052": {
+   "skill_feature": 1
+  },
+  "288053": {
+   "skill_feature": 1
+  },
+  "288056": {
+   "skill_feature": 1
+  },
+  "288059": {
+   "skill_feature": 1
+  },
+  "288060": {
+   "skill_feature": 1
+  },
+  "288061": {
+   "skill_feature": 1
+  },
+  "288063": {
+   "skill_feature": 1
+  },
+  "288067": {
+   "skill_feature": 1
+  },
+  "288068": {
+   "skill_feature": 1
+  },
+  "288075": {
+   "skill_feature": 1
+  },
+  "288076": {
+   "skill_feature": 1
+  },
+  "288078": {
+   "skill_feature": 1
+  },
+  "288083": {
+   "skill_feature": 1
+  },
+  "288084": {
+   "skill_feature": 1
+  },
+  "288085": {
+   "skill_feature": 1
+  },
+  "288086": {
+   "skill_feature": 1
+  },
+  "288088": {
+   "skill_feature": 1
+  },
+  "288090": {
+   "skill_feature": 1
+  },
+  "288092": {
+   "skill_feature": 1
+  },
+  "288096": {
+   "skill_feature": 1
+  },
+  "288097": {
+   "skill_feature": 1
+  },
+  "288099": {
+   "skill_feature": 1
+  },
+  "288102": {
+   "skill_feature": 1
+  },
+  "288106": {
+   "skill_feature": 1
+  },
+  "288109": {
+   "skill_feature": 1
+  },
+  "288111": {
+   "skill_feature": 1
+  },
+  "288112": {
+   "skill_feature": 1
+  },
+  "288113": {
+   "skill_feature": 1
+  },
+  "288114": {
+   "skill_feature": 1
+  },
+  "288115": {
+   "skill_feature": 1
+  },
+  "288119": {
+   "skill_feature": 1
+  },
+  "288122": {
+   "skill_feature": 1
+  },
+  "288125": {
+   "skill_feature": 1
+  },
+  "288129": {
+   "skill_feature": 1
+  },
+  "288130": {
+   "skill_feature": 1
+  },
+  "288132": {
+   "skill_feature": 1
+  },
+  "288133": {
+   "skill_feature": 1
+  },
+  "288136": {
+   "skill_feature": 1
+  },
+  "288140": {
+   "skill_feature": 1
+  },
+  "288142": {
+   "skill_feature": 1
+  },
+  "288143": {
+   "skill_feature": 1
+  },
+  "288144": {
+   "skill_feature": 1
+  },
+  "288145": {
+   "skill_feature": 1
+  },
+  "288147": {
+   "skill_feature": 1
+  },
+  "288148": {
+   "skill_feature": 1
+  },
+  "288149": {
+   "skill_feature": 1
+  },
+  "288152": {
+   "skill_feature": 1
+  },
+  "288153": {
+   "skill_feature": 1
+  },
+  "288157": {
+   "skill_feature": 1
+  },
+  "288161": {
+   "skill_feature": 1
+  },
+  "288162": {
+   "skill_feature": 1
+  },
+  "288165": {
+   "skill_feature": 1
+  },
+  "288166": {
+   "skill_feature": 1
+  },
+  "288171": {
+   "skill_feature": 1
+  },
+  "288174": {
+   "skill_feature": 1
+  },
+  "288175": {
+   "skill_feature": 1
+  },
+  "288176": {
+   "skill_feature": 1
+  },
+  "288177": {
+   "skill_feature": 1
+  },
+  "288178": {
+   "skill_feature": 1
+  },
+  "288179": {
+   "skill_feature": 1
+  },
+  "288180": {
+   "skill_feature": 1
+  },
+  "288182": {
+   "skill_feature": 1
+  },
+  "288192": {
+   "skill_feature": 1
+  },
+  "288193": {
+   "skill_feature": 1
+  },
+  "288194": {
+   "skill_feature": 1
+  },
+  "288196": {
+   "skill_feature": 1
+  },
+  "288205": {
+   "skill_feature": 1
+  },
+  "288206": {
+   "skill_feature": 1
+  },
+  "288207": {
+   "skill_feature": 1
+  },
+  "288208": {
+   "skill_feature": 1
+  },
+  "288210": {
+   "skill_feature": 1
+  },
+  "288213": {
+   "skill_feature": 1
+  },
+  "288215": {
+   "skill_feature": 1
+  },
+  "288216": {
+   "skill_feature": 1
+  },
+  "288217": {
+   "skill_feature": 1
+  },
+  "288218": {
+   "skill_feature": 1
+  },
+  "288220": {
+   "skill_feature": 1
+  },
+  "288228": {
+   "skill_feature": 1
+  },
+  "288229": {
+   "skill_feature": 1
+  },
+  "288230": {
+   "skill_feature": 1
+  },
+  "288231": {
+   "skill_feature": 1
+  },
+  "288232": {
+   "skill_feature": 1
+  },
+  "288236": {
+   "skill_feature": 1
+  },
+  "288237": {
+   "skill_feature": 1
+  },
+  "288238": {
+   "skill_feature": 1
+  },
+  "289104": {
+   "skill_feature": 1
+  },
+  "289105": {
+   "skill_feature": 1
+  },
+  "289106": {
+   "skill_feature": 1
+  },
+  "289107": {
+   "skill_feature": 1
+  },
+  "298053": {
+   "skill_feature": 1
+  },
+  "298069": {
+   "skill_feature": 1
+  },
+  "298072": {
+   "skill_feature": 1
+  },
+  "298073": {
+   "skill_feature": 1
+  },
+  "298081": {
+   "skill_feature": 1
+  },
+  "299901": {
+   "skill_feature": 2
+  },
+  "299902": {
+   "skill_feature": 2
+  },
+  "299903": {
+   "skill_feature": 2
+  },
+  "299904": {
+   "skill_feature": 2
+  },
+  "299905": {
+   "skill_feature": 2
+  },
+  "299906": {
+   "skill_feature": 2
+  },
+  "299907": {
+   "skill_feature": 2
+  },
+  "299908": {
+   "skill_feature": 2
+  },
+  "299909": {
+   "skill_feature": 2
+  },
+  "299910": {
+   "skill_feature": 2
+  },
+  "299911": {
+   "skill_feature": 2
+  },
+  "299912": {
+   "skill_feature": 2
+  },
+  "299913": {
+   "skill_feature": 2
+  },
+  "299914": {
+   "skill_feature": 2
+  },
+  "299915": {
+   "skill_feature": 2
+  },
+  "299916": {
+   "skill_feature": 2
+  },
+  "7000010": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000011": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000012": {
+   "skill_feature": 3
+  },
+  "7000013": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000020": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000030": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000040": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000050": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000060": {
+   "skill_feature": 3
+  },
+  "7000061": {
+   "skill_feature": 3
+  },
+  "7000070": {
+   "skill_feature": 3
+  },
+  "7000080": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000090": {
+   "skill_feature": 3
+  },
+  "7000100": {
+   "skill_feature": 3
+  },
+  "7000110": {
+   "skill_feature": 3
+  },
+  "7000120": {
+   "skill_feature": 3
+  },
+  "7000130": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000140": {
+   "skill_feature": 3
+  },
+  "7000150": {
+   "skill_feature": 3
+  },
+  "7000160": {
+   "skill_feature": 3
+  },
+  "7000170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000190": {
+   "skill_feature": 1
+  },
+  "7000200": {
+   "skill_feature": 1
+  },
+  "7000210": {
+   "skill_feature": 1
+  },
+  "7000220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000290": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000300": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000310": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000320": {
+   "skill_type": 3,
+   "skill_feature": 3
+  },
+  "7000330": {
+   "skill_type": 3,
+   "skill_feature": 3
+  },
+  "7000331": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000332": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000333": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000334": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000335": {
+   "skill_feature": 3
+  },
+  "7000336": {
+   "skill_feature": 3
+  },
+  "7000337": {
+   "skill_feature": 3
+  },
+  "7000340": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000341": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000342": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000343": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000344": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000345": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000346": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000347": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000348": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000349": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000351": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000352": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000353": {
+   "skill_feature": 1
+  },
+  "7000354": {
+   "skill_feature": 4
+  },
+  "7000355": {
+   "skill_feature": 4
+  },
+  "7000356": {
+   "skill_feature": 4
+  },
+  "7000357": {
+   "skill_feature": 4
+  },
+  "7000358": {
+   "skill_feature": 4
+  },
+  "7000359": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000360": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7000361": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7000360",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7000362": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000363": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000364": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7000365": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000366": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7000367": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000368": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7000369": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7000370": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7000369",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7000371": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7000372": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000373": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000374": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7000375": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7000374",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7000376": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000377": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000378": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000379": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000381": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000382": {
+   "skill_feature": 4
+  },
+  "7000383": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000384": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000385": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000386": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000387": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000388": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000389": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000391": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000392": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000393": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000395": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000396": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000397": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7000398": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000399": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000400": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7000403": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7001000": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001010": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001020": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001030": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001040": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001050": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001060": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001070": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001080": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001090": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001100": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7001120": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001130": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7001140": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001150": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001160": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7001170": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7001171": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7001170",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7001180": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7001181": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7001180",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7001190": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7001191": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "298062",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020400": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020410": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020420": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020430": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020440": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020450": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020451": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020450",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020460": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020461": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020460",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020470": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020471": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020470",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020480": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020490": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020491": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020490",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020500": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020510": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020520": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020521": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020520",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7020530": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020540": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020550": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020560": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020570": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020580": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020590": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020600": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020610": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020620": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020630": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020640": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020650": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020660": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020670": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020680": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020690": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7020691": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7020690",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7020700": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020710": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020720": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020730": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7020731": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7020730",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7020740": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020750": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020760": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7020761": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020760",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7020770": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7020780": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020781": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7000320",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020790": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020791": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020790",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020800": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020801": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020800",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020810": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020811": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7020810",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7020840": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020841": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020842": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020843": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020850": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020851": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020852": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020853": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020860": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020861": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020862": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020863": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7020870": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020880": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020890": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020900": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020910": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020920": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020930": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020940": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020950": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020960": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020970": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020980": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7020990": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021000": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021010": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021020": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021030": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7021040": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7021050": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7021060": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021070": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021080": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7021090": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7021100": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7021110": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021111": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7021110",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021120": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021121": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7021120",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021130": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021131": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7021130",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021140": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021160": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7021161": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7021160",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7021170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021180": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7021190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021200": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7021210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7021220": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7021230": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7021231": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7021230",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7021240": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7021250": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7021260": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7021270": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7021280": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7021290": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7021291": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7021290",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030100": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030130": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030220": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030230": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7030231": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030230",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7030240": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030250": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030260": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7030270": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7030271": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7000374",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7030280": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030290": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030300": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030320": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030321": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030320",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030330": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030331": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030330",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030400": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030410": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030420": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030430": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030440": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030450": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030460": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030470": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030480": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030490": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7030500": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7030510": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7030520": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030521": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030520",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030530": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030531": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030530",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030540": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030541": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030540",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030550": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030551": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030550",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030560": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7030570": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7030580": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030581": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7030580",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7030590": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7030600": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7030610": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030620": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030630": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030631": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7030630",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7030640": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7030650": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040180": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040181": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040180",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040220": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040221": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040220",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040260": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7040270": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7040271": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7040270",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7040280": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7040290": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7040291": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040290",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7040300": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7040301": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040300",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7040320": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040330": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040380": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040381": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040380",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040400": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040410": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040420": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040430": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040440": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7040450": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7040451": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040450",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7040460": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040470": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040500": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7040600": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040601": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040600",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7040610": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040620": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040630": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040640": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7040641": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040640",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7040650": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040660": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7040680": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7040690": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7040700": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050150": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7050160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050200": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050201": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050200",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050210": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050211": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050210",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050220": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7050230": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7050240": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7050250": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7050260": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050261": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7050260",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050270": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050271": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7050270",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050280": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050281": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7050280",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050300": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050320": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050330": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050400": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050410": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7050411": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050410",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7050420": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050421": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "298062",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7050430": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050440": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050441": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050440",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050450": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050460": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7050461": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050460",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7050470": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050471": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050470",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7050480": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050490": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050500": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050510": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050520": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050530": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7050531": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7050530",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7050550": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050560": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7050570": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060090": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060100": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060130": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060140": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7060150": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7060151": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7060150",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7060160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060240": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7060241": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7060240",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7060250": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7060251": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7060250",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7060260": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7060261": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7060260",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7060270": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7060280": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7060290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070010": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070020": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070030": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070040": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070050": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7070060": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7070070": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7070071": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7070070",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7070080": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7070081": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7070080",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7070100": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070130": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070140": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070170": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7070180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070190": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7070191": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7070190",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7070200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070210": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7070220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070221": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070240": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7070241": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7070240",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7070250": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7070260": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7070270": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7070271": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7070270",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7070280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070290": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7070300": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070330": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7070340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080130": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080131": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080130",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080140": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080160": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080161": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080160",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080190": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7080191": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080190",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7080200": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7080201": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7080200",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7080210": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7080220": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080221": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080220",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080230": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080231": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7080230",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080240": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080241": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7080240",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080250": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080251": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7080250",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080270": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080300": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080320": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080330": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080331": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080330",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080360": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7080370": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7080380": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7080400": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080401": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080400",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080410": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080411": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080410",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7080420": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080421": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080420",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7080430": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7080440": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080450": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080460": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7080470": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080480": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080481": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7080490": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090080": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090100": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090130": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090131": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090130",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090140": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090141": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090140",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090160": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7090170": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7090171": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090170",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7090180": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7090190": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090200": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090201": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7090200",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090210": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090211": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090210",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090270": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090271": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090270",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090300": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090320": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090330": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090340": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090341": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090340",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090350": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090351": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090350",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090370": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090390": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090400": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7090401": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090400",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7090410": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090420": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090421": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090420",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090430": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090440": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090441": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090440",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7090450": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090460": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7090470": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090480": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7090490": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090491": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090490",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7090500": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100030": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7100100": {
+   "skill_feature": 4
+  },
+  "7100120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100130": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7100131": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100130",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7100140": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100170": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7100180": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7100190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100200": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7100201": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100200",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7100210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100240": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7100250": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7100251": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100250",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7100260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100270": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7100271": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100270",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7100280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100290": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7100291": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100290",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7100300": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7100301": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100300",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7100310": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7100320": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7100321": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100320",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7100330": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100340": {
+   "skill_type": 3,
+   "skill_feature": 4
+  },
+  "7100350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100360": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7100370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100380": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7100390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7100400": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110010": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110050": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7110180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110250": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7110251": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7110250",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7110260": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7110270": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7110280": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7110281": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7110280",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7110290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110300": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110320": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110330": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110360": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7110370": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7110380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110390": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7110391": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7110390",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7110400": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7110410": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7110420": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7110421": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7110420",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7110430": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7110431": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7110430",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7110440": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7110450": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7110451": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7110450"
+  },
+  "7110460": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7110461": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7110460",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7110470": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7110471": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7110480": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7120060": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120070": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120080": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120090": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7120091": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120090",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7120100": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120120": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7120130": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7120140": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7120141": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120140",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7120150": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7120160": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7120180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120220": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7120221": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120220",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7120230": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7120240": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7120250": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7120251": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120250",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7120260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120270": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7120271": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120270",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7120280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7120290": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7120291": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120290",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7120300": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7120301": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120300",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7120310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130100": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130130": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130140": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130150": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7130151": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7130150",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7130160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130170": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7130180": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7130190": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7130200": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7130210": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7130220": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7130221": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7130220",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7130240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130270": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130290": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7130291": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7130290",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7130300": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130310": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7130320": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7130321": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7130320",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7130330": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7130340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130360": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7130370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7130380": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7130381": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7130380",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140050": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140060": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140061": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140060",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140070": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140071": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140070",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140080": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140081": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140080",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140090": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140091": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140090",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140100": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140101": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140120": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140121": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140120",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140130": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140131": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140130",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140140": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7140150": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140151": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140150",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140160": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140161": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140160",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140170": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7140180": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7140181": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140180",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7140190": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7140191": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140190",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7140210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140220": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140221": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140220",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140270": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140280": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7140290": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140291": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140290",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7140300": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7140301": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140300",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7140310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7140320": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140321": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140320",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140330": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7140340": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140341": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140340",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7140350": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140340"
+  },
+  "7140360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150050": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150060": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150080": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150090": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150091": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150110": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7150111": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7150110",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7150120": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7150130": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7150140": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7150150": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7150151": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7150150",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7150170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150180": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150200": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7150201": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7150200",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7150210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150260": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7150270": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7150280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150300": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7150310": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7150311": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7150310",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7150320": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7150330": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7150331": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150340": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7150350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7150360": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7150370": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7150371": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7150370",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7150380": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7150390": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7150400": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7150410": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7150420": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7150421": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7150420",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160130": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160140": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160160": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7160170": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7160180": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7160190": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7160200": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7160210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160270": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7160280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160290": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160291": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7160290",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160300": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160301": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7160300",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160310": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7160311": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7160310",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7160320": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7160321": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7160320",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7160330": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160340": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160341": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7160340",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7160350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7160380": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7160390": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7160400": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7160410": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7160420": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7160430": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7160440": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7160441": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7160450": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7170080": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7170081": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7170080",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7170090": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170100": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7170101": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7170100",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7170110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170120": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170130": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7170131": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7170130",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7170140": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170150": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7170151": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7170150",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7170160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170190": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170200": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170240": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170250": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170260": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7170261": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7170260",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7170270": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7170271": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7170270",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7170280": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170290": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170300": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170320": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170330": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170360": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7170370": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7170371": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7170370",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7170380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7170390": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180070": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180080": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180090": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180100": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180101": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180100",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180120": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180121": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180120",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180130": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180140": {
+   "skill_type": 1,
+   "skill_feature": 3,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180141": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180140",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180160": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7180170": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180180": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180190": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7180191": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180190",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7180200": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180210": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7180211": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180210",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7180230": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180270": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180280": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180290": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180291": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180290",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180300": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180310": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180320": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7180321": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180320",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7180330": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7180331": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180330",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7180340": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180350": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180360": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180361": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180360",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180370": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180371": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7180370",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7180380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180390": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180400": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180410": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180420": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180430": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7180440": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180450": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7180460": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190210": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190220": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190240": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190250": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190260": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190270": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7190271": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7190270",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7190280": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7190290": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7190300": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7190310": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7190320": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7190330": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7190331": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7001170",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7190350": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190360": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190370": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190380": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190390": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190400": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7190401": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7001180",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7190410": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190420": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190430": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7190440": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7190450": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7190460": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7190461": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7190460",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7190470": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190480": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7190481": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190490": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7190491": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7190500": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190510": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190520": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7190521": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7190520",
+   "counter_types": [
+    "attack"
+   ]
+  },
+  "7190530": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7190540": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7200000": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200001": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7200002": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7200003": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7200004": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7100130",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7200005": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7200006": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7080160",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7200007": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200008": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200009": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200010": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200011": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7200010"
+  },
+  "7200012": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200013": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200014": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200015": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200016": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200017": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200018": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200019": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200020": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200021": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200022": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7200021"
+  },
+  "7200023": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200024": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200025": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7200026": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7200027": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300001": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300002": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300003": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300004": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300005": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300006": {
+   "skill_feature": 4
+  },
+  "7300007": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300008": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300009": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300010": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7300011": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7300010"
+  },
+  "7300012": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7300013": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7300020": {
+   "skill_type": 3,
+   "skill_feature": 4
+  },
+  "7300021": {
+   "skill_type": 3,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7300020"
+  },
+  "7300030": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7300031": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7300030"
+  },
+  "7300040": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7300041": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7300040"
+  },
+  "7700001": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700002": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700003": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700004": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700005": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700006": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7700007": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700008": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700009": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700010": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700011": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700012": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700013": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700014": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700015": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700016": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700017": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700018": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700019": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700101": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700102": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700103": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700104": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700105": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700106": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700107": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700108": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700109": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700110": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700111": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700112": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700113": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700114": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700115": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700116": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700117": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700118": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7700119": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7700001",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7800010": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800020": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800030": {
+   "skill_feature": 1
+  },
+  "7800040": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800050": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800060": {
+   "skill_feature": 3
+  },
+  "7800070": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800080": {
+   "skill_feature": 3
+  },
+  "7800090": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800100": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800110": {
+   "skill_feature": 3
+  },
+  "7800120": {
+   "skill_feature": 3
+  },
+  "7800130": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800140": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800150": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7800160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7800170": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7800180": {
+   "skill_feature": 3
+  },
+  "7800190": {
+   "skill_feature": 1
+  },
+  "7800200": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7800210": {
+   "skill_type": 3,
+   "skill_feature": 3
+  },
+  "7800220": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7800210"
+  },
+  "7800230": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7800240": {
+   "skill_feature": 3
+  },
+  "7800241": {
+   "skill_feature": 3
+  },
+  "7800250": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800260": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800270": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800280": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800290": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800300": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800310": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800320": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800330": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800340": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7800250"
+  },
+  "7800350": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800360": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800370": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7800380": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7800390": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7800400": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7800410": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7800420": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800430": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7800440": {
+   "skill_feature": 3
+  },
+  "7800450": {
+   "skill_feature": 3
+  },
+  "7800460": {
+   "skill_feature": 3
+  },
+  "7800470": {
+   "skill_feature": 3
+  },
+  "7800480": {
+   "skill_feature": 3
+  },
+  "7800490": {
+   "skill_feature": 3
+  },
+  "7800491": {
+   "skill_feature": 3
+  },
+  "7800492": {
+   "skill_feature": 3
+  },
+  "7800493": {
+   "skill_feature": 3
+  },
+  "7800494": {
+   "skill_feature": 3
+  },
+  "7800495": {
+   "skill_feature": 3
+  },
+  "7800496": {
+   "skill_feature": 3
+  },
+  "7800497": {
+   "skill_feature": 3
+  },
+  "7800498": {
+   "skill_feature": 3
+  },
+  "7800499": {
+   "skill_feature": 3
+  },
+  "7800500": {
+   "skill_feature": 3
+  },
+  "7800509": {
+   "skill_feature": 3
+  },
+  "7800511": {
+   "skill_feature": 3
+  },
+  "7800512": {
+   "skill_feature": 3
+  },
+  "7800513": {
+   "skill_feature": 3
+  },
+  "7800514": {
+   "skill_feature": 3
+  },
+  "7800551": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800552": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800553": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800554": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800555": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800556": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800557": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800558": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800559": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800560": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800561": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800562": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800563": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800564": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800565": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800566": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800567": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800568": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800569": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800570": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800571": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800572": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800573": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800574": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800575": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800576": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800577": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800578": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800579": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800580": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800581": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800582": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800583": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800584": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800585": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800586": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800587": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800588": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800589": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800590": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800591": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800592": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800593": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800594": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800595": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800596": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800597": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800598": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7800599": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7880000": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880001": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880002": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880003": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880004": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880005": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880006": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880007": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880008": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880009": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880010": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880011": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880012": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880013": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7040380",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880014": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880015": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880016": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880017": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880018": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880019": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880020": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880021": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880022": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880023": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880024": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880025": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880026": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880027": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880028": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880029": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880030": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880031": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880032": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880033": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880034": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880035": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880036": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880037": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880038": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880039": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880040": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880041": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880042": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7190270",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880043": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880044": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880045": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880046": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7120090",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880047": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880048": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880049": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090440",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880050": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880051": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880052": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7880053": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7140160",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7880054": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880055": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090270",
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7880056": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880057": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880058": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880059": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880060": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880061": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880062": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880063": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880064": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880065": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880066": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880067": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7880068": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880069": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880070": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880071": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7880072": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7880073": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7001170",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7880074": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7880075": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7880076": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7090400",
+   "counter_types": [
+    "defense"
+   ]
+  },
+  "7880077": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900010": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900020": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900030": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900040": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900050": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900060": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900070": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900080": {
+   "skill_feature": 4
+  },
+  "7900090": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900100": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900110": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900120": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900130": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900140": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900150": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7900151": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900152": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900153": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900154": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900155": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900156": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900157": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900158": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900159": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900160": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900161": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900162": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900163": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7900164": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7990010": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7990020": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7990030": {
+   "skill_type": 1,
+   "skill_feature": 3
+  },
+  "7990040": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7990050": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7990060": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7990070": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7990080": {
+   "skill_type": 2
+  },
+  "7990090": {
+   "skill_type": 2
+  },
+  "7990100": {
+   "skill_type": 2
+  },
+  "7990110": {
+   "skill_type": 2
+  },
+  "7990111": {
+   "skill_type": 2
+  },
+  "7990120": {
+   "skill_type": 2
+  },
+  "7990121": {
+   "skill_type": 2
+  },
+  "7990122": {
+   "skill_type": 2
+  },
+  "7990123": {
+   "skill_type": 2
+  },
+  "7990124": {
+   "skill_type": 2
+  },
+  "7990125": {
+   "skill_type": 2
+  },
+  "7990126": {
+   "skill_type": 2
+  },
+  "7990127": {
+   "skill_type": 2
+  },
+  "7990128": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7990129": {
+   "skill_type": 1,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7990128"
+  },
+  "7990130": {
+   "skill_type": 3,
+   "skill_feature": 3
+  },
+  "7990131": {
+   "skill_type": 3,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7990130"
+  },
+  "7990132": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7990133": {
+   "skill_type": 2,
+   "skill_feature": 3,
+   "is_counter_variant": true,
+   "base_id": "7990132"
+  },
+  "7990134": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7990135": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "is_counter_variant": true,
+   "base_id": "7990134"
+  },
+  "7990136": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7990137": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7999107": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999108": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999109": {
+   "skill_type": 2,
+   "skill_feature": 4,
+   "counter_types": [
+    "status"
+   ]
+  },
+  "7999110": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999111": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999112": {
+   "skill_type": 2,
+   "skill_feature": 3
+  },
+  "7999113": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999114": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999115": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999116": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7999117": {
+   "skill_type": 1
+  },
+  "7999997": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7999998": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
+  "7999999": {
+   "skill_type": 2,
+   "skill_feature": 4
+  }
+ }
+}

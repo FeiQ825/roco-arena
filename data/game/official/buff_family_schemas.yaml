@@ -1,0 +1,904 @@
+schema_version: 1
+evidence: E0 结构 + desc 锚定（逐族见 evidence 字段）
+families:
+  '1':
+    name: BFT_ATTR_CHANGE
+    mode: passive
+    arity: 3
+    ops:
+    - op: stat_stage
+      stat_code: 0
+      per_level_bp: 2
+    evidence: 属性码见 attribute_codes.yaml stat_attrs（13 个已映射）
+  '3':
+    name: BFT_IMMUNE
+    mode: passive
+    arity: 2
+    ops:
+    - op: immune_check
+      kind: 0
+      target: 1
+    evidence: 首领免疫 desc「免疫吹飞，中毒，寄生，灼烧，冻结」→ [6]=免疫指定buff, [1]=buff_id；[5]/[4] 为其他免疫类型（参数语义未定，标
+      E3 不执行）
+  '7':
+    name: BFT_DAM
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buffs.tick_buffs
+    evidence: 持续伤害：params[2]=每回合万分比、[3]=递增、[4]=系别；中毒/灼烧/寄生已由 tick_buffs 实现（E0 desc
+      对账）
+  '5':
+    name: BFT_ABSORB
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buffs.tick_buffs（寄生按层数结算）
+    evidence: >-
+      [模式 2],[每层万分比 200=2%],[吸取比例 10000=100%],[0],[100]；
+      寄生 2005001（20050010「每回合受到2%伤害，并恢复敌方等量生命值」E0 desc）。
+      层数来自技能 desc「获得N层寄生」→ 引用行 level（SKILL_CONF 无层数字段，
+      孢子 7030260 = 3 层 → 每回合 6%）。战争践踏变体 2005002 [2,1000,13000,0,100]
+      应为 10%/130% 的 BOSS 版，玩家池不可达 → 不单独处理。
+      「按层数线性」为 E3（与中毒/灼烧同口径），数值本身 E0。
+  '11':
+    name: BFT_DAMNUM_CHANGE
+    mode: passive
+    arity: 5
+    ops:
+    - op: damage_taken_mult
+      change_bp: 4
+    evidence: '灵质化 desc"减伤90%" → params[4]=-9000；风墙"减伤50%" → -5000； 正数为增伤（受击方受伤加重）。
+
+      '
+  '17':
+    name: BFT_ASSIGN
+    mode: instant
+    arity: 3
+    ops:
+    - op: apply_ref
+      ref: 0
+      value_bp: 1
+      stacks: 2
+      scale_by_stacks: true     # 载体层数 = 触发次数（储备金 5 层 → +50%）
+    evidence: '光合作用 desc"自己获得1层光合印记" → ref=1019001（+1能量 effect）； 青草场地"获得印记，每回合回1能量"
+      → ref=1005005（治疗 effect）； 养分重吸收"回合结束时回复3能量" → ref=1019003。value_bp=10000 为 100%。
+
+      '
+  '19':
+    name: BFT_CAST_SKILL_AFTER_ATTACK
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.order19_payloads + turn._apply_hit_triggers
+    params:
+      '4': 目标模式（0=payload 给自己/己方；-1=payload 给攻击者；1/2/3 未定位共 6 行）
+      '6': payload 列表（buff 或 effect；重复 N 次 = N 层）
+    evidence: >-
+      受击后触发（E0 desc）：怒火中烧「受到伤害时，物攻+10%速度+10%」→ params[4]=0；
+      应对！冰墙「应对攻击：敌方获得2层冻结」→ -1 payload=冻结×2；应对！刺盾→物攻-70%（×7）；
+      应对！冥想→星陨×2；刺肤「对攻击自己的精灵造成50威力物理伤害」→ -1。
+      旧判断「desc 与参数无对应」已推翻：payload 固定在 params[6]，params[4] 只决定目标。
+      1/2/3 共 6 行保留 unresolved。
+  '32':
+    name: BFT_CHANGE_SKILL_ENERGY_COST
+    mode: passive
+    arity: 4
+    ops:
+    - op: energy_cost_add
+      change: 3
+    evidence: 聒噪「全攻击技能能耗+2」→ param[3]=2；冰系友善「技能能量消耗-1」→ -1；水刃 -2；定身法「能耗+4」→ 4。param[1]/[5]
+      为类别过滤与范围（未定，E3）
+  '35':
+    name: BFT_BUFF_AFTER_SKILL
+    mode: after_skill
+    arity: 5
+    ops:
+    - op: after_skill_payload
+      element: 0
+      skill_kind: 1
+      payload: 4
+      target: 5
+    evidence: >-
+      氧循环 desc「使用草系技能后，回复10%生命」→ element=3(草), payload=1005010；
+      毒毒粉「给所有对手附带1层中毒」→ target=3(全体对手)；毒毒爪「魔法攻击类技能」→ skill_kind=3。
+      **params[3]=1 = 造成克制伤害后才触发**（裁决/滋养/点燃/净化，E0 desc）；
+      payload 位可能是列表（裁决 [1019002, 20011601] = 回2能量 + 攻防速+20%），逐项执行；
+      target 位 0=自己 / 3=全体对手。与 triggers.after_skill_use 的分工：order 35 统一由
+      BuffDsl 结算，特性侧不再重复扫参数（曾导致能量 +4）。
+  '40':
+    name: BFT_CHECK_BUFF_LAYER
+    mode: passive
+    arity: 3
+    ops:
+    - op: check_layer
+      watch: 0
+      threshold: '1.1'
+      payload: 2
+    evidence: '未来可期 desc"使用3次武系技能后，武系技能伤害提升100%" → watch=20010300, cond=[5,3]（阈值 3）,
+      payload=20230170。
+
+      '
+  '48':
+    name: BFT_PET_TRANSE
+    mode: external
+    arity: 2
+    ops: []
+    external_module: leave
+    evidence: 脱离标记（闪电脱离/移花接木/泡沫幻影），已由 leave.yaml + turn._mark_exit_flags 实现
+  '58':
+    name: BFT_FREEZE
+    mode: external
+    arity: 2
+    ops: []
+    external_module: turn._freeze_kill_line
+    evidence: 冻结斩杀线：params[1]=5%/层，低于即死（E0 desc + 抓包四点数列）
+  '62':
+    name: BFT_CHANGE_CD
+    mode: passive
+    arity: 3
+    ops:
+    - op: self_cooldown
+      turns: 2
+    evidence: 防御 7000320 自带 BUFF 20620060 → base 2062006 [2],[3],[1],[1]：param[2]=1
+      = 本技能用后冷却 1 回合；应对！破防 desc「额外使被应对技能冷却2回合」→ param[2]=2 同结构
+  '64':
+    name: BFT_STRENGTHEN_THE_SKILL
+    mode: passive
+    arity: 5
+    ops:
+    - op: strengthen_skill
+      scope: 0
+      scope_value: 1
+      kind: 2
+      value: 4
+    evidence: '漫反射"每种系别中的至多1个技能，威力+35" → op=1 平加； 能量守恒"两侧技能能耗永久-1" → op=2 能耗；嫉妒 op=3
+      附加效果。 scope: 7=指定技能 id / 8=系别码 / 2=全体。
+
+      '
+  '94':
+    name: BFT_NINETY_FOUR
+    mode: external
+    arity: 1
+    ops: []
+    external_module: star_fall
+    evidence: 星陨印记载体（2094001 空间压迫/星陨），已由 engine/star_fall + data/game/official/star_fall.yaml
+      实现
+  '132':
+    name: BFT_O_THIRTYTWO
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.skill_rewrite_rule
+    evidence: 借用/取念/复写 desc + [来源],[范围] 结构（E0）；本轮已实现回合开始重随机
+  '56':
+    name: BFT_O_SIX
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.order56_skill + turn._execute_action
+    evidence: >-
+      [系别码],[计数],[1],[1],[1],[skill_id]；裁决 2056051「造成克制伤害后…首个技能替换为
+      光系愿力冲击」→ 7700005。条件：本次伤害 type_mult ≥2；替换 move_slots[0]。
+      tests/test_declared_families_56_153_155.py
+  '153':
+    name: BFT_O_FIFTYTHREE
+    mode: external
+    arity: 4
+    ops: []
+    external_module: buff_orders.order153_rules + turn._apply_hp_threshold_buffs
+    evidence: >-
+      [模式 1],[资源码, 阈值 bp],[1],[payload]；盛宴 2153003「生命低于50%时获得吸血100%」
+      → 阈值 5000bp、payload 20540012（order54 吸血 100%）。每回合开始检查一次。
+      tests/test_declared_families_56_153_155.py
+  '155':
+    name: BFT_O_FIFTYFIVE
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.order155_active + triggers.on_enter（+ order 23 威力层）
+    evidence: >-
+      [0]（本地无更多参数）；夺目 280009「额外获得三个未携带的随机技能，且非光系技能威力+25%」。
+      威力部分由同特性 order 23 行（2023091 非光系 +2500）实现；
+      补技能：池 = 官方 PetSkillIndex（该精灵可学技能池，E3），数量 3 来自 desc，
+      首次登场追加 3 个 MoveSlot（ability_state 去重）。
+      tests/test_declared_families_56_153_155.py
+  '163':
+    name: BFT_GEARSHIFT_ACCUM
+    mode: external
+    arity: 1
+    ops: []
+    external_module: turn._apply_gearshift（传动时累计）
+    evidence: >-
+      [0]=计数 buff id（BUFFBASE 2163001 order163 → 20011608「风速仪」add_max=8）。
+      风速仪 200319「携带的技能每累计<desc_id=1033>传动</>8，自己获得1层风起印记」：
+      每次传动按 move.gearshift.amount 累计，满 8 给风起印记 20210040（desc E0）。
+  '151':
+    name: BFT_O_FIFTYONE
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order151_rules + turn._flush_order151/_reset_order151_on_attack
+    evidence: >-
+      [阈值],[payload],[模式A],[模式B],[模式C]；按模式B/C 对位分两类：
+      1/1 = 每回复 1 能量施加一次（草木苏醒时 280031 → 20011589 双攻+20%，攻击后重置）；
+      2/2 = 每阈值（万分比）过量生命施加一次（贪得无厌 280032 每5% → 20011590 物攻+10%；
+      月相 280038 每10% → 敌方 20070010 中毒）。
+      1/2 混合 = 累计回复类（维管束重构，玩家池不可达）记 pending 不施加。
+      payload 极性 negative → 敌方，否则自己。过量治疗/能量获得在 state.heal/gain_energy 记账。
+      tests/test_declared_families_56_153_155.py
+  '150':
+    name: BFT_O_FIFTY
+    mode: external
+    arity: 4
+    ops: []
+    external_module: choices.yaml 7021190 + effect_resolver（选择分支 kind=effect）+ effects 驱散族
+    evidence: >-
+      匿名族（占位名）。玩家池唯一成员：吹散 7021190 的两行 order150 就是 3019 选择的
+      两个分支 payload——A 1004053（极性驱散：op=1/增益/99=全部）、B 1004079（按 id 驱散，
+      0..1 层）；两行参数里的 [12],[3] 与结果目标码对位。实现落在 choices.yaml（E0 desc）
+      + 选择分支 kind=effect（scope enemy/both），effect 本体走既有驱散族。
+      tests/test_declared_families_49_150.py
+  '23':
+    name: BFT_INC_DAM_BY_SKILL
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.power_bonus
+    evidence: 威力增减：param[4] 1=万分比(10000=+100%) 2=平加(+70/-60)，param[5]=数值
+  '53':
+    name: BFT_SKILL_ACTUAL_REDUSE_COST
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.order53_power_bonus（damage.py 威力层）
+    params:
+      '0': 能耗阈值
+      '1': 比较（1=等于，2=大于）
+      '4': 模式（1=万分比，2=平加）
+      '5': 数值
+    evidence: 勇敢 [3,2,0,0,1,4000]"携带的能耗大于3的技能，威力+40%"； 挺起胸脯 [1,1,0,0,1,5000]"携带的能耗为1的技能，威力+50%"。
+  '46':
+    name: BFT_KILL_BUFF
+    mode: external
+    arity: 4
+    ops: []
+    external_module: buff_orders.kill_payloads + turn._apply_kill_triggers
+    params:
+      '3': payload id 列表（buff 或 effect；重复 N 次 = 施加 N 次）
+    evidence: 吞噬 [0,0,0,1019006,0,0]"击败敌方，回复6能量"（effect [6]=能量+6）； 恶魔的晚宴 [0,0,0,20011528×5]"永久获得双攻+50%"（20011528=双攻+10%
+      ×5）； 疾行 [0,0,0,20010210]"击败对手后速度提升100%"。
+  '67':
+    name: BFT_SIXTY_SEVEN
+    mode: external
+    arity: 4
+    ops: []
+    external_module: buff_orders.order67_payloads + turn._apply_counter_triggers
+    params:
+      '1': payload 列表（重复 N 次 = 施加 N 次）
+      '3': 应对类型（1=攻击 2=状态 3=防御；0/缺省=任意）
+    evidence: 受身 [0,20010102×4,1,3]"防御技能应对成功时，速度永久+40"（速度+10 ×4）； 马步 [0,20170750,1,2]"状态技能应对成功时，获得10点能量"。
+  '88':
+    name: BFT_EIGHTY_EIGHT
+    mode: external
+    arity: 1
+    ops: []
+    external_module: charge.yaml（蓄力状态机，turn.py）
+    evidence: 吹炎/怨力打击/画龙点睛 3 技能均在 charge.yaml 的 charged_moves/charge_actions 内， 蓄力与释放由引擎状态机执行（E0
+      desc：蓄力→再次选择释放）。
+  '45':
+    name: BFT_MULTIPLE_NUM
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.combo_count_delta
+    evidence: 连击数变化：[变化值],[目标技能id或0=全部]（连击次数+1 / 乘胜追击永久+1 / 超导-1）
+  '91':
+    name: BFT_NINETY_ONE
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order91_combo_bonus + turn._total_segments
+    evidence: >-
+      [0],[监视 buff 列表],[每N层],[payload],[目标码 1=自己 2/4=敌方]；
+      payload 是 order108 属性码 3（连击数），出现次数即点数。
+      侵蚀 200204（敌方中毒×1）+1、自由飘 200183（自身萌化）+3、
+      多维击打 7190260（敌方星陨印记，技能自带行）+1。
+      params[2] 三例 desc 都写"每1层"→ 按 desc（E0 文本优先）；数据路径命中时
+      yaml feature_modifiers 的 combo_per_buff/enemy_buff 不再叠加（防双计）。
+      tests/test_combo_per_stack_91.py
+  '10':
+    name: BFT_RELAY
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.relay_payload + turn._resolve_switch
+    evidence: 离场继承：[payload ids] 转交给入场者（木桶戏法/普1回20%/茶多酚/美拉德）
+  '92':
+    name: BFT_NINETY_TWO
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.aura_buff_ids + turn._apply_aura_buffs
+    evidence: >-
+      在场光环：[buff id],[作用方 1=己方 2=敌方]（冰封「在场时敌方全技能能耗+1」）。
+      来源含**特性静态 ref**（特性 buff 不会实例化，只看 active_buffs 会让光环永不生效）。
+  '4':
+    name: BFT_BAN
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.ban_locks_switch
+    evidence: 禁止类型 param[0]=1 禁止换人（药炉'无法更换'/磐石'不能被换下'，E0 desc）
+  '89':
+    name: BFT_EIGHTY_NINE
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.blood_index_buffs（模式1）
+    evidence: 血脉索引：[模式1],[血脉1 buff]…[血脉19 buff]；索引=血脉编号，月光审判 buff 在 [19]=首领血脉，与 PET_BLOOD_CONF
+      一致（E0）
+  '142':
+    name: BFT_O_FORTYTWO
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.self_payloads
+    evidence: 单参数 [buff ids]；desc 全族一致'自己获得萌化：…'（超级糖果/示弱/赤子之心/甜心续航/撒娇）
+  '117':
+    name: BFT_O_SEVENTEEN
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.slot_position_payloads/order117_power_add + damage 威力层
+    evidence: >-
+      [技能位次],[buff ids×位次]；buff 重复次数=位次（机械1「威力增加10*X」、钢铁洪流 1 号位 +90）。
+      技能行自带的 117 ref 直接读（不必先挂 buff），伤害层按当前槽位结算；
+      payload 是 order108 属性码 1（模式 1 平加）。
+  '107':
+    name: BFT_O_SEVEN
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.enemy_switched_payloads + turn._resolve_switch
+    evidence: '[buff ids],[条件码]；desc 全族''若敌方本回合更换精灵，…'''
+  '27':
+    name: BFT_NOT_GET_HIT
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.turn_end_cond_payloads
+    evidence: '[payload],[0],[条件 0=未受伤/1=受伤]；顺势/刺激愈合 desc'
+  '115':
+    name: BFT_O_FIFTEEN
+    mode: external
+    arity: 0
+    ops: []
+    external_module: data/game/official/gearshift.yaml + turn._apply_gearshift
+    evidence: 11 个机械系技能 desc 均含「传动X」；BUFFBASE 2115001 参数为空——本族只是标记， X 数值在 desc。表由
+      extract_desc_tables.py（desc_patterns.yaml）抽取（E0）；方向/环绕 E3。
+  '146':
+    name: BFT_O_FORTYSIX
+    mode: external
+    arity: 5
+    ops: []
+    external_module: data/game/official/qiaobian.yaml + turn._apply_qiaobian
+    params:
+      '0': 巧变池编号（1..26；与 desc 池定义一一对应）
+      '1': 目标技能类别（0=不限 1=攻击 2=状态 3=防御）
+    evidence: 技能 desc「巧变：火系攻击技能 / 魔攻技能 / 冻结相关技能」= 池定义（E0）； params[0] 池编号、params[1]
+      类别码（焚尽 1/守护咒 2/飞箭 3 与 desc 一致）； 表由 extract_desc_tables.py 生成（16 条含应对变体）。
+  '49':
+    name: BFT_SPIKES
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.order49_mark_payloads（子模式 param[1]=1）
+    evidence: param[1]=1 → 给敌方施加印记 payload（棘刺/降灵 desc「敌方获得1层X印记」）；param[1]=0 为其他子模式（脱离/条件族），未解
+  '102':
+    name: BFT_O_TWO
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.order102_moe_payloads（子模式 param[0]=1）
+    evidence: param[0]=1 → 给敌方施加萌化族 payload（退化/示弱/赤子之心/甜心护盾/撒娇/生日蛋糕）；param[0]=2 为另一子模式未解
+  '93':
+    name: BFT_NINETY_THREE
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.burst_power_add / burst_cost_add
+    evidence: 迸发：[系别码],[0],[0],[技能id],[类型 1=威力/2=能耗],[数值]；生物电/电弧/超导/引雷 desc（E0）
+  '63':
+    name: BFT_TARGET_HAS_BUFF
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.watched_payloads
+    evidence: '[0],[0],[0],[监视buff列表],[payload],[模式]；冰钻/心灵洞悉 desc（E0）'
+  '68':
+    name: BFT_SIXTY_EIGHT
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.watched_payloads（与 63 共用）
+    evidence: 同 63 结构：洄游/威慑/指挥家 desc（E0）
+  '100':
+    name: BFT_O_T
+    mode: external
+    arity: 9
+    ops: []
+    sub_modes:
+      '4': 按「入场前己方该系技能使用次数」计数
+      '2': 按「入场前敌方聚能次数」计数
+    external_module: buff_orders.entry_debt_rule + triggers._apply_entry_debt
+    evidence: >-
+      [系别码列表或0],[0],[0],[模式],[payload效果],[-1],[变体],[额外],[-1]；
+      地脉 [8] / 散热 [4] / 结晶水 [9] / 盘根木 [3] / 淬炼火 [4] 均 mode=4；
+      慢热型 variant=1 按成功应对次数、盗魂铃 mode=2 按敌方聚能次数，desc 数值逐条吻合（E0）；
+      「初始能量为0」由同一特性行 order 17 载荷 effect 1063002 给出（E2 desc 锚定）
+  '73':
+    name: BFT_SEVENTY_THREE
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.event_trigger_payloads + turn._apply_event_triggers/_tick_revives
+    evidence: >-
+      [payload 列表],[次数],[时点集合]；时点 0=离场、2=力竭（1 恒与 0 同现，语义未定不单独触发）。
+      离场：快充 [1019044]「离场回10能量」实测 0→10；感电/电容循环/重启同结构。
+      力竭：虚假宝箱 200235 → 8 条属性 payload（每种 2 份 = +20%）经解析器给**敌方**
+      （stat stage 实测 atk/def/spatk/spdef +0.2）；不朽 200230 → 21130010 order113
+      [4],[1065002(ET_REVIVE_BAG_PET 100%),1081004(动画),1004081(净化),20171580]，
+      4 回合后按 ET_REVIVE_BAG_PET params[3]=10000 复活满血。
+      params[1] **不是**重复次数（虚假宝箱自身已把 2 份写进 payload），只作触发上限语义保留。
+      冰钻由 feature_modifiers(power_per_enemy_total_cost) 按 desc 实现；孤傲在换人钩子里
+      复制对方离场者的增益/减益（E0 desc）。
+      tests/test_event_trigger.py / test_event_trigger_faint.py
+  '76':
+    name: BFT_SEVENTY_SIX
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.is_mixed_blood/order76_bonus_bp + damage.py 威力层
+    evidence: >-
+      [条件码 5=混血],[0],[1],[万分比],…；色散 7060270（技能行）5000 = +50%，
+      绒粉星光 200192（特性行）10000 = +100%。
+      混血判定用 PET_BLOOD_CONF.blood_name ∉ 精灵 elements（desc「非本系的系别血脉」定义，E2）。
+      tests/test_mixed_blood_and_cute.py
+  '136':
+    name: BFT_O_THIRTYSIX
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.cute_max_stacks/cute_dispels_on_regain + effects 萌化分支
+    evidence: >-
+      萌化层数规则（desc E0）：无忧无虑 200182「层数不受限制」→ 上限 99；
+      拉拉队长 200288「萌化状态下再获得萌化会解除萌化」→ 先清空再跳过本次施加。
+      默认上限 1 层由「不受限制」反推（E2）。
+      tests/test_mixed_blood_and_cute.py
+  '133':
+    name: BFT_O_THIRTYTHREE
+    mode: external
+    arity: 2
+    ops: []
+    external_module: triggers._handle_container + engine.game_time
+    evidence: >-
+      [条件码],[payload]；条件码 1=周末（张弛有度→双攻+40% 20011539）、
+      2=其他时间（→双防+40% 20011540）、3=入夜（安眠→20320244 能耗+2 / 20173450 回合末回5%+1能量）
+      （E2：desc 与 payload 对位推出）。时间来自 configs/battle_rules.yaml game_time，
+      可用 ROCO_GAME_TIME=weekend|weekday|night|day 覆盖（默认非周末/非入夜，E4）。
+      安眠 buff 20320244 的 base 重复 2 次 = 能耗 +2（与 desc 一致）。
+      tests/test_feature_sleep.py / test_mixed_blood_and_cute.py
+  '86':
+    name: BFT_EIGHTY_SIX
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.order86_rule + turn._order86_turn_end
+    evidence: >-
+      [0],[0],[0],[payload buff],[随机池 effect],[范围码 5],[0]；
+      扫拖一体 200255「回合末驱散敌方 1 层印记，且驱散后己方队伍获得 1 次随机奉献」。
+      随机池 1016005 = [1],[20172450..20172490]（5 选 1），印记判定 = BUFF_CONF.type_id=4。
+      「己方队伍获得」实现为当前在场精灵获得（E3：队伍分配粒度官方无字段）。
+      tests/test_misc_families_39_86_109_161.py
+  '161':
+    name: BFT_O_SIXTYONE
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.order161_energy_delta + triggers.on_enter
+    evidence: >-
+      [-N]；翻垃圾桶 200320「入场时自己未携带的技能位置会变为敌方最近使用过的技能，且能耗-2」。
+      SideState.last_move_id 记录最近使用技能；空位 = move_slots 长度 < 4，
+      按 data.moves[last] 复制并把能耗 +(-2) 后追加。
+      tests/test_misc_families_39_86_109_161.py
+  '37':
+    name: BFT_BUFF_LAYER_CHANGE
+    mode: external
+    arity: 9
+    ops: []
+    external_module: buff_orders.gain_extra_layers/order37_carry_scale + effects._apply_official_buff
+    evidence: >-
+      [监视buff列表],[模式],[数值]；模式 0 = 赋予 watched buff 时额外 +params[2] 层。
+      已落地：毒尾 [20070010],0,1；加个雪球 [20580010],0,2（1→3 层）；
+      营养液泡 2037010 watch 为空 → 任何"增益"（polarity=positive / groupsigns 含 26 /
+      type_id=1）+2；萌芽印记 2037020 watch 为空 →「获得的增益层数+1」且按印记层数放大
+      （规则 buff 自身不触发）；
+      贮藏 2037003 模式 3 → 次数 = 1 + 携带的 0 能耗技能数，payload 取 watch buff
+      （order 17）的 10 条双攻 +10% → 基础 +50%、每个 0 能耗技能再 +50%
+      （「次数口径」E3，数值 E0）。
+      tests/test_gain_extra_37.py / test_gain_extra.py
+  '75':
+    name: BFT_SEVENTY_FIVE
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.turn_end_amplifier + turn._turn_end_times
+    evidence: >-
+      [倍率码],[限定buff列表]；1=回合末效果额外触发1次（双向光速 200095 [1],[0]，
+      实测双方各 2 次）、-99=不触发（陨落 200241，实测 0 次）、
+      列表非空=只放大该 buff（复方汤剂 200186 [1],[中毒 20070010/11/12]，实测只放大中毒）。
+      同一持有者多行是同规则变体（复方汤剂 3 行）→ 按持有者取 max 去重，不相加
+  '77':
+    name: BFT_SEVENTY_SEVEN
+    mode: external
+    arity: 10
+    ops: []
+    external_module: buff_orders.order77_grants_swift/order77_after_use + turn._is_swift/_swift_on_switch/_apply_gearshift
+    evidence: >-
+      [系别码],[0],[0],[槽位模式],[槽位值 -N 或 条件],[阈值],[类型3],[payload],[目标码],[flag]；
+      payload 以 1051xxx = 迅捷。已落地：翼轴 200234（第1位）、快锤 200129（能耗≤2 即 <3）、
+      暴食 200173（系别码 10 = 龙）—— 三者换人入场均实测自动使用。
+      传动1（payload 21150010）：数值在 gearshift.yaml（desc 抽取），turn._apply_gearshift
+      回合末换位并触发 order 106（官方 desc_id=1033「回合开始向下移动X个位置」）。
+      贪心算法第二行（params[8]=9 / params[9]=2）：使用后对敌方施加 6×20070020
+      → order77_after_use，实测敌方 6 层灼烧（回合末衰减到 3）。
+      tests/test_swift.py / test_desc_layer_counts.py
+  '52':
+    name: BFT_CURRENT_ENERGY
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.energy_zero_effects/energy_scale_rule/order52_replace_holder + turn._turn_end + damage 威力层
+    evidence: >-
+      [模式],[计数],[payload],[?],[?],[flag]；模式 0 = 回合末条件、模式 1 = 按能量缩放。
+      已落地：莫比乌斯 200297 [0],[1],[1019052]「能量为0→回合末回10能量」实测 0→10；
+      囤积 200091 模式 1「每有1能量双防+10%」→ stage 按 delta 同步（10 能量 = +100%）；
+      甜蜜陷阱 7030570 模式 1「每有1能量本次威力+10」→ 伤害层平加（6 能量 = +60）；
+      星地善良 200166「回合末场上能量=0 → 自己替换上场」→ active_index 切换 + on_enter。
+      参数 [计数] 位在玩家池三例中都对应 desc 的「每1层/每1能量」，按 desc（E0）执行。
+      tests/test_energy_scale_52.py
+  '21':
+    name: BFT_INC_DAM_BY_ATTACK_FIRST
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.first_strike_bonus_bp + damage.py 威力层 + marks.yaml(power_pct_first)
+    evidence: >-
+      [0],[条件类别码],[0],[万分比],…；params[1] 非空 = 先手威力行
+      （顺风 200124 / 扇风 7150060 [2,3],[5000] → +50%，实测先手伤害比值 1.5）。
+      扇风的 ref 是 cast_moment=7（不会挂载）→ 在伤害层直接读本技能 ref
+      （first_strike_bonus_bp(move=)）。
+      风起 7150130 [0],[0],[0],[2000] = 授予风起印记 20210040（type_id=4），
+      引用行 cast_moment=12；主动技能里 cm=12 视为施放即结算（官方 79 条同型），
+      之后由 marks.yaml power_pct_first 每层 +20% 接入伤害层。
+      tests/test_first_strike_mark.py
+  '38':
+    name: BFT_THIRTY_EIGHT
+    mode: external
+    arity: 6
+    ops: []
+    external_module: turn._try_fatal_save + data/game/official/fatal_save.yaml
+    evidence: >-
+      [次数位],[0/1],[payload],[0/1],[payload2],[0/1]；次数在两行参数位位置不一致，
+      按官方 desc 锚定（fatal_save.yaml，E0）：
+      不死鸟 200151「每场1次，保留1血，敌方获得15层灼烧」实测 hp→1 + 敌方 15 层；
+      化茧 200195「获得1层萌化，免疫此次伤害，最多2次」实测 hp→1 + 萌化，第3次倒下
+  '143':
+    name: BFT_O_FORTYTHREE
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.order143_pairs/mark_pairs_all/keeps_all_marks + effects._apply_official_buff
+    evidence: >-
+      结构：每行 [印记A],[0],[0],[0],[印记B],[0],[3]，A/B 是同一个印记的两种编码
+      （风起 20210040↔20210042、星陨 20940010↔20940011、减速 20010090↔20010092…共 14 对）。
+      **默认规则**（E2 由参数对位推出）：施加 A 时移除 B，反之亦然；
+      **吟游之弦 200225**（E0 desc「赋予的印记不会替换其他印记，而是同时生效」）：
+      赋予方持有该特性时不移除，两者共存。
+      tests/test_mark_replace_143.py
+  '43':
+    name: BFT_FORTY_THREE
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.order43_first_strike_payloads + turn._after_action_fight_hooks
+    evidence: >-
+      [0],[0],[0],[payload],…,[类别码列表],[?]；咔咔冲刺 200125「若先于敌方行动，
+      行动后获得连击数+1」→ payload 20450052（order 45 params[0]=1），实测先手施加、
+      下一击连击 +1；数据路径命中时旧 yaml 的 combo_on_first_strike 让位，不再 +2
+  '24':
+    name: BFT_BLOOD_TO_ENERGY
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.hp_for_energy_bp + turn._execute_action 支付路径
+    evidence: >-
+      [0],[0],[0],[万分比],…；石头大餐 200100「能量不足时消耗5%生命代替1能量」params[3]=500，
+      骗局/虚假破产同族同值。实测能量0用3能耗技 → 扣 90 血（3×5%×600）、技能照常释放；
+      无该族时该技能不进合法动作
+  '104':
+    name: BFT_O_FOUR
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.role_hp_save + turn._check_side_faints
+    evidence: '[1]；诈死 200081「自己力竭时，少损失1点魔力」→ 实测可用生命格 3→3（免掉1点）'
+  '114':
+    name: BFT_O_FOURTEEN
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.energy_uncapped + state.CombatantState.gain_energy
+    evidence: >-
+      [1],[0]；多人宿舍 200215 与盗魂铃 200322「能量可以超过上限」→ 入场置标记，
+      gain_energy 不再封顶；实测 10+5=15
+  '87':
+    name: BFT_O_SEVEN
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.heal_bp_per_energy + state.gain_energy
+    evidence: >-
+      [万分比],[1]；腐植循环 200083「每回复1能量同时回复5%生命」→ 入场写入 bp，
+      gain_energy 按获得点数回血；实测 500 血回 3 能量 → +75
+  '154':
+    name: BFT_O_EIGHTEEN
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.heal_on_enemy_status_buffs + turn._status_tick
+    evidence: >-
+      [监视状态 buff],[1]；仁心 200152（灼烧 20070020）、耐活王 200240（中毒 20070010/11/12）；
+      实测敌方受到对应状态伤害时，持有者回复等量生命，非对应状态不触发
+  '79':
+    name: BFT_O_SEVENTEEN
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.order79_invert + turn._energy_cost
+    evidence: >-
+      [0]；对流 200113「能耗增加变降低、降低变增加」→ _energy_cost 重构为
+      基础值 + delta，delta 整体取反；实测 -2 修正下 3→5（普通为 1），无修正时仍为 3
+  '141':
+    name: BFT_O_TWENTYONE
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.order141_cost_mult + turn._energy_cost
+    evidence: >-
+      [类别码],[倍率],[?]；倾轧 200112「携带技能受能耗变化效果影响翻倍」params[1]=2
+      → 实测 -2 修正时能耗 3→0（普通 3→1）
+  '6':
+    name: BFT_O_SIX
+    mode: external
+    arity: 4
+    ops: []
+    external_module: buff_orders.slot_restriction + turn.legal_actions
+    evidence: >-
+      [允许位次],[1],[buff],[禁止位次1-based]；正位宝剑 200208「仅可以使用1号位技能」
+      params[0]=1 与 params[3]=[2,3,4] 互相印证；实测合法动作只剩槽位 0
+  '111':
+    name: BFT_O_ELEVEN
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.burn_decay_rule + turn._status_tick
+    evidence: >-
+      [监视 buff],[模式],[转换目标]；煤渣草 200203 [20070020],[-1]「衰减变增长」实测 4→6；
+      焰色反应 200273 [20070020],[1],[20070010]「衰减的灼烧变同层中毒」实测灼烧 4→2、中毒 +2
+  '110':
+    name: BFT_O_TEN
+    mode: external
+    arity: 1
+    ops: []
+    external_module: turn._star_fall_after_hit + data/game/official/star_fall.yaml（star_consume_half）
+    evidence: >-
+      [1]；守望星 200210「触发星陨印记时仅消耗一半层数，仍造成满层伤害」
+      → star_fall.yaml feature_passives.200210.star_consume_half，引擎按持有者读并只消耗一半；
+      已有回归测试 tests/test_star_fall.py::（守望星）
+  '72':
+    name: BFT_O_SIXTEEN
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order72_total_cost_rule + triggers.on_enter
+    evidence: >-
+      [阈值],[0],[payload],[0],[flag]；保守派 200094「总技能能耗小于4时获得双防+80%」
+      params[0]=4、payload 20010052；入场按技能栏总能耗判定，实测低耗组合触发、高耗不触发
+  '108':
+    name: BFT_O_EIGHT
+    mode: external
+    arity: 4
+    ops: []
+    external_module: buff_orders.order108_priority_mod/order108_power_add + turn._priority + damage 威力层
+    evidence: >-
+      [属性码],[模式（第三组）],[1],[值]；属性码 1=威力、3=连击数、4=先手度。
+      **模式 1 = 平加**（钢铁洪流 2108001 [1],[1],[1],[10] = 威力+10；麻痹先手±1），
+      **模式 2 = 万分比**（友谊满溢 2108029 [1],[2],[2],[10000] = +100%）。
+      玩家池可达 buff 只出现属性码 1/3/4，均已接；层数按 stacks + base 重复行累加。
+      tests/test_paralysis_108.py / test_declared_families_27_92_107_117.py
+  '39':
+    name: BFT_FORTY_NINE
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order39_weather_rule + turn._apply_weather_buffs
+    evidence: >-
+      [条件码],[payload],[0],[1],[2]；得寸进尺 200213「雨天或水系环境 → 双攻+100%」
+      params[0]=5（水）、payload 20230920。雨天分支：进/出雨天挂/摘 buff 并同步 stat stage；
+      「其他水系环境」用 FieldState.environments 按系别中文名匹配（E2：环境建模
+      在 configs 里有 environments_enabled，官方单页无字段）。
+      撤销时按同样属性增量回退（避免永久 +100%）。
+      tests/test_misc_families_39_86_109_161.py
+  '15':
+    name: BFT_FIFTEEN
+    mode: external
+    arity: 8
+    ops: []
+    external_module: buff_orders.order15_first_action + turn._execute_action
+    evidence: >-
+      [系别码列表],[0],[0],[0],[0],[1],[1],[0]；噼啪！200162「入场后首次行动，所选技能使用次数+1」
+      入场置标记，首次行动后 use_count 额外 +1 并消费标记；desc 无能量成分
+      （社区 NRC_AI 原语 FIRST_ACTION_HIT_BONUS 亦无能量，E3 旁证）
+  '34':
+    name: BFT_THIRTY_FOUR
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.order34_rule + buffs.apply_buff + state.heal/gain_energy
+    evidence: >-
+      [模式],[数值],[flag]；模式 0 = 回能减少（盗魂铃 [0],[-4],[0]，实测回5→1）；
+      模式 1 = 治疗反转（伪造账单 [1],[-30000],[1]，净 +100%-300% = -200%，
+      实测 heal(100) 变成失去 200，含溢出；回合末清除）
+  '54':
+    name: BFT_FIFTY_FOUR
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order54_drain_bp + turn 吸血结算
+    evidence: >-
+      [0],[0],[模式],[0],[数值]；渴求 200139 base2054003/5000=50%（1/10000）、
+      贪婪 7180160 base2054001/1000=100%（1/1000）。两条 desc 与数值联立定单位，
+      只在 2054001 上 ×10；实测渴求伤害 31 → 回 15
+  '148':
+    name: BFT_ONE_FORTY_EIGHT
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.order148_rule/order148_matches + turn._turn_end
+    evidence: >-
+      [比对项 1=系别 2=类型 3=能耗],[payload],[flag]；合拍 200275「每有1项相同 →
+      物攻物防永久+10%」payload 20010059。实测双方同系/同类型/同能耗 → 3 项全中、3 层；
+      敌方聚能则 0 项不触发
+  '109':
+    name: BFT_ONE_O_NINE
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order109_rule + state.heal/gain_energy + turn._turn_end
+    evidence: >-
+      [payload],[资源类型 1=能量 2=生命],[模式],…；系统发育 200085 [1,2] 分给场下、
+      戏耍 200289 mode=-1 回复转敌方伤害。即时性在客户端无字段 → **回合末结算（E3）**。
+      实测：戏耍 heal(50) 自身不变、敌方 -50；系统发育 gain_energy(3) → 场下 +3。
+      tests/test_misc_families_39_86_109_161.py
+  '160':
+    name: BFT_ONE_SIXTY
+    mode: external
+    arity: 5
+    ops: []
+    external_module: buff_orders.order160_active + damage.py 威力层
+    evidence: >-
+      [条件系别码],[0],[0],[3,100],[payload]；冷光源 200316 params[0]=15（翼系）
+      → 上回合双方任一方用过翼系，则本回合冰系技能威力 ×2。逐回合系别记录由
+      SideState.turn_elements/last_turn_elements 承担，实测有翼系记录时伤害翻倍。
+      params[3]=[3,100] 语义仍未解，但 desc 描述的完整行为已覆盖且测试通过
+  '130':
+    name: BFT_ONE_THIRTY
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.order130_payloads + turn._apply_lethal_watch/_estimate_max_incoming
+    evidence: >-
+      [payload 列表]；预警 200222「敌方技能足够击败自己 → 回合开始速度+50」（payload 20011529，
+      5×速度+10）；哨兵 200262 另带 order35 脱离 buff 20350311 → 行动后脱离。
+      判定用真实 DamageModel 对敌方每个攻击技能求最大伤害，≥ 自身 HP 才触发；
+      实测 HP20/敌方 31 触发、HP600 不触发
+  '101':
+    name: BFT_ONE_O_ONE
+    mode: external
+    arity: 3
+    ops: []
+    external_module: buff_orders.order101_extend + turn 迸发计时
+    evidence: >-
+      [延长次数],[0],[0]；连续负荷 200219「迸发效果延长1回合」params[0]=1。
+      同时补上迸发（order 93）原本缺失的「仅入场后首次行动」门控：
+      入场置 burst_left = 1 + 延长数，每次行动后 -1
+  '120':
+    name: BFT_ONE_TWENTY
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.order120_payloads + effects 槽位授予 + MoveSlot.slot_buffs
+    evidence: >-
+      [payload 列表] = 把 payload 授予**当前技能位**。轴承支撑/减压阀实测：
+      技能行直接引用 → 相邻两位各 1 层（desc「两侧技能」）；order64 payload → 本技能位
+      （轴承 -1 能耗；减压 +20 威力 = 两条 21200020）
+  '106':
+    name: BFT_ONE_O_SIX
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.order106_payloads + turn._apply_gearshift
+    evidence: >-
+      [payload 列表],[模式 1=本技能 / 2=该技能]；齿轮扭矩 7070020 [21080281×3] 位次变化后
+      自身槽位累计 +15 威力（实测 3 层）；机械变式 200197 位次变化后该技能位能耗 -1
+  '84':
+    name: BFT_EIGHTY_FOUR
+    mode: external
+    arity: 7
+    ops: []
+    external_module: buff_orders.order84_active + triggers.on_enter + effects 镜像
+    evidence: >-
+      [4],[-1],[0],[0],[1],[0],[0] 参数位未逐位解码；行为按 desc E0 实现：
+      衡量 200221「入场时复制敌方增益；在场时敌方获得增益自己也会获得」。
+      只复制 polarity=positive；实测入场连层数复制、负面不复制、在场镜像触发
+  '83':
+    name: BFT_EIGHTY_THREE
+    mode: external
+    arity: 6
+    ops: []
+    external_module: turn._priority（飓风迅捷）+ turn 力竭魔力扣减
+    evidence: >-
+      [15],[3],[1051001],[6],[0],[0]。飓风 200211 desc「对本精灵的技能，若其他翼系
+      精灵携带相同技能，则获得迅捷；被敌方精灵击败时自己额外损失1点魔力」→
+      同技能翼系队友 → 先手 +1；力竭时魔力格 +1（E0 desc 锚定）。
+  '119':
+    name: BFT_ONE_NINETEEN
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.order119_cost_down + turn._energy_cost
+    evidence: >-
+      [槽位号 1-based],[payload 列表]。四轴机床 200229 2119002 [4],[21080041×3]
+      → 4 号位技能本场未使用过时能耗 -3（payload 21080041 = order108 能耗 -1 ×3）。
+  '158':
+    name: BFT_ONE_FIFTY_EIGHT
+    mode: external
+    arity: 8
+    ops: []
+    external_module: buff_orders.count_scale_rules / field_kind_count + turn._refresh_field_scale
+    evidence: >-
+      [统计源],[细分],[0],[1],[payload],[每单位层],[属性码],[施加0/移除1]。
+      守护之心 200309 [0,1,0,1,20010056,1,[7,8],0]「每有1种不同增益→物防+20%」；
+      和弦共振 200310 [26,0,0,1,20011588,1,[5,6],0]「每有1种不同印记→魔攻+50%」；
+      对偶移除规则 2158002/2158004 用 effect 1004125/1004138（刷新时层数归 0 即移除）。
+  '167':
+    name: BFT_ONE_SIXTY_SEVEN
+    mode: external
+    arity: 1
+    ops: []
+    external_module: buff_orders.apply_level_buffs
+    evidence: >-
+      [等级变化量]。23000100/23000091=+1、23032730=-10；层数即变化次数，
+      正增长累计到 ability_state.level_gain_total 供 order168「每提升1级」读取。
+  '168':
+    name: BFT_ONE_SIXTY_EIGHT
+    mode: external
+    arity: 6
+    ops: []
+    external_module: buff_orders.level_threshold_rules + turn._refresh_level_features
+    evidence: >-
+      [阈值],[模式],[payload],[0],[2],[N]。阈值>1：等级低于阈值时保持 payload
+      （恶龙的奢望/圣龙的心愿/圣龙的守护 <80 受伤 +30/40%）；
+      阈值==1 且 [1]=3：每提升 1 级获得 payload（圣龙的守护 物攻+5%/级）。

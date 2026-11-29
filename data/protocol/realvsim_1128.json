@@ -1,0 +1,270 @@
+{
+ "battle_id": 1000000000000000001,
+ "battle_cfg_id": 340005,
+ "available_hp": 4,
+ "rounds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "players": [
+  {
+   "uid": 100000001,
+   "name": "玩家A",
+   "level?": 60,
+   "pet_count?": 6,
+   "mp?": [
+    4,
+    4
+   ],
+   "partial": true
+  }
+ ],
+ "teams": {
+  "team_a": {
+   "owner": "玩家A",
+   "members": [
+    {
+     "petbase_id": 3004,
+     "name": "迪莫",
+     "base_stats": {
+      "hp": 120,
+      "atk": 80,
+      "spatk": 80,
+      "defense": 105,
+      "spdef": 105,
+      "speed": 92
+     },
+     "elements": null,
+     "ability_id": 200191,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "individual": {
+      "level": 60,
+      "star": 5,
+      "growth_level": 0,
+      "aptitude": "max_allowed_by_talent(E0)",
+      "nature": "unknown(协议未下发，PVP 性格正向 20%/负向 0)",
+      "moves": "unknown(待 6.5 blob / SKILL_CONF level_skill)"
+     }
+    },
+    {
+     "petbase_id": 3006,
+     "name": "火神",
+     "base_stats": {
+      "hp": 117,
+      "atk": 139,
+      "spatk": 61,
+      "defense": 94,
+      "spdef": 72,
+      "speed": 130
+     },
+     "elements": null,
+     "ability_id": 200146,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "individual": {
+      "level": 60,
+      "star": 5,
+      "growth_level": 0,
+      "aptitude": "max_allowed_by_talent(E0)",
+      "nature": "unknown(协议未下发，PVP 性格正向 20%/负向 0)",
+      "moves": "unknown(待 6.5 blob / SKILL_CONF level_skill)"
+     }
+    },
+    {
+     "petbase_id": 3005,
+     "name": "水灵",
+     "base_stats": {
+      "hp": 125,
+      "atk": 58,
+      "spatk": 127,
+      "defense": 94,
+      "spdef": 132,
+      "speed": 85
+     },
+     "elements": null,
+     "ability_id": 200107,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "individual": {
+      "level": 60,
+      "star": 5,
+      "growth_level": 0,
+      "aptitude": "max_allowed_by_talent(E0)",
+      "nature": "unknown(协议未下发，PVP 性格正向 20%/负向 0)",
+      "moves": "unknown(待 6.5 blob / SKILL_CONF level_skill)"
+     }
+    },
+    {
+     "petbase_id": 3016,
+     "name": "罗隐",
+     "base_stats": {
+      "hp": 107,
+      "atk": 159,
+      "spatk": 78,
+      "defense": 112,
+      "spdef": 70,
+      "speed": 75
+     },
+     "elements": null,
+     "ability_id": 200100,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "individual": {
+      "level": 60,
+      "star": 5,
+      "growth_level": 0,
+      "aptitude": "max_allowed_by_talent(E0)",
+      "nature": "unknown(协议未下发，PVP 性格正向 20%/负向 0)",
+      "moves": "unknown(待 6.5 blob / SKILL_CONF level_skill)"
+     }
+    },
+    {
+     "petbase_id": 3194,
+     "name": "星光狮",
+     "base_stats": {
+      "hp": 75,
+      "atk": 101,
+      "spatk": 106,
+      "defense": 90,
+      "spdef": 110,
+      "speed": 135
+     },
+     "elements": null,
+     "ability_id": 200164,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "individual": {
+      "level": 60,
+      "star": 5,
+      "growth_level": 0,
+      "aptitude": "max_allowed_by_talent(E0)",
+      "nature": "unknown(协议未下发，PVP 性格正向 20%/负向 0)",
+      "moves": "unknown(待 6.5 blob / SKILL_CONF level_skill)"
+     }
+    },
+    {
+     "petbase_id": 3707,
+     "name": "半朽蜜果灵",
+     "base_stats": {
+      "hp": 66,
+      "atk": 74,
+      "spatk": 36,
+      "defense": 58,
+      "spdef": 44,
+      "speed": 63
+     },
+     "elements": null,
+     "ability_id": 200264,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "individual": {
+      "level": 60,
+      "star": 5,
+      "growth_level": 0,
+      "aptitude": "max_allowed_by_talent(E0)",
+      "nature": "unknown(协议未下发，PVP 性格正向 20%/负向 0)",
+      "moves": "unknown(待 6.5 blob / SKILL_CONF level_skill)"
+     }
+    }
+   ],
+   "note": "Finish field-3 队伍 petbase 列表；属于哪一方未完全钉死，标 partial"
+  },
+  "team_b": {
+   "members": [
+    {
+     "uid": 900000001,
+     "petbase_id": 3006,
+     "name": "玩家B",
+     "base_stats": {
+      "hp": 117,
+      "atk": 139,
+      "spatk": 61,
+      "defense": 94,
+      "spdef": 72,
+      "speed": 130
+     },
+     "elements": null,
+     "ability_id": 200146,
+     "max_energy": 10,
+     "evidence": "E2 (aoe BinData PETBASE_CONF)",
+     "hp_seen": 402,
+     "individual": {
+      "level": 60
+     }
+    },
+    {
+     "uid": 100000002,
+     "petbase_id": null,
+     "unknown": true,
+     "individual": {
+      "level": 60
+     }
+    },
+    {
+     "uid": 100000001,
+     "petbase_id": null,
+     "unknown": true,
+     "individual": {
+      "level": 60
+     }
+    }
+   ],
+   "note": "creature_refresh/伤害块中出现过的精灵；后排未登场精灵不可见（符合官方规则）"
+  }
+ },
+ "hp_timeline": {
+  "900000001": [
+   {
+    "turn": 5,
+    "hp": null
+   }
+  ],
+  "100000002": [],
+  "100000001": []
+ },
+ "damage_events": [
+  {
+   "turn": 3,
+   "target_uid": 100000002,
+   "skill_id": 7010070,
+   "value": 402,
+   "partial": true
+  },
+  {
+   "turn": 24,
+   "target_uid": 100000001,
+   "skill_id": 7010010,
+   "value": 2,
+   "partial": true
+  }
+ ],
+ "gaps": [
+  "个体资质/性格/星级协议未下发 → 用 PVP 平衡默认值",
+  "队伍 4 技能配置未从协议解出（6.5 blob 待深挖 / level_skill_conf）",
+  "finish field-3 队伍归属（哪边）未钉死",
+  "damage 37 块只有少量样本；大部分伤害疑似走 32 块 HP 刷新"
+ ]
+}

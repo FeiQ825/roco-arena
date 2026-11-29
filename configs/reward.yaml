@@ -1,0 +1,18 @@
+# RL 奖励配置
+schema_version: 1
+
+reward:
+  hp_diff: 0.10            # 每回合双方 HP 比例差
+  damage_dealt: 0.002      # 每点伤害
+  kill: 1.00               # 击倒一只
+  faint_penalty: -1.00     # 自己倒下一只
+  switch_penalty: -0.05    # 主动换人
+  turn_penalty: -0.01      # 每回合
+  energy_waste: -0.005     # 能量溢出/浪费
+  win: 5.00
+  lose: -5.00
+  invalid_action: -0.50
+
+episode:
+  max_turns: 50
+  reward_clip: 10.0

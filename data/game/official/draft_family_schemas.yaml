@@ -1,0 +1,275 @@
+schema_version: 1
+status: draft（需人工确认后并入 buff_family_schemas.yaml）
+families:
+  '49':
+    name: BFT_auto_49
+    mode: auto
+    trigger: passive
+    arity: 6
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 0
+      count_param: 1
+      target: enemy
+    rows: 90
+    signature: 0:buff_ref|1:small_count|2:value_bp|3:mixed|4:empty|5:small_count
+    samples:
+    - 敌方获得1层<desc_id=1019>棘刺印记</>。
+    - 赋予敌方1层<desc_id=1019>棘刺印记</>。
+    - 敌方获得1层<desc_id=1028>降灵印记</>。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '72':
+    name: BFT_auto_72
+    mode: auto
+    trigger: passive
+    arity: 5
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 2
+      element_param: 4
+      target: self
+    rows: 63
+    signature: 0:mixed|1:small_count|2:buff_ref|3:small_count|4:element_code
+    samples:
+    - 总技能能耗小于4时，自己获得双防+80%。
+    - 总技能能耗小于4时，自己获得双防+80%。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '107':
+    name: BFT_auto_107
+    mode: auto
+    trigger: passive
+    arity: 2
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 0
+      element_param: 1
+      target: self
+    rows: 16
+    signature: 0:buff_ref|1:element_code
+    samples:
+    - 造成物伤，若敌方本回合更换精灵，本次技能威力+100。
+    - 造成魔伤，3连击，若敌方本回合更换精灵，本次技能连击数+3。
+    - 自己获得魔攻+90%，若敌方本回合更换精灵，自己获得速度+70。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '91':
+    name: BFT_auto_91
+    mode: auto
+    trigger: passive
+    arity: 5
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 1
+      - 3
+      element_param: 2
+      target: self
+    rows: 12
+    signature: 0:empty|1:buff_ref|2:element_code|3:buff_ref|4:element_code
+    samples:
+    - 敌方每有1层<desc_id=1036>中毒效果</>，自己获得<desc_id=3005>连击数</>+1。
+    - 敌方每有1层<desc_id=1036>中毒效果</>，自己获得<desc_id=3005>连击数</>+1。【<des
+    - 敌方每有1层<desc_id=1036>中毒效果</>，自己获得<desc_id=3005>连击数</>+1。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '102':
+    name: BFT_auto_102
+    mode: auto
+    trigger: passive
+    arity: 5
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 2
+      element_param: 0
+      target: enemy
+    rows: 12
+    signature: 0:element_code|1:value_bp|2:buff_ref|3:small_count|4:element_code
+    samples:
+    - 敌方获得1层<desc_id=1006>萌化</>。
+    - 进化成巡天幻星，解放所有的力量！
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '160':
+    name: BFT_auto_160
+    mode: auto
+    trigger: passive
+    arity: 5
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 4
+      element_param: 0
+      target: enemy
+    rows: 9
+    signature: 0:element_code|1:empty|2:empty|3:small_count|4:buff_ref
+    samples:
+    - 造成物伤，若上回合双方有精灵使用火系技能，偷取敌方3能量。
+    - 造成物伤，2连击，若上回合双方有精灵使用幻系技能，本技能获得<desc_id=1005>迅捷</>。
+    - 敌方获得8层<desc_id=1002>灼烧</>，若上回合双方有精灵使用光系技能，敌方额外获得12层<desc_id=
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '142':
+    name: BFT_auto_142
+    mode: auto
+    trigger: on_hit
+    arity: 1
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 0
+      target: self
+    rows: 8
+    signature: 0:buff_ref
+    samples:
+    - 造成物伤，自己获得<desc_id=1006>萌化</>：本次技能威力+60。
+    - 受到致命伤害时，获得1层<desc_id=1006>萌化</>，之后免疫此次伤害。（最多触发2次）
+    - 受到致命伤害时，获得1层<desc_id=1006>萌化</>，之后免疫此次伤害。（最多触发2次）
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '39':
+    name: BFT_auto_39
+    mode: auto
+    trigger: turn_end
+    arity: 5
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 1
+      element_param: 0
+      target: enemy
+    rows: 4
+    signature: 0:element_code|1:buff_ref|2:empty|3:small_count|4:small_count
+    samples:
+    - 天气为<desc_id=3008>雨天</>，或处于其他水系环境中时，获得双攻+100%。
+    - 天气为<desc_id=3008>雨天</>，或处于其他水系环境中时，获得双攻+100%。【<desc_id=8001>
+    - 天气为<desc_id=3027>霞光梦境</>时，回合结束时敌方获得3层<desc_id=1008>寄生</>。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '90':
+    name: BFT_auto_90
+    mode: auto
+    trigger: passive
+    arity: 5
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 1
+      - 2
+      count_param: 0
+      target: enemy
+    rows: 4
+    signature: 0:small_count|1:buff_ref|2:buff_ref|3:mixed|4:small_count
+    samples:
+    - 敌方受到的中毒转变为中毒印记。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '154':
+    name: BFT_auto_154
+    mode: auto
+    trigger: on_hit
+    arity: 2
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 0
+      count_param: 1
+      target: enemy
+    rows: 4
+    signature: 0:buff_ref|1:small_count
+    samples:
+    - 敌方受到<desc_id=1036>中毒效果</>伤害时，自己回复等量生命。
+    - 敌方受到中毒效果伤害时，自己回复等量生命。每过量回复10%生命敌方获得1层中毒。
+    - 敌方受到<desc_id=1036>中毒效果</>伤害时，自己回复等量生命。【<desc_id=8001>无法叠加</>
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '130':
+    name: BFT_auto_130
+    mode: auto
+    trigger: on_faint
+    arity: 1
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 0
+      target: self
+    rows: 3
+    signature: 0:effect_ref
+    samples:
+    - 若敌方技能足够击败自己，回合开始时自己获得速度+50。
+    - 若敌方技能足够击败自己，回合开始时自己获得速度+50。【<desc_id=8001>无法叠加</>】
+    - 若敌方技能足够击败自己，回合开始时自己获得速度+50，双攻+50%。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '133':
+    name: BFT_auto_133
+    mode: auto
+    trigger: passive
+    arity: 2
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 1
+      element_param: 0
+      target: self
+    rows: 3
+    signature: 0:element_code|1:buff_ref
+    samples:
+    - 周末时自己获得双攻+40%，其他时间获得双防+40%。
+    - 周末时自己获得双攻+40%，其他时间获得双防+40%。【<desc_id=8001>无法叠加</>】
+    - 周末时自己获得双攻+40%，其他时间获得双防+40%。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+  '163':
+    name: BFT_auto_163
+    mode: auto
+    trigger: passive
+    arity: 1
+    ops:
+    - op: apply_payload
+      payload_params:
+      - 0
+      target: self
+    rows: 1
+    signature: 0:buff_ref
+    samples:
+    - 携带的技能每累计<desc_id=1033>传动</>8，自己获得1层<desc_id=1027>风起印记</>。
+    evidence: E2 参数位类型自动识别（buff/effect 引用自证）+ desc 抽样定时机；待交叉验证
+pending:
+  '37': 参数位过多（9 位，payload 1）
+  '68': 参数位过多（9 位，payload 2）
+  '86': 参数位过多（7 位，payload 2）
+  '52': 目标无法判定（票数相同或无目标词）
+  '143': 参数位过多（7 位，payload 2）
+  '117': 目标无法判定（票数相同或无目标词）
+  '168': 目标无法判定（票数相同或无目标词）
+  '43': 参数位过多（7 位，payload 1）
+  '121': 目标无法判定（票数相同或无目标词）
+  '41': 目标无法判定（票数相同或无目标词）
+  '25': 目标无法判定（票数相同或无目标词）
+  '103': 无 desc 样本，无法定触发时机
+  '51': 参数位过多（8 位，payload 1）
+  '158': 参数位过多（8 位，payload 1）
+  '166': 目标无法判定（票数相同或无目标词）
+  '113': 无 desc 样本，无法定触发时机
+  '27': 目标无法判定（票数相同或无目标词）
+  '151': 目标无法判定（票数相同或无目标词）
+  '153': 目标无法判定（票数相同或无目标词）
+  '71': 目标无法判定（票数相同或无目标词）
+  '96': 无 desc 样本，无法定触发时机
+  '106': 目标无法判定（票数相同或无目标词）
+  '22': 目标无法判定（票数相同或无目标词）
+  '83': 目标无法判定（票数相同或无目标词）
+  '105': 参数位过多（8 位，payload 1）
+  '109': 目标无法判定（票数相同或无目标词）
+  '119': 目标无法判定（票数相同或无目标词）
+  '120': 目标无法判定（票数相同或无目标词）
+  '126': 无 desc 样本，无法定触发时机
+  '145': 参数位过多（7 位，payload 1）
+  '147': 目标无法判定（票数相同或无目标词）
+  '28': 无 desc 样本，无法定触发时机
+  '60': 无 desc 样本，无法定触发时机
+  '74': 无 desc 样本，无法定触发时机
+  '118': 无 desc 样本，无法定触发时机
+  '124': 无 desc 样本，无法定触发时机
+  '135': 无 desc 样本，无法定触发时机
+  '139': 无 desc 样本，无法定触发时机
+  '144': 无 desc 样本，无法定触发时机
+  '148': 目标无法判定（票数相同或无目标词）
+  '149': 无 desc 样本，无法定触发时机
+  '162': 无 desc 样本，无法定触发时机
+  '164': 参数位过多（7 位，payload 1）
+  '169': 无 desc 样本，无法定触发时机

@@ -1,0 +1,796 @@
+{
+ "schema_version": 1,
+ "source": {
+  "id": "官方 BinData + all.pb",
+  "evidence": "E0",
+  "note": "官方术语总表：属性/系别/动作类型/状态 Buff/战斗配置字段。内部代码 id 见 术语与用词规范.md，官方名优先用于显示与兼容。"
+ },
+ "attributes": {
+  "1": {
+   "name": "生命",
+   "icon": "生命",
+   "is_percent": 1
+  },
+  "2": {
+   "name": "魔攻",
+   "icon": "物攻",
+   "is_percent": 1
+  },
+  "3": {
+   "name": "魔防",
+   "icon": "魔攻",
+   "is_percent": 1
+  },
+  "4": {
+   "name": "命中率",
+   "icon": "物防",
+   "is_percent": 1
+  },
+  "5": {
+   "name": "暴击几率",
+   "icon": "魔防",
+   "is_percent": 1
+  },
+  "6": {
+   "name": "暴击伤害",
+   "icon": "速度",
+   "is_percent": 1
+  },
+  "11": {
+   "name": "物理攻击加成",
+   "icon": "命中率",
+   "is_percent": null
+  },
+  "12": {
+   "name": "魔法攻击加成",
+   "icon": "闪避率",
+   "is_percent": null
+  },
+  "13": {
+   "name": "物理伤害减免",
+   "icon": "暴击几率",
+   "is_percent": null
+  },
+  "14": {
+   "name": "魔法伤害减免",
+   "icon": "暴击抵抗",
+   "is_percent": null
+  },
+  "15": {
+   "name": "全伤害加成",
+   "icon": "暴击伤害",
+   "is_percent": null
+  },
+  "16": {
+   "name": "全伤害减免",
+   "icon": "暴击伤害抵抗",
+   "is_percent": null
+  },
+  "17": {
+   "name": "伤害波动下限",
+   "icon": "物理攻击加成",
+   "is_percent": null
+  },
+  "18": {
+   "name": "伤害波动上限",
+   "icon": "魔法攻击加成",
+   "is_percent": null
+  },
+  "19": {
+   "name": "当前血量",
+   "icon": "物理伤害减免",
+   "is_percent": null
+  },
+  "20": {
+   "name": "宠物伤害类型1",
+   "icon": "魔法伤害减免",
+   "is_percent": null
+  },
+  "21": {
+   "name": "宠物伤害类型2",
+   "icon": "全伤害加成",
+   "is_percent": null
+  },
+  "22": {
+   "name": "宠物伤害类型3",
+   "icon": "全伤害减免",
+   "is_percent": null
+  },
+  "23": {
+   "name": "物理攻击力加成",
+   "icon": "伤害波动下限",
+   "is_percent": null
+  },
+  "24": {
+   "name": "魔法攻击力加成",
+   "icon": "伤害波动上限",
+   "is_percent": null
+  },
+  "25": {
+   "name": "物理防御力加成",
+   "icon": "当前血量",
+   "is_percent": null
+  },
+  "26": {
+   "name": "魔法防御力加成",
+   "icon": "宠物伤害类型1",
+   "is_percent": null
+  },
+  "27": {
+   "name": "物理攻击力削弱",
+   "icon": "宠物伤害类型2",
+   "is_percent": null
+  },
+  "28": {
+   "name": "魔法攻击力削弱",
+   "icon": "宠物伤害类型3",
+   "is_percent": null
+  },
+  "29": {
+   "name": "物理防御力削弱",
+   "icon": "物理攻击力加成",
+   "is_percent": null
+  },
+  "30": {
+   "name": "魔法防御力削弱",
+   "icon": "魔法攻击力加成",
+   "is_percent": null
+  },
+  "31": {
+   "name": "克制强化",
+   "icon": "物理防御力加成",
+   "is_percent": null
+  },
+  "32": {
+   "name": "抵抗强化",
+   "icon": "魔法防御力加成",
+   "is_percent": null
+  },
+  "33": {
+   "name": "普通技能强化",
+   "icon": "物理攻击力削弱",
+   "is_percent": null
+  },
+  "34": {
+   "name": "草系技能强化",
+   "icon": "魔法攻击力削弱",
+   "is_percent": null
+  },
+  "35": {
+   "name": "火系技能强化",
+   "icon": "物理防御力削弱",
+   "is_percent": null
+  },
+  "36": {
+   "name": "水系技能强化",
+   "icon": "魔法防御力削弱",
+   "is_percent": null
+  },
+  "37": {
+   "name": "光系技能强化",
+   "icon": "克制强化",
+   "is_percent": null
+  },
+  "38": {
+   "name": "地系技能强化",
+   "icon": "抵抗强化",
+   "is_percent": null
+  },
+  "39": {
+   "name": "幻系技能强化",
+   "icon": "普通技能强化",
+   "is_percent": 1
+  },
+  "40": {
+   "name": "龙系技能强化",
+   "icon": "草系技能强化",
+   "is_percent": 1
+  },
+  "41": {
+   "name": "毒系技能强化",
+   "icon": "火系技能强化",
+   "is_percent": 1
+  },
+  "42": {
+   "name": "武系技能强化",
+   "icon": "水系技能强化",
+   "is_percent": 1
+  },
+  "43": {
+   "name": "萌系技能强化",
+   "icon": "光系技能强化",
+   "is_percent": 1
+  },
+  "45": {
+   "name": "恶系技能强化",
+   "icon": "地系技能强化",
+   "is_percent": 1
+  },
+  "57": {
+   "name": "普通技能抗性",
+   "icon": "幻系技能强化",
+   "is_percent": 1
+  },
+  "46": {
+   "name": "火系技能抗性",
+   "icon": "冰系技能强化",
+   "is_percent": 1
+  },
+  "47": {
+   "name": "光系技能抗性",
+   "icon": "龙系技能强化",
+   "is_percent": 1
+  },
+  "48": {
+   "name": "幻系技能抗性",
+   "icon": "电系技能强化",
+   "is_percent": 1
+  },
+  "49": {
+   "name": "龙系技能抗性",
+   "icon": "毒系技能强化",
+   "is_percent": 1
+  },
+  "50": {
+   "name": "毒系技能抗性",
+   "icon": "虫系技能强化",
+   "is_percent": 1
+  },
+  "51": {
+   "name": "武系技能抗性",
+   "icon": "武系技能强化",
+   "is_percent": 1
+  },
+  "52": {
+   "name": "萌系技能抗性",
+   "icon": "翼系技能强化",
+   "is_percent": 1
+  },
+  "53": {
+   "name": "恶系技能抗性",
+   "icon": "萌系技能强化",
+   "is_percent": 1
+  },
+  "54": {
+   "name": "被治疗加成",
+   "icon": "幽系技能强化",
+   "is_percent": 1
+  },
+  "55": {
+   "name": "生命",
+   "icon": "恶系技能强化",
+   "is_percent": 1
+  },
+  "56": {
+   "name": "魔攻",
+   "icon": "机械技能强化",
+   "is_percent": 1
+  },
+  "58": {
+   "name": "魔防",
+   "icon": "普通技能抗性",
+   "is_percent": 1
+  },
+  "59": {
+   "name": "基础生命上限",
+   "icon": "草系技能抗性",
+   "is_percent": 1
+  },
+  "60": {
+   "name": "基础魔法攻击",
+   "icon": "火系技能抗性",
+   "is_percent": 1
+  },
+  "61": {
+   "name": "基础魔法防御",
+   "icon": "水系技能抗性",
+   "is_percent": 1
+  },
+  "62": {
+   "name": "系别极化",
+   "icon": "光系技能抗性",
+   "is_percent": 1
+  },
+  "64": {
+   "name": "",
+   "icon": "地系技能抗性",
+   "is_percent": 1
+  },
+  "76": {
+   "name": "",
+   "icon": "幻系技能抗性",
+   "is_percent": 1
+  },
+  "65": {
+   "name": "",
+   "icon": "冰系技能抗性",
+   "is_percent": 1
+  },
+  "66": {
+   "name": "",
+   "icon": "龙系技能抗性",
+   "is_percent": 1
+  },
+  "67": {
+   "name": "",
+   "icon": "电系技能抗性",
+   "is_percent": 1
+  },
+  "68": {
+   "name": "",
+   "icon": "毒系技能抗性",
+   "is_percent": 1
+  },
+  "69": {
+   "name": "",
+   "icon": "虫系技能抗性",
+   "is_percent": 1
+  },
+  "70": {
+   "name": "",
+   "icon": "武系技能抗性",
+   "is_percent": 1
+  },
+  "71": {
+   "name": "",
+   "icon": "翼系技能抗性",
+   "is_percent": 1
+  },
+  "72": {
+   "name": "",
+   "icon": "萌系技能抗性",
+   "is_percent": 1
+  },
+  "73": {
+   "name": "",
+   "icon": "幽系技能抗性",
+   "is_percent": 1
+  },
+  "74": {
+   "name": "",
+   "icon": "恶系技能抗性",
+   "is_percent": 1
+  },
+  "75": {
+   "name": "",
+   "icon": "机械技能抗性",
+   "is_percent": 1
+  },
+  "77": {
+   "name": "",
+   "icon": "被治疗加成",
+   "is_percent": null
+  },
+  "78": {
+   "name": "",
+   "icon": "护盾加成",
+   "is_percent": null
+  },
+  "79": {
+   "name": "生命",
+   "icon": "生命",
+   "is_percent": null
+  },
+  "80": {
+   "name": "魔攻",
+   "icon": "物攻",
+   "is_percent": null
+  },
+  "81": {
+   "name": "魔防",
+   "icon": "魔攻",
+   "is_percent": null
+  },
+  "82": {
+   "name": "命中率",
+   "icon": "物防",
+   "is_percent": null
+  },
+  "83": {
+   "name": "暴击几率",
+   "icon": "魔防",
+   "is_percent": null
+  },
+  "84": {
+   "name": "暴击伤害",
+   "icon": "速度",
+   "is_percent": null
+  },
+  "85": {
+   "name": "",
+   "icon": "基础生命上限",
+   "is_percent": null
+  },
+  "86": {
+   "name": "",
+   "icon": "基础物理攻击",
+   "is_percent": null
+  },
+  "87": {
+   "name": "",
+   "icon": "基础魔法攻击",
+   "is_percent": null
+  },
+  "88": {
+   "name": "",
+   "icon": "基础物理防御",
+   "is_percent": null
+  },
+  "89": {
+   "name": "",
+   "icon": "基础魔法防御",
+   "is_percent": null
+  },
+  "90": {
+   "name": "",
+   "icon": "基础速度",
+   "is_percent": null
+  },
+  "93": {
+   "name": "",
+   "icon": "系别极化",
+   "is_percent": null
+  },
+  "94": {
+   "name": "",
+   "icon": "系别钝化",
+   "is_percent": null
+  }
+ },
+ "elements_skill_dam_type": {
+  "2": "普通",
+  "3": "草",
+  "4": "火",
+  "5": "水",
+  "6": "光",
+  "7": "地(未用)",
+  "8": "地",
+  "9": "冰",
+  "10": "龙",
+  "11": "电",
+  "12": "毒",
+  "13": "虫",
+  "14": "武",
+  "15": "翼",
+  "16": "萌",
+  "17": "幽",
+  "18": "恶",
+  "19": "机械",
+  "20": "幻",
+  "21": "RELAX",
+  "22": "UNKNOW",
+  "23": "GENERAL"
+ },
+ "perform_types": {
+  "0": "BPT_NULL",
+  "1": "BPT_SKILL_CAST",
+  "2": "BPT_BUFF_CHANGE",
+  "3": "BPT_BUFF_TRIGGER",
+  "4": "BPT_DAMAGE",
+  "5": "BPT_HEAL",
+  "6": "BPT_ENERGY",
+  "7": "BPT_DEATH",
+  "8": "BPT_REVIVE",
+  "9": "BPT_EFFECT_TRIGGER",
+  "10": "BPT_SHOW_LETTERS",
+  "11": "BPT_SP_ENERGY_CHANGE",
+  "12": "BPT_SP_ENERGY_TRIGGER",
+  "13": "BPT_CHANGE_PET",
+  "14": "BPT_USE_ITEM",
+  "15": "BPT_IDLE",
+  "16": "BPT_MONSTER_CATCH_CHANGE",
+  "17": "BPT_MONSTER_ESCAPE_CHANGE",
+  "18": "BPT_CATCH_PET",
+  "19": "BPT_SKILL_STATE",
+  "20": "BPT_PET_EVOLUTION",
+  "21": "BPT_SKILL_AURA",
+  "22": "BPT_WEATHER_CHANGE",
+  "23": "BPT_NOTIFY_PERFORM",
+  "24": "BPT_CHANGE_MODEL",
+  "25": "BPT_AI",
+  "26": "BPT_CHEERS_SWITCH",
+  "27": "BPT_PET_ESCAPE",
+  "28": "BPT_ROLE_SKILL_CAST",
+  "29": "BPT_COMBO_SKILL",
+  "30": "BPT_CMD_FAILED",
+  "31": "BPT_BATTLER_ESCAPE",
+  "32": "BPT_BATTLER_HEAL",
+  "33": "BPT_BATTLER_PVP_PERFORM",
+  "34": "BPT_DATA_UPDATE",
+  "35": "BPT_BATTLER_TASK_UPDATE",
+  "36": "BPT_SUPPLY_PET",
+  "37": "BPT_SKILL_POS_CHANGE",
+  "38": "BPT_SPECIAL_MOVE",
+  "39": "BPT_PREPARE_TO_BATTLE"
+ },
+ "statuses_official": {
+  "poison": {
+   "official_buff_id": "20070010",
+   "name_zh": "中毒",
+   "desc": "回合结束受到3%生命的毒系伤害（毒系免疫）"
+  },
+  "burn": {
+   "official_buff_id": "20070020",
+   "name_zh": "灼烧",
+   "desc": "回合结束2%生命火系伤害并衰减一半层数（火系免疫）"
+  },
+  "freeze": {
+   "official_buff_id": "20580010",
+   "name_zh": "冻结",
+   "desc": "冻结5%生命，低于则力竭（冰系免疫）"
+  },
+  "leech": {
+   "official_buff_id": "20050010",
+   "name_zh": "寄生",
+   "desc": "每回合受到6%伤害并恢复敌方等量生命（草系免疫）"
+  },
+  "cute": {
+   "official_buff_id": "20010791/21020040",
+   "name_zh": "萌化",
+   "desc": "退化到上一阶"
+  },
+  "stun": {
+   "official_buff_id": "20060020/20060021",
+   "name_zh": "眩晕",
+   "desc": "无法行动"
+  },
+  "boss_stun": {
+   "official_buff_id": "20040030/31",
+   "name_zh": "眩晕(首领)",
+   "desc": "首领正头晕目眩"
+  },
+  "conduct": {
+   "official_buff_id": null,
+   "name_zh": "引电",
+   "desc": "2层引电→25%电系伤害；官方 buff id 未定位（BUFF_CONF 无同名行）"
+  },
+  "lock": {
+   "official_buff_id": "20040010 系列",
+   "name_zh": "禁足/禁止更换",
+   "desc": "无法被更换下场（官方名『禁止更换』）"
+  }
+ },
+ "battle_conf_fields": [
+  "role_available_HP",
+  "rival_available_HP",
+  "max_round",
+  "challanger_unit_num",
+  "can_useitem_or_not",
+  "can_escape",
+  "can_changepet",
+  "round_pet_timeout",
+  "round_select_timeout",
+  "pre_perform_timeout",
+  "is_mark_close",
+  "battle_config"
+ ],
+ "perform_info_fields": {
+  "1": "type",
+  "2": "group_id",
+  "3": "skill_cast",
+  "4": "buff_change",
+  "5": "buff_trigger",
+  "6": "damage_info",
+  "7": "heal_info",
+  "8": "energy_info",
+  "9": "dead_info",
+  "12": "sync_data",
+  "13": "effect_trigger",
+  "14": "cast_moment",
+  "18": "change_pet",
+  "26": "group_ref",
+  "27": "is_last_hit",
+  "29": "weather_change",
+  "32": "change_model",
+  "37": "role_skill_cast",
+  "39": "exec_index",
+  "44": "data_update"
+ },
+ "skill_result_target_type": {
+  "evidence": "E2",
+  "note": "SKILL_CONF.skill_result[].result_target_type 目标路由规则。由官方全表交叉验证得出（1188/1189 行与描述一致，唯一例外 7990020 火系地表属 GM 场景段 7990xx）：rt=1 施法者自身；rt=2 跟随技能 target_type（9=自身技能→自身，1=敌方→敌方）。官方枚举未公开，语义为数据推导。",
+  "values": {
+   "1": {
+    "meaning": "施法者自身",
+    "samples": [
+     "氧循环 200076 自回",
+     "炎打 7040430 自身物防-40%",
+     "怒火 7040440 自己获得增益与减益"
+    ]
+   },
+   "2": {
+    "meaning": "跟随技能 target_type",
+    "samples": [
+     "骑士突袭 7000359 敌方能耗+1 (tt=1)",
+     "润泽 7050220 自己魔攻+190% (tt=9)"
+    ]
+   },
+   "3": {
+    "meaning": "己方全体（在场+场下）",
+    "evidence": "E3",
+    "samples": [
+     "伙伴的支援 群体强化",
+     "友谊的治愈 群体治疗",
+     "299908 对所有友军赋予BUFF"
+    ]
+   },
+   "4": {
+    "meaning": "敌方参照，样例混合（小偷小摸作用敌方 vs 冰钻条件敌方增益自己），E3 待定，引擎按默认技能目标处理",
+    "evidence": "E3",
+    "samples": [
+     "博物 200293",
+     "冰钻 200117"
+    ]
+   },
+   "5": {
+    "meaning": "场下/其他己方（后备席）",
+    "evidence": "E3",
+    "samples": [
+     "守护者 己方其他精灵",
+     "富养化 为场下每个精灵回复3能量",
+     "299914 赋予场下精灵buff"
+    ]
+   },
+   "8": {
+    "meaning": "1VN 战后备（单行，按场下处理）",
+    "evidence": "E3",
+    "samples": [
+     "299915 赋予1VN后场精灵buff"
+    ]
+   }
+  }
+ },
+ "feature_system": {
+  "evidence": "E0",
+  "note": "官方特性=SKILL_CONF 内被动技能行（energy_cost=0, type=2, target_type=9, 图标 FeatureIcon），效果链与主动技能同构（skill_result[].effect_id → BUFF_CONF/EFFECT_CONF）。精灵侧由 PETBASE_CONF.pet_feature/pet_chaos_feature/pet_glass_feature 引用。id 段：pet 200000~200293(292), boss 280001~280030(30), worldboss 7800010~7800599(121), hidden 299001~299002(2)。PET_TALENT_CONF 是采集/探索类特长，不是战斗特性。",
+  "cast_moment_distribution": {
+   "11": 600,
+   "26": 26,
+   "12": 5,
+   "10": 1,
+   "6": 1
+  },
+  "marker_effect": "特性行 slot5 固定挂 effect_id=1004117（322 行），疑似特性激活标记，EFFECT_CONF/BUFF_CONF 均无此行（E4 待验证）"
+ },
+ "skill_result_cast_moment": {
+  "evidence": "E2",
+  "note": "SKILL_CONF.skill_result[].cast_moment 触发时机。解码方法：特性行样例 × 官方描述交叉验证（氧循环/能耗增加与 client_trigger_type=[11] 一致；双极/狮吼=12；GM被动=10）。未知值只记事件不猜。",
+  "values": {
+   "10": {
+    "meaning": "回合结束",
+    "evidence": "E2",
+    "samples": [
+     "GM被动 200000 回合末恢复10能量"
+    ]
+   },
+   "11": {
+    "meaning": "技能使用时",
+    "evidence": "E2",
+    "samples": [
+     "氧循环 200076 使用草系技能后",
+     "能耗增加 2032024"
+    ],
+    "count": 1696
+   },
+   "12": {
+    "meaning": "登场时",
+    "evidence": "E2",
+    "samples": [
+     "双极 200060 登场首回合行动两次",
+     "狮吼 200061 登场伤害+100%"
+    ]
+   },
+   "26": {
+    "meaning": "常驻监听（条件型被动，未实现）",
+    "evidence": "E3",
+    "count": 27
+   },
+   "6": {
+    "meaning": "未解码",
+    "evidence": "E4",
+    "samples": [
+     "守护者 200109"
+    ]
+   },
+   "9/23/24/25/27": {
+    "meaning": "未解码（行数 4-38）",
+    "evidence": "E4"
+   }
+  }
+ },
+ "buffbase_trigger_type": {
+  "evidence": "E2",
+  "note": "BUFFBASE_CONF.trigger_type 服务端触发类型；触发条件参数在 buffbase_param（如 TT=12 时 param[0]=系别 SkillDamType 代码过滤，0/缺省=不过滤）。客户端显示对应 client_trigger_type。",
+  "values": {
+   "7": {
+    "meaning": "回合结束",
+    "evidence": "E2",
+    "count": 91,
+    "samples": [
+     "GM被动",
+     "GM不死"
+    ]
+   },
+   "12": {
+    "meaning": "使用技能时（param[0]=系别码）",
+    "evidence": "E2",
+    "count": 64,
+    "samples": [
+     "氧循环 2035003 param[0]=3(草)",
+     "毒毒粉 200019"
+    ]
+   },
+   "60": {
+    "meaning": "自己回合结束时返场",
+    "evidence": "E3",
+    "count": 3,
+    "samples": [
+     "踏雷 7110460"
+    ]
+   },
+   "null": {
+    "meaning": "直挂/状态类（无被动触发）",
+    "count": 1697
+   }
+  }
+ },
+ "passive_effect_table_missing": {
+  "evidence": "E0（2026-11-28 当前版本字节扫描验证）",
+  "note": "【已解决定位】1004xxx/1005xxx 家族不是独立表——是当前版本 EFFECT_CONF 的行。当前版本 EFFECT_CONF 共 1395 行（aoe 快照 956 行为旧版裁剪版），其中 342 行 id 落 1001001~1009001（被动效果行），flags 位图 2 字节（≥9 属性，aoe 只有 4-8 属性——版本演进加字段）。7 个锚点（1004117/1004109/1005010/1005008/1004110/1004113/1004115）全部命中且位于行内偏移 2（flags 后第一个字段=id）。行样例：1004117 行 raw=c0c0 55520f00 04000000 02000000 8d000000（props 0,1,8,9 置位）；1005010 行 props 0,1,4,5,8,9 置位，prop9=300。payload 数值已见（如 300），语义未定（E4），待 schema 反推后用 aoe 行对照验证。扫描器：data_import/scan_bin_index.py。"
+ },
+ "skill_type": {
+  "evidence": "E0",
+  "note": "SKILL_CONF.Skill_Type 行动类别：1=攻击技(577) 2=变化技(326) 3=守护技(120) None=特性/boss 行。交叉验证：炎打/骑士突袭=1，疯狂生长/石肤术/骑士领域/聚能=2，守护/冥想=3。",
+  "values": {
+   "1": "攻击技",
+   "2": "变化技",
+   "3": "守护技",
+   "null": "特性/被动行"
+  }
+ },
+ "counter_system": {
+  "evidence": "E0结构+E2触发条件",
+  "note": "应对系统：'应对！X' 变体 ↔ 基础技能 'X' 同名配对（179/179 全部成功，skill_meta.json）。基础技能 desc 官方标签声明应对类型：desc_id=1015 应对状态 / 1016 应对攻击 / 1017 应对防御。应对成功必定先手（官方游戏文本），技能转为变体执行（变体能耗=0）。触发条件=对手行动类别与应对类型匹配（E2 结构推导，引擎事件记 assumption）。BATTLE_RULE_CONF 含'应对成功时'规则钩子（双攻+10%/回能量等，未接入）。",
+  "counter_types": {
+   "status": {
+    "tag": 1015,
+    "vs": "Skill_Type=2 变化技",
+    "count": 154
+   },
+   "attack": {
+    "tag": 1016,
+    "vs": "Skill_Type=1 攻击技",
+    "count": 104
+   },
+   "defense": {
+    "tag": 1017,
+    "vs": "Skill_Type=3 守护技",
+    "count": 64
+   }
+  }
+ },
+ "attribute_stat_conversion": {
+  "evidence": "E0",
+  "note": "属性增减等级换算（官方 7 技能样例全对）：强度 = buff_group_level × buffbase_param[2] / 10000（万分比/级）。param[0]=官方属性码（ATTRIBUTE_CONF，icon 列为权威名——name 列错位，用法反推 9/9 验证）。方向：29-32/6=加成（物攻/魔攻/物防/魔防/速度），33-36=削弱。样例：怒火 物攻12级×1000=+120%；骑士领域 魔防15级×1000=-150%；石肤术 16×1000=+160%。引擎无自创上限（官方 add_max=99 级）。码表见 attribute_codes.yaml。"
+ },
+ "desc_id_tags": {
+  "evidence": "E0",
+  "note": "技能描述内嵌官方标签 <desc_id=N>名称</>（全量抽取 45 个）。关键：1001中毒 1002灼烧 1003脱离 1004冻结 1005迅捷 1006萌化 1007蓄力 1008寄生 1012增益 1013减益 1015应对状态 1016应对攻击 1017应对防御 1020先手 1024返场 1029吸血 3006沙暴 3007暴风雪 3008雨天 3009离场 3010印记。"
+ },
+ "status_official_buff_id": {
+  "conduct(引电)": {
+   "buff_id": 20011586,
+   "evidence": "E0",
+   "note": "BUFF 20011586 desc=累计2层后受到25%最大生命值的电系伤害; 相关: 侵蚀20010935/36(+100%/+400%), 效果抗性21660020"
+  },
+  "lock(禁足)": {
+   "buff_id": 20040014,
+   "evidence": "E0",
+   "note": "BUFF 20040014 desc=精灵无法离场且无法获得新的禁足状态; 免疫容器 2003058 payload 引用"
+  }
+ },
+ "dam_type_semantics": {
+  "evidence": "E0/E2",
+  "note": "dam_type = TYPE_DICTIONARY.id = SkillDamType 枚举值(三表互证); 实测样本: 17幽/6光/5水/9冰/16萌/20幻/0无系别"
+ }
+}

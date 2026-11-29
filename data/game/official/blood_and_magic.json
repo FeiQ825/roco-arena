@@ -1,0 +1,493 @@
+{
+ "blood_lines": {
+  "1": {
+   "id": 1,
+   "blood": 1,
+   "name": "普通系血脉",
+   "blood_name": "普通",
+   "blood_type": 2,
+   "attribute_type": 39,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": null
+  },
+  "2": {
+   "id": 2,
+   "blood": 2,
+   "name": "草系血脉",
+   "blood_name": "草",
+   "blood_type": 3,
+   "attribute_type": 40,
+   "blood_skill": [
+    7700002
+   ],
+   "tips_desc": null
+  },
+  "3": {
+   "id": 3,
+   "blood": 3,
+   "name": "火系血脉",
+   "blood_name": "火",
+   "blood_type": 4,
+   "attribute_type": 41,
+   "blood_skill": [
+    7700003
+   ],
+   "tips_desc": null
+  },
+  "4": {
+   "id": 4,
+   "blood": 4,
+   "name": "水系血脉",
+   "blood_name": "水",
+   "blood_type": 5,
+   "attribute_type": 42,
+   "blood_skill": [
+    7700004
+   ],
+   "tips_desc": null
+  },
+  "5": {
+   "id": 5,
+   "blood": 5,
+   "name": "光系血脉",
+   "blood_name": "光",
+   "blood_type": 6,
+   "attribute_type": 43,
+   "blood_skill": [
+    7700005
+   ],
+   "tips_desc": null
+  },
+  "6": {
+   "id": 6,
+   "blood": 6,
+   "name": "地系血脉",
+   "blood_name": "地",
+   "blood_type": 8,
+   "attribute_type": 45,
+   "blood_skill": [
+    7700007
+   ],
+   "tips_desc": null
+  },
+  "7": {
+   "id": 7,
+   "blood": 7,
+   "name": "冰系血脉",
+   "blood_name": "冰",
+   "blood_type": 9,
+   "attribute_type": 46,
+   "blood_skill": [
+    7700008
+   ],
+   "tips_desc": null
+  },
+  "8": {
+   "id": 8,
+   "blood": 8,
+   "name": "龙系血脉",
+   "blood_name": "龙",
+   "blood_type": 10,
+   "attribute_type": 47,
+   "blood_skill": [
+    7700009
+   ],
+   "tips_desc": null
+  },
+  "9": {
+   "id": 9,
+   "blood": 9,
+   "name": "电系血脉",
+   "blood_name": "电",
+   "blood_type": 11,
+   "attribute_type": 48,
+   "blood_skill": [
+    7700010
+   ],
+   "tips_desc": null
+  },
+  "10": {
+   "id": 10,
+   "blood": 10,
+   "name": "毒系血脉",
+   "blood_name": "毒",
+   "blood_type": 12,
+   "attribute_type": 49,
+   "blood_skill": [
+    7700011
+   ],
+   "tips_desc": null
+  },
+  "11": {
+   "id": 11,
+   "blood": 11,
+   "name": "虫系血脉",
+   "blood_name": "虫",
+   "blood_type": 13,
+   "attribute_type": 50,
+   "blood_skill": [
+    7700012
+   ],
+   "tips_desc": null
+  },
+  "12": {
+   "id": 12,
+   "blood": 12,
+   "name": "武系血脉",
+   "blood_name": "武",
+   "blood_type": 14,
+   "attribute_type": 51,
+   "blood_skill": [
+    7700013
+   ],
+   "tips_desc": null
+  },
+  "13": {
+   "id": 13,
+   "blood": 13,
+   "name": "翼系血脉",
+   "blood_name": "翼",
+   "blood_type": 15,
+   "attribute_type": 52,
+   "blood_skill": [
+    7700014
+   ],
+   "tips_desc": null
+  },
+  "14": {
+   "id": 14,
+   "blood": 14,
+   "name": "萌系血脉",
+   "blood_name": "萌",
+   "blood_type": 16,
+   "attribute_type": 53,
+   "blood_skill": [
+    7700015
+   ],
+   "tips_desc": null
+  },
+  "15": {
+   "id": 15,
+   "blood": 15,
+   "name": "幽系血脉",
+   "blood_name": "幽",
+   "blood_type": 17,
+   "attribute_type": 54,
+   "blood_skill": [
+    7700016
+   ],
+   "tips_desc": null
+  },
+  "16": {
+   "id": 16,
+   "blood": 16,
+   "name": "恶系血脉",
+   "blood_name": "恶",
+   "blood_type": 18,
+   "attribute_type": 55,
+   "blood_skill": [
+    7700017
+   ],
+   "tips_desc": null
+  },
+  "17": {
+   "id": 17,
+   "blood": 17,
+   "name": "机械系血脉",
+   "blood_name": "机械",
+   "blood_type": 19,
+   "attribute_type": 56,
+   "blood_skill": [
+    7700018
+   ],
+   "tips_desc": null
+  },
+  "18": {
+   "id": 18,
+   "blood": 18,
+   "name": "幻系血脉",
+   "blood_name": "幻",
+   "blood_type": 20,
+   "attribute_type": 57,
+   "blood_skill": [
+    7700019
+   ],
+   "tips_desc": null
+  },
+  "19": {
+   "id": 19,
+   "blood": 19,
+   "name": "首领血脉",
+   "blood_name": "首领",
+   "blood_type": 1,
+   "attribute_type": 84,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": "可以响应洛克的【进化之力】，在战斗中进化或激活远古血脉"
+  },
+  "20": {
+   "id": 20,
+   "blood": 20,
+   "name": "巨兽血脉",
+   "blood_name": "巨兽",
+   "blood_type": 1,
+   "attribute_type": 79,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": null
+  },
+  "21": {
+   "id": 21,
+   "blood": 21,
+   "name": "黑魔法血脉",
+   "blood_name": "黑魔法",
+   "blood_type": 1,
+   "attribute_type": 79,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": null
+  },
+  "22": {
+   "id": 22,
+   "blood": 22,
+   "name": "异核血脉",
+   "blood_name": "异核",
+   "blood_type": 1,
+   "attribute_type": null,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": "该血脉精灵，队伍中最多上阵1只，力竭时-2魔力"
+  },
+  "23": {
+   "id": 23,
+   "blood": 23,
+   "name": "污染血脉",
+   "blood_name": "污染",
+   "blood_type": 1,
+   "attribute_type": null,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": "拥有4个随机技能，无法更换，也无法学习新技能"
+  },
+  "24": {
+   "id": 24,
+   "blood": 24,
+   "name": "奇异血脉",
+   "blood_name": "奇异",
+   "blood_type": 1,
+   "attribute_type": null,
+   "blood_skill": [
+    7700001
+   ],
+   "tips_desc": "该血脉精灵，拥有1个常规状态无法学习的技能"
+  }
+ },
+ "player_magics": {
+  "100001": {
+   "id": 100001,
+   "skill_id": "7010010",
+   "round": null,
+   "tag": null
+  },
+  "100002": {
+   "id": 100002,
+   "skill_id": "7010020",
+   "round": 3,
+   "tag": null
+  },
+  "100003": {
+   "id": 100003,
+   "skill_id": "7010030",
+   "round": null,
+   "tag": null
+  },
+  "100004": {
+   "id": 100004,
+   "skill_id": "7010040",
+   "round": null,
+   "tag": null
+  },
+  "100005": {
+   "id": 100005,
+   "skill_id": "7010050",
+   "round": null,
+   "tag": null
+  },
+  "100006": {
+   "id": 100006,
+   "skill_id": "7010060",
+   "round": null,
+   "tag": null
+  },
+  "100007": {
+   "id": 100007,
+   "skill_id": "7010070",
+   "round": null,
+   "tag": 1
+  },
+  "100008": {
+   "id": 100008,
+   "skill_id": "7010013",
+   "round": null,
+   "tag": null
+  },
+  "100009": {
+   "id": 100009,
+   "skill_id": "7010075",
+   "round": null,
+   "tag": null
+  },
+  "100010": {
+   "id": 100010,
+   "skill_id": "7010076",
+   "round": null,
+   "tag": null
+  },
+  "100011": {
+   "id": 100011,
+   "skill_id": "7010011",
+   "round": null,
+   "tag": null
+  },
+  "100012": {
+   "id": 100012,
+   "skill_id": "7010012",
+   "round": null,
+   "tag": null
+  },
+  "100013": {
+   "id": 100013,
+   "skill_id": "7010013",
+   "round": null,
+   "tag": null
+  },
+  "100014": {
+   "id": 100014,
+   "skill_id": "7010021",
+   "round": 3,
+   "tag": null
+  },
+  "100015": {
+   "id": 100015,
+   "skill_id": "7010022",
+   "round": 3,
+   "tag": null
+  },
+  "100016": {
+   "id": 100016,
+   "skill_id": "7010023",
+   "round": 3,
+   "tag": null
+  },
+  "100017": {
+   "id": 100017,
+   "skill_id": "7010024",
+   "round": 3,
+   "tag": null
+  },
+  "100018": {
+   "id": 100018,
+   "skill_id": "7010031",
+   "round": null,
+   "tag": null
+  },
+  "100019": {
+   "id": 100019,
+   "skill_id": "7010032",
+   "round": null,
+   "tag": null
+  },
+  "100020": {
+   "id": 100020,
+   "skill_id": "7010033",
+   "round": null,
+   "tag": null
+  },
+  "100021": {
+   "id": 100021,
+   "skill_id": "7010041",
+   "round": null,
+   "tag": null
+  },
+  "100022": {
+   "id": 100022,
+   "skill_id": "7010042",
+   "round": null,
+   "tag": null
+  },
+  "100023": {
+   "id": 100023,
+   "skill_id": "7010043",
+   "round": null,
+   "tag": null
+  },
+  "100024": {
+   "id": 100024,
+   "skill_id": "7010061",
+   "round": null,
+   "tag": null
+  },
+  "100025": {
+   "id": 100025,
+   "skill_id": "7010062",
+   "round": null,
+   "tag": null
+  },
+  "100026": {
+   "id": 100026,
+   "skill_id": "7010063",
+   "round": null,
+   "tag": null
+  },
+  "100027": {
+   "id": 100027,
+   "skill_id": "7010064",
+   "round": null,
+   "tag": null
+  },
+  "100028": {
+   "id": 100028,
+   "skill_id": "7010065",
+   "round": null,
+   "tag": null
+  },
+  "100029": {
+   "id": 100029,
+   "skill_id": "7010071",
+   "round": null,
+   "tag": null
+  },
+  "100030": {
+   "id": 100030,
+   "skill_id": "7010072",
+   "round": null,
+   "tag": null
+  },
+  "100031": {
+   "id": 100031,
+   "skill_id": "7010073",
+   "round": null,
+   "tag": null
+  },
+  "100032": {
+   "id": 100032,
+   "skill_id": "7010074",
+   "round": null,
+   "tag": null
+  },
+  "100033": {
+   "id": 100033,
+   "skill_id": "7010066",
+   "round": null,
+   "tag": null
+  }
+ },
+ "note": "血脉：PET_BLOOD_CONF（E0，24 条，玩家给精灵选）；玩家魔法：PLAYER_MAGIC_CONF → SKILL_CONF 7010xxx（每场限次）"
+}

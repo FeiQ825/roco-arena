@@ -1,0 +1,49 @@
+# 选择系统（desc_id=3019 / cast_moment=24）——desc fork_road 锚定
+# 机制：技能 desc 用 <span fork_road="begin"/>A<fork_road="or"/>B<fork_road="end"/>
+# 声明分支；玩家在战斗界面选一个，引擎只执行选中分支的效果。
+# UI 由影厅负责，引擎职责：接受 choice 并正确执行对应分支。
+choices:
+  "7000364":                       # 双生打击：造成魔伤，选择：A 或 B
+    name_zh: 双生打击
+    base_power: 20
+    fork_text: ["20威力，3连击", "60威力"]
+    branches:
+      - kind: combo                 # A：本体 20 威力 + 3 连击
+        effect_id: "1032003"        # 1032 连击族 → 3 段
+        evidence: "E2 desc 文本 + 2150023 param[5]=1032003"
+      - kind: power_bonus           # B：60 威力（本体 20 + param[4]=40）
+        power_add: 40
+        evidence: "E2 desc 60 = 20+40 与 2150023 param[4]=40 吻合"
+
+  "7000365":                       # 双生强化：获得增益，选择：A 或 B
+    name_zh: 双生强化
+    fork_text: ["连击数+2", "攻击+60%"]
+    branches:
+      - kind: buff                  # A：连击数 +2
+        buff_id: "20450050"
+        stacks: 2
+        evidence: "E0 2150024 param[5]=[20450050,20450050]（重复2=2层）"
+      - kind: buff                  # B：攻击+60%（双攻各 6 层 × 10%）
+        buff_id: "20010010"
+        stacks: 6
+        extra_buff_id: "20010020"
+        extra_stacks: 6
+        evidence: "E0 2150024 param[8]=双攻 buff ×6 各 10% → 60%"
+
+  "7021190":                       # 吹散：造成魔伤，选择：A 驱散敌方所有增益 / B 驱散双方1层印记
+    name_zh: 吹散
+    fork_text: ["驱散敌方所有增益", "驱散双方1层印记"]
+    branches:
+      - kind: effect                # A：1004053 = 极性驱散（op=1, 增益, 99=全部）
+        effect_id: "1004053"
+        target: enemy
+        evidence: "E0 order150 2150004 payload 1004053 + desc「驱散敌方所有增益」"
+      - kind: effect                # B：1004079 = 按 id 驱散印记（0..1 层）
+        effect_id: "1004079"
+        target: both
+        evidence: "E0 order150 2150005 payload 1004079 + desc「驱散双方1层印记」"
+
+# 未实现（待解，非选择系统）：
+#   借用 7020840 / 取念 7020850：cast_moment=24 但语义是"每回合随机变成
+#   其他精灵的技能"（技能替换机制，buff 2132001/2132002 的 param[5]=20011012
+#   是替换标记），需技能替换框架，非 fork 选择。

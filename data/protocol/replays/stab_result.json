@@ -1,0 +1,82 @@
+{
+ "pcap": "sample_stab.pcap",
+ "key_found": true,
+ "damage_records": 5,
+ "pet": "恶魔叮",
+ "stab_skill": "7150190",
+ "stab_element": "翼",
+ "known_enhance": 1.25,
+ "other_skill": "7170200",
+ "stab_power_mult": 1.0,
+ "samples": [
+  {
+   "caster": 4,
+   "target": 402,
+   "stab_skill": "7150190",
+   "other_skill": "7170200",
+   "stab_hits": [],
+   "other_hits": [],
+   "restraint": [
+    1,
+    0
+   ],
+   "mixed_restraint": true,
+   "ratio": 0.0,
+   "band": [
+    0.0,
+    0.0
+   ],
+   "candidates": [],
+   "valid": false,
+   "warnings": [
+    "B 击杀一击，伤害可能被 HP 截断，排除"
+   ]
+  },
+  {
+   "caster": 4,
+   "target": 403,
+   "stab_skill": "7150190",
+   "other_skill": "7170200",
+   "stab_hits": [
+    131,
+    131
+   ],
+   "other_hits": [
+    105
+   ],
+   "restraint": [
+    0,
+    0
+   ],
+   "mixed_restraint": false,
+   "ratio": 1.2476,
+   "band": [
+    1.237,
+    1.2584
+   ],
+   "candidates": [
+    1.25
+   ],
+   "valid": true,
+   "warnings": [
+    "每种技能只有 2/1 次，建议各 2 次",
+    "样本窗口内有 buff/天气/换人事件，确认是否改面板"
+   ]
+  }
+ ],
+ "verdict": {
+  "status": "ok",
+  "stab": 1.25,
+  "total_ratio": 1.2476,
+  "candidates": [
+   1.25
+  ],
+  "ratio": 1.2476,
+  "samples": 1,
+  "known_enhance": 1.25,
+  "extra_stab": 0.9981,
+  "extra_candidates": [
+   1.0
+  ]
+ }
+}

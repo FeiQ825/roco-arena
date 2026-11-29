@@ -1,0 +1,48 @@
+# 状态定义（8 种）
+# 数值来自官方解包表 + 实机抓包（E0/E2）。眩晕来源/解除仍待实测。
+schema_version: 1
+evidence: E0
+
+statuses:
+  poison:
+    official: {buff_id: "20070010", name_zh: 中毒}
+    immunity_elements: [toxic]     # 官方 desc：毒系精灵免疫此效果
+  burn:
+    official: {buff_id: "20070020", name_zh: 灼烧}
+    immunity_elements: [fire]      # 官方 desc：火系精灵免疫此效果
+  freeze:
+    official: {buff_id: "20580010", buffbase_id: "2058001", name_zh: 冻结}
+    immunity_elements: [ice]       # 官方 desc：冰系精灵免疫此效果
+    # 官方 desc（BUFF_CONF 20580010，E0）：
+    #   "冻结5%生命，若当前生命低于冻结比例，则力竭。（冰系精灵免疫此效果）"
+    # 官方 BUFFBASE 2058001 buffbase_param=[[1],[500],[0],[50]]（族 = BFT_FREEZE，E0）：
+    #   [1]=500 万分比=5%/层；[2]=0 系别=无（实测 dam_type=0）；[3]=50 语义未定（不影响斩杀线）
+    # 抓包实测（E2，max_hp=486）：5层→121 / 10层→243 / 15层→364 / 25层→486(封顶)
+    kill_line:
+      per_stack_permyriad: 500     # 每层 5.00% 最大生命
+      cap_permyriad: 10000         # 斩杀线封顶 100% 最大生命
+      damage: current_hp           # 力竭伤害 = 当前生命（实测 486/486）
+      clear_stacks_on_death: true  # 力竭后 BCT_REMOVE 移除全部层数
+      permanent: true              # buff_left_round=999，不自然消退
+      immunity_elements: [ice]     # desc E0：冰系免疫
+  leech:
+    official: {buff_id: "20050010", name_zh: 寄生}
+    immunity_elements: [grass]     # 官方 desc：草系精灵免疫此效果
+  charge:
+    official: {buff_id: "20011586", name_zh: 引电}
+    name_zh: 引电
+    max_stacks: 99
+    trigger:
+      stacks: 2
+      damage_fraction_max_hp: 0.25
+      consume_stacks: 2
+    immunity_elements: [electric]
+    clear_on_switch: false
+    notes: "获得 2 层引电时立即受到 25% 生命伤害并失去 2 层；电系免疫"
+
+  lock:
+    official: {buff_id: "20040010 系列", name_zh: 禁止更换}
+  cute:
+    official: {buff_id: "20010791/21020040", name_zh: 萌化}
+  stun:
+    official: {buff_id: "20060020/20060021", name_zh: 眩晕}

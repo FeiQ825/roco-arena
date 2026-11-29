@@ -1,0 +1,16 @@
+# 天气 effect 码表（1028xxx 设置 / 1092xxx 延长）——desc 锚定（E0）
+# 结构：设置 [[code],[0],[duration]]；延长 [[op],[turns]]
+# code 来源：各技能 desc 直述（落雨"改为雨天"→3 等）
+codes:
+  3: {id: rain, name_zh: 雨天, evidence: "落雨 1028001 desc"}
+  5: {id: snowstorm, name_zh: 暴风雪, evidence: "冬至 1028005 desc"}
+  6: {id: sandstorm, name_zh: 沙暴, evidence: "沙涌 1028003 desc"}
+  14: {id: thunder, name_zh: 雷鸣, evidence: "惊雷 1028006 desc"}
+  18: {id: aurora_dream, name_zh: 霞光梦境, evidence: "筑梦 1028007 desc"}
+
+# 延长族（1092xxx）：op 4 = 延长 N 回合（汇流 desc"雨天回合数延长4回合"）
+extend_ops:
+  4: extend_turns
+
+# 重置天气（1029001，desc"测试机能，重置战场天气"）
+reset_effects: ["1029001"]

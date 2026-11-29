@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roco-arena"
+version = "0.2.0"
+description = "洛克王国：世界 PVP/PVE 仿真与自动化系统（官方解包数据 + 协议对账 + 本地引擎）"
+readme = "README.md"
+keywords = ["roco-kingdom", "battle-sim", "pvp", "reinforcement-learning"]
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.7",
+  "PyYAML>=6",
+  "numpy>=1.26",
+  "gymnasium>=1.0",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.30",
+  "pycryptodome>=3.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+train = ["stable-baselines3>=2.3", "torch>=2.3"]
+
+[project.scripts]
+roco-arena = "roco_arena.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roco_arena"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

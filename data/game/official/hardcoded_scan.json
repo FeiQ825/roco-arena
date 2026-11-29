@@ -1,0 +1,369 @@
+{
+ "schema_version": 1,
+ "note": "疑似硬编码官方常量（同一行无配置引用痕迹）；人工确认后再改代码或写入土办法对照",
+ "values": {
+  "10000": {
+   "official": [
+    "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+   ],
+   "hits": [
+    {
+     "file": "buff_dsl.py",
+     "line": 257,
+     "code": "if isinstance(value_bp, int) and 0 < value_bp < 10000:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "buff_dsl.py",
+     "line": 261,
+     "code": "elif self.rng.random() * 10000 >= value_bp:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "buff_orders.py",
+     "line": 2933,
+     "code": "ratio = actor.hp * 10000 // max(1, actor.max_hp)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "effect_orders.py",
+     "line": 575,
+     "code": "hp_pct = ctx.user.hp / max(1, ctx.user.max_hp) * 10000",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "effects.py",
+     "line": 349,
+     "code": "success_rate = ref.get(\"success_rate\", ref.get(\"success_rate_bp\", 10000))",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "effects.py",
+     "line": 350,
+     "code": "if success_rate < 10000 and ctx.rng is not None:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "effects.py",
+     "line": 351,
+     "code": "if ctx.rng.random() * 10000 >= success_rate:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "marks.py",
+     "line": 100,
+     "code": "if prob < 10000 and rng is not None and rng.random() * 10000 >= prob:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "marks.py",
+     "line": 100,
+     "code": "if prob < 10000 and rng is not None and rng.random() * 10000 >= prob:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "state.py",
+     "line": 167,
+     "code": "dmg = int(amount * (abs(bp) - 10000) / 10000)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "state.py",
+     "line": 175,
+     "code": "over_bp = int((amount - missing) * 10000 / self.max_hp)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "state.py",
+     "line": 167,
+     "code": "dmg = int(amount * (abs(bp) - 10000) / 10000)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "state.py",
+     "line": 198,
+     "code": "healed = self.heal(int(self.max_hp * bp / 10000) * gained)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 2178,
+     "code": "hp_bp = 10000",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 3128,
+     "code": "hp_bp = cur.hp / cur.max_hp * 10000",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 1046,
+     "code": "pay = int(actor.max_hp * conv_bp / 10000) * missing",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 2197,
+     "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 2191,
+     "code": "hp_bp = 10000",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn_status.py",
+     "line": 217,
+     "code": "cap = int(spec.get(\"cap_permyriad\", 10000))",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
+     "file": "turn_status.py",
+     "line": 219,
+     "code": "return min(c.max_hp, c.max_hp * ratio // 10000)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    }
+   ]
+  },
+  "10": {
+   "official": [
+    "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+   ],
+   "hits": [
+    {
+     "file": "buff_orders.py",
+     "line": 778,
+     "code": "ORDER_RELAY = 10",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "buff_orders.py",
+     "line": 1574,
+     "code": "if len(groups) < 10:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "buff_orders.py",
+     "line": 1651,
+     "code": "\"per_energy_power\": 10 if ENERGY_SCALE_POWER in payloads else 0}",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "buff_orders.py",
+     "line": 1680,
+     "code": "return energy * 10      # desc E0：每有1能量，本次技能威力+10",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "buff_orders.py",
+     "line": 2515,
+     "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "state.py",
+     "line": 67,
+     "code": "max_energy: int = 10",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "triggers.py",
+     "line": 28,
+     "code": "MOMENT_TURN_END = 10",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "triggers.py",
+     "line": 85,
+     "code": "MOMENT_BY_HOOK = {\"on_enter\": 12, \"after_skill_use\": 11, \"on_turn_end\": 10}",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 751,
+     "code": "if not freeze or int(getattr(freeze, \"stacks\", 0) or 0) < 10:",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    }
+   ]
+  },
+  "50": {
+   "official": [
+    "BATTLE_CONF:max_round(50)"
+   ],
+   "hits": [
+    {
+     "file": "forms.py",
+     "line": 20,
+     "code": "\"hp\": 100, \"attack\": 50, \"defense\": 50,",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "forms.py",
+     "line": 20,
+     "code": "\"hp\": 100, \"attack\": 50, \"defense\": 50,",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "forms.py",
+     "line": 21,
+     "code": "\"special_attack\": 50, \"special_defense\": 50, \"speed\": 50,",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "forms.py",
+     "line": 21,
+     "code": "\"special_attack\": 50, \"special_defense\": 50, \"speed\": 50,",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "forms.py",
+     "line": 21,
+     "code": "\"special_attack\": 50, \"special_defense\": 50, \"speed\": 50,",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "panel.py",
+     "line": 24,
+     "code": "ST_RACE_C, ST_TALENT_C, ST_LV_ADD = 100, 50, 50",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "panel.py",
+     "line": 24,
+     "code": "ST_RACE_C, ST_TALENT_C, ST_LV_ADD = 100, 50, 50",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 22,
+     "code": "MAX_TURNS_DEFAULT = 50",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    },
+    {
+     "file": "turn.py",
+     "line": 33,
+     "code": "self.max_turns = int((pvp.get(\"max_turns\") or battle.get(\"turn\", {}).get(\"max_turns\") or 50))",
+     "official": [
+      "BATTLE_CONF:max_round(50)"
+     ]
+    }
+   ]
+  },
+  "5000": {
+   "official": [
+    "ATTR_GLOBAL_CONFIG:restrained"
+   ],
+   "hits": [
+    {
+     "file": "buff_orders.py",
+     "line": 2105,
+     "code": "threshold = 5000",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restrained"
+     ]
+    },
+    {
+     "file": "buff_orders.py",
+     "line": 2110,
+     "code": "threshold = 5000",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restrained"
+     ]
+    }
+   ]
+  },
+  "45": {
+   "official": [
+    "ATTR_GLOBAL_CONFIG:phy_dam_level_mag / spe_dam_level_mag"
+   ],
+   "hits": [
+    {
+     "file": "buff_orders.py",
+     "line": 669,
+     "code": "ORDER_MULTIPLE_NUM = 45",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:phy_dam_level_mag / spe_dam_level_mag"
+     ]
+    }
+   ]
+  }
+ }
+}

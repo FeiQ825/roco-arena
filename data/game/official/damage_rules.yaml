@@ -1,0 +1,568 @@
+schema_version: 1
+source: aoe BinData SKILL_CONF.damage_rule
+note: 公式语义由技能描述反推；参数含义待协议/实测确认
+rules:
+- rule_id: 4
+  skills:
+  - skill_id: '7040200'
+    name_zh: 吹火
+  dam_para_examples:
+  - - 50
+    - 20
+    - 1
+  descriptions:
+  - 造成物伤，每次使用后，本技能威力永久+20。
+- rule_id: 5
+  skills:
+  - skill_id: '7030210'
+    name_zh: 光能聚集
+  - skill_id: '7060120'
+    name_zh: 过曝
+  dam_para_examples:
+  - - 100
+    - 3
+    - 0
+    - 0
+    - 60
+    - 1
+    - 1
+  - - 60
+    - -1
+    - 0
+    - 0
+    - 30
+    - 1
+    - 0
+  descriptions:
+  - 造成魔伤，每次使用其他草系技能后，本技能威力永久+60。
+  - 造成魔伤，每使用过1个其他系别技能，本技能威力永久+30。
+- rule_id: 9
+  skills:
+  - skill_id: '7020570'
+    name_zh: 能量刃
+  dam_para_examples:
+  - - 80
+    - 90
+    - 1
+    - 0
+  descriptions:
+  - 造成物伤，每应对成功1次，本技能威力永久+90。
+- rule_id: 10
+  skills:
+  - skill_id: '7020560'
+    name_zh: 垂死反击
+  - skill_id: '7021060'
+    name_zh: 彗星
+  - skill_id: '7040460'
+    name_zh: 燃尽
+  dam_para_examples:
+  - - 80
+    - 500
+    - 5
+    - 0
+  - - 240
+    - 500
+    - -10
+    - 0
+  - - 155
+    - 500
+    - -5
+    - 1
+  descriptions:
+  - 造成物伤，自己每失去5%生命，本次技能威力+5。
+  - 造成魔伤，每失去5%生命，本次技能威力-10，使用后消耗全部生命。
+  - 造成魔伤，敌方每失去5%生命，本次技能威力-5。
+- rule_id: 11
+  skills:
+  - skill_id: '7040210'
+    name_zh: 流星火雨
+  - skill_id: '7999116'
+    name_zh: 流星火雨
+  dam_para_examples:
+  - - 75
+    - 75
+    - 1
+  - - 65
+    - 40
+    - 1
+  descriptions:
+  - 造成物伤，每次击败敌方，本技能威力永久+75。
+  - 造成物伤，每次击败敌方，本技能威力+40
+- rule_id: 12
+  skills:
+  - skill_id: '7040250'
+    name_zh: 山火
+  dam_para_examples:
+  - - 15
+    - 4
+    - 10000
+    - 1
+  descriptions:
+  - 造成物伤，每使用1次其他火系技能，本技能威力永久翻倍。
+- rule_id: 13
+  skills:
+  - skill_id: '7020400'
+    name_zh: 迫近攻击
+  dam_para_examples:
+  - - 90
+    - 0
+    - 45
+    - 1
+    - 1
+  descriptions:
+  - 造成物伤。每次使用后，本技能威力永久+45。
+- rule_id: 14
+  skills:
+  - skill_id: '7020430'
+    name_zh: 见招拆招
+  dam_para_examples:
+  - - 65
+    - 2
+    - 0
+    - 55
+    - 0
+    - 0
+  descriptions:
+  - 造成物伤，若上回合使用状态技能，本次技能威力+55。
+- rule_id: 15
+  skills:
+  - skill_id: '7020440'
+    name_zh: 触底强击
+  - skill_id: '7700001'
+    name_zh: 愿力冲击
+  - skill_id: '7700002'
+    name_zh: 愿力冲击
+  - skill_id: '7700003'
+    name_zh: 愿力冲击
+  - skill_id: '7700004'
+    name_zh: 愿力冲击
+  - skill_id: '7700005'
+    name_zh: 愿力冲击
+  - skill_id: '7700006'
+    name_zh: 愿力冲击（废弃）
+  - skill_id: '7700007'
+    name_zh: 愿力冲击
+  - skill_id: '7700008'
+    name_zh: 愿力冲击
+  - skill_id: '7700009'
+    name_zh: 愿力冲击
+  - skill_id: '7700010'
+    name_zh: 愿力冲击
+  - skill_id: '7700011'
+    name_zh: 愿力冲击
+  - skill_id: '7700012'
+    name_zh: 愿力冲击
+  - skill_id: '7700013'
+    name_zh: 愿力冲击
+  - skill_id: '7700014'
+    name_zh: 愿力冲击
+  - skill_id: '7700015'
+    name_zh: 愿力冲击
+  - skill_id: '7700016'
+    name_zh: 愿力冲击
+  - skill_id: '7700017'
+    name_zh: 愿力冲击
+  - skill_id: '7700018'
+    name_zh: 愿力冲击
+  - skill_id: '7700019'
+    name_zh: 愿力冲击
+  - skill_id: '7700101'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700102'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700103'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700104'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700105'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700106'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700107'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700108'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700109'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700110'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700111'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700112'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700113'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700114'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700115'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700116'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700117'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700118'
+    name_zh: 应对！愿力冲击
+  - skill_id: '7700119'
+    name_zh: 应对！愿力冲击
+  dam_para_examples:
+  - - 95
+    - 0
+    - 0
+    - 120
+  - - 80
+  - - 200
+  descriptions:
+  - 造成魔伤，使用后若能量耗尽，本次技能威力+120。
+  - 造成伤害，伤害类型取决于精灵双攻更高的一项，<desc_id=1015>应对状态</>：本次威力+150%。
+  - 系别废弃
+  - 造成伤害，类型取决于精灵攻击最高的一项，<desc_id=1015>应对状态</>：本次威力+150%。
+- rule_id: 16
+  skills:
+  - skill_id: '7020580'
+    name_zh: 气势一击
+  dam_para_examples:
+  - - 80
+    - 0
+    - 180
+  descriptions:
+  - 造成物伤，若上回合应对成功，本次技能威力+180。
+- rule_id: 18
+  skills:
+  - skill_id: '7020530'
+    name_zh: 穿膛
+  - skill_id: '7170110'
+    name_zh: 背袭
+  dam_para_examples:
+  - - 65
+    - 1
+    - 2
+    - 0
+    - 260
+  - - 40
+    - 2
+    - 0
+    - 1
+    - 1900
+  descriptions:
+  - 造成物伤，若敌方能量小于等于2，造成5倍伤害。
+  - 造成魔伤，若敌方能量等于0，造成20倍伤害。
+- rule_id: 19
+  skills:
+  - skill_id: '7090310'
+    name_zh: 碎冰冰
+  - skill_id: '7120220'
+    name_zh: 鸩毒
+  - skill_id: '7120221'
+    name_zh: 应对！鸩毒
+  - skill_id: '7190440'
+    name_zh: 天体吸积
+  dam_para_examples:
+  - - 40
+    - 0
+    - 1
+    - 20580010
+    - 0
+    - 20
+  - - 75
+    - 2
+    - 2
+    - 28
+    - 0
+    - 10
+  - - 75
+    - 2
+    - 2
+    - 28
+    - 0
+    - 20
+  - - 20
+    - 0
+    - 2
+    - 26
+    - 0
+    - 20
+  descriptions:
+  - 造成魔伤，敌方每有1层<desc_id=1004>冻结</>，本次技能威力+20。
+  - 造成魔伤，敌方每有1层<desc_id=1036>中毒效果</>，本次技能威力+10，<desc_id=1015>应对状态</>：改为本次威力+20。
+  - 造成物伤，敌方​每​有​1层​印记，​本次攻击威力​+20。
+- rule_id: 22
+  skills:
+  - skill_id: '7140191'
+    name_zh: 应对！听桥
+  dam_para_examples:
+  - - 0
+    - 100
+  descriptions:
+  - 减伤60%，<desc_id=1016>应对攻击</>：对敌方造成武系物理伤害，威力与被应对技能相等。
+- rule_id: 24
+  skills:
+  - skill_id: '7070030'
+    name_zh: 钢钻
+  dam_para_examples:
+  - - 0
+    - 1
+    - 33
+  descriptions:
+  - 造成物伤，技能威力为两侧技能威力和的三分之一，<desc_id=1033>传动</>1。
+- rule_id: 27
+  skills:
+  - skill_id: '7170120'
+    name_zh: 坟场搏击
+  dam_para_examples:
+  - - 180
+    - -1800
+  descriptions:
+  - 造成物伤，敌方每有1能量，本次技能威力-10%。
+- rule_id: 29
+  skills:
+  - skill_id: '7090140'
+    name_zh: 极寒领域
+  - skill_id: '7090141'
+    name_zh: 应对！极寒领域
+  - skill_id: '7160210'
+    name_zh: 破罐破摔
+  dam_para_examples:
+  - - 105
+    - 1
+    - 20580010
+    - 0
+    - 60
+    - 0
+    - 1
+  - - 80
+    - 0
+    - 2
+    - 0
+    - 60
+    - 0
+    - 0
+  descriptions:
+  - 造成魔伤，若敌方有<desc_id=1004>冻结</>，本次技能威力+60，<desc_id=1015>应对状态</>：使<desc_id=1004>冻结</>翻倍。
+  - 造成魔伤，自己有<desc_id=1013>减益</>时，本次技能威力+60。
+- rule_id: 32
+  skills:
+  - skill_id: '7110230'
+    name_zh: 落雷
+  dam_para_examples:
+  - - 35
+    - 0
+    - 40
+  descriptions:
+  - 造成魔伤，每次入场，本技能威力永久+40。
+- rule_id: 35
+  skills:
+  - skill_id: '7020990'
+    name_zh: 吨位压制
+  - skill_id: '7021000'
+    name_zh: 以重制重
+  - skill_id: '7160150'
+    name_zh: 砂糖弹球
+  dam_para_examples:
+  - - 0
+    - 160
+    - 130
+    - 100
+    - 70
+    - 40
+    - 10
+    - 1
+  - - 0
+    - 10
+    - 40
+    - 70
+    - 100
+    - 130
+    - 160
+    - 1
+  - - 0
+    - 20
+    - 40
+    - 60
+    - 80
+    - 100
+    - 120
+    - 0
+  descriptions:
+  - 造成物伤，敌方体重越低，威力越高。
+  - 造成物伤，敌方体重越高，本次技能威力越高。
+  - 造成物伤，双方体重差越大，本次技能威力越高。
+- rule_id: 36
+  skills:
+  - skill_id: '7020550'
+    name_zh: 魔能爆
+  - skill_id: '7021150'
+    name_zh: 逆袭
+  - skill_id: '7050390'
+    name_zh: 涌泉
+  dam_para_examples:
+  - - 1
+    - 450000
+    - 700000
+    - 900000
+    - 1100000
+    - 1350000
+    - 1550000
+    - 1650000
+    - 1800000
+    - 1900000
+    - 2000000
+    - 2100000
+  - - 100
+    - 0
+    - 0
+    - 0
+    - 0
+    - 5000
+    - 10000
+    - 15000
+    - 20000
+    - 25000
+    - 30000
+    - 35000
+  - - 90
+    - 6666
+    - 5555
+    - 4444
+    - 3333
+    - 2222
+    - 1111
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  descriptions:
+  - 造成魔伤，使用时消耗所有能量，消耗越高，伤害越高。
+  - 造成物伤，本技能能耗每+1，威力+50。
+  - 造成魔伤，本技能能耗每-1，威力+10。
+- rule_id: 37
+  skills:
+  - skill_id: '7030480'
+    name_zh: 筛管奔流
+  - skill_id: '7030610'
+    name_zh: 针刺射击
+  dam_para_examples:
+  - - 80
+    - 1
+    - 1
+    - 1
+    - 80
+    - 1
+    - 75
+  - - 80
+  descriptions:
+  - 造成物伤，自己生命大于80%时，本次技能威力+75。
+  - 造成物伤，若敌方本回合更换精灵，自己回复7点能量。
+- rule_id: 38
+  skills:
+  - skill_id: '7080320'
+    name_zh: 鸣沙陷阱
+  - skill_id: '7080440'
+    name_zh: 地3
+  - skill_id: '7080460'
+    name_zh: 磐岩
+  - skill_id: '7150250'
+    name_zh: 闪击
+  - skill_id: '7150290'
+    name_zh: 侵蚀龙卷
+  - skill_id: '7150340'
+    name_zh: 失衡
+  dam_para_examples:
+  - - 60
+    - 4
+    - 0
+    - 20
+    - 40
+    - 60
+    - 80
+    - 90
+    - 100
+    - 110
+    - 120
+    - 130
+    - 140
+  - - 60
+    - 6
+    - 170
+    - 160
+    - 150
+    - 140
+    - 130
+    - 120
+    - 110
+    - 100
+    - 90
+    - 80
+    - 70
+  - - 60
+    - 6
+    - 0
+    - 20
+    - 40
+    - 60
+    - 80
+    - 90
+    - 100
+    - 110
+    - 120
+    - 130
+    - 140
+  - - 100
+    - 6
+    - 100
+    - 140
+    - 180
+    - 200
+    - 210
+    - 220
+    - 240
+    - 240
+    - 240
+    - 240
+    - 240
+  descriptions:
+  - 造成物伤，物防比敌方越高，本次技能威力越高。
+  - 造成物伤，自身速度越慢，伤害越高
+  - S3蝎子王B
+  - 造成物伤，速度比敌方越高，本次技能威力越高。
+  - S3溯源钟B
+- rule_id: 39
+  skills:
+  - skill_id: '7100260'
+    name_zh: 绵里藏针
+  dam_para_examples:
+  - - 60
+    - 2
+    - 1
+    - 20
+    - 2
+    - 2
+  descriptions:
+  - 造成魔伤，若自己上回合未使用攻击技能，本技能威力永久+20。
+- rule_id: 40
+  skills:
+  - skill_id: '7180310'
+    name_zh: 牵连
+  dam_para_examples:
+  - - 85
+    - 2
+    - 1
+    - 30
+  descriptions:
+  - 造成魔伤，敌方每有1只力竭精灵，本次技能威力+30。
+- rule_id: 41
+  skills:
+  - skill_id: '7000362'
+    name_zh: 骑士裁决
+  - skill_id: '7090360'
+    name_zh: 冰锋横扫
+  dam_para_examples:
+  - - 0
+    - 1
+    - 15
+  - - 0
+    - 1
+    - 10
+  descriptions:
+  - 造成魔伤，本技能威力等于敌方精灵技能总能耗的15倍。
+  - 造成魔伤，本技能威力等于敌方精灵技能总能耗的10倍。

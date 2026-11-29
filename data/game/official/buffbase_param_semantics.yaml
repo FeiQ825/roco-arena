@@ -1,0 +1,131 @@
+# BUFFBASE_CONF.buffbase_param 参数位语义（按 buffbase_order 分族）
+#
+# 结构：BUFFBASE_CONF.non → buffbase_param 是 ArrayDim=25 的 EStruct 数组，
+#       每项只有一个字段 params: EInt32[]（动态数组）——字段名层面没有更细语义，
+#       数值语义只能由「官方 desc（E0）↔ 实机抓包（E2）」锚定。
+# 分族钥匙：buffbase_order = 客户端 Enum.BuffType（见 buffbase_order_enum.yaml，E0）
+# 定位：本文件 = 证据/语义登记；执行层 = buff_family_schemas.yaml（声明式）+ engine/buff_dsl.py
+#
+# 已完全/部分锚定的族（只记录有证据的位；未定项显式标 unresolved，不猜）：
+schema_version: 1
+evidence: E0
+
+families:
+
+  # ============ 58 = BFT_FREEZE：冻结（斩杀线） ============
+  BFT_FREEZE:
+    order: 58
+    rows: [2058001]
+    official_desc: "冻结5%生命，若当前生命低于冻结比例，则力竭。（冰系精灵免疫此效果）"
+    desc_source: "BUFF_CONF 20580010.desc（官方串表，E0）"
+    params:
+      "0": {value: 1, meaning: "结算模式（值语义未定；同族仅此一行，无法横向校准）", evidence: E3}
+      "1": {value: 500, meaning: "每层万分比 = 5.00% 最大生命", evidence: E2}
+      "2": {value: 0, meaning: "伤害系别 = 0 无系别", evidence: E2}
+      "3": {value: 50, meaning: "未定；候选=最大层数 50（实测 25 层未触顶，未证伪）/ 显示值；已证伪：伤害或斩杀上限 50%（实测斩杀线冲到 100% max_hp=486）", evidence: E3, status: unresolved}
+    formula:
+      kill_at_hp: "min(max_hp, floor(max_hp × params[1]/10000 × 层数))"
+      death: "当前生命 ≤ kill_at_hp → 力竭，伤害 = 当前生命，随后移除全部层数"
+    evidence_E2:
+      battle: "PVP 第一局（roco_pvp_full.pcap），max_hp=486 的精灵 battle_attr[1]=486"
+      series:
+        - {stacks: 5,  instant_kill: 121, note: "486×25%=121.5 向下取整"}
+        - {stacks: 10, instant_kill: 243, note: "486×50%"}
+        - {stacks: 15, instant_kill: 364, note: "486×75%=364.5 向下取整"}
+        - {stacks: 25, instant_kill: 486, note: "125% 被夹到 100%"}
+      death_events: "BPT_BUFF_TRIGGER{frozen_death:true} → BPT_DAMAGE{source_id:20580010, dam_type:0, restraint_type:0, damage_result:486, hp_result:0} → BPT_DEATH → BCT_REMOVE(-25)"
+      no_tick_damage: "冻结期间无任何周期性扣血记录——不是 DoT，纯阈值"
+
+  # ============ 11 = BFT_DAMNUM_CHANGE：伤害变化（减伤/增伤乘区） ============
+  BFT_DAMNUM_CHANGE:
+    order: 11
+    rows: 114
+    params:
+      "4": {value: "万分比", meaning: "伤害变化：负=减伤、正=增伤；多来源乘算", evidence: E0}
+    anchors:
+      - {desc: "灵质化「减伤90%」", check: "params[4]=-9000 → 90% 减伤 ✓"}
+      - {desc: "风墙「减伤50%」", check: "params[4]=-5000 → 50% 减伤 ✓"}
+    engine: "src/roco_arena/engine/buff_orders.py::damage_taken_mult（乘算；协议观测 93.2% > 加算 90% 上限）"
+
+  # ============ 64 = BFT_STRENGTHEN_THE_SKILL：技能强化 ============
+  BFT_STRENGTHEN_THE_SKILL:
+    order: 64
+    rows: 308
+    params:
+      "0": {value: "7|8|2|1|4", meaning: "作用范围：7=指定技能 8=系别 2=全体 1=位置 4=特殊", evidence: E0}
+      "1": {value: "范围值", meaning: "技能 id / 系别 id / 位置", evidence: E0}
+      "2": {value: "1|2|3", meaning: "强化类型：1=威力 2=能耗 3=附加效果", evidence: E0}
+      "3": {value: "层", meaning: "层数", evidence: E0}
+      "4": {value: "数值", meaning: "强化数值（威力平加 / 能耗增减 / effect id）", evidence: E0}
+    anchors:
+      - {base_param: "[[8,4,1,1,35,0]]", buff: "漫反射", desc: "每种系别中的至多1个技能，威力+35", check: "op=1 平加 35 ✓"}
+      - {base_param: "[[7,7150320,2,1,1,6]]", buff: "疾风连袭", desc: "每次使用后能耗+1", check: "op=2 能耗 +1 ✓"}
+      - {base_param: "[[8,5,2,1,-1,6]]", buff: "能量守恒", desc: "两侧技能能耗永久-1", check: "op=2 能耗 -1 ✓"}
+      - {base_param: "[[4,0,3,0,1084001,6]]", buff: "嫉妒", desc: "蓄力状态下可以使用任一技能", check: "op=3 附加 effect ✓"}
+    engine: "src/roco_arena/engine/buff_orders.py（ORDER_STRENGTHEN）+ damage.py/_energy_cost"
+
+  # ============ 7 = BFT_DAM：持续伤害 ============
+  BFT_DAM:
+    order: 7
+    rows: [2007001, 2007002, 2007003, 2007004, 2007005, 2007006, 2011102, 2800023]
+    params:
+      "0": {value: 2, meaning: "族固定值（语义未定）", evidence: E3}
+      "1": {value: "2（玉石俱焚为 1）", meaning: "子类型（语义未定）", evidence: E3}
+      "2": {value: "万分比", meaning: "每层每回合伤害 = 最大生命 × v/10000", evidence: E0}
+      "3": {value: "万分比", meaning: "每回合递增（0=不递增）", evidence: E0}
+      "4": {value: "系别 id", meaning: "1=无系别 4=火 12=毒 18=恶（element_codes.yaml）", evidence: E0}
+      "5": {value: 0, meaning: "未定", evidence: E3}
+      "6": {value: 0, meaning: "未定", evidence: E3}
+      "7": {value: "未定", meaning: "未定；候选=最大层数（中毒 30 / 灼烧 20 / 诅咒 999 / 无限 99999999），未证伪", evidence: E3, status: unresolved}
+    anchors:
+      - {base: 2007001, buff: "20070010 中毒", params: [[2],[2],[300],[0],[12],[0],[0],[30]],
+         desc: "回合结束受到3%生命的毒系伤害", check: "300/10000=3% ✓ 系别 12=毒 ✓"}
+      - {base: 2007002, buff: "20070020 灼烧", params: [[2],[2],[200],[0],[4],[0],[0],[20]],
+         desc: "回合结束造成2%生命的火系伤害，并衰减一半层数",
+         check: "200/10000=2% ✓ 系别 4=火 ✓；衰减见 buff_group_reduce{reduce_type:6, reduce_param:[1,5000]}=每回合衰减 50% ✓"}
+      - {base: 2007004, buff: "20070030 诅咒", params: [[2],[2],[1500],[1500],[18],[0],[0],[999]],
+         desc: "回合结束受到15%最大生命的伤害，每回合该效果增加15%",
+         check: "[2]=1500=15% ✓ [3]=1500=每回合+15% ✓ 系别 18=恶 ✓"}
+      - {base: 2007005, buff: "20070050 玉石俱焚", params: [[2],[1],[9999],[0],[1],[0],[0],[99999999]],
+         desc: "瓦解", check: "9999=99.99% 无系别(1) ✓"}
+
+  # ============ 3 = BFT_IMMUNE：免疫 ============
+  BFT_IMMUNE:
+    order: 3
+    rows: [2003001, 2003002, 2003003, 2003004, 2003006, 2003007, 2003053, 2003054, 2003056]
+    params:
+      "0": {value: "6 | 5 | 3", meaning: "目标类型：6=buff_id，5=buffbase_order(BuffType)，3=effect_id", evidence: E0}
+      "1": {value: "随模式", meaning: "模式 0 指向的 id", evidence: E0}
+    anchors:
+      - {base: 2003007, params: [[6],[20580010]], buff: "20030051 免疫冻结", desc: "免疫冻结", check: "6→buff_id 20580010 ✓"}
+      - {base: 2003004, params: [[5],[48]], buff: "20030011 免疫", desc: "免疫吹飞，中毒，寄生，灼烧，冻结", check: "5→BuffType 48=BFT_PET_TRANSE（吹飞）✓ 同 buff 另配 6→buff_id 逐条 ✓"}
+      - {base: 2003053, params: [[3],[1001024]], buff: "20030054 免疫", desc: "免疫中毒、寄生、冻结等带有直接伤害的效果", check: "3→effect_id 1001024 ✓"}
+
+  # ============ 5 = BFT_ABSORB：吸血/转移 ============
+  BFT_ABSORB:
+    order: 5
+    rows: [2005001]
+    params:
+      "0": {value: 2, meaning: "族固定值（语义未定）", evidence: E3}
+      "1": {value: 200, meaning: "每回合伤害万分比 = 2% 最大生命", evidence: E0}
+      "2": {value: 10000, meaning: "转移/吸血比例万分比 = 100%（恢复敌方等量）", evidence: E0}
+      "3": {value: 0, meaning: "未定", evidence: E3}
+      "4": {value: 100, meaning: "未定", evidence: E3, status: unresolved}
+    anchor: {base: 2005001, buff: "20050010 寄生", params: [[2],[200],[10000],[0],[100]],
+             desc: "每回合受到2%伤害，并恢复敌方等量生命值。（草系精灵免疫此效果）"}
+
+  # ============ 1 = BFT_ATTR_CHANGE：属性变化（部分） ============
+  BFT_ATTR_CHANGE:
+    order: 1
+    status: partial
+    params:
+      "0": {value: "属性码", meaning: "6=速度；29=物攻；30=魔攻；35/36=双防（见 ATTRIBUTE_CONF 对照）", evidence: E3}
+      "1": {value: 0, meaning: "未定", evidence: E3}
+      "2": {value: "数值", meaning: "单位不统一（+1000 与 -10 并存），未定", evidence: E3, status: unresolved}
+    anchors:
+      - {base: 2001009, buff: "20010704 黑魔法诅咒", params: [[6],[0],[-10]], desc: "恶魔叮的速度下降了"}
+      - {base: 2001008, buff: "20010703 黑魔法诅咒", params: [[35],[0],[1000]], desc: "雪巨人的双防降低了"}
+
+notes:
+  - "buff_group_reduce 与 buffbase_param 是两套独立参数：前者管层数衰减（reduce_type 6=按比例衰减，见灼烧 5000=50%），后者管结算。"
+  - "order 60+ 的族名多为 BFT_O_* 匿名占位，但 164 项枚举完整，可用于把 3434 行 BUFFBASE 全部归族。"

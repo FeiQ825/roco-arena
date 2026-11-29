@@ -1,0 +1,48 @@
+# 换人封锁状态（禁足/禁止更换）——官方锚定表
+# 数据源：BUFF_CONF 20040010..20040015（当前版本 buffs.json）
+# E0 desc（6 行全同）："无法被<更换下场>。" → 持有者不能主动换人
+# 20040014 独有 desc："精灵无法离场，且无法获得新的禁足状态。" → 自带免疫
+# 时长：数据链（skill_result 引用）无回合数字段；"3回合"仅存在于技能 desc 文本
+#   石锁/流沙/矿物置换 desc "3回合禁足" → duration_turns: 3（E0 文本数值）
+#   药炉/噩梦纠缠 desc 无回合数 → 永续（cast_moment=12 登场时自动挂）
+lock_switch:
+  "20040010":
+    name: 禁止更换
+    duration_turns: null          # 药炉 7000337：登场时挂，desc 无时限
+    immune_to_self: false
+  "20040011":
+    name: 禁止更换
+    duration_turns: null
+    immune_to_self: false
+  "20040012":
+    name: 挽留
+    duration_turns: null
+    immune_to_self: false
+  "20040013":
+    name: 禁止更换
+    duration_turns: null
+    immune_to_self: false
+  "20040014":
+    name: 禁足
+    duration_turns: 3             # 石锁/流沙/应对！流沙/矿物置换 desc "3回合禁足"
+    immune_to_self: true          # "无法获得新的禁足状态"
+  "20040015":
+    name: 禁止更换
+    duration_turns: null
+    immune_to_self: false
+
+# 挂载技能（E0 skills.json effects 引用，直接指向封锁 buff）：
+#   7000337 药炉        → 20040010（cast_moment=12 登场时，锁自己）
+#   7080150 石锁        → 20040014（cast_moment=11，敌方 3 回合禁足）
+#   7080190 流沙        → 20040014（+应对防御分支 7080191）
+#   7080191 应对！流沙  → 20040014（应对成功必定先手）
+#   7080490 矿物置换    → 20040014（锁自己，代价换魔攻+120%）
+# 存疑（不实现）：7010061 噩梦纠缠 desc 提及"无法更换精灵"，但其数据链
+#   （20010440/41=物攻 stat buff、1038011→20010741 黑魔法四攻+10%、
+#   1004027=驱散族）无任何封锁 buff——desc 与当前版数据链不符，标 E3 存疑。
+#   20040011/12/13/15 暂无技能挂载点（预留）。
+
+evidence:
+  desc_lock: E0   # BUFF_CONF add_des/sub_des 全量对照
+  duration_3: E0  # 技能 desc 文本数值
+  forced_out_on_faint: E4  # 工程默认：力竭强制下场不受封锁拦截（官方数据无反证，可玩性必需）

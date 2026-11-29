@@ -1,0 +1,52 @@
+# Rule-based Agent 配置
+# 规则是“命名规则 + 权重/阈值”，代码只实现规则名；不要在这里写 if。
+schema_version: 1
+
+rules:
+  lethal:
+    enabled: true
+    weight: 100.0
+    description: "预计伤害 >= 对方当前 HP 时优先"
+  type_advantage:
+    enabled: true
+    weight: 30.0
+    description: "克制倍率越高分越高"
+  avoid_resisted:
+    enabled: true
+    weight: 20.0
+    description: "被抵抗/免疫时降分"
+  heal_when_low:
+    enabled: true
+    weight: 40.0
+    hp_threshold: 0.35
+    description: "低血且可回复时优先回复"
+  switch_when_countered:
+    enabled: true
+    weight: 25.0
+    description: "当前精灵被对方克制且可联防时换宠"
+  energy_management:
+    enabled: true
+    weight: 15.0
+    low_energy: 2
+    description: "能量不足时聚能或换宠"
+  priority_move:
+    enabled: true
+    weight: 10.0
+    description: "先手技能在斩杀/收尾时加分"
+  weather_synergy:
+    enabled: true
+    weight: 8.0
+    description: "利用当前天气/印记的技能加分"
+  mark_play:
+    enabled: true
+    weight: 8.0
+    description: "施放/驱散印记的时机"
+  counter_play:
+    enabled: true
+    weight: 12.0
+    description: "预判对方技能类型，选择应对技"
+
+defaults:
+  random_tiebreak: true
+  fallback_action: highest_score
+  min_score: -1000.0

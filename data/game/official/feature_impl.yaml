@@ -1,0 +1,10 @@
+# 特性描述锚定实现（E0 官方描述文本数值；触发结构 E2 来自 BUFFBASE.trigger_type）
+# 规则：只收录官方描述能唯一确定数值/条件的条目；官方数值若可由
+# EFFECT.effect_param 结构化读出，则优先走解释器结构链，不在此表重复（避免双重结算）。
+# schema_version: 2 起，氧循环回复已升级为纯官方链（EFFECT 1005010 effect_param[1]=1000）。
+schema_version: 2
+evidence_note: "trigger=E2 官方结构；数值=E0 官方描述（仅收录结构链未覆盖的条目）"
+
+impls: {}
+# 结构链已覆盖（保留记录备查）：
+#   "200076" 氧循环: on_skill_use 草系 → EFFECT 1005010 type=1 param0=2 param[1]=1000 → 回复10%

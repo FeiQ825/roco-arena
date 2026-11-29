@@ -1,0 +1,27 @@
+# 官方 desc → 表：模式驱动（加机制只改这个文件，不改代码）
+#
+# 用法：python data_import/extract_desc_tables.py [--check]
+#   --check：产物与当前表不一致时非 0 退出（CI 门禁）
+#
+# 每个 pattern：
+#   desc_id  官方 desc 标签号（<desc_id=XXXX>名字</>…）
+#   regex    在该技能 desc 上的匹配式（group(1) 交给 handler）
+#   kind     handler（gearshift / qiaobian；新 kind 需在 extract_desc_tables.py 注册）
+#   output   产物路径（data/game/official/ 下）
+schema_version: 1
+evidence: E0（desc 原文）+ E3（方向/能耗-1 等规则口径）
+patterns:
+  gearshift:
+    desc_id: 1033
+    name_zh: 传动
+    regex: '传动\s*(?:</>)?\s*(\d+)'
+    kind: gearshift
+    output: gearshift.yaml
+    note: BUFFBASE 2115001 空参数——族只是标记，X 在 desc；方向/环绕 E3
+  qiaobian:
+    desc_id: 3011
+    name_zh: 巧变
+    regex: '巧变\s*(?:</>)?[：:]([^。]+)'
+    kind: qiaobian
+    output: qiaobian.yaml
+    note: params[0]=池编号/params[1]=类别码；候选池定义在 desc；能耗-1 E3

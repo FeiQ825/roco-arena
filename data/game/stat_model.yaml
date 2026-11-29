@@ -1,0 +1,90 @@
+# 面板/数值模型配置
+# 关键决定（2026-11-28）：面板在协议 Enter 消息里直接下发，不需要从种族值计算。
+# StatModel 仅用于：生成模拟队伍（RL/自对弈）时估算面板，非 Real-vs-Sim 路径。
+#
+# 公式形状（从 ATTR_GLOBAL_CONFIG 常量名读取，非拟合）：
+#   HP  = race × (race_constant/100) + talent × (talent_constant/100)
+#       + base_point × (base_point_constant/10000) + level × (level_constant/10000)
+#       + growth_bonus
+#   HP:  race_c=200(×2), talent_c=100(×1), bp_c=10000(×1), level_c=10000(×1)
+#   五维: race_c=100(×1), talent_c=50(×0.5), bp_c=10000(×1), level_c=(空)
+#   growth_bonus: GROW_LEVEL_CONF HP+2/级, 五维+1/级
+#
+# 精确闭合差：PVP 平衡下 talent/base_point 的具体值未在已拿到的表里
+# （可能在服务端下发或客户端 Lua），Real-vs-Sim 直接用协议面板，不走此公式。
+schema_version: 2
+evidence: E2  # 常量名与结构 E0；PVP 平衡值 E4
+enabled: false  # Real-vs-Sim 不需要（面板来自协议）
+
+model: official_constants_shape
+level: 60
+
+inputs:
+  - base_stats
+  - growth_level        # PVP 平衡: 0 (BinData 50 冲突待验证)
+  - star                # PVP: 5
+  - talent              # 0-50 (talent_random_maximum=50)
+  - base_point          # 0-126 (base_point_limit=126)
+  - nature              # 30 种 (PVP 正向 20%/负向 0)
+  - pvp_balance         # 排位平衡标记
+
+constants:
+  source: ATTR_GLOBAL_CONFIG
+  evidence: E0
+  hp:  {race: 200, talent: 100, base_point: 10000, level: 10000}
+  atk: {race: 100, talent: 50,  base_point: 10000}
+  spatk: {race: 100, talent: 50, base_point: 10000}
+  defense: {race: 100, talent: 50, base_point: 10000}
+  spdef: {race: 100, talent: 50, base_point: 10000}
+  speed: {race: 100, talent: 50, base_point: 10000}
+
+maximums:
+  source: ATTR_GLOBAL_CONFIG
+  evidence: E0
+  hp: 500
+  atk: 300
+  spatk: 300
+  defense: 300
+  spdef: 300
+  speed: 300
+
+race_maximums:
+  hp: 255
+  atk: 200
+  spatk: 200
+  defense: 200
+  spdef: 200
+  speed: 200
+
+talent_maximums:
+  hp: 50
+  atk: 50
+  spatk: 50
+  defense: 50
+  spdef: 50
+  speed: 50
+
+level_thresholds:
+  hp_race: 25      # HP 种族加成等级阈值
+  hp_talent: 25    # HP 天分加成等级阈值
+  default: 50      # 五维种族/天分加成等级阈值
+
+growth:
+  source: GROW_LEVEL_CONF
+  evidence: E0
+  hp_per_level: 2
+  other_per_level: 1
+  max_level: 50
+
+pvp_balance:
+  level: 60
+  star: 5
+  growth_level: 0        # BinData 50 vs 贴吧 0 冲突
+  nature_positive: 0.20
+  nature_negative: 0.00
+  aptitude: max_allowed_by_talent
+
+calibration:
+  status: NOT_CALIBRATED
+  note: "Real-vs-Sim 直接用协议面板，不走此模型。生成模拟队伍时用官方常量形状并标 E4。"
+  required_samples: 0  # 不需要拟合——协议已下发面板

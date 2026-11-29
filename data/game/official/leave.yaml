@@ -1,0 +1,66 @@
+# 脱离（desc_id=1003）+ 离场 hook（desc_id=3009）——官方 desc 锚定表
+# 语义：脱离=使用技能/触发条件后自己离场（下场换替补）；离场 hook=离场事件
+# 触发的特性效果。引擎回合末自动替补（官方为玩家手选，E4 工程默认）。
+exit_moves:
+  # 使用后自己脱离
+  "7000020": {name: 逃跑}
+  "7021180": {name: 普1, next_in_heal_pct: 0.2}       # 下个入场回20%
+  "7030290": {name: 移花接木}
+  "7040240": {name: 高温回火}
+  "7050150": {name: 潜水遁逃}
+  "7060290": {name: 闪光弹}
+  "7080250": {name: 遁地}
+  "7080251": {name: 应对！遁地}
+  "7110050": {name: 闪电步}
+  "7110220": {name: 闪击折返}
+  "7110270": {name: 加大功率, next_in_energy: 8}       # 替换入场的精灵回复8能量
+  "7110360": {name: 离魂术}
+  "7180190": {name: 恶意逃离}
+  "7180191": {name: 应对！恶意逃离}
+  "7190490": {name: 观测者效应}                        # 月陨星状态(3025)语义未锚定，仅脱离
+  "7990136": {name: 检测工具脱离}
+  # 应对成功分支
+  "7050260": {name: 泡沫幻影, on_counter_only: true}   # 应对攻击：自己脱离
+  "7050261": {name: 应对！泡沫幻影, on_counter_only: true}
+  "7130220": {name: 掩护, on_counter_only: true}       # 紧急脱离（1026 同处理）
+  "7130221": {name: 应对！掩护, on_counter_only: true}
+  "7021130": {name: 吓退, enemy_exit_on_counter: true}  # 应对攻击：敌方脱离
+  "7021131": {name: 应对！吓退, enemy_exit_on_counter: true}
+  "7150200": {name: 羽刃, enemy_exit_on_counter: true, enemy_exit_turn_end: true}
+  "7150201": {name: 应对！羽刃, enemy_exit_on_counter: true, enemy_exit_turn_end: true}
+  "7150420": {name: 无风, both_sides_exit: true}        # 敌方和自己均脱离
+  "7150421": {name: 应对！无风, both_sides_exit: true}
+  "7150270": {name: 风隐, both_sides_exit: true}
+
+exit_features:
+  "200059": {name: 闪电脱离, after_any_action: true}    # 行动一次后脱离
+  "200092": {name: 警惕, turn_end_if_energy_zero: true}
+  "200105": {name: 奔波命, turn_end_after_defense: true}
+  "200165": {name: 防过载保护, after_any_action: true}
+  # 200262 哨兵：回合开始需估算敌方击杀线（复杂判定），暂不实现
+
+on_exit_hooks:
+  self_on_exit:                # 自己离场时（持有者=离场者）
+    "200163": {name: 快充, self_energy: 10}
+    # 200142 瞳中倒影（换血%）依赖双方血量百分比交换，下一轮
+  enemy_on_exit:               # 敌方离场时（持有者=在场者）
+    "200156": {name: 下黑手, incoming_poison_stacks: 5}
+    "200161": {name: 做噩梦, incoming_energy_loss: 3}
+    "200216": {name: 珊瑚骨, self_cost_down: 3}
+    "200337": {name: 剪影, self_power_flat: 20}
+    # 200231 孤傲（敌方 buff 继承）依赖增益继承语义，下一轮
+  incoming_from_self_exit:     # 自己离场 → 换入者获得
+    "200202": {name: 茶多酚, incoming_heal_pct: 0.2, incoming_immune_parasite: true}
+    "200253": {name: 吉利丁片, incoming_dual_def: 0.2, incoming_immune_freeze: true}
+    "200254": {name: 美拉德反应, incoming_dual_atk: 0.2, incoming_immune_burn: true}
+    # 200082 木桶状态(3024) / 200126 洁癖继承 / 200304 迎宾萌化(1006)：
+    # 状态语义未锚定，下一轮
+
+# 未实现（如实记录）：
+# - 返场（desc_id=1024）：安可/集中/过载回路/踏雷/重启——"返场"对已在场精灵的
+#   精确语义（重入场流程 vs 复活）无直述证据，待协议样本
+# - 7000020 逃跑 在 PVP 中的胜负语义未锚定
+
+evidence:
+  exit_timing: E0     # 技能 desc 直述"自己/敌方脱离"
+  auto_substitute: E4 # 回合末自动换 bench 首只（官方为玩家手选）

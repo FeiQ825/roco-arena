@@ -1,0 +1,53 @@
+# 自定义 PVP 配置示例（可改；config0_official 锁死，不要改它）
+# 用法：POST /api/battles 带 "config_id": "example_custom"
+schema_version: 1
+extends: config0_official   # 继承官方基准，再覆盖下面的字段
+id: example_custom
+name: 自定义示例（50 级 / 允许未发布魔法）
+locked: false
+description: 演示配置系统：改等级、允许未发布共鸣魔法、关闭强制换人选择。
+
+team:
+  level: 50
+  star: 5
+  growth_level: null
+
+turn:
+  max_turns: 30
+  switch_ends_turn: false
+  forced_switch_selection: false   # 实验：沿用旧的自动首位
+  can_switch: true
+  can_escape: true
+  can_use_item: false
+
+energy:
+  gather_amount: 5
+  initial: 10
+  max: 10
+
+order:
+  tie_weights: [3, 2]   # BATTLE_GLOBAL_CONFIG.battle_Random_speed
+
+marks:
+  max_positive: 1
+  max_negative: 1
+
+damage:
+  crit_enabled: true
+  accuracy_enabled: true
+  stab: 1.0
+
+status:
+  typed_damage: false
+
+magic:
+  allowed: ['7010010', '7010020', '7010070', '7010060']
+  allow_unreleased: true
+  wish_uses: 2
+  wish_cooldown: 3
+
+features:
+  allow_nonplayer_skills: false
+  allow_boss_forms: true
+
+plugins: [example_plugin]

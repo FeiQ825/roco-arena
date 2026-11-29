@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "retrieved": "2026-11-27",
+  "sources": [
+    {
+      "id": "external_archive",
+      "title": "外置盘完整解包/反编译资产（不搬入仓库）",
+      "url": "$ROCO_EXTERNAL_DATA",
+      "evidence": "E0（官方表）/ E2（Lua 反编译）",
+      "used_for": [
+        "parsed_full/decoded_current 885 表",
+        "luac_src 258 Lua",
+        "paks 27G",
+        "protocol 2 局 pcap"
+      ],
+      "notes": "按需复制单表到 data/raw/current_version/ 并核对；仓库不整盘复制。环境变量 ROCO_EXTERNAL_DATA 指向外部资产根目录。"
+    },
+    {
+      "id": "current_version_official",
+      "title": "当前版本 OBB 解包表（24 张核心表）",
+      "url": "data/raw/current_version/",
+      "evidence": "E0",
+      "used_for": [
+        "技能/特性/效果/Buff",
+        "性格 NATURE_CONF + ATTRIBUTE_CONF",
+        "面板常量 ATTR_GLOBAL_CONFIG",
+        "PVP 配置 BATTLE_CONF/PVP_CONF",
+        "进化 PET_EVOLUTION_CONF",
+        "BATTLE_GLOBAL_CONFIG 克制倍率",
+        "宠物系别 PETBASE_CONF.unit_type",
+        "技能石/血脉技 LEVEL_SKILL_CONF",
+        "BATTLE_RULE_CONF 首领战斗规则（order25）"
+      ],
+      "notes": "官方字段名 + OBB schema；引擎主数据源，当前优先于 aoe 快照。"
+    },
+    {
+      "id": "wiki_game_desc",
+      "title": "BiliGame Wiki 游戏描述图鉴（55 条官方游戏内描述）",
+      "url": "https://wiki.biligame.com/nrc/游戏描述图鉴",
+      "evidence": "E0",
+      "license": "文字 CC BY-SA 4.0；游戏图片/素材版权归腾讯/魔方工作室",
+      "used_for": [
+        "先手",
+        "应对",
+        "迅捷",
+        "蓄力",
+        "传动",
+        "天气",
+        "状态",
+        "印记",
+        "战斗动作"
+      ],
+      "notes": "官方游戏内说明的 Wiki 转载，最可靠的机制来源。"
+    },
+    {
+      "id": "rocokingdomtools_pvp",
+      "title": "RocoKingdomTools 排位赛攻略（引用游戏内原文）",
+      "url": "https://rocokingdomtools.dev/zh-cn/guides/pvp/",
+      "evidence": "E0/E2",
+      "license": "站点明确禁止复制/再利用/训练 AI；只提炼事实并链接",
+      "used_for": [
+        "60 级",
+        "6 只/进化链",
+        "魔力",
+        "换人结束回合",
+        "性格 20%",
+        "极速对决 3 只"
+      ],
+      "notes": "该站文字/表格不复制进仓库；仅引用链接和事实。"
+    },
+    {
+      "id": "rocokingdomtools_weather",
+      "title": "RocoKingdomTools 天气页",
+      "url": "https://rocokingdomtools.dev/zh-cn/weather/",
+      "evidence": "E0",
+      "license": "同上，仅引用事实",
+      "used_for": [
+        "雨天/暴风雪/沙暴/雷鸣 8 回合"
+      ]
+    },
+    {
+      "id": "rocokingdomtools_status",
+      "title": "RocoKingdomTools 状态页",
+      "url": "https://rocokingdomtools.dev/zh-cn/status/",
+      "evidence": "E0",
+      "license": "同上，仅引用事实",
+      "used_for": [
+        "8 种状态"
+      ]
+    },
+    {
+      "id": "rocokingdomtools_glossary",
+      "title": "RocoKingdomTools 术语表（51 个战斗术语）",
+      "url": "https://rocokingdomtools.dev/zh-cn/glossary/",
+      "evidence": "E0",
+      "license": "同上，仅引用事实",
+      "used_for": [
+        "效果原语/标签",
+        "应对/迅捷/蓄力/传动/印记/天气"
+      ]
+    },
+    {
+      "id": "rocokingdomtools_minmax",
+      "title": "RocoKingdomTools 精灵极限培养",
+      "url": "https://rocokingdomtools.dev/zh-cn/guides/min-max/",
+      "evidence": "E0/E2",
+      "license": "同上，仅引用事实",
+      "used_for": [
+        "种族/性格/天分/成长/星级/资质",
+        "成长等级 50 级",
+        "每 10 级升星"
+      ]
+    },
+    {
+      "id": "nrc_ai_db",
+      "title": "NRC_AI 社区 SQLite（461 精灵/491 技能）",
+      "url": "https://github.com/ColinHong10/NRC_AI",
+      "evidence": "E3",
+      "license": "MIT",
+      "used_for": [
+        "精灵名称/种族值",
+        "技能名称/属性/类别/威力/耗能",
+        "技能学习关系"
+      ],
+      "notes": "社区整理，未与官方 Bin 核对。与 aoe 官方包派生数据对比：316 个同名精灵中 61 个六维不一致；471 个同名技能中 78 个威力/耗能不一致；仅作补充/对照，不作主数据。"
+    },
+    {
+      "id": "rocom_parse",
+      "title": "whoisnian/rocom-parse 协议与解包文档",
+      "url": "https://github.com/whoisnian/rocom-parse",
+      "evidence": "E2",
+      "license": "无 License；不复制代码，只参考公开事实与架构",
+      "used_for": [
+        "GCP 21 字节头",
+        "0x1002 key",
+        "0x4013 AES-CBC",
+        "UE pak/CUE4Parse",
+        "all.pb"
+      ],
+      "notes": "作者称协议布局经真实流量验证；本项目独立实现。"
+    },
+    {
+      "id": "rkpp",
+      "title": "Roco-Kingdom-Protocol-Parser（RKPP）",
+      "url": "https://github.com/yuzeis/Roco-Kingdom-Protocol-Parser",
+      "evidence": "E3",
+      "license": "AGPL-3.0-only；不复制代码",
+      "used_for": [
+        "战斗 opcode 候选",
+        "AES IV 固定 0..15 的第二种说法"
+      ],
+      "notes": "字段号/opcode 需用真实 pcap 校准。"
+    },
+    {
+      "id": "baidu_baike_pvp",
+      "title": "百度百科 闪耀大赛",
+      "url": "https://baike.baidu.com/item/闪耀大赛/67778610",
+      "evidence": "E3",
+      "license": "仅参考事实",
+      "used_for": [
+        "6 只随机精灵",
+        "每系别 1 只",
+        "天气/印记描述"
+      ],
+      "notes": "旁证，不作为默认规则。"
+    },
+    {
+      "id": "tieba_pvp",
+      "title": "百度贴吧 闪耀大赛规则讨论",
+      "url": "https://tieba.baidu.com/p/11092993761",
+      "evidence": "E3",
+      "license": "仅参考",
+      "used_for": [
+        "60 级/5 星/零成长的社区实测说法"
+      ],
+      "notes": "待复核。"
+    },
+    {
+      "id": "aoe_data",
+      "title": "rocom.aoe.top 官方包派生数据（Pets/moves/personalities/PETBASE/SKILL）",
+      "url": "https://github.com/aoe-top/rocom.aoe.top",
+      "evidence": "E2",
+      "license": "MIT",
+      "used_for": [
+        "1065 形态/886 species_id（仅历史对照）",
+        "PETBASE/SKILL/EVOLUTION 对照"
+      ],
+      "notes": "游戏数据包派生，MIT；系别、克制、技能池、技能石已全部改用当前版本官方表，本目录只作历史对照。"
+    },
+    {
+      "id": "rocom_data",
+      "title": "AofeiLi-code/rocom-data 战斗模拟器/MCTS/LLM/PVP 自动化",
+      "url": "https://github.com/AofeiLi-code/rocom-data",
+      "evidence": "E3",
+      "license": "无 License；仅参考，不复制代码/数据",
+      "used_for": [
+        "伤害公式参考",
+        "MCTS/LLM 架构参考",
+        "PVP 自动化模板匹配参考"
+      ],
+      "notes": "README 自述模拟器结果不代表真实游戏；雨天 +50%、STAB 1.5、属性表与 Wiki 有冲突，只作对照。"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+source: TYPE_DICTIONARY.json 当前版本实机解码 (E0)
+date: '2026-11-28'
+note: 'type_restraint{N}=本系攻击N系: 1=克制 -1=抵抗 缺省=普通; id 与 SkillDamType/dam_type 一致'
+types:
+  '1':
+    name: 无系别
+    short: 无
+    restraint:
+      9: -1
+  '2':
+    name: 普通系
+    short: 普通
+    restraint:
+      8: -1
+      17: -1
+      19: -1
+  '3':
+    name: 草系
+    short: 草
+    restraint:
+      4: -1
+      5: 1
+      6: 1
+      8: 1
+      10: -1
+      12: -1
+      13: -1
+      15: -1
+      19: -1
+  '4':
+    name: 火系
+    short: 火
+    restraint:
+      3: 1
+      5: -1
+      8: -1
+      9: 1
+      10: -1
+      13: 1
+      19: 1
+  '5':
+    name: 水系
+    short: 水
+    restraint:
+      3: -1
+      4: 1
+      8: 1
+      9: -1
+      10: -1
+      19: 1
+  '6':
+    name: 光系
+    short: 光
+    restraint:
+      3: -1
+      9: -1
+      17: 1
+      18: 1
+  '7':
+    name: 岩系（废弃！）
+    short: 岩（废弃！）
+    restraint: {}
+  '8':
+    name: 地系
+    short: 地
+    restraint:
+      3: -1
+      4: 1
+      9: 1
+      11: 1
+      12: 1
+      14: -1
+  '9':
+    name: 冰系
+    short: 冰
+    restraint:
+      3: 1
+      4: -1
+      8: 1
+      9: -1
+      10: 1
+      15: 1
+      19: -1
+  '10':
+    name: 龙系
+    short: 龙
+    restraint:
+      10: 1
+      19: -1
+  '11':
+    name: 电系
+    short: 电
+    restraint:
+      3: -1
+      5: 1
+      8: -1
+      10: -1
+      11: -1
+      15: 1
+  '12':
+    name: 毒系
+    short: 毒
+    restraint:
+      3: 1
+      8: -1
+      12: -1
+      16: 1
+      17: -1
+      19: -1
+  '13':
+    name: 虫系
+    short: 虫
+    restraint:
+      3: 1
+      4: -1
+      12: -1
+      14: -1
+      15: -1
+      16: -1
+      17: -1
+      18: 1
+      19: -1
+      20: 1
+  '14':
+    name: 武系
+    short: 武
+    restraint:
+      2: 1
+      8: 1
+      9: 1
+      12: -1
+      13: -1
+      15: -1
+      16: -1
+      17: -1
+      18: 1
+      19: 1
+      20: -1
+  '15':
+    name: 翼系
+    short: 翼
+    restraint:
+      3: 1
+      8: -1
+      10: -1
+      11: -1
+      13: 1
+      14: 1
+      19: -1
+  '16':
+    name: 萌系
+    short: 萌
+    restraint:
+      4: -1
+      10: 1
+      12: -1
+      14: 1
+      18: 1
+      19: -1
+  '17':
+    name: 幽系
+    short: 幽
+    restraint:
+      2: -1
+      6: 1
+      17: 1
+      18: -1
+      20: 1
+  '18':
+    name: 恶系
+    short: 恶
+    restraint:
+      6: -1
+      12: 1
+      14: -1
+      16: 1
+      17: 1
+      18: -1
+  '19':
+    name: 机械系
+    short: 机械
+    restraint:
+      4: -1
+      5: -1
+      8: 1
+      9: 1
+      11: -1
+      16: 1
+      19: -1
+  '20':
+    name: 幻系
+    short: 幻
+    restraint:
+      6: -1
+      12: 1
+      14: 1
+      19: -1
+      20: -1
+verification: 与 Wiki type_chart 95 项全一致 0 差异; 补全 Wiki 缺失 18 项克制(地克火/电克水/武克普通等)
+related: 克制倍率数值在 BATTLE_GLOBAL_CONFIG restraint_percent 族(10000/20000/5000/7500/30000/9900,
+  语义 E4)

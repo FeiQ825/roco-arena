@@ -1,0 +1,3751 @@
+{
+ "schema_version": 1,
+ "source": "当前版本 BATTLE_GLOBAL_CONFIG（E0）",
+ "selected": {
+  "battle_pvp_level": {
+   "num": 60,
+   "numList": null,
+   "id": 1020
+  },
+  "pvp_balance_effort_grow_level": {
+   "num": 50,
+   "numList": null,
+   "id": 1476
+  },
+  "character_max_energy": {
+   "num": 9,
+   "numList": null,
+   "id": 121
+  },
+  "random_value": {
+   "num": null,
+   "numList": [
+    3000,
+    3000
+   ],
+   "id": 1644
+  },
+  "damage_percent_limit": {
+   "num": 1000,
+   "numList": null,
+   "id": 212
+  },
+  "level_modify": {
+   "num": 10800,
+   "numList": null,
+   "id": 223
+  },
+  "pvp_open": {
+   "num": 1,
+   "numList": null,
+   "id": 210
+  }
+ },
+ "all": {
+  "battle_unit_maximum": {
+   "num": 6,
+   "numList": null,
+   "id": 3
+  },
+  "battle_catch_times": {
+   "num": 1,
+   "numList": null,
+   "id": 10
+  },
+  "base_prob_ball_id": {
+   "num": 100002,
+   "numList": null,
+   "id": 42
+  },
+  "history_time_maximum": {
+   "num": 27,
+   "numList": null,
+   "id": 43
+  },
+  "battle_overtime_limit": {
+   "num": 300,
+   "numList": null,
+   "id": 44
+  },
+  "pvp_tem_battle_id": {
+   "num": null,
+   "numList": [
+    307001,
+    307002
+   ],
+   "id": 45
+  },
+  "restraint_percent": {
+   "num": 10000,
+   "numList": null,
+   "id": 46
+  },
+  "double_restraint_percent": {
+   "num": 20000,
+   "numList": null,
+   "id": 47
+  },
+  "restrained_percent": {
+   "num": 5000,
+   "numList": null,
+   "id": 48
+  },
+  "double_restrained_percent": {
+   "num": 7500,
+   "numList": null,
+   "id": 49
+  },
+  "catch_fight_max": {
+   "num": 10000,
+   "numList": null,
+   "id": 62
+  },
+  "catch_pet_back_level（废弃，在monster中每个怪都可单独配置）": {
+   "num": 10,
+   "numList": null,
+   "id": 65
+  },
+  "catch_icon_display_time": {
+   "num": 3,
+   "numList": null,
+   "id": 66
+  },
+  "1vn_battle_id": {
+   "num": 307003,
+   "numList": null,
+   "id": 67
+  },
+  "1vn_battle_radius": {
+   "num": 1000,
+   "numList": null,
+   "id": 68
+  },
+  "battle_gve_blood_energy": {
+   "num": null,
+   "numList": null,
+   "id": 69
+  },
+  "battle_gve_blood_deathround": {
+   "num": null,
+   "numList": [
+    2,
+    2
+   ],
+   "id": 70
+  },
+  "battle_gve_blood_boss_energy": {
+   "num": 99,
+   "numList": null,
+   "id": 71
+  },
+  "1v1v1_battle_id": {
+   "num": 307015,
+   "numList": null,
+   "id": 72
+  },
+  "1v1v1_battle_radius": {
+   "num": 2000,
+   "numList": null,
+   "id": 73
+  },
+  "default_battle_time_limit": {
+   "num": 7200,
+   "numList": null,
+   "id": 74
+  },
+  "B1_final_battle_state3_evolution": {
+   "num": 7000341,
+   "numList": null,
+   "id": 75
+  },
+  "B1_FINAL_BATTLE_STATE2_INITIAL_GPA": {
+   "num": 1000,
+   "numList": null,
+   "id": 76
+  },
+  "B1_FINAL_BATTLE_STATE3_INITIAL_GPA": {
+   "num": 9999,
+   "numList": null,
+   "id": 77
+  },
+  "B1_FINAL_BATTLE_STATE2_SIGN_DIALOGUE": {
+   "num": 24999022,
+   "numList": null,
+   "id": 78
+  },
+  "B1_FINAL_BATTLE_STATE2_SIGN_SKILL": {
+   "num": 7000341,
+   "numList": null,
+   "id": 79
+  },
+  "B1_FINAL_BATTLE_STATE3_SIGN_DIALOGUE": {
+   "num": 24999035,
+   "numList": null,
+   "id": 80
+  },
+  "B1_TEACHER_CURE": {
+   "num": 7000351,
+   "numList": null,
+   "id": 81
+  },
+  "B1_TEACHER_BUFF": {
+   "num": 7000352,
+   "numList": null,
+   "id": 82
+  },
+  "B1_FINAL_BATTLE_STATE3_LB": {
+   "num": 7000346,
+   "numList": null,
+   "id": 83
+  },
+  "B1_TEACHER_CURE_DIALOGUE": {
+   "num": 24999033,
+   "numList": null,
+   "id": 84
+  },
+  "B1_TEACHER_BUFF_DIALOGUE": {
+   "num": 24999034,
+   "numList": null,
+   "id": 85
+  },
+  "B1_P2_ROUND1_DIALOGUE": {
+   "num": 24999010,
+   "numList": null,
+   "id": 86
+  },
+  "B1_P3_ROUND1_DIALOGUE": {
+   "num": 24999025,
+   "numList": null,
+   "id": 87
+  },
+  "B1_P3_ROUND3_DIALOGUE": {
+   "num": 24999037,
+   "numList": null,
+   "id": 88
+  },
+  "B1_FINAL_P2_REST_WEATHER_BUFF": {
+   "num": 1029001,
+   "numList": null,
+   "id": 89
+  },
+  "B1_P1_ROUND1_DIALOGUE": {
+   "num": 24999001,
+   "numList": null,
+   "id": 90
+  },
+  "B1_P3_MAXROUND": {
+   "num": 4,
+   "numList": null,
+   "id": 91
+  },
+  "B1_P2_END_DIALOGUE": {
+   "num": 24999061,
+   "numList": null,
+   "id": 92
+  },
+  "B1_P2_START_DIALOGUE": {
+   "num": 24999013,
+   "numList": null,
+   "id": 93
+  },
+  "fantastic_ui1": {
+   "num": null,
+   "numList": null,
+   "id": 94
+  },
+  "common_nightmare_keep_pro": {
+   "num": 5000,
+   "numList": null,
+   "id": 95
+  },
+  "season_pet_fantastic_season_skill": {
+   "num": 2000,
+   "numList": null,
+   "id": 96
+  },
+  "common_pet_fantastic_season_skill": {
+   "num": 8000,
+   "numList": null,
+   "id": 97
+  },
+  "fantastic_ui2": {
+   "num": null,
+   "numList": null,
+   "id": 98
+  },
+  "fantastic_ui3": {
+   "num": null,
+   "numList": null,
+   "id": 99
+  },
+  "fantastic_ui4": {
+   "num": null,
+   "numList": null,
+   "id": 100
+  },
+  "fantastic_ui5": {
+   "num": null,
+   "numList": null,
+   "id": 101
+  },
+  "fantastic_ui6": {
+   "num": null,
+   "numList": null,
+   "id": 102
+  },
+  "default_skill_timeline_client_time_limit": {
+   "num": 120,
+   "numList": null,
+   "id": 110
+  },
+  "default_skill_timeline_server_time_limit": {
+   "num": 150,
+   "numList": null,
+   "id": 111
+  },
+  "character_max_energy": {
+   "num": 9,
+   "numList": null,
+   "id": 121
+  },
+  "pet_common_globalskill": {
+   "num": 7000010,
+   "numList": null,
+   "id": 122
+  },
+  "triple_restraint_percent": {
+   "num": 30000,
+   "numList": null,
+   "id": 135
+  },
+  "triple_restrained_percent": {
+   "num": 9900,
+   "numList": null,
+   "id": 136
+  },
+  "match_pattern_time": {
+   "num": 20000,
+   "numList": null,
+   "id": 148
+  },
+  "match_pattern_battleid": {
+   "num": null,
+   "numList": [
+    399041,
+    399042,
+    399043,
+    399044,
+    399045,
+    399046
+   ],
+   "id": 149
+  },
+  "match_pattern_battleid2": {
+   "num": null,
+   "numList": [
+    399032,
+    399033,
+    399034
+   ],
+   "id": 150
+  },
+  "match_pattern_practicemode": {
+   "num": 399039,
+   "numList": null,
+   "id": 151
+  },
+  "Change_pet_skill": {
+   "num": 1,
+   "numList": null,
+   "id": 177
+  },
+  "battle_field_layer_max": {
+   "num": 3,
+   "numList": null,
+   "id": 184
+  },
+  "battle_entry_role_hp_low_text": {
+   "num": null,
+   "numList": null,
+   "id": 185
+  },
+  "battle_process_role_hp_deduct_text": {
+   "num": null,
+   "numList": null,
+   "id": 186
+  },
+  "battle_end_role_hp_deduct_text": {
+   "num": null,
+   "numList": null,
+   "id": 187
+  },
+  "battle_process_opposite_hp_deduct_text": {
+   "num": null,
+   "numList": null,
+   "id": 188
+  },
+  "battle_end_opposite_hp_deduct_text": {
+   "num": null,
+   "numList": null,
+   "id": 189
+  },
+  "battle_people_hp_rules": {
+   "num": null,
+   "numList": null,
+   "id": 190
+  },
+  "enjoy_field_buff1": {
+   "num": 20010110,
+   "numList": null,
+   "id": 191
+  },
+  "enjoy_field_buff2": {
+   "num": 20010130,
+   "numList": null,
+   "id": 192
+  },
+  "hate_field_buff1": {
+   "num": 20010150,
+   "numList": null,
+   "id": 193
+  },
+  "hate_field_buff2": {
+   "num": 20010170,
+   "numList": null,
+   "id": 194
+  },
+  "before_new_round_clear_buff": {
+   "num": null,
+   "numList": [
+    20110131,
+    20380200
+   ],
+   "id": 195
+  },
+  "catch_handicap": {
+   "num": 7700,
+   "numList": null,
+   "id": 200
+  },
+  "sneak_modify": {
+   "num": 150000,
+   "numList": null,
+   "id": 201
+  },
+  "min_throw_distance": {
+   "num": 500,
+   "numList": null,
+   "id": 202
+  },
+  "throw_distance": {
+   "num": 5,
+   "numList": null,
+   "id": 203
+  },
+  "throw_distance_reward": {
+   "num": 20000,
+   "numList": null,
+   "id": 204
+  },
+  "throw_distance_reward_max": {
+   "num": 4000,
+   "numList": null,
+   "id": 205
+  },
+  "catch_pr_low": {
+   "num": null,
+   "numList": [
+    0,
+    500
+   ],
+   "id": 206
+  },
+  "catch_pr_middle": {
+   "num": null,
+   "numList": [
+    500,
+    1500
+   ],
+   "id": 207
+  },
+  "catch_pr_high": {
+   "num": null,
+   "numList": [
+    1500,
+    10000
+   ],
+   "id": 208
+  },
+  "catch_pr_full": {
+   "num": null,
+   "numList": [
+    8000,
+    10000
+   ],
+   "id": 209
+  },
+  "pvp_open": {
+   "num": 1,
+   "numList": null,
+   "id": 210
+  },
+  "game_time_per_round": {
+   "num": 360,
+   "numList": null,
+   "id": 211
+  },
+  "damage_percent_limit": {
+   "num": 1000,
+   "numList": null,
+   "id": 212
+  },
+  "battle_skill_prediction_sihu": {
+   "num": null,
+   "numList": null,
+   "id": 213
+  },
+  "battle_skill_prediction_xiang": {
+   "num": null,
+   "numList": null,
+   "id": 214
+  },
+  "battle_skill_prediction_shifang": {
+   "num": null,
+   "numList": null,
+   "id": 215
+  },
+  "area_succeed_percent": {
+   "num": 5000,
+   "numList": null,
+   "id": 216
+  },
+  "aura_battle_dilation": {
+   "num": 20000,
+   "numList": null,
+   "id": 217
+  },
+  "base_model_radius": {
+   "num": 100,
+   "numList": null,
+   "id": 218
+  },
+  "base_aura_radies": {
+   "num": 300,
+   "numList": null,
+   "id": 219
+  },
+  "aura_trans_percent": {
+   "num": 1500,
+   "numList": null,
+   "id": 220
+  },
+  "round_energy": {
+   "num": null,
+   "numList": null,
+   "id": 221
+  },
+  "magicstar_catch_modify": {
+   "num": 12000,
+   "numList": null,
+   "id": 222
+  },
+  "level_modify": {
+   "num": 10800,
+   "numList": null,
+   "id": 223
+  },
+  "battle_skill_prediction_sihubu": {
+   "num": null,
+   "numList": null,
+   "id": 224
+  },
+  "sleep_buff_id": {
+   "num": 20500010,
+   "numList": null,
+   "id": 225
+  },
+  "escape_emote": {
+   "num": 9,
+   "numList": null,
+   "id": 226
+  },
+  "backstab_buff_id": {
+   "num": 20330010,
+   "numList": null,
+   "id": 227
+  },
+  "change_pet_icon": {
+   "num": 7000080,
+   "numList": null,
+   "id": 228
+  },
+  "escape_failure_emote": {
+   "num": 18,
+   "numList": null,
+   "id": 229
+  },
+  "escape_call_back": {
+   "num": 791214,
+   "numList": null,
+   "id": 230
+  },
+  "escape_camera_time": {
+   "num": 2000,
+   "numList": null,
+   "id": 231
+  },
+  "battle_npc_skill_prediction_sihu": {
+   "num": null,
+   "numList": null,
+   "id": 232
+  },
+  "battle_npc_skill_prediction_xiang": {
+   "num": null,
+   "numList": null,
+   "id": 233
+  },
+  "battle_npc_skill_prediction_shifang": {
+   "num": null,
+   "numList": null,
+   "id": 234
+  },
+  "battle_npc_skill_prediction_sihubu": {
+   "num": null,
+   "numList": null,
+   "id": 235
+  },
+  "sleep_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 236
+  },
+  "sleep_buff_end": {
+   "num": null,
+   "numList": null,
+   "id": 237
+  },
+  "backstab_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 238
+  },
+  "backstab_buff_end": {
+   "num": null,
+   "numList": null,
+   "id": 239
+  },
+  "drill_buff_id": {
+   "num": 20500030,
+   "numList": null,
+   "id": 240
+  },
+  "drill_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 241
+  },
+  "drill_buff_end": {
+   "num": null,
+   "numList": null,
+   "id": 242
+  },
+  "static_buff_id": {
+   "num": 20500040,
+   "numList": null,
+   "id": 243
+  },
+  "static_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 244
+  },
+  "static_buff_end": {
+   "num": null,
+   "numList": null,
+   "id": 245
+  },
+  "mimic_buff_id": {
+   "num": 20500050,
+   "numList": null,
+   "id": 246
+  },
+  "mimic_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 247
+  },
+  "mimic_buff_end": {
+   "num": null,
+   "numList": null,
+   "id": 248
+  },
+  "drill_forbid_catch": {
+   "num": null,
+   "numList": null,
+   "id": 249
+  },
+  "static_forbid_catch": {
+   "num": null,
+   "numList": null,
+   "id": 250
+  },
+  "mimic_forbid_catch": {
+   "num": null,
+   "numList": null,
+   "id": 251
+  },
+  "magic_stun_buff_id": {
+   "num": 20500060,
+   "numList": null,
+   "id": 252
+  },
+  "magic_stun_loop": {
+   "num": null,
+   "numList": null,
+   "id": 253
+  },
+  "magic_stun_end": {
+   "num": null,
+   "numList": null,
+   "id": 254
+  },
+  "is_battle_defeat_get_energy": {
+   "num": null,
+   "numList": null,
+   "id": 255
+  },
+  "sleep_skill_tip": {
+   "num": null,
+   "numList": null,
+   "id": 256
+  },
+  "drill_skill_tip": {
+   "num": null,
+   "numList": null,
+   "id": 257
+  },
+  "static_skill_tip": {
+   "num": null,
+   "numList": null,
+   "id": 258
+  },
+  "mimic_skill_tip": {
+   "num": null,
+   "numList": null,
+   "id": 259
+  },
+  "battle_skill_prediction_energy": {
+   "num": null,
+   "numList": null,
+   "id": 260
+  },
+  "drill_forbid_props": {
+   "num": null,
+   "numList": null,
+   "id": 261
+  },
+  "static_forbid_props": {
+   "num": null,
+   "numList": null,
+   "id": 262
+  },
+  "mimic_forbid_props": {
+   "num": null,
+   "numList": null,
+   "id": 263
+  },
+  "pet_word_hint": {
+   "num": 10001,
+   "numList": null,
+   "id": 264
+  },
+  "disable_pet_hint": {
+   "num": 1,
+   "numList": null,
+   "id": 265
+  },
+  "deepwater_length": {
+   "num": 8,
+   "numList": null,
+   "id": 266
+  },
+  "buff_tip_show_time_cd": {
+   "num": 800,
+   "numList": null,
+   "id": 267
+  },
+  "ghost_buff_id": {
+   "num": 20500070,
+   "numList": null,
+   "id": 268
+  },
+  "thunder_buff_id": {
+   "num": 20500080,
+   "numList": null,
+   "id": 269
+  },
+  "diving_buff_id": {
+   "num": 20500090,
+   "numList": null,
+   "id": 270
+  },
+  "trail_buff_id": {
+   "num": 20500100,
+   "numList": null,
+   "id": 271
+  },
+  "thunder_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 272
+  },
+  "diving_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 273
+  },
+  "trail_buff_loop": {
+   "num": null,
+   "numList": null,
+   "id": 274
+  },
+  "notify_radius": {
+   "num": 15,
+   "numList": null,
+   "id": 275
+  },
+  "reset_time": {
+   "num": 60,
+   "numList": null,
+   "id": 276
+  },
+  "burnout_time": {
+   "num": 3,
+   "numList": null,
+   "id": 277
+  },
+  "delay_time_basic": {
+   "num": null,
+   "numList": null,
+   "id": 278
+  },
+  "delay_time_growth_distance": {
+   "num": 100,
+   "numList": null,
+   "id": 279
+  },
+  "delay_time_growth_rate": {
+   "num": null,
+   "numList": null,
+   "id": 280
+  },
+  "WaterShakeGapTime": {
+   "num": 45,
+   "numList": null,
+   "id": 281
+  },
+  "WaterShakeSpendTime": {
+   "num": 2,
+   "numList": null,
+   "id": 282
+  },
+  "touch_battle_min_cd": {
+   "num": 3,
+   "numList": null,
+   "id": 283
+  },
+  "ball_shake_times_param": {
+   "num": 10000,
+   "numList": null,
+   "id": 284
+  },
+  "worldcombat_battle_basetime": {
+   "num": 1,
+   "numList": null,
+   "id": 285
+  },
+  "worldcombat_battle_dizzy1": {
+   "num": null,
+   "numList": [
+    0,
+    15,
+    1,
+    1,
+    999
+   ],
+   "id": 286
+  },
+  "worldcombat_battle_dizzy2": {
+   "num": null,
+   "numList": [
+    15,
+    30,
+    1,
+    1,
+    999
+   ],
+   "id": 287
+  },
+  "touch_battle_player_trigger_angle": {
+   "num": 30,
+   "numList": null,
+   "id": 288
+  },
+  "touch_battle_npc_trigger_angle": {
+   "num": 30,
+   "numList": null,
+   "id": 289
+  },
+  "1vn_battle_throwbattle_attack_radius": {
+   "num": 600,
+   "numList": null,
+   "id": 290
+  },
+  "1vn_battle_throwbattle_group_radius": {
+   "num": 1500,
+   "numList": null,
+   "id": 291
+  },
+  "1vn_battle_touchbattle_attack_radius": {
+   "num": 800,
+   "numList": null,
+   "id": 292
+  },
+  "1vn_battle_touchbattle_group_radius": {
+   "num": 1500,
+   "numList": null,
+   "id": 293
+  },
+  "backstab_throwbattle_trigger_angle": {
+   "num": 60,
+   "numList": null,
+   "id": 294
+  },
+  "backstab_touchbattle_trigger_angle": {
+   "num": 45,
+   "numList": null,
+   "id": 295
+  },
+  "player_hit_npc_world_animation": {
+   "num": null,
+   "numList": null,
+   "id": 296
+  },
+  "player_hit_npc_closeup_animation": {
+   "num": null,
+   "numList": null,
+   "id": 297
+  },
+  "player_hit_skip_throw_ball": {
+   "num": null,
+   "numList": null,
+   "id": 298
+  },
+  "npc_hit_player_world_animation": {
+   "num": null,
+   "numList": null,
+   "id": 299
+  },
+  "npc_hit_npc_closeup_animation": {
+   "num": null,
+   "numList": null,
+   "id": 300
+  },
+  "npc_hit_skip_throw_ball": {
+   "num": 1,
+   "numList": null,
+   "id": 301
+  },
+  "each_hit_npc_closeup_animation": {
+   "num": null,
+   "numList": null,
+   "id": 302
+  },
+  "each_hit_npc_world_animation": {
+   "num": null,
+   "numList": null,
+   "id": 303
+  },
+  "each_hit_player_world_animation": {
+   "num": null,
+   "numList": null,
+   "id": 304
+  },
+  "each_hit_skip_throw_ball": {
+   "num": null,
+   "numList": null,
+   "id": 305
+  },
+  "velocity_difference_threshold": {
+   "num": 200,
+   "numList": null,
+   "id": 306
+  },
+  "worldcombat_battle_dizzy_buff1": {
+   "num": 20040030,
+   "numList": null,
+   "id": 307
+  },
+  "worldcombat_battle_dizzy_buff2": {
+   "num": 20040030,
+   "numList": null,
+   "id": 308
+  },
+  "worldcombat_battle_weak_buff": {
+   "num": 20010200,
+   "numList": null,
+   "id": 309
+  },
+  "low_catch_prob_show": {
+   "num": null,
+   "numList": null,
+   "id": 310
+  },
+  "middle_catch_prob_show": {
+   "num": null,
+   "numList": null,
+   "id": 311
+  },
+  "high_catch_prob_show": {
+   "num": null,
+   "numList": null,
+   "id": 312
+  },
+  "worldcombat_battle_dizzy_buff0": {
+   "num": 20040030,
+   "numList": null,
+   "id": 313
+  },
+  "block_hit_animation_battle_ai_status": {
+   "num": null,
+   "numList": [
+    3,
+    6,
+    8,
+    10
+   ],
+   "id": 314
+  },
+  "1vn_battle_cheer_pet_enter": {
+   "num": null,
+   "numList": null,
+   "id": 315
+  },
+  "1vn_battle_pet_join_1vn": {
+   "num": null,
+   "numList": null,
+   "id": 316
+  },
+  "1vn_battle_cheer_pet_escape": {
+   "num": null,
+   "numList": null,
+   "id": 317
+  },
+  "worldcombat_battle_dizzy_buff3": {
+   "num": 20040030,
+   "numList": null,
+   "id": 318
+  },
+  "worldcombat_battle_dizzy_buff4": {
+   "num": 20040030,
+   "numList": null,
+   "id": 319
+  },
+  "worldcombat_battle_broken_weakness1": {
+   "num": 2,
+   "numList": null,
+   "id": 320
+  },
+  "worldcombat_battle_broken_weakness2": {
+   "num": 4,
+   "numList": null,
+   "id": 321
+  },
+  "worldcombat_battle_broken_weakness3": {
+   "num": 6,
+   "numList": null,
+   "id": 322
+  },
+  "worldcombat_battle_dizzy3": {
+   "num": null,
+   "numList": [
+    30,
+    45,
+    1,
+    1,
+    999
+   ],
+   "id": 323
+  },
+  "worldcombat_battle_dizzy4": {
+   "num": null,
+   "numList": [
+    45,
+    60,
+    1,
+    1,
+    999
+   ],
+   "id": 324
+  },
+  "1vn_battle_surrender": {
+   "num": null,
+   "numList": null,
+   "id": 325
+  },
+  "worldcombat_battle_weak_buff_plus": {
+   "num": 20010200,
+   "numList": null,
+   "id": 326
+  },
+  "worldcombat_battle_broken_weakness1_plus": {
+   "num": 1,
+   "numList": null,
+   "id": 327
+  },
+  "worldcombat_battle_broken_weakness2_plus": {
+   "num": 2,
+   "numList": null,
+   "id": 328
+  },
+  "worldcombat_battle_broken_weakness3_plus": {
+   "num": 3,
+   "numList": null,
+   "id": 329
+  },
+  "catch_guarant_retain_time": {
+   "num": 180,
+   "numList": null,
+   "id": 330
+  },
+  "exit_evolve_confirm_time": {
+   "num": 180,
+   "numList": null,
+   "id": 331
+  },
+  "exit_evolve_finish_time": {
+   "num": 30,
+   "numList": null,
+   "id": 332
+  },
+  "nightmare_pet_buff": {
+   "num": 20960010,
+   "numList": null,
+   "id": 333
+  },
+  "worldcombat_battle_dizzy0": {
+   "num": null,
+   "numList": [
+    1,
+    0,
+    999
+   ],
+   "id": 334
+  },
+  "nonmagic_battle_ai_status": {
+   "num": 20,
+   "numList": null,
+   "id": 335
+  },
+  "3dui_switch_on_battle_type": {
+   "num": null,
+   "numList": [
+    11,
+    12,
+    19,
+    31
+   ],
+   "id": 336
+  },
+  "battle_map_local_blood": {
+   "num": null,
+   "numList": null,
+   "id": 337
+  },
+  "blood_pr_low": {
+   "num": null,
+   "numList": [
+    0,
+    2500
+   ],
+   "id": 338
+  },
+  "blood_pr_middle": {
+   "num": null,
+   "numList": [
+    2500,
+    5000
+   ],
+   "id": 339
+  },
+  "battle_mimic_tip_skill": {
+   "num": 299001,
+   "numList": null,
+   "id": 340
+  },
+  "battle_attention_tip_show_time": {
+   "num": 1800,
+   "numList": null,
+   "id": 341
+  },
+  "worldcombat_battle_execution_trigger": {
+   "num": 5000,
+   "numList": null,
+   "id": 342
+  },
+  "worldcombat_battle_execution_round": {
+   "num": null,
+   "numList": [
+    1,
+    3,
+    5,
+    20040035,
+    4,
+    7,
+    4,
+    20040036,
+    7,
+    999,
+    3,
+    20040037
+   ],
+   "id": 343
+  },
+  "worldcombat_battle_gain_expose": {
+   "num": null,
+   "numList": [
+    2,
+    20011200,
+    3,
+    20011210,
+    4,
+    20011220,
+    5,
+    20011230,
+    6,
+    20011240
+   ],
+   "id": 344
+  },
+  "worldcombat_battle_pet_buff": {
+   "num": 30016,
+   "numList": null,
+   "id": 345
+  },
+  "no_pet_battle": {
+   "num": null,
+   "numList": [
+    308132,
+    308133,
+    308134
+   ],
+   "id": 346
+  },
+  "AI_battle_list": {
+   "num": null,
+   "numList": [
+    316051,
+    316053,
+    316054,
+    316055,
+    316057,
+    316058,
+    316059,
+    316061,
+    316062
+   ],
+   "id": 347
+  },
+  "AI_uid_list": {
+   "num": null,
+   "numList": [
+    335545836,
+    301993963,
+    402656964,
+    738199397,
+    469763935,
+    402655282,
+    268438564,
+    637534239,
+    905971225,
+    771754862,
+    905969860,
+    301991673,
+    469762363
+   ],
+   "id": 348
+  },
+  "AI_battle_switch": {
+   "num": 2,
+   "numList": null,
+   "id": 349
+  },
+  "parallel_buff_list": {
+   "num": null,
+   "numList": [
+    20940010,
+    20940011
+   ],
+   "id": 350
+  },
+  "parallel_buff_show_time": {
+   "num": 800,
+   "numList": null,
+   "id": 351
+  },
+  "pvp_rank_stage_bgm": {
+   "num": null,
+   "numList": null,
+   "id": 352
+  },
+  "fantastic_blood_pro": {
+   "num": null,
+   "numList": null,
+   "id": 353
+  },
+  "warm_control_enable_pvp": {
+   "num": 1,
+   "numList": null,
+   "id": 354
+  },
+  "warm_control_enable_pve": {
+   "num": null,
+   "numList": null,
+   "id": 355
+  },
+  "fantastic_box_petbase": {
+   "num": null,
+   "numList": [
+    9001,
+    9002,
+    9003
+   ],
+   "id": 356
+  },
+  "GOLD_BOX_LEVEL": {
+   "num": 1,
+   "numList": null,
+   "id": 357
+  },
+  "GOLD_BOX_DIFFICULTY": {
+   "num": 27,
+   "numList": null,
+   "id": 358
+  },
+  "SILVER_BOX_LEVEL": {
+   "num": 1,
+   "numList": null,
+   "id": 359
+  },
+  "SILVER_BOX_DIFFICULTY": {
+   "num": 27,
+   "numList": null,
+   "id": 360
+  },
+  "COLOR_BOX_SHIELD": {
+   "num": 150,
+   "numList": null,
+   "id": 361
+  },
+  "bonus_fantastic_blood_pro": {
+   "num": 442217,
+   "numList": null,
+   "id": 362
+  },
+  "fantastic_box_monster": {
+   "num": null,
+   "numList": [
+    1639,
+    1640,
+    1641
+   ],
+   "id": 363
+  },
+  "bonus_mix_blood_pro": {
+   "num": 530000,
+   "numList": null,
+   "id": 364
+  },
+  "s3_box_monster_name": {
+   "num": null,
+   "numList": null,
+   "id": 365
+  },
+  "s3_final_boss_npc_id": {
+   "num": 53068,
+   "numList": null,
+   "id": 366
+  },
+  "S4_enterbattle_petbase": {
+   "num": 9004,
+   "numList": null,
+   "id": 367
+  },
+  "S4_gold_star_buff": {
+   "num": 20011597,
+   "numList": null,
+   "id": 368
+  },
+  "S4_blood_star_buff": {
+   "num": 20011598,
+   "numList": null,
+   "id": 369
+  },
+  "S4_blood_star_change_buff": {
+   "num": 20011599,
+   "numList": null,
+   "id": 370
+  },
+  "S4_gold_star_change_buff": {
+   "num": 20011600,
+   "numList": null,
+   "id": 371
+  },
+  "S4_change_time_max": {
+   "num": 5,
+   "numList": null,
+   "id": 372
+  },
+  "S4_common_white_buff": {
+   "num": 20011605,
+   "numList": null,
+   "id": 373
+  },
+  "S4_special_white_buff": {
+   "num": 20011606,
+   "numList": null,
+   "id": 374
+  },
+  "S5_monster_id": {
+   "num": 1646,
+   "numList": null,
+   "id": 375
+  },
+  "rare_pet_in_map_buff": {
+   "num": 20175460,
+   "numList": null,
+   "id": 376
+  },
+  "S5_season_final_battle_skill": {
+   "num": null,
+   "numList": [
+    7000395,
+    7000396,
+    7000397
+   ],
+   "id": 393
+  },
+  "advanced_evolution_level_1": {
+   "num": 5,
+   "numList": null,
+   "id": 400
+  },
+  "advanced_evolution_level_2": {
+   "num": 5,
+   "numList": null,
+   "id": 401
+  },
+  "advanced_evolution_level_3": {
+   "num": 10,
+   "numList": null,
+   "id": 402
+  },
+  "advanced_evolution_level_4": {
+   "num": 10,
+   "numList": null,
+   "id": 403
+  },
+  "advanced_evolution_level_5": {
+   "num": 10,
+   "numList": null,
+   "id": 404
+  },
+  "advanced_evolution_player_RemainingHealth": {
+   "num": 1,
+   "numList": null,
+   "id": 405
+  },
+  "advanced_evolution_pet_RemainingHealth": {
+   "num": 2500,
+   "numList": null,
+   "id": 406
+  },
+  "advanced_evolution_probability": {
+   "num": 1000,
+   "numList": null,
+   "id": 407
+  },
+  "battle_process_assist_hp_deduct_text": {
+   "num": null,
+   "numList": null,
+   "id": 408
+  },
+  "battle_end_assist_hp_deduct_text": {
+   "num": null,
+   "numList": null,
+   "id": 409
+  },
+  "1vn_escape_res": {
+   "num": null,
+   "numList": null,
+   "id": 410
+  },
+  "catch_pet_recover_playermagic_time": {
+   "num": 1,
+   "numList": null,
+   "id": 411
+  },
+  "buff_list_show_num": {
+   "num": 5,
+   "numList": null,
+   "id": 412
+  },
+  "battle_attention_tip_close_time": {
+   "num": 5,
+   "numList": null,
+   "id": 413
+  },
+  "battle_npc_guarantee": {
+   "num": 12017,
+   "numList": null,
+   "id": 414
+  },
+  "muti_pve_round_select_timeout": {
+   "num": 60,
+   "numList": null,
+   "id": 415
+  },
+  "syn_battle_waiting_tip": {
+   "num": null,
+   "numList": null,
+   "id": 416
+  },
+  "syn_battle_catch_tip": {
+   "num": null,
+   "numList": null,
+   "id": 417
+  },
+  "syn_battle_other_player_flee_tip": {
+   "num": null,
+   "numList": null,
+   "id": 418
+  },
+  "watch_to_assist_not_friend_tip": {
+   "num": null,
+   "numList": null,
+   "id": 419
+  },
+  "watch_to_assist_player_is_full_tip": {
+   "num": null,
+   "numList": null,
+   "id": 420
+  },
+  "watch_to_assist_battle_tip": {
+   "num": null,
+   "numList": null,
+   "id": 421
+  },
+  "assist_battle_tip": {
+   "num": null,
+   "numList": null,
+   "id": 422
+  },
+  "syn_battle_end_waiting_time": {
+   "num": 10,
+   "numList": null,
+   "id": 423
+  },
+  "syn_battle_choose_other_player_pet": {
+   "num": null,
+   "numList": null,
+   "id": 424
+  },
+  "observed_battle_end_tip": {
+   "num": null,
+   "numList": null,
+   "id": 425
+  },
+  "S5_special_buff": {
+   "num": null,
+   "numList": [
+    1003002,
+    1004089,
+    20110131,
+    1004104,
+    20030054,
+    20970010,
+    1004103,
+    20380200,
+    1004142
+   ],
+   "id": 426
+  },
+  "catch_bigworld_low_1": {
+   "num": null,
+   "numList": [
+    0,
+    500
+   ],
+   "id": 500
+  },
+  "catch_bigworld_middle_2": {
+   "num": null,
+   "numList": [
+    500,
+    1500
+   ],
+   "id": 501
+  },
+  "catch_bigworld_middle_3": {
+   "num": null,
+   "numList": [
+    1500,
+    5000
+   ],
+   "id": 502
+  },
+  "catch_bigworld_high_4": {
+   "num": null,
+   "numList": [
+    5000,
+    7000
+   ],
+   "id": 503
+  },
+  "catch_bigworld_high_5": {
+   "num": null,
+   "numList": [
+    7000,
+    10000
+   ],
+   "id": 504
+  },
+  "dimo_battle_ball": {
+   "num": null,
+   "numList": [
+    308213,
+    100255
+   ],
+   "id": 505
+  },
+  "weather_duration": {
+   "num": 8,
+   "numList": null,
+   "id": 506
+  },
+  "s4_bonus_mix_blood_pro": {
+   "num": 246148,
+   "numList": null,
+   "id": 507
+  },
+  "s4_meteor_show_blood_ratio": {
+   "num": null,
+   "numList": [
+    257732,
+    128866
+   ],
+   "id": 508
+  },
+  "S4_nightmare_season_battle": {
+   "num": 750000010,
+   "numList": null,
+   "id": 509
+  },
+  "battle_solo_title": {
+   "num": null,
+   "numList": null,
+   "id": 1001
+  },
+  "battle_pair_title": {
+   "num": null,
+   "numList": null,
+   "id": 1002
+  },
+  "battle_practice_title": {
+   "num": null,
+   "numList": null,
+   "id": 1003
+  },
+  "battle_solo_picture_big": {
+   "num": null,
+   "numList": null,
+   "id": 1004
+  },
+  "battle_pair_picture_big": {
+   "num": null,
+   "numList": null,
+   "id": 1005
+  },
+  "battle_practice_picture_big": {
+   "num": null,
+   "numList": null,
+   "id": 1006
+  },
+  "battle_solo_picture_0": {
+   "num": null,
+   "numList": null,
+   "id": 1007
+  },
+  "battle_pair_picture_0": {
+   "num": null,
+   "numList": null,
+   "id": 1008
+  },
+  "battle_practice_picture_0": {
+   "num": null,
+   "numList": null,
+   "id": 1009
+  },
+  "battle_solo_picture_1": {
+   "num": null,
+   "numList": null,
+   "id": 1010
+  },
+  "battle_pair_picture_1": {
+   "num": null,
+   "numList": null,
+   "id": 1011
+  },
+  "battle_practice_picture_1": {
+   "num": null,
+   "numList": null,
+   "id": 1012
+  },
+  "battle_solo_depict": {
+   "num": null,
+   "numList": null,
+   "id": 1013
+  },
+  "battle_pair_depict": {
+   "num": null,
+   "numList": null,
+   "id": 1014
+  },
+  "battle_practice_depict": {
+   "num": null,
+   "numList": null,
+   "id": 1015
+  },
+  "battle_solo_button": {
+   "num": null,
+   "numList": null,
+   "id": 1016
+  },
+  "battle_pair_button": {
+   "num": null,
+   "numList": null,
+   "id": 1017
+  },
+  "battle_practice_button": {
+   "num": null,
+   "numList": null,
+   "id": 1018
+  },
+  "battle_double_depict": {
+   "num": null,
+   "numList": null,
+   "id": 1019
+  },
+  "battle_pvp_level": {
+   "num": 60,
+   "numList": null,
+   "id": 1020
+  },
+  "battle_mappoint_random": {
+   "num": null,
+   "numList": [
+    1101,
+    1102,
+    1103,
+    1104
+   ],
+   "id": 1100
+  },
+  "battle_mappoint_1": {
+   "num": null,
+   "numList": [
+    103,
+    430811,
+    671497,
+    890
+   ],
+   "id": 1101
+  },
+  "battle_mappoint_2": {
+   "num": null,
+   "numList": [
+    103,
+    404147,
+    642168,
+    1121
+   ],
+   "id": 1102
+  },
+  "battle_mappoint_3": {
+   "num": null,
+   "numList": [
+    103,
+    430811,
+    671497,
+    890
+   ],
+   "id": 1103
+  },
+  "battle_mappoint_4": {
+   "num": null,
+   "numList": [
+    103,
+    404147,
+    642168,
+    1121
+   ],
+   "id": 1104
+  },
+  "battle_mappoint_5": {
+   "num": null,
+   "numList": [
+    103,
+    430811,
+    671497,
+    890
+   ],
+   "id": 1105
+  },
+  "battle_mappoint_6": {
+   "num": null,
+   "numList": [
+    103,
+    404147,
+    642168,
+    1121
+   ],
+   "id": 1106
+  },
+  "battle_mappoint_7": {
+   "num": null,
+   "numList": [
+    103,
+    430811,
+    671497,
+    890
+   ],
+   "id": 1107
+  },
+  "battle_mappoint_8": {
+   "num": null,
+   "numList": [
+    103,
+    404147,
+    642168,
+    1121
+   ],
+   "id": 1108
+  },
+  "pvp_npc_around_random": {
+   "num": null,
+   "numList": [
+    62130,
+    62133,
+    62136,
+    62142,
+    62143,
+    62148,
+    62150,
+    62156,
+    62164,
+    62167,
+    62183,
+    62185,
+    62212
+   ],
+   "id": 1109
+  },
+  "pve_npc_around_range": {
+   "num": 1000,
+   "numList": null,
+   "id": 1110
+  },
+  "npc_show_time interval": {
+   "num": 5,
+   "numList": null,
+   "id": 1111
+  },
+  "npc_show_time interval_random_deviation": {
+   "num": 1,
+   "numList": null,
+   "id": 1112
+  },
+  "around_npc_animation_name1": {
+   "num": null,
+   "numList": null,
+   "id": 1113
+  },
+  "around_npc_animation_name2": {
+   "num": null,
+   "numList": null,
+   "id": 1114
+  },
+  "around_npc_animation_name3": {
+   "num": null,
+   "numList": null,
+   "id": 1115
+  },
+  "around_npc_animation_battle_actime_random_deviation": {
+   "num": 200,
+   "numList": null,
+   "id": 1116
+  },
+  "wild_rare_monster_cannot_escape": {
+   "num": 1,
+   "numList": null,
+   "id": 1117
+  },
+  "around_player_animation_name": {
+   "num": null,
+   "numList": null,
+   "id": 1118
+  },
+  "around_player_animation_time interval": {
+   "num": 8,
+   "numList": null,
+   "id": 1119
+  },
+  "around_player_animation interval_random_deviation": {
+   "num": 2,
+   "numList": null,
+   "id": 1120
+  },
+  "battle_map_time": {
+   "num": 57600,
+   "numList": null,
+   "id": 1201
+  },
+  "battle_map_weather": {
+   "num": 1,
+   "numList": null,
+   "id": 1202
+  },
+  "battle_trainer_emoji1": {
+   "num": null,
+   "numList": null,
+   "id": 1301
+  },
+  "battle_trainer_emoji2": {
+   "num": null,
+   "numList": null,
+   "id": 1302
+  },
+  "battle_trainer_emoji3": {
+   "num": null,
+   "numList": null,
+   "id": 1303
+  },
+  "battle_trainer_action_boy_1": {
+   "num": null,
+   "numList": null,
+   "id": 1304
+  },
+  "battle_trainer_action_boy_2": {
+   "num": null,
+   "numList": null,
+   "id": 1305
+  },
+  "battle_trainer_action_boy_3": {
+   "num": null,
+   "numList": null,
+   "id": 1306
+  },
+  "is_battle_catch_need_round": {
+   "num": 1,
+   "numList": null,
+   "id": 1307
+  },
+  "pvp_ingore_naughty": {
+   "num": 1,
+   "numList": null,
+   "id": 1308
+  },
+  "battle_mappoint_blood": {
+   "num": null,
+   "numList": [
+    0,
+    0,
+    600000
+   ],
+   "id": 1309
+  },
+  "battle_model_scale_blood": {
+   "num": 25000,
+   "numList": null,
+   "id": 1310
+  },
+  "charging_skill_id": {
+   "num": 7100100,
+   "numList": null,
+   "id": 1311
+  },
+  "boss_hp_section_num": {
+   "num": 6,
+   "numList": null,
+   "id": 1312
+  },
+  "buff_ball_1": {
+   "num": 100002,
+   "numList": null,
+   "id": 1313
+  },
+  "buff_ball_2": {
+   "num": 100003,
+   "numList": null,
+   "id": 1314
+  },
+  "buff_ball_3": {
+   "num": 100254,
+   "numList": null,
+   "id": 1315
+  },
+  "buff_ball_4": {
+   "num": 100255,
+   "numList": null,
+   "id": 1316
+  },
+  "buff_ball_5": {
+   "num": 100256,
+   "numList": null,
+   "id": 1317
+  },
+  "buff_ball_6": {
+   "num": 100261,
+   "numList": null,
+   "id": 1318
+  },
+  "buff_ball_7": {
+   "num": 100262,
+   "numList": null,
+   "id": 1319
+  },
+  "buff_ball_8": {
+   "num": 100263,
+   "numList": null,
+   "id": 1320
+  },
+  "buff_ball_9": {
+   "num": 100271,
+   "numList": null,
+   "id": 1321
+  },
+  "buff_ball_10": {
+   "num": 100272,
+   "numList": null,
+   "id": 1322
+  },
+  "buff_ball_11": {
+   "num": 100273,
+   "numList": null,
+   "id": 1323
+  },
+  "buff_ball_12": {
+   "num": 100274,
+   "numList": null,
+   "id": 1324
+  },
+  "buff_ball_13": {
+   "num": 100275,
+   "numList": null,
+   "id": 1325
+  },
+  "buff_ball_14": {
+   "num": 100281,
+   "numList": null,
+   "id": 1326
+  },
+  "buff_ball_15": {
+   "num": 100282,
+   "numList": null,
+   "id": 1327
+  },
+  "buff_ball_16": {
+   "num": 100283,
+   "numList": null,
+   "id": 1328
+  },
+  "buff_ball_17": {
+   "num": 100284,
+   "numList": null,
+   "id": 1329
+  },
+  "buff_ball_18": {
+   "num": 280001,
+   "numList": null,
+   "id": 1330
+  },
+  "pvp_choose_first_time": {
+   "num": 25,
+   "numList": null,
+   "id": 1331
+  },
+  "pet_legendary_deployment_limits": {
+   "num": 1,
+   "numList": null,
+   "id": 1332
+  },
+  "cr_weight": {
+   "num": null,
+   "numList": [
+    0,
+    4000,
+    14000,
+    30000,
+    60000,
+    120000,
+    99999999
+   ],
+   "id": 1333
+  },
+  "visit_catch_number_battle_notice": {
+   "num": null,
+   "numList": null,
+   "id": 1334
+  },
+  "pvp_match_award_vitem_id": {
+   "num": 1,
+   "numList": null,
+   "id": 1335
+  },
+  "pvp_match_per_defeat_award_num": {
+   "num": 1,
+   "numList": null,
+   "id": 1336
+  },
+  "pvp_match_taopao_bonus_award_num": {
+   "num": 10000,
+   "numList": null,
+   "id": 1337
+  },
+  "pvp_balance_break_times": {
+   "num": 5,
+   "numList": null,
+   "id": 1338
+  },
+  "pvp_tips_hold_time": {
+   "num": 5,
+   "numList": null,
+   "id": 1339
+  },
+  "battle_in_the_air_height": {
+   "num": 500,
+   "numList": null,
+   "id": 1340
+  },
+  "pvp_max_team_num": {
+   "num": 8,
+   "numList": null,
+   "id": 1341
+  },
+  "pvp_constant_p": {
+   "num": 9000,
+   "numList": null,
+   "id": 1342
+  },
+  "pvp_constant_i": {
+   "num": 50,
+   "numList": null,
+   "id": 1343
+  },
+  "pvp_technical_score_initial": {
+   "num": 1500,
+   "numList": null,
+   "id": 1344
+  },
+  "pvp_rd": {
+   "num": 350,
+   "numList": null,
+   "id": 1345
+  },
+  "pvp_vol": {
+   "num": 600,
+   "numList": null,
+   "id": 1346
+  },
+  "pvp_match_score_diff_r": {
+   "num": null,
+   "numList": [
+    1000,
+    1000
+   ],
+   "id": 1347
+  },
+  "pvp_match_score_time": {
+   "num": 1,
+   "numList": null,
+   "id": 1348
+  },
+  "pvp_match_pet_score_difference": {
+   "num": 10000,
+   "numList": null,
+   "id": 1349
+  },
+  "pvp_team_name": {
+   "num": null,
+   "numList": null,
+   "id": 1350
+  },
+  "pvp_team_magic_nameless": {
+   "num": null,
+   "numList": null,
+   "id": 1351
+  },
+  "pvp_team_same_pet": {
+   "num": null,
+   "numList": null,
+   "id": 1352
+  },
+  "pvp_team_name_set": {
+   "num": null,
+   "numList": null,
+   "id": 1353
+  },
+  "pvp_team_none": {
+   "num": null,
+   "numList": null,
+   "id": 1354
+  },
+  "pvp_team_exceed_num": {
+   "num": null,
+   "numList": null,
+   "id": 1355
+  },
+  "pvp_team_num_none": {
+   "num": null,
+   "numList": null,
+   "id": 1356
+  },
+  "pvp_refresh_type": {
+   "num": null,
+   "numList": null,
+   "id": 1357
+  },
+  "pvp_refresh_reset_param": {
+   "num": null,
+   "numList": null,
+   "id": 1358
+  },
+  "pvp_refresh_reset_param2": {
+   "num": null,
+   "numList": null,
+   "id": 1359
+  },
+  "pvp_score_max": {
+   "num": 15000000,
+   "numList": null,
+   "id": 1360
+  },
+  "pvp_score_localization1": {
+   "num": null,
+   "numList": null,
+   "id": 1361
+  },
+  "pvp_score_localization2": {
+   "num": null,
+   "numList": null,
+   "id": 1362
+  },
+  "pvp_battle_again_num": {
+   "num": 2,
+   "numList": null,
+   "id": 1363
+  },
+  "pvp_juezhan": {
+   "num": null,
+   "numList": null,
+   "id": 1364
+  },
+  "pvp_liansha": {
+   "num": null,
+   "numList": null,
+   "id": 1365
+  },
+  "pvp_wansha": {
+   "num": null,
+   "numList": null,
+   "id": 1366
+  },
+  "pvp_yingdui": {
+   "num": null,
+   "numList": null,
+   "id": 1367
+  },
+  "pvp_team_pet1": {
+   "num": null,
+   "numList": null,
+   "id": 1368
+  },
+  "pvp_battle_again_max_tip": {
+   "num": null,
+   "numList": null,
+   "id": 1369
+  },
+  "a1_finalbattle_prologue_target_camera": {
+   "num": null,
+   "numList": [
+    -6247,
+    2343,
+    427,
+    0,
+    0,
+    -90
+   ],
+   "id": 1387
+  },
+  "a1_finalbattle_correct_rate_need": {
+   "num": 6666,
+   "numList": null,
+   "id": 1388
+  },
+  "a1_finalbattle_effective_factor": {
+   "num": 2,
+   "numList": null,
+   "id": 1389
+  },
+  "a1_finalbattle_wishpower_decay": {
+   "num": 2,
+   "numList": null,
+   "id": 1390
+  },
+  "a1_finalbattle_bag_item_1": {
+   "num": 104009,
+   "numList": null,
+   "id": 1391
+  },
+  "a1_finalbattle_bag_item_2": {
+   "num": 104010,
+   "numList": null,
+   "id": 1392
+  },
+  "a1_finalbattle_named_times": {
+   "num": 1,
+   "numList": null,
+   "id": 1393
+  },
+  "a1_finalbattle_summon_failed": {
+   "num": null,
+   "numList": null,
+   "id": 1394
+  },
+  "a1_finalbattle_autosummon_tips": {
+   "num": null,
+   "numList": null,
+   "id": 1395
+  },
+  "a1_finalbattle_summonbox_text": {
+   "num": null,
+   "numList": null,
+   "id": 1396
+  },
+  "a1_finalbattle_sequence_arthur_path": {
+   "num": null,
+   "numList": null,
+   "id": 1397
+  },
+  "a1_finalbattle_postsummon_dialogue_ID": {
+   "num": 1302018,
+   "numList": null,
+   "id": 1398
+  },
+  "a1_finalbattle_summon_dialogue_ID": {
+   "num": 2550115,
+   "numList": null,
+   "id": 1399
+  },
+  "a1_finalbattle_name_buff_ID": {
+   "num": 20010745,
+   "numList": null,
+   "id": 1400
+  },
+  "a1_finalbattle_introduce_turn": {
+   "num": 2,
+   "numList": null,
+   "id": 1401
+  },
+  "a1_finalbattle_realname_color": {
+   "num": null,
+   "numList": [
+    0,
+    0,
+    0
+   ],
+   "id": 1402
+  },
+  "a1_finalbattle_energy_max": {
+   "num": 24,
+   "numList": null,
+   "id": 1403
+  },
+  "a1_finalbattle_energy_per_attack": {
+   "num": 2,
+   "numList": null,
+   "id": 1404
+  },
+  "a1_finalbattle_energy_on_hit": {
+   "num": null,
+   "numList": null,
+   "id": 1405
+  },
+  "a1_finalbattle_max_summon_attempts": {
+   "num": 10,
+   "numList": null,
+   "id": 1406
+  },
+  "a1_finalbattle_magic_ID1": {
+   "num": 7010075,
+   "numList": null,
+   "id": 1407
+  },
+  "a1_finalbattle_magic_ID2": {
+   "num": 7010076,
+   "numList": null,
+   "id": 1408
+  },
+  "pvp_rank_character1": {
+   "num": null,
+   "numList": null,
+   "id": 1409
+  },
+  "pvp_rank_character2": {
+   "num": null,
+   "numList": null,
+   "id": 1410
+  },
+  "pvp_rank_character3": {
+   "num": null,
+   "numList": null,
+   "id": 1411
+  },
+  "pvp_tips1": {
+   "num": null,
+   "numList": null,
+   "id": 1412
+  },
+  "pvp_rank_character4": {
+   "num": null,
+   "numList": null,
+   "id": 1413
+  },
+  "pvp_rank_character5": {
+   "num": null,
+   "numList": null,
+   "id": 1414
+  },
+  "pvp_rank_character6": {
+   "num": null,
+   "numList": null,
+   "id": 1415
+  },
+  "pvp_rank_character7": {
+   "num": null,
+   "numList": null,
+   "id": 1416
+  },
+  "pvp_rank_character8": {
+   "num": null,
+   "numList": null,
+   "id": 1417
+  },
+  "pvp_rank_character9": {
+   "num": null,
+   "numList": null,
+   "id": 1418
+  },
+  "pvp_rank_character10": {
+   "num": null,
+   "numList": null,
+   "id": 1419
+  },
+  "pvp_rank_character11": {
+   "num": null,
+   "numList": null,
+   "id": 1420
+  },
+  "pvp_rank_character12": {
+   "num": null,
+   "numList": null,
+   "id": 1421
+  },
+  "pvp_rank_character13": {
+   "num": null,
+   "numList": null,
+   "id": 1422
+  },
+  "pvp_rank_character14": {
+   "num": null,
+   "numList": null,
+   "id": 1423
+  },
+  "pvp_character1": {
+   "num": null,
+   "numList": null,
+   "id": 1424
+  },
+  "pvp_rank_character15": {
+   "num": null,
+   "numList": null,
+   "id": 1425
+  },
+  "pvp_rank_character16": {
+   "num": null,
+   "numList": null,
+   "id": 1426
+  },
+  "pvp_rank_character17": {
+   "num": null,
+   "numList": null,
+   "id": 1427
+  },
+  "pvp_rank_character18": {
+   "num": null,
+   "numList": null,
+   "id": 1428
+  },
+  "pvp_rank_character19": {
+   "num": null,
+   "numList": null,
+   "id": 1429
+  },
+  "pvp_rank_dashi_initial_scroe": {
+   "num": 500,
+   "numList": null,
+   "id": 1430
+  },
+  "pvp_rank_dashi_min_scroe": {
+   "num": null,
+   "numList": null,
+   "id": 1431
+  },
+  "pvp_rank_dashi_scroe0": {
+   "num": null,
+   "numList": [
+    40,
+    -40
+   ],
+   "id": 1432
+  },
+  "pvp_rank_dashi_scroe1": {
+   "num": null,
+   "numList": [
+    200,
+    -2
+   ],
+   "id": 1433
+  },
+  "pvp_rank_dashi_scroe2": {
+   "num": null,
+   "numList": [
+    200,
+    -2
+   ],
+   "id": 1434
+  },
+  "pvp_rank_dashi_scroe3": {
+   "num": null,
+   "numList": [
+    200,
+    2
+   ],
+   "id": 1435
+  },
+  "pvp_rank_dashi_scroe4": {
+   "num": null,
+   "numList": [
+    200,
+    2
+   ],
+   "id": 1436
+  },
+  "pvp_rank_dashi_scroe5": {
+   "num": null,
+   "numList": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    5,
+    7
+   ],
+   "id": 1437
+  },
+  "pvp_rank_dashi_scroe6": {
+   "num": null,
+   "numList": [
+    0,
+    0,
+    2,
+    4,
+    6,
+    10
+   ],
+   "id": 1438
+  },
+  "pvp_rank_dashi_scroe7": {
+   "num": null,
+   "numList": [
+    30,
+    50
+   ],
+   "id": 1439
+  },
+  "pvp_rank_dashi_scroe8": {
+   "num": null,
+   "numList": [
+    -30,
+    -50
+   ],
+   "id": 1440
+  },
+  "pvp_rank_dashi_para1": {
+   "num": null,
+   "numList": null,
+   "id": 1441
+  },
+  "pvp_rank_dashi_para2": {
+   "num": 150,
+   "numList": null,
+   "id": 1442
+  },
+  "pvp_rank_dashi_para3": {
+   "num": null,
+   "numList": [
+    30,
+    400
+   ],
+   "id": 1443
+  },
+  "pvp_para1": {
+   "num": null,
+   "numList": null,
+   "id": 1444
+  },
+  "pvp_para2": {
+   "num": 12000,
+   "numList": null,
+   "id": 1445
+  },
+  "pvp_para3": {
+   "num": 2,
+   "numList": null,
+   "id": 1446
+  },
+  "pvp_para4": {
+   "num": null,
+   "numList": null,
+   "id": 1447
+  },
+  "pvp_para5": {
+   "num": null,
+   "numList": null,
+   "id": 1448
+  },
+  "pvp_rank_battle1": {
+   "num": null,
+   "numList": [
+    341001,
+    341002,
+    341003,
+    341004
+   ],
+   "id": 1452
+  },
+  "pvp_rank_match_robot_time": {
+   "num": null,
+   "numList": [
+    3,
+    8
+   ],
+   "id": 1453
+  },
+  "pvp_rank_match_robot_time1": {
+   "num": null,
+   "numList": [
+    5,
+    20
+   ],
+   "id": 1454
+  },
+  "pvp_rank_match_score_diff_r": {
+   "num": null,
+   "numList": [
+    200,
+    100
+   ],
+   "id": 1455
+  },
+  "pvp_rank_match_score_time": {
+   "num": 1,
+   "numList": null,
+   "id": 1456
+  },
+  "pvp_rank_match_star_y": {
+   "num": 1,
+   "numList": null,
+   "id": 1457
+  },
+  "pvp_rank_match_time": {
+   "num": 1,
+   "numList": null,
+   "id": 1458
+  },
+  "pvp_rank_match_star_y1": {
+   "num": 1,
+   "numList": null,
+   "id": 1459
+  },
+  "pvp_rank_match_time_num": {
+   "num": 30,
+   "numList": null,
+   "id": 1460
+  },
+  "pvp_rank_fail_num": {
+   "num": 3,
+   "numList": null,
+   "id": 1461
+  },
+  "pvp_rank_win_num": {
+   "num": 3,
+   "numList": null,
+   "id": 1462
+  },
+  "pvp_rank_maxrank_diff_r": {
+   "num": null,
+   "numList": [
+    100,
+    100
+   ],
+   "id": 1464
+  },
+  "pvp_rank_maxrank_time": {
+   "num": 5,
+   "numList": null,
+   "id": 1465
+  },
+  "pvp_rank_max_num": {
+   "num": 10000,
+   "numList": null,
+   "id": 1466
+  },
+  "pvp_rank_week_reward_time1": {
+   "num": null,
+   "numList": null,
+   "id": 1467
+  },
+  "pvp_rank_week_reward_time2": {
+   "num": null,
+   "numList": null,
+   "id": 1468
+  },
+  "pvp_rank_battle_mappoint_random": {
+   "num": null,
+   "numList": [
+    1470
+   ],
+   "id": 1469
+  },
+  "pvp_rank_battle_mappoint_1": {
+   "num": null,
+   "numList": [
+    103,
+    -802979,
+    -778280,
+    29974
+   ],
+   "id": 1470
+  },
+  "fake_standby": {
+   "num": 7000012,
+   "numList": null,
+   "id": 1471
+  },
+  "starfall": {
+   "num": null,
+   "numList": [
+    1,
+    24,
+    -24
+   ],
+   "id": 1472
+  },
+  "battle_number": {
+   "num": 5,
+   "numList": null,
+   "id": 1473
+  },
+  "CR_SPECIES_STRENGTH": {
+   "num": null,
+   "numList": [
+    -9999,
+    1,
+    31,
+    61,
+    91,
+    121,
+    151,
+    181,
+    211,
+    241,
+    271,
+    999999
+   ],
+   "id": 1474
+  },
+  "pvp_rank_week_reward_time3": {
+   "num": null,
+   "numList": null,
+   "id": 1475
+  },
+  "pvp_balance_effort_grow_level": {
+   "num": 50,
+   "numList": null,
+   "id": 1476
+  },
+  "pvp_AI_pet": {
+   "num": null,
+   "numList": null,
+   "id": 1477
+  },
+  "pvp_AI_NPC": {
+   "num": null,
+   "numList": null,
+   "id": 1478
+  },
+  "pvp_battlewatch_character1": {
+   "num": null,
+   "numList": null,
+   "id": 1479
+  },
+  "pvp_battlewatch_character2": {
+   "num": null,
+   "numList": null,
+   "id": 1480
+  },
+  "pvp_battlewatch_character3": {
+   "num": null,
+   "numList": null,
+   "id": 1481
+  },
+  "pvp_battlewatch_character4": {
+   "num": null,
+   "numList": null,
+   "id": 1482
+  },
+  "pvp_battlewatch_character5": {
+   "num": null,
+   "numList": null,
+   "id": 1483
+  },
+  "pvp_battlewatch_character6": {
+   "num": null,
+   "numList": null,
+   "id": 1484
+  },
+  "pvp_battlewatch_character7": {
+   "num": null,
+   "numList": null,
+   "id": 1485
+  },
+  "pvp_friend_battle": {
+   "num": null,
+   "numList": null,
+   "id": 1486
+  },
+  "pvp_rank_npc_position": {
+   "num": null,
+   "numList": [
+    103,
+    -803771,
+    -778112,
+    29967
+   ],
+   "id": 1487
+  },
+  "yanhu_buff112": {
+   "num": 791337,
+   "numList": null,
+   "id": 1488
+  },
+  "pvp_battlewatch_num_max": {
+   "num": 11000,
+   "numList": null,
+   "id": 1489
+  },
+  "pvp_countdown": {
+   "num": 15,
+   "numList": null,
+   "id": 1490
+  },
+  "pvp_wait_time": {
+   "num": 30,
+   "numList": null,
+   "id": 1491
+  },
+  "pvp_rank_trial_pet_para1": {
+   "num": null,
+   "numList": null,
+   "id": 1492
+  },
+  "pvp_rank_trial_pet_para2": {
+   "num": null,
+   "numList": null,
+   "id": 1493
+  },
+  "pvp_rank_trial_pet_para3": {
+   "num": null,
+   "numList": null,
+   "id": 1494
+  },
+  "pvp_rank_trial_pet_character1": {
+   "num": null,
+   "numList": null,
+   "id": 1495
+  },
+  "pvp_ddl": {
+   "num": 10,
+   "numList": [
+    10
+   ],
+   "id": 1496
+  },
+  "pvp_rank_task": {
+   "num": 11001,
+   "numList": null,
+   "id": 1497
+  },
+  "pvp_rank_task_tips": {
+   "num": null,
+   "numList": null,
+   "id": 1498
+  },
+  "pvp_rank_trial_pet_character2": {
+   "num": null,
+   "numList": null,
+   "id": 1499
+  },
+  "pvp_rank_trial_pet_character3": {
+   "num": null,
+   "numList": null,
+   "id": 1500
+  },
+  "pvp_rank_trial_pet_character4": {
+   "num": null,
+   "numList": null,
+   "id": 1501
+  },
+  "pvp_rank_trial_pet_character5": {
+   "num": null,
+   "numList": null,
+   "id": 1502
+  },
+  "npc_challenge_mappoint1": {
+   "num": null,
+   "numList": [
+    103,
+    440064,
+    524554,
+    34783
+   ],
+   "id": 1503
+  },
+  "npc_challenge_mappoint2": {
+   "num": null,
+   "numList": [
+    103,
+    440064,
+    524554,
+    34783
+   ],
+   "id": 1504
+  },
+  "npc_challenge_mappoint3": {
+   "num": null,
+   "numList": [
+    103,
+    440064,
+    524554,
+    34783
+   ],
+   "id": 1505
+  },
+  "npc_challenge_mappoint4": {
+   "num": null,
+   "numList": [
+    103,
+    440064,
+    524554,
+    34783
+   ],
+   "id": 1506
+  },
+  "npc_challenge_unlock_task": {
+   "num": 91000047,
+   "numList": null,
+   "id": 1507
+  },
+  "boss_challenge_unlock_task": {
+   "num": 91000051,
+   "numList": null,
+   "id": 1508
+  },
+  "battle_character1": {
+   "num": null,
+   "numList": null,
+   "id": 1509
+  },
+  "pvp_rank_param1": {
+   "num": 2,
+   "numList": null,
+   "id": 1510
+  },
+  "pvp_win_rating_change_limit": {
+   "num": null,
+   "numList": [
+    15,
+    9999
+   ],
+   "id": 1511
+  },
+  "pvp_lose_rating_change_limit": {
+   "num": null,
+   "numList": [
+    15,
+    9999
+   ],
+   "id": 1512
+  },
+  "pvp_rank_param2": {
+   "num": 2,
+   "numList": null,
+   "id": 1513
+  },
+  "pvp_rank_param3": {
+   "num": 20,
+   "numList": null,
+   "id": 1514
+  },
+  "blood_team_battle_normal_model_scale": {
+   "num": null,
+   "numList": [
+    30,
+    150
+   ],
+   "id": 1515
+  },
+  "blood_team_battle_boss_model_scale": {
+   "num": null,
+   "numList": [
+    250,
+    350
+   ],
+   "id": 1516
+  },
+  "team_battle_AI_wait_seconds": {
+   "num": 10,
+   "numList": null,
+   "id": 1517
+  },
+  "pvp_rank_match_fix_low_score": {
+   "num": null,
+   "numList": null,
+   "id": 1518
+  },
+  "pvp_rank_match_distance": {
+   "num": 35,
+   "numList": null,
+   "id": 1519
+  },
+  "rogue_battle_id": {
+   "num": 808236,
+   "numList": null,
+   "id": 1520
+  },
+  "rogue_battle_id_2": {
+   "num": 808237,
+   "numList": null,
+   "id": 1521
+  },
+  "weekly_challenge_unlock_task": {
+   "num": null,
+   "numList": null,
+   "id": 1522
+  },
+  "battle_interval_time": {
+   "num": null,
+   "numList": [
+    2,
+    3
+   ],
+   "id": 1523
+  },
+  "battle_duration_time": {
+   "num": null,
+   "numList": [
+    4,
+    3
+   ],
+   "id": 1524
+  },
+  "battle_Transmission_speed": {
+   "num": null,
+   "numList": [
+    3,
+    2
+   ],
+   "id": 1525
+  },
+  "battle_Random_speed": {
+   "num": null,
+   "numList": [
+    3,
+    2
+   ],
+   "id": 1526
+  },
+  "peer_modify": {
+   "num": 150000,
+   "numList": null,
+   "id": 1527
+  },
+  "B1_finalbattle_loadlevel": {
+   "num": 1611045,
+   "numList": null,
+   "id": 1528
+  },
+  "quick_catch_trigger_rate": {
+   "num": 9000,
+   "numList": null,
+   "id": 1529
+  },
+  "pve_challenge_battle_distance": {
+   "num": 25,
+   "numList": null,
+   "id": 1530
+  },
+  "weekly_challenge_entrence_refresh_id": {
+   "num": 2400575,
+   "numList": null,
+   "id": 1531
+  },
+  "pvp_rank_is_open_limit_fantastic": {
+   "num": 1,
+   "numList": null,
+   "id": 1532
+  },
+  "pve_enter_battle_ban_untransform": {
+   "num": null,
+   "numList": [
+    32
+   ],
+   "id": 1533
+  },
+  "pvp_rank_character31": {
+   "num": null,
+   "numList": null,
+   "id": 1534
+  },
+  "pvp_rank_character32": {
+   "num": null,
+   "numList": null,
+   "id": 1535
+  },
+  "pvp_rank_character33": {
+   "num": null,
+   "numList": null,
+   "id": 1536
+  },
+  "pvp_rank_character34": {
+   "num": null,
+   "numList": null,
+   "id": 1537
+  },
+  "pvp_rank_character35": {
+   "num": null,
+   "numList": null,
+   "id": 1538
+  },
+  "pvp_rank_character36": {
+   "num": null,
+   "numList": null,
+   "id": 1539
+  },
+  "pvp_rank_character37": {
+   "num": null,
+   "numList": null,
+   "id": 1540
+  },
+  "pvp_rank_character38": {
+   "num": null,
+   "numList": null,
+   "id": 1541
+  },
+  "pvp_rank_character39": {
+   "num": null,
+   "numList": null,
+   "id": 1542
+  },
+  "pvp_param12": {
+   "num": 1000,
+   "numList": null,
+   "id": 1551
+  },
+  "pvp_param13": {
+   "num": 500,
+   "numList": null,
+   "id": 1552
+  },
+  "pvp_param14": {
+   "num": null,
+   "numList": null,
+   "id": 1553
+  },
+  "pvp_param15": {
+   "num": null,
+   "numList": null,
+   "id": 1554
+  },
+  "pvp_param16": {
+   "num": null,
+   "numList": null,
+   "id": 1555
+  },
+  "pvp_param17": {
+   "num": 608023,
+   "numList": null,
+   "id": 1556
+  },
+  "pvp_param18": {
+   "num": 608014,
+   "numList": null,
+   "id": 1557
+  },
+  "pvp_rank_character20": {
+   "num": null,
+   "numList": null,
+   "id": 1600
+  },
+  "pvp_rank_character21": {
+   "num": null,
+   "numList": null,
+   "id": 1601
+  },
+  "pvp_rank_character22": {
+   "num": null,
+   "numList": null,
+   "id": 1602
+  },
+  "pvp_rank_param4": {
+   "num": 6,
+   "numList": null,
+   "id": 1603
+  },
+  "pvp_rank_param5": {
+   "num": 1,
+   "numList": null,
+   "id": 1604
+  },
+  "pvp_rank_param6": {
+   "num": 1,
+   "numList": null,
+   "id": 1605
+  },
+  "pvp_rank_param7": {
+   "num": 10000,
+   "numList": null,
+   "id": 1606
+  },
+  "pvp_rank_param8": {
+   "num": 1500,
+   "numList": null,
+   "id": 1607
+  },
+  "pvp_rank_character23": {
+   "num": null,
+   "numList": null,
+   "id": 1608
+  },
+  "territory_trial_point_param": {
+   "num": 100,
+   "numList": null,
+   "id": 1609
+  },
+  "territory_trial_countdown": {
+   "num": 5,
+   "numList": null,
+   "id": 1610
+  },
+  "pvp_rank_character24": {
+   "num": null,
+   "numList": null,
+   "id": 1611
+  },
+  "battle_train_skip_title": {
+   "num": null,
+   "numList": null,
+   "id": 1612
+  },
+  "battle_train_skip_display": {
+   "num": null,
+   "numList": null,
+   "id": 1613
+  },
+  "pvp_param1": {
+   "num": 20,
+   "numList": null,
+   "id": 1614
+  },
+  "pvp_param2": {
+   "num": 6,
+   "numList": null,
+   "id": 1615
+  },
+  "pvp_param3": {
+   "num": 5000,
+   "numList": null,
+   "id": 1616
+  },
+  "pvp_param4": {
+   "num": 3000000,
+   "numList": null,
+   "id": 1617
+  },
+  "pvp_param5": {
+   "num": 10,
+   "numList": null,
+   "id": 1618
+  },
+  "pvp_rank_character25": {
+   "num": null,
+   "numList": null,
+   "id": 1619
+  },
+  "pvp_rank_character26": {
+   "num": null,
+   "numList": null,
+   "id": 1620
+  },
+  "pvp_rank_character27": {
+   "num": null,
+   "numList": null,
+   "id": 1621
+  },
+  "pvp_param6": {
+   "num": 1,
+   "numList": null,
+   "id": 1622
+  },
+  "pvp_rank_character28": {
+   "num": null,
+   "numList": null,
+   "id": 1623
+  },
+  "pvp_rank_character29": {
+   "num": null,
+   "numList": null,
+   "id": 1624
+  },
+  "pvp_rank_character30": {
+   "num": null,
+   "numList": null,
+   "id": 1625
+  },
+  "pvp_param7": {
+   "num": 3,
+   "numList": null,
+   "id": 1626
+  },
+  "pvp_param8": {
+   "num": 3,
+   "numList": null,
+   "id": 1627
+  },
+  "pvp_param9": {
+   "num": 2,
+   "numList": null,
+   "id": 1628
+  },
+  "pvp_param10": {
+   "num": 1,
+   "numList": null,
+   "id": 1629
+  },
+  "pvp_param11": {
+   "num": 2,
+   "numList": null,
+   "id": 1630
+  },
+  "skill_damage_max": {
+   "num": 99999,
+   "numList": null,
+   "id": 1633
+  },
+  "attr_max": {
+   "num": 999999,
+   "numList": null,
+   "id": 1634
+  },
+  "random_value": {
+   "num": null,
+   "numList": [
+    3000,
+    3000
+   ],
+   "id": 1644
+  },
+  "lordevo_exp_ratio": {
+   "num": 100,
+   "numList": null,
+   "id": 1651
+  },
+  "auto_battle_exp_ratio": {
+   "num": 100,
+   "numList": null,
+   "id": 1652
+  },
+  "auto_battle_damage_level": {
+   "num": 50,
+   "numList": null,
+   "id": 1662
+  },
+  "auto_battle_damage_star": {
+   "num": 112,
+   "numList": null,
+   "id": 1663
+  },
+  "auto_battle_hitcount": {
+   "num": 400,
+   "numList": null,
+   "id": 1664
+  },
+  "auto_battle_lordevo_evo": {
+   "num": 100,
+   "numList": null,
+   "id": 1665
+  },
+  "auto_battle_wild_evo": {
+   "num": null,
+   "numList": [
+    67,
+    82,
+    100
+   ],
+   "id": 1666
+  },
+  "auto_battle_inspire_ratio": {
+   "num": null,
+   "numList": [
+    100,
+    120,
+    160,
+    240,
+    340,
+    550
+   ],
+   "id": 1667
+  },
+  "damage_over_level_ratio": {
+   "num": 140,
+   "numList": null,
+   "id": 1668
+  },
+  "damage_over_star_ratio": {
+   "num": 114,
+   "numList": null,
+   "id": 1669
+  },
+  "over_level_cutoff": {
+   "num": 1,
+   "numList": null,
+   "id": 1670
+  },
+  "over_star_cutoff": {
+   "num": null,
+   "numList": null,
+   "id": 1671
+  },
+  "damage_over_evo_ratio": {
+   "num": null,
+   "numList": [
+    130,
+    150
+   ],
+   "id": 1672
+  },
+  "lordevo_breakthrough_lv_hitedcount": {
+   "num": null,
+   "numList": [
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "id": 1673
+  },
+  "lordevo_inspire_lv_hitedcount": {
+   "num": null,
+   "numList": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "id": 1674
+  },
+  "lordevo_breakthrough_lv_damage": {
+   "num": null,
+   "numList": [
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "id": 1675
+  },
+  "lordevo_inspire_lv_damage": {
+   "num": null,
+   "numList": [
+    350,
+    400,
+    450,
+    600,
+    900
+   ],
+   "id": 1676
+  },
+  "auto_battle_restraint_percent": {
+   "num": 200,
+   "numList": null,
+   "id": 1677
+  },
+  "auto_battle_double_restraint_percent": {
+   "num": 300,
+   "numList": null,
+   "id": 1678
+  },
+  "auto_battle_restrained_percent": {
+   "num": 50,
+   "numList": null,
+   "id": 1679
+  },
+  "auto_battle_double_restrained_percent": {
+   "num": 33,
+   "numList": null,
+   "id": 1680
+  },
+  "recover_countdown_wild": {
+   "num": 30,
+   "numList": null,
+   "id": 1681
+  },
+  "recover_countdown_lordevo": {
+   "num": 30,
+   "numList": null,
+   "id": 1682
+  },
+  "stun_time_wild": {
+   "num": 10,
+   "numList": null,
+   "id": 1683
+  },
+  "stun_time_lordevo": {
+   "num": 10,
+   "numList": null,
+   "id": 1684
+  },
+  "legendary_battle_jiaer_transform_hp": {
+   "num": 5000,
+   "numList": null,
+   "id": 1685
+  },
+  "magicstar_damage_decrease_percent": {
+   "num": null,
+   "numList": [
+    100,
+    50,
+    33,
+    25
+   ],
+   "id": 1686
+  },
+  "lordevo_hitcount_wild_max": {
+   "num": 6,
+   "numList": null,
+   "id": 1687
+  },
+  "legendary_battle_jiaer_white_id": {
+   "num": 3232,
+   "numList": null,
+   "id": 1688
+  },
+  "legendary_battle_jiaer_black_id": {
+   "num": 19000010,
+   "numList": null,
+   "id": 1689
+  },
+  "bookworld_battle_tips_time": {
+   "num": 180,
+   "numList": null,
+   "id": 1690
+  },
+  "platinum_unicorn_id": {
+   "num": 3063,
+   "numList": null,
+   "id": 1691
+  },
+  "max_level": {
+   "num": 99,
+   "numList": null,
+   "id": 1692
+  },
+  "legendary_battle_minggulong_dice_round": {
+   "num": null,
+   "numList": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97
+   ],
+   "id": 1693
+  },
+  "legendary_battle_minggulong_dice1": {
+   "num": null,
+   "numList": [
+    200063,
+    6004,
+    6005
+   ],
+   "id": 1694
+  },
+  "legendary_battle_minggulong_dice2": {
+   "num": null,
+   "numList": [
+    200064,
+    6004,
+    6005
+   ],
+   "id": 1695
+  },
+  "legendary_battle_minggulong_dice3": {
+   "num": null,
+   "numList": [
+    200065,
+    6004,
+    6005
+   ],
+   "id": 1696
+  },
+  "buff136_egg": {
+   "num": 20,
+   "numList": null,
+   "id": 1697
+  },
+  "pvp_bond_para1": {
+   "num": 100,
+   "numList": null,
+   "id": 1698
+  },
+  "pvp_bond_para2": {
+   "num": 2000,
+   "numList": null,
+   "id": 1699
+  },
+  "pvp_bond_para3": {
+   "num": null,
+   "numList": null,
+   "id": 1700
+  },
+  "pvp_bond_para4": {
+   "num": null,
+   "numList": null,
+   "id": 1701
+  },
+  "pvp_bond_para5": {
+   "num": null,
+   "numList": null,
+   "id": 1702
+  },
+  "pvp_bond_para6": {
+   "num": null,
+   "numList": null,
+   "id": 1703
+  },
+  "pvp_bond_para7": {
+   "num": null,
+   "numList": null,
+   "id": 1704
+  },
+  "pvp_bond_para8": {
+   "num": null,
+   "numList": null,
+   "id": 1705
+  },
+  "pvp_bond_para9": {
+   "num": 100,
+   "numList": null,
+   "id": 1706
+  },
+  "legendary_battle_special_catch_lens": {
+   "num": null,
+   "numList": [
+    200063,
+    200064,
+    200065
+   ],
+   "id": 1707
+  },
+  "abu_buff": {
+   "num": 23000091,
+   "numList": null,
+   "id": 1708
+  },
+  "abu_evolution_chain": {
+   "num": 63,
+   "numList": null,
+   "id": 1709
+  },
+  "pvp_param30": {
+   "num": null,
+   "numList": null,
+   "id": 1721
+  },
+  "pvp_param31": {
+   "num": null,
+   "numList": null,
+   "id": 1722
+  },
+  "abu_refresh": {
+   "num": null,
+   "numList": null,
+   "id": 1724
+  }
+ }
+}

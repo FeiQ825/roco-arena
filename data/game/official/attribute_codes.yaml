@@ -1,0 +1,318 @@
+schema_version: 1
+evidence: E0
+stat_attrs:
+  '6':
+    zh: 速度
+    stat: speed
+    sign: 1
+  '29':
+    zh: 物理攻击力加成
+    stat: atk
+    sign: 1
+  '30':
+    zh: 魔法攻击力加成
+    stat: spatk
+    sign: 1
+  '31':
+    zh: 物理防御力加成
+    stat: defense
+    sign: 1
+  '32':
+    zh: 魔法防御力加成
+    stat: spdef
+    sign: 1
+  '33':
+    zh: 物理攻击力削弱
+    stat: atk
+    sign: -1
+  '34':
+    zh: 魔法攻击力削弱
+    stat: spatk
+    sign: -1
+  '35':
+    zh: 物理防御力削弱
+    stat: defense
+    sign: -1
+  '36':
+    zh: 魔法防御力削弱
+    stat: spdef
+    sign: -1
+  '2':
+    zh: 物攻
+    stat: atk
+    sign: 1
+    evidence: E2 属性名直读（zh 列） + 数值结构同 29/30/31/32
+  '3':
+    zh: 魔攻
+    stat: spatk
+    sign: 1
+    evidence: E2 属性名直读（zh 列） + 数值结构同 29/30/31/32
+  '4':
+    zh: 物防
+    stat: defense
+    sign: 1
+    evidence: E2 属性名直读（zh 列） + 数值结构同 29/30/31/32
+  '5':
+    zh: 魔防
+    stat: spdef
+    sign: 1
+    evidence: E2 属性名直读（zh 列） + 数值结构同 29/30/31/32
+attributes:
+  '1':
+    zh: 生命
+    name_raw: 生命
+  '2':
+    zh: 物攻
+    name_raw: 魔攻
+  '3':
+    zh: 魔攻
+    name_raw: 魔防
+  '4':
+    zh: 物防
+    name_raw: 命中率
+  '5':
+    zh: 魔防
+    name_raw: 暴击几率
+  '6':
+    zh: 速度
+    name_raw: 暴击伤害
+  '11':
+    zh: 命中率
+    name_raw: 物理攻击加成
+  '12':
+    zh: 闪避率
+    name_raw: 魔法攻击加成
+  '13':
+    zh: 暴击几率
+    name_raw: 物理伤害减免
+  '14':
+    zh: 暴击抵抗
+    name_raw: 魔法伤害减免
+  '15':
+    zh: 暴击伤害
+    name_raw: 全伤害加成
+  '16':
+    zh: 暴击伤害抵抗
+    name_raw: 全伤害减免
+  '17':
+    zh: 物理攻击加成
+    name_raw: 伤害波动下限
+  '18':
+    zh: 魔法攻击加成
+    name_raw: 伤害波动上限
+  '19':
+    zh: 物理伤害减免
+    name_raw: 当前血量
+  '20':
+    zh: 魔法伤害减免
+    name_raw: 宠物伤害类型1
+  '21':
+    zh: 全伤害加成
+    name_raw: 宠物伤害类型2
+  '22':
+    zh: 全伤害减免
+    name_raw: 宠物伤害类型3
+  '23':
+    zh: 伤害波动下限
+    name_raw: 物理攻击力加成
+  '24':
+    zh: 伤害波动上限
+    name_raw: 魔法攻击力加成
+  '25':
+    zh: 当前血量
+    name_raw: 物理防御力加成
+  '26':
+    zh: 宠物伤害类型1
+    name_raw: 魔法防御力加成
+  '27':
+    zh: 宠物伤害类型2
+    name_raw: 物理攻击力削弱
+  '28':
+    zh: 宠物伤害类型3
+    name_raw: 魔法攻击力削弱
+  '29':
+    zh: 物理攻击力加成
+    name_raw: 物理防御力削弱
+  '30':
+    zh: 魔法攻击力加成
+    name_raw: 魔法防御力削弱
+  '31':
+    zh: 物理防御力加成
+    name_raw: 克制强化
+  '32':
+    zh: 魔法防御力加成
+    name_raw: 抵抗强化
+  '33':
+    zh: 物理攻击力削弱
+    name_raw: 普通技能强化
+  '34':
+    zh: 魔法攻击力削弱
+    name_raw: 草系技能强化
+  '35':
+    zh: 物理防御力削弱
+    name_raw: 火系技能强化
+  '36':
+    zh: 魔法防御力削弱
+    name_raw: 水系技能强化
+  '37':
+    zh: 克制强化
+    name_raw: 光系技能强化
+  '38':
+    zh: 抵抗强化
+    name_raw: 地系技能强化
+  '39':
+    zh: 普通技能强化
+    name_raw: 幻系技能强化
+  '40':
+    zh: 草系技能强化
+    name_raw: 龙系技能强化
+  '41':
+    zh: 火系技能强化
+    name_raw: 毒系技能强化
+  '42':
+    zh: 水系技能强化
+    name_raw: 武系技能强化
+  '43':
+    zh: 光系技能强化
+    name_raw: 萌系技能强化
+  '45':
+    zh: 地系技能强化
+    name_raw: 恶系技能强化
+  '46':
+    zh: 冰系技能强化
+    name_raw: 火系技能抗性
+  '47':
+    zh: 龙系技能强化
+    name_raw: 光系技能抗性
+  '48':
+    zh: 电系技能强化
+    name_raw: 幻系技能抗性
+  '49':
+    zh: 毒系技能强化
+    name_raw: 龙系技能抗性
+  '50':
+    zh: 虫系技能强化
+    name_raw: 毒系技能抗性
+  '51':
+    zh: 武系技能强化
+    name_raw: 武系技能抗性
+  '52':
+    zh: 翼系技能强化
+    name_raw: 萌系技能抗性
+  '53':
+    zh: 萌系技能强化
+    name_raw: 恶系技能抗性
+  '54':
+    zh: 幽系技能强化
+    name_raw: 被治疗加成
+  '55':
+    zh: 恶系技能强化
+    name_raw: 生命
+  '56':
+    zh: 机械技能强化
+    name_raw: 魔攻
+  '57':
+    zh: 幻系技能强化
+    name_raw: 普通技能抗性
+  '58':
+    zh: 普通技能抗性
+    name_raw: 魔防
+  '59':
+    zh: 草系技能抗性
+    name_raw: 基础生命上限
+  '60':
+    zh: 火系技能抗性
+    name_raw: 基础魔法攻击
+  '61':
+    zh: 水系技能抗性
+    name_raw: 基础魔法防御
+  '62':
+    zh: 光系技能抗性
+    name_raw: 系别极化
+  '64':
+    zh: 地系技能抗性
+    name_raw: ''
+  '65':
+    zh: 冰系技能抗性
+    name_raw: ''
+  '66':
+    zh: 龙系技能抗性
+    name_raw: ''
+  '67':
+    zh: 电系技能抗性
+    name_raw: ''
+  '68':
+    zh: 毒系技能抗性
+    name_raw: ''
+  '69':
+    zh: 虫系技能抗性
+    name_raw: ''
+  '70':
+    zh: 武系技能抗性
+    name_raw: ''
+  '71':
+    zh: 翼系技能抗性
+    name_raw: ''
+  '72':
+    zh: 萌系技能抗性
+    name_raw: ''
+  '73':
+    zh: 幽系技能抗性
+    name_raw: ''
+  '74':
+    zh: 恶系技能抗性
+    name_raw: ''
+  '75':
+    zh: 机械技能抗性
+    name_raw: ''
+  '76':
+    zh: 幻系技能抗性
+    name_raw: ''
+  '77':
+    zh: 被治疗加成
+    name_raw: ''
+  '78':
+    zh: 护盾加成
+    name_raw: ''
+  '79':
+    zh: 生命
+    name_raw: 生命
+  '80':
+    zh: 物攻
+    name_raw: 魔攻
+  '81':
+    zh: 魔攻
+    name_raw: 魔防
+  '82':
+    zh: 物防
+    name_raw: 命中率
+  '83':
+    zh: 魔防
+    name_raw: 暴击几率
+  '84':
+    zh: 速度
+    name_raw: 暴击伤害
+  '85':
+    zh: 基础生命上限
+    name_raw: ''
+  '86':
+    zh: 基础物理攻击
+    name_raw: ''
+  '87':
+    zh: 基础魔法攻击
+    name_raw: ''
+  '88':
+    zh: 基础物理防御
+    name_raw: ''
+  '89':
+    zh: 基础魔法防御
+    name_raw: ''
+  '90':
+    zh: 基础速度
+    name_raw: ''
+  '93':
+    zh: 系别极化
+    name_raw: ''
+  '94':
+    zh: 系别钝化
+    name_raw: ''

@@ -1,0 +1,1101 @@
+{
+ "schema_version": 1,
+ "source": "当前版本 BATTLE_TYPE_CONF + BATTLE_CONF（E0）",
+ "types": [
+  {
+   "type_code": "1",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "2",
+   "name_zh": "切磋"
+  },
+  {
+   "type_code": "3",
+   "name_zh": "首领战"
+  },
+  {
+   "type_code": "4",
+   "name_zh": "切磋"
+  },
+  {
+   "type_code": "5",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "6",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "8",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "9",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "10",
+   "name_zh": "首领战"
+  },
+  {
+   "type_code": "11",
+   "name_zh": "稀兽花种挑战"
+  },
+  {
+   "type_code": "12",
+   "name_zh": "传说精灵挑战"
+  },
+  {
+   "type_code": "13",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "15",
+   "name_zh": "闪耀大赛"
+  },
+  {
+   "type_code": "16",
+   "name_zh": "命运对决"
+  },
+  {
+   "type_code": "17",
+   "name_zh": "激流对决"
+  },
+  {
+   "type_code": "18",
+   "name_zh": "虫虫对决"
+  },
+  {
+   "type_code": "19",
+   "name_zh": "剧情战斗"
+  },
+  {
+   "type_code": "20",
+   "name_zh": "剧情战斗"
+  },
+  {
+   "type_code": "21",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "22",
+   "name_zh": "闪耀大赛"
+  },
+  {
+   "type_code": "25",
+   "name_zh": "极速对决"
+  },
+  {
+   "type_code": "27",
+   "name_zh": "星光对决"
+  },
+  {
+   "type_code": "29",
+   "name_zh": "剧情战斗"
+  },
+  {
+   "type_code": "30",
+   "name_zh": "剧情战斗"
+  },
+  {
+   "type_code": "31",
+   "name_zh": "剧情战斗"
+  },
+  {
+   "type_code": "33",
+   "name_zh": "领地试炼"
+  },
+  {
+   "type_code": "34",
+   "name_zh": "战斗"
+  },
+  {
+   "type_code": "35",
+   "name_zh": "吓人箱"
+  },
+  {
+   "type_code": "38",
+   "name_zh": "噩梦挑战"
+  },
+  {
+   "type_code": "39",
+   "name_zh": "极速对决"
+  },
+  {
+   "type_code": "40",
+   "name_zh": "极速对决"
+  },
+  {
+   "type_code": "44",
+   "name_zh": "极速对决"
+  },
+  {
+   "type_code": "45",
+   "name_zh": "极速对决"
+  }
+ ],
+ "distribution": [
+  {
+   "type_code": 1,
+   "type_name": "战斗",
+   "count": 7131,
+   "samples": [
+    {
+     "battle_id": "2",
+     "name": "测试用战斗ID",
+     "max_round": 20
+    },
+    {
+     "battle_id": "3",
+     "name": "测试用战斗ID",
+     "max_round": 20
+    },
+    {
+     "battle_id": "4",
+     "name": "测试用战斗ID",
+     "max_round": 20
+    },
+    {
+     "battle_id": "7",
+     "name": "测试--雨天队",
+     "max_round": 99
+    },
+    {
+     "battle_id": "8",
+     "name": "测试--虫队",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 2,
+   "type_name": "切磋",
+   "count": 8,
+   "samples": [
+    {
+     "battle_id": "307001",
+     "name": "1v1的PVP战斗",
+     "max_round": 100
+    },
+    {
+     "battle_id": "307002",
+     "name": "2v2的PVP战斗",
+     "max_round": 100
+    },
+    {
+     "battle_id": "399041",
+     "name": "CE人机固定1",
+     "max_round": 40
+    },
+    {
+     "battle_id": "399042",
+     "name": "CE人机固定2",
+     "max_round": 40
+    },
+    {
+     "battle_id": "399043",
+     "name": "CE人机随机3",
+     "max_round": 40
+    }
+   ]
+  },
+  {
+   "type_code": 3,
+   "type_name": "首领战",
+   "count": 17,
+   "samples": [
+    {
+     "battle_id": "303013",
+     "name": "拦路猫",
+     "max_round": 99
+    },
+    {
+     "battle_id": "304001",
+     "name": "首领-蹦蹦花",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304002",
+     "name": "首领-水灵",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304003",
+     "name": "首领-火神",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304004",
+     "name": "首领-魔力猫",
+     "max_round": 80
+    }
+   ]
+  },
+  {
+   "type_code": 4,
+   "type_name": "切磋",
+   "count": 2,
+   "samples": [
+    {
+     "battle_id": "399019",
+     "name": "木桩鸭吉吉",
+     "max_round": 999
+    },
+    {
+     "battle_id": "399039",
+     "name": "CE练习模式",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 5,
+   "type_name": "战斗",
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "304015",
+     "name": "首领罗隐",
+     "max_round": 80
+    },
+    {
+     "battle_id": "306038",
+     "name": "副本首领-布克棱岩",
+     "max_round": 80
+    },
+    {
+     "battle_id": "306057",
+     "name": "罗隐光点战斗",
+     "max_round": 80
+    }
+   ]
+  },
+  {
+   "type_code": 6,
+   "type_name": "战斗",
+   "count": 16,
+   "samples": [
+    {
+     "battle_id": "308063",
+     "name": "九幽菇守护地-望海崖壁-黑巫团",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308064",
+     "name": "皇家狮鹫的守护地-聆风谷双巫-黑巫团",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308065",
+     "name": "海枝枝的守护地-风灵水巫-黑巫团",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308066",
+     "name": "鳗尾兽的守护地-沙丘地巫-黑巫团",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308067",
+     "name": "雪灵守护地-星雪冰巫-黑巫团",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 7,
+   "type_name": null,
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "312059",
+     "name": "库伦第一场-试玩CE",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 8,
+   "type_name": "战斗",
+   "count": 4,
+   "samples": [
+    {
+     "battle_id": "308201",
+     "name": "轻测-Boss战-浮落幽谷-库伦",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308209",
+     "name": "旅途-雪山-黑巫师",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308221",
+     "name": "旅途-圣羽祭台-噩梦",
+     "max_round": 99
+    },
+    {
+     "battle_id": "312060",
+     "name": "库伦第二场-试玩CE",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 9,
+   "type_name": "战斗",
+   "count": 15,
+   "samples": [
+    {
+     "battle_id": "307003",
+     "name": "1VN野外战斗",
+     "max_round": 99
+    },
+    {
+     "battle_id": "307016",
+     "name": "TQ06-仪式之星群组战斗",
+     "max_round": 99
+    },
+    {
+     "battle_id": "307019",
+     "name": "聆风镇-一窝蜂群组战斗",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308235",
+     "name": "商测-主线-棋子1VN",
+     "max_round": 99
+    },
+    {
+     "battle_id": "308236",
+     "name": "商测-主线-希露德",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 10,
+   "type_name": "首领战",
+   "count": 100,
+   "samples": [
+    {
+     "battle_id": "304016",
+     "name": "恶魔狼首领（野外首领）",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304017",
+     "name": "奇丽花首领（野外首领）",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304018",
+     "name": "花魁蜂后首领（野外首领）",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304019",
+     "name": "千棘盔首领（野外首领）",
+     "max_round": 80
+    },
+    {
+     "battle_id": "304020",
+     "name": "伊利斯首领",
+     "max_round": 80
+    }
+   ]
+  },
+  {
+   "type_code": 11,
+   "type_name": "稀兽花种挑战",
+   "count": 10,
+   "samples": [
+    {
+     "battle_id": "1001",
+     "name": "1星稀兽花种（团体战）",
+     "max_round": 100
+    },
+    {
+     "battle_id": "1002",
+     "name": "2星稀兽花种（团体战）",
+     "max_round": 100
+    },
+    {
+     "battle_id": "1003",
+     "name": "3星稀兽花种（团体战）",
+     "max_round": 100
+    },
+    {
+     "battle_id": "1004",
+     "name": "4星稀兽花种（团体战）",
+     "max_round": 100
+    },
+    {
+     "battle_id": "1005",
+     "name": "5星稀兽花种（团体战）",
+     "max_round": 100
+    }
+   ]
+  },
+  {
+   "type_code": 12,
+   "type_name": "传说精灵挑战",
+   "count": 42,
+   "samples": [
+    {
+     "battle_id": "200001",
+     "name": "传说精灵团体战_凡鹰_难度1",
+     "max_round": 100
+    },
+    {
+     "battle_id": "200002",
+     "name": "传说精灵团体战_凡鹰_难度2",
+     "max_round": 100
+    },
+    {
+     "battle_id": "200003",
+     "name": "传说精灵团体战_凡鹰_难度3",
+     "max_round": 100
+    },
+    {
+     "battle_id": "200004",
+     "name": "传说精灵团体战_凡鹰_难度4",
+     "max_round": 100
+    },
+    {
+     "battle_id": "200005",
+     "name": "传说精灵团体战_凡鹰_难度5",
+     "max_round": 100
+    }
+   ]
+  },
+  {
+   "type_code": 13,
+   "type_name": "战斗",
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "307015",
+     "name": "1V1v1野外战斗",
+     "max_round": 99
+    },
+    {
+     "battle_id": "307017",
+     "name": "1V1V1剧情定制战斗1",
+     "max_round": 99
+    },
+    {
+     "battle_id": "399057",
+     "name": "1V1V1战斗测试",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 15,
+   "type_name": "闪耀大赛",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "340001",
+     "name": "标准PVP战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 16,
+   "type_name": "命运对决",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "340002",
+     "name": "随机PVP战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 17,
+   "type_name": "激流对决",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "340003",
+     "name": "水系PVP战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 18,
+   "type_name": "虫虫对决",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "340004",
+     "name": "虫系PVP战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 19,
+   "type_name": "剧情战斗",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "399501",
+     "name": "A1最终战-P1",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 20,
+   "type_name": "剧情战斗",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "399502",
+     "name": "A1最终战-P2",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 21,
+   "type_name": "战斗",
+   "count": 2,
+   "samples": [
+    {
+     "battle_id": "308113",
+     "name": "TQ05-黑巫师之影-与恩佐2v1",
+     "max_round": 99
+    },
+    {
+     "battle_id": "399060",
+     "name": "测试助战战斗--带恩佐",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 22,
+   "type_name": "闪耀大赛",
+   "count": 10,
+   "samples": [
+    {
+     "battle_id": "340005",
+     "name": "PVP 排位赛",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341001",
+     "name": "PVP 排位赛-机器人战斗1",
+     "max_round": 15
+    },
+    {
+     "battle_id": "341002",
+     "name": "PVP 排位赛-机器人战斗2",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341003",
+     "name": "PVP 排位赛-机器人战斗3",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341004",
+     "name": "PVP 排位赛-机器人战斗4",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 23,
+   "type_name": null,
+   "count": 36,
+   "samples": [
+    {
+     "battle_id": "311001",
+     "name": "商测-周期活动-水冰1",
+     "max_round": 99
+    },
+    {
+     "battle_id": "311002",
+     "name": "商测-周期活动-水冰2",
+     "max_round": 99
+    },
+    {
+     "battle_id": "311003",
+     "name": "商测-周期活动-水冰3",
+     "max_round": 99
+    },
+    {
+     "battle_id": "311004",
+     "name": "商测-周期活动-水冰4",
+     "max_round": 99
+    },
+    {
+     "battle_id": "311005",
+     "name": "商测-周期活动-水冰5",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 24,
+   "type_name": null,
+   "count": 8,
+   "samples": [
+    {
+     "battle_id": "90000001",
+     "name": "首领决斗-1期-恶魔狼-1",
+     "max_round": 80
+    },
+    {
+     "battle_id": "90000002",
+     "name": "首领决斗-1期-恶魔狼-2",
+     "max_round": 80
+    },
+    {
+     "battle_id": "90000003",
+     "name": "首领决斗-1期-恶魔狼-3",
+     "max_round": 80
+    },
+    {
+     "battle_id": "90000004",
+     "name": "首领决斗-1期-恶魔狼-4",
+     "max_round": 80
+    },
+    {
+     "battle_id": "90000005",
+     "name": "首领决斗-2期-圣剑X-1",
+     "max_round": 80
+    }
+   ]
+  },
+  {
+   "type_code": 25,
+   "type_name": "极速对决",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "340006",
+     "name": "3v3 PVP",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 27,
+   "type_name": "星光对决",
+   "count": 43,
+   "samples": [
+    {
+     "battle_id": "311025",
+     "name": "周期挑战--测试--新",
+     "max_round": 99
+    },
+    {
+     "battle_id": "318000",
+     "name": "星光对决-泡泡",
+     "max_round": 99
+    },
+    {
+     "battle_id": "318001",
+     "name": "星光对决-艾迪",
+     "max_round": 99
+    },
+    {
+     "battle_id": "318002",
+     "name": "星光对决-易西",
+     "max_round": 99
+    },
+    {
+     "battle_id": "318003",
+     "name": "星光对决-恩佐",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 28,
+   "type_name": null,
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "5",
+     "name": "测试用战斗ID",
+     "max_round": 999
+    },
+    {
+     "battle_id": "6",
+     "name": "测试用战斗ID-2v2",
+     "max_round": 999
+    },
+    {
+     "battle_id": "9",
+     "name": "测试用战斗ID-NPC2v2",
+     "max_round": 999
+    }
+   ]
+  },
+  {
+   "type_code": 29,
+   "type_name": "剧情战斗",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "399503",
+     "name": "B1最终战-P1",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 30,
+   "type_name": "剧情战斗",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "399504",
+     "name": "B1最终战-P2",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 31,
+   "type_name": "剧情战斗",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "399505",
+     "name": "B1最终战-P3",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 32,
+   "type_name": null,
+   "count": 4,
+   "samples": [
+    {
+     "battle_id": "51100600",
+     "name": "S1-赛季任务-小帕尔+研究员vs黑巫师",
+     "max_round": 20
+    },
+    {
+     "battle_id": "51100601",
+     "name": "S1-赛季任务-帕尔萨斯vs疾光千兽",
+     "max_round": 20
+    },
+    {
+     "battle_id": "51100602",
+     "name": "S1-赛季任务-龙息帕尔vs黑巫师",
+     "max_round": 20
+    },
+    {
+     "battle_id": "680001000",
+     "name": "S1赛季任务-黑巫团（临时用）",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 33,
+   "type_name": "领地试炼",
+   "count": 10,
+   "samples": [
+    {
+     "battle_id": "100000001",
+     "name": "领地试炼-法瑞莎莎",
+     "max_round": 25
+    },
+    {
+     "battle_id": "100000002",
+     "name": "领地试炼-麦克达克",
+     "max_round": 25
+    },
+    {
+     "battle_id": "100000003",
+     "name": "领地试炼-深渊罗隐",
+     "max_round": 25
+    },
+    {
+     "battle_id": "100000004",
+     "name": "领地试炼-高帽鹬者",
+     "max_round": 25
+    },
+    {
+     "battle_id": "100000005",
+     "name": "领地试炼-风暴库拉",
+     "max_round": 25
+    }
+   ]
+  },
+  {
+   "type_code": 34,
+   "type_name": "战斗",
+   "count": 41,
+   "samples": [
+    {
+     "battle_id": "316001",
+     "name": "教学关卡-01",
+     "max_round": 99
+    },
+    {
+     "battle_id": "316002",
+     "name": "教学关卡-02",
+     "max_round": 99
+    },
+    {
+     "battle_id": "316003",
+     "name": "教学关卡-03",
+     "max_round": 99
+    },
+    {
+     "battle_id": "316004",
+     "name": "教学关卡-04",
+     "max_round": 99
+    },
+    {
+     "battle_id": "316005",
+     "name": "教学关卡-05",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 35,
+   "type_name": "吓人箱",
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "340007",
+     "name": "惊吓盒子的PVP",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 36,
+   "type_name": null,
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "10",
+     "name": "测试用战斗ID1v1",
+     "max_round": 999
+    },
+    {
+     "battle_id": "11",
+     "name": "测试用战斗ID-2v2",
+     "max_round": 999
+    },
+    {
+     "battle_id": "12",
+     "name": "测试用战斗ID-NPC2v2",
+     "max_round": 999
+    }
+   ]
+  },
+  {
+   "type_code": 37,
+   "type_name": null,
+   "count": 4,
+   "samples": [
+    {
+     "battle_id": "308369",
+     "name": "公测-光的奇迹-毒王战",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000001",
+     "name": "S3-ACT4-剧情黑白加尔战",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000011",
+     "name": "S4-ACT4-狼王战斗2",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000012",
+     "name": "S5-冥古龙赛季战斗",
+     "max_round": 100
+    }
+   ]
+  },
+  {
+   "type_code": 38,
+   "type_name": "噩梦挑战",
+   "count": 9,
+   "samples": [
+    {
+     "battle_id": "750000002",
+     "name": "S4-噩梦挑战-黑手浣熊",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000003",
+     "name": "S4-噩梦挑战-玳塔",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000004",
+     "name": "S4-噩梦挑战-星星眼",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000005",
+     "name": "S4-噩梦挑战-布灵布灵",
+     "max_round": 100
+    },
+    {
+     "battle_id": "750000006",
+     "name": "S4-噩梦挑战-智辉章脑",
+     "max_round": 100
+    }
+   ]
+  },
+  {
+   "type_code": 39,
+   "type_name": "极速对决",
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "340008",
+     "name": "3v3 PVP 首领对决",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341010",
+     "name": "PVP 极速对决首领对决 机器人战斗",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341011",
+     "name": "PVP 极速对决首领对决 机器人战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 40,
+   "type_name": "极速对决",
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "340009",
+     "name": "3v3 PVP 至少1只初始3精灵对决",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341012",
+     "name": "PVP 极速对决伙伴对决 机器人战斗",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341013",
+     "name": "PVP 极速对决伙伴对决 机器人战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 41,
+   "type_name": null,
+   "count": 1,
+   "samples": [
+    {
+     "battle_id": "13",
+     "name": "测试用战斗ID-NPC4V1",
+     "max_round": 999
+    }
+   ]
+  },
+  {
+   "type_code": 42,
+   "type_name": null,
+   "count": 2,
+   "samples": [
+    {
+     "battle_id": "399497",
+     "name": "B2最终战-P1",
+     "max_round": 99
+    },
+    {
+     "battle_id": "399499",
+     "name": "B2最终战-P1",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 43,
+   "type_name": null,
+   "count": 2,
+   "samples": [
+    {
+     "battle_id": "399498",
+     "name": "B2最终战-P2",
+     "max_round": 99
+    },
+    {
+     "battle_id": "399500",
+     "name": "B2最终战-P2",
+     "max_round": 99
+    }
+   ]
+  },
+  {
+   "type_code": 44,
+   "type_name": "极速对决",
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "340010",
+     "name": "3v3 PVP 随机对决",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341014",
+     "name": "PVP 极速对决随机对决 机器人战斗",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341015",
+     "name": "PVP 极速对决随机对决 机器人战斗",
+     "max_round": 50
+    }
+   ]
+  },
+  {
+   "type_code": 45,
+   "type_name": "极速对决",
+   "count": 3,
+   "samples": [
+    {
+     "battle_id": "340011",
+     "name": "3v3 PVP 奇异对决",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341016",
+     "name": "PVP 极速对决奇异对决 机器人战斗",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341017",
+     "name": "PVP 极速对决奇异对决 机器人战斗",
+     "max_round": 50
+    }
+   ]
+  }
+ ]
+}

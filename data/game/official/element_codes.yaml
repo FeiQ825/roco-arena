@@ -1,0 +1,37 @@
+# 官方系别代码映射（E0，来自 all.pb SkillDamType 枚举 + 全量技能投票验证）
+# SkillDamType: SDT_INVALID=0, SDT_NONE=1, SDT_COMMON=2, ... SDT_GENERAL=23
+# 验证方法：PetSkillIndex.move_pool_ids × SKILL_CONF.skill_dam_type 对 464 只精灵投票，
+#           18 系全部收敛到唯一主码（草=3/火=4/水=5/光=6/地=8/冰=9/龙=10/电=11/毒=12/
+#           虫=13/武=14/翼=15/萌=16/幽=17/恶=18/机械=19/幻=20，普通=2）。
+schema_version: 1
+evidence: E0
+source:
+  id: all_pb_SkillDamType
+  url: https://github.com/aoe-top/rocom.aoe.top（all.pb 解析）
+  note: "aoe types.json 的 1-19 编号是该项目自行重排，与本枚举不一致——以本表为准"
+
+codes:
+  0: SDT_INVALID
+  1: SDT_NONE
+  2: {en: normal,  zh: 普通}
+  3: {en: grass,   zh: 草}
+  4: {en: fire,    zh: 火}
+  5: {en: water,   zh: 水}
+  6: {en: light,   zh: 光}
+  7: {en: earth,   zh: "地(未用于宠物系别)"}
+  8: {en: stone,   zh: 地}      # 游戏内“地系”= SDT_STONE
+  9: {en: ice,     zh: 冰}
+  10: {en: dragon, zh: 龙}
+  11: {en: electric, zh: 电}
+  12: {en: toxic,  zh: 毒}
+  13: {en: insect, zh: 虫}
+  14: {en: fighting, zh: 武}
+  15: {en: wing,   zh: 翼}
+  16: {en: fairy,  zh: 萌}
+  17: {en: ghost,  zh: 幽}
+  18: {en: dark,   zh: 恶}
+  19: {en: mechanic, zh: 机械}
+  20: {en: phantom, zh: 幻}
+  21: SDT_RELAX
+  22: SDT_UNKNOW
+  23: SDT_GENERAL

@@ -1,0 +1,57 @@
+# 天气定义
+# 已确认：4 种常规天气（各 8 回合）+ 霞光梦境（特殊）。
+# 官方文本没有“沙暴每回合掉血”；不要采用 NRC 的沙暴伤害。
+schema_version: 1
+evidence: E0
+
+weathers:
+  rain:
+    name_zh: 雨天
+    duration: 8
+    # 天光 7060220 的 1085005 变体（水系 5）+ 落雨 desc「改为雨天」
+    element_code: 5
+    modifiers:
+      - {scope: move_power, element: water, op: mul, value: 1.75}
+    end_turn: []
+    immunity: []
+    notes: "双方水系技能威力 +75%"
+
+  snowstorm:
+    name_zh: 暴风雪
+    duration: 8
+    # 天光 1085009 变体（冰系 9）+ 冬至 desc「改为暴风雪」
+    element_code: 9
+    modifiers: []
+    end_turn:
+      - {target: both, apply_status: freeze, stacks: 2, immune_element: ice}
+    immunity: [freeze]
+    notes: "双方每回合结束获得 2 层冻结；冰系免疫"
+
+  sandstorm:
+    name_zh: 沙暴
+    duration: 8
+    # 天光 1085008 变体（地系 8）+ 沙涌 desc「改为沙暴」
+    element_code: 8
+    modifiers:
+      - {scope: energy_cost, element: stone, op: mul, value: 0.5}
+    end_turn: []
+    immunity: []
+    notes: "双方地系技能能耗减半；官方文本无回合伤害"
+
+  thunder:
+    name_zh: 雷鸣
+    duration: 8
+    modifiers: []
+    end_turn:
+      - {target: both, apply_status: charge, stacks: 1, immune_element: electric}
+    immunity: [charge]
+    notes: "双方每回合结束获得 1 层引电；电系免疫"
+
+  aurora_dream:
+    name_zh: 霞光梦境
+    duration: 8
+    modifiers:
+      - {scope: order_rule, op: set, value: slower_first}
+    end_turn: []
+    immunity: []
+    notes: "速度慢的先行动；不影响先手度。持续时间待验证。"

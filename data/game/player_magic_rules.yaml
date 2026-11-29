@@ -1,0 +1,48 @@
+# 玩家魔法目标限制（官方 SKILL_CONF desc + PLAYER_MAGIC_CONF，E0）
+#
+# 官方客户端从 BAG_ITEM_CONF.type=7 的魔法道具读取 player_skill_id，
+# 再经 PLAYER_MAGIC_CONF 映射到 SKILL_CONF 7010xxx。玩家可装备的是基础
+# 道具 104001–104010（对应 PLAYER_MAGIC_CONF 100001–100010）；100011+
+# 是 NPC 角色专用变体（萌萌/库伦/黑巫团/恩佐…），不进玩家池。
+#
+# target 规则来自技能 desc 原文：
+#   噩梦纠缠 7010060「对污染血脉的精灵使用」→ bloodlines: [23]
+#   进化之力 7010070「对首领血脉的精灵使用」→ bloodlines: [19]
+#   闪焰爆发 7010030「对火系或者火血脉的精灵使用」→ elements: [火], bloodlines: [3]
+#   节流术   7010040「对水系或者水血脉的精灵使用」→ elements: [水], bloodlines: [4]
+# 其余基础魔法 desc 写「对任意血脉/任意系别血脉」，any: true。
+schema_version: 1
+evidence: E0
+
+# 玩家可选（BAG_ITEM_CONF.is_release=true 且是战斗魔法）：
+#   104001 光合治愈 / 104002 愿力强化 / 104007 进化之力
+# 104003 闪焰爆发、104004 节流术、104005 遁逃术、104006 噩梦纠缠、104008 测试
+# 在官方 BAG_ITEM_CONF 中没有 is_release=true（未发布/NPC 数据），不进玩家池。
+# 104009 唤名、104010 召唤亚瑟虽 is_release=true，但描述是剧情召唤（“呼唤被吞噬的
+# 名字/召唤亚瑟帮助战斗”），不是 PVP 共鸣魔法；也不进 PVP 池。
+selectable_ids: [100001, 100002, 100007]
+released_ids: [100001, 100002, 100007, 100009, 100010]
+story_ids: [100009, 100010]
+excluded_ids: [100003, 100004, 100005, 100006, 100008]
+
+# 每场使用次数 / 冷却回合。
+# 愿力强化 desc：「每场战斗可使用2次，冷却3回合」；PLAYER_MAGIC_CONF.round=3 对位。
+# 光合治愈/进化之力 desc 未写次数 → 每场 1 次、无冷却。
+magic_uses:
+  光合治愈: 1
+  愿力强化: 2
+  进化之力: 1
+magic_cooldowns:
+  愿力强化: 3
+
+# key = SKILL_CONF.name（变体同名，规则自动覆盖 7010010/11/12/13 等）
+magic_target_rules:
+  光合治愈: {any: true}
+  愿力强化: {any: true}
+  闪焰爆发: {elements: [火], bloodlines: [3]}
+  节流术: {elements: [水], bloodlines: [4]}
+  遁逃术: {any: true}
+  噩梦纠缠: {bloodlines: [23]}
+  进化之力: {bloodlines: [19], requires_evolution: true}
+  唤名: {any: true}
+  召唤亚瑟: {any: true}

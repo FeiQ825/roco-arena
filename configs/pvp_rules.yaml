@@ -1,0 +1,59 @@
+# PVP 规则配置（闪耀大赛 / 排位）
+# 证据等级见 目标.md 0.3；E4 字段为待实测候选，不得当作已确认规则。
+schema_version: 1
+mode: ranked
+evidence: E0
+
+level: 60                 # E0 + BATTLE_GLOBAL_CONFIG battle_pvp_level=60
+star: 5                   # E3：统一 5 星（折中；NATURE_CONF 正向 1000+5×200=20%）
+growth_level: 50          # E2：BATTLE_GLOBAL_CONFIG pvp_balance_effort_grow_level=50；待 pcap 复核
+nature:
+  positive: 0.20          # E0：NATURE_CONF positive 1000+200×5=2000bp
+  negative: -0.10         # E0：NATURE_CONF negative 1000bp，PVP 同样生效
+aptitude:
+  balance: max_allowed_by_talent   # E0：资质平衡到天分允许的最高值
+
+team:
+  size: 6                 # E0
+  evolution_chain_limit: 1  # E0：同一进化链只能 1 只
+  move_slots: 4           # E0
+  max_per_element_random: 1 # E0（随机精灵模式）
+  forbid_singular_skills: true # E0：禁用奇异技能
+  trial_spirits_locked: true   # E0：试用精灵不可修改
+
+mp:
+  initial: 4              # E2：BATTLE_CONF 340001 role_available_HP=4
+  max: 4                  # E2：rival_available_HP=4；世界魔力 3–6 是另一套
+  per_faint: 1            # E0：每倒 1 只扣 1
+  balance_between_players: true  # E2：标准 PVP 双方 4
+  lose_at_zero: true      # E0
+  note: "世界魔力 3–6（账号升级）与 PVP 可用生命格 4 不是同一个字段，别混用。"
+
+energy:
+  initial: 10             # E3：NRC 实现，官方未写
+  max: 10                 # E3；BATTLE_GLOBAL_CONFIG character_max_energy=9 冲突，待复核
+  gather_amount: 5        # E3：聚能回复量，待实测
+  refill_after_battle: false  # E0：战斗结束不回复
+  insufficient_action: gather  # 能量不足 → 聚能并结束行动
+
+order:
+  tie_break: random       # E4：同速随机（NRC 50/50）
+  tie_break_probability: 0.5
+  counter_priority_override: 999  # E0：应对成功必定先手
+  slower_first_weather: aurora_dream  # E0：霞光梦境
+  priority_is_additive: true       # E0：先手度可叠加
+
+switch:
+  # 官方客户端（BattleManager.OnBattleCmdSyncNotify）：每回合每名玩家只提交
+  # 一个 BATTLE_REQ_TYPE，CAST_SKILL / CHANGE_PET / CATCH_PET / ROLE_MAGIC 互斥
+  # → 换人即本回合行动，换人方不再出招；对手仍行动，目标为新上场精灵。
+  # ends_turn=false 表示"换人方跳过本回合行动、对手照常行动"（不是双方结束）。
+  # 观战 r12 的 7150260 飞羽是 desc_id=1005 迅捷，由入场自动释放，不是同回合技能。
+  ends_turn: false
+  swift_auto_skill: true  # E0：迅捷
+  forced_switch_costs_action: false  # 濒死换人不占行动
+
+visibility:
+  reveal_backline_after_entry: true  # E0：登场后才显示后排信息
+
+max_turns: 50             # E2：BATTLE_CONF 340001 max_round=50

@@ -1,0 +1,58 @@
+{
+ "schema_version": 1,
+ "evidence": "E0 BATTLE_CONF（PVP 模式行）",
+ "pvp_modes": {
+  "340005": {
+   "id": 340005,
+   "name": "PVP 排位赛",
+   "max_round": 50,
+   "type": 22,
+   "role_available_HP": 4,
+   "rival_available_HP": 4,
+   "can_changepet": 1,
+   "can_escape": 1
+  },
+  "340008": {
+   "id": 340008,
+   "name": "3v3 PVP 首领对决",
+   "max_round": 50,
+   "type": 39,
+   "role_available_HP": 2,
+   "rival_available_HP": 2,
+   "can_changepet": 1,
+   "can_escape": 1
+  },
+  "340009": {
+   "id": 340009,
+   "name": "3v3 PVP 至少1只初始3精灵对决",
+   "max_round": 50,
+   "type": 40,
+   "role_available_HP": 2,
+   "rival_available_HP": 2,
+   "can_changepet": 1,
+   "can_escape": 1
+  },
+  "340010": {
+   "id": 340010,
+   "name": "3v3 PVP 随机对决",
+   "max_round": 50,
+   "type": 44,
+   "role_available_HP": 2,
+   "rival_available_HP": 2,
+   "can_changepet": 1,
+   "can_escape": 1
+  },
+  "340011": {
+   "id": 340011,
+   "name": "3v3 PVP 奇异对决",
+   "max_round": 50,
+   "type": 45,
+   "role_available_HP": 2,
+   "rival_available_HP": 2,
+   "can_changepet": 1,
+   "can_escape": 1
+  }
+ },
+ "gather_skill": "7000010",
+ "note": "聚能=技能 7000010「获得5点能量」→ effect 1019005；PVP 排位 max_round=50、生命格 4"
+}

@@ -1,0 +1,92 @@
+schema_version: 1
+marks:
+  '20070011':
+    kind: turn_end_damage
+    per_stack_bp: 300
+    name_zh: 中毒印记
+  '20070012':
+    kind: turn_end_damage
+    per_stack_bp: 300
+    name_zh: 中毒印记
+  '20170010':
+    kind: turn_end_effect
+    name_zh: 治疗印记
+  '20170011':
+    kind: turn_end_effect
+    name_zh: 光合印记
+  '20170012':
+    kind: turn_end_effect
+    name_zh: 光合印记
+  '20230900':
+    kind: power_pct_element
+    element: 光
+    per_stack_bp: 1000
+    name_zh: 威力提升
+  '20230020':
+    kind: power_pct
+    per_stack_bp: 1000
+    name_zh: 攻击印记
+  '20930080':
+    kind: power_flat
+    per_stack: 10
+    name_zh: 蓄电印记
+  '20930081':
+    kind: power_flat
+    per_stack: 10
+    name_zh: 蓄电印记
+  '20230021':
+    kind: power_pct
+    per_stack_bp: 1000
+    name_zh: 攻击印记
+  '20230022':
+    kind: power_pct
+    per_stack_bp: 1000
+    name_zh: 攻击印记
+  '20210040':
+    kind: power_pct_first
+    per_stack_bp: 2000
+    name_zh: 风起印记
+  '20210042':
+    kind: power_pct_first
+    per_stack_bp: 2000
+    name_zh: 风起印记
+  '20320070':
+    kind: cost_mod
+    per_stack: -1
+    name_zh: 湿润印记
+  '20320071':
+    kind: cost_mod
+    per_stack: -1
+    name_zh: 湿润印记
+  '20490030':
+    kind: switch_in_hp_pct
+    pct: 0.06
+    name_zh: 棘刺印记
+  '20490031':
+    kind: switch_in_hp_pct
+    pct: 0.06
+    name_zh: 棘刺印记
+  '20490020':
+    kind: switch_in_energy
+    amount: 1
+    name_zh: 降灵印记
+  '20490021':
+    kind: switch_in_energy
+    amount: 1
+    name_zh: 降灵印记
+  '20940010':
+    kind: star_fall
+    name_zh: 星陨印记
+  '20940011':
+    kind: star_fall
+    name_zh: 星陨印记
+  '20230291':
+    kind: power_pct
+    per_stack_bp: 2000
+    name_zh: 伤害增加印记
+    evidence: E0 add_des=威力增加 + base param[5]=20
+  '20230301':
+    kind: power_pct
+    per_stack_bp: 7500
+    name_zh: 伤害增加印记
+    evidence: E0 add_des=威力增加 + base param[5]=75

@@ -1,0 +1,119 @@
+# 印记定义
+# 规则：换人不消失；最多同时 1 个正面 + 1 个负面（E0）。
+# polarity=mixed 的印记如何计入上限待验证（E4），先按配置处理。
+schema_version: 1
+evidence: E0
+
+marks:
+  poison_mark:
+    name_zh: 中毒印记
+    polarity: negative
+    trigger:
+      at: turn_end
+      damage: {fraction_max_hp: 0.03, element: poison}
+    notes: "回合结束造成 3% 生命的毒系伤害"
+
+  attack_mark:
+    name_zh: 攻击印记
+    polarity: positive
+    modifiers:
+      - {scope: move_power, op: mul, value: 1.10}
+    notes: "全技能威力 +10%"
+
+  thorn_mark:
+    name_zh: 棘刺印记
+    polarity: negative
+    trigger:
+      at: switch_in
+      damage: {fraction_max_hp: 0.06}
+    notes: "场上精灵离场后，更换入场的精灵失去 6% 生命"
+
+  photosynthesis_mark:
+    name_zh: 光合印记
+    polarity: positive
+    trigger:
+      at: turn_end
+      gain_energy: 1
+    notes: "回合结束时获得 1 能量"
+
+  moist_mark:
+    name_zh: 湿润印记
+    polarity: positive
+    modifiers:
+      - {scope: energy_cost, op: add, value: -1}
+    notes: "全技能能耗 -1"
+
+  charge_mark:
+    name_zh: 蓄电印记
+    polarity: positive
+    modifiers:
+      - {scope: move_power, op: mul, value: 1.10, when: {move_category: attack, burst: true}}
+    notes: "攻击技能获得迸发：本次威力 +10"
+
+  wind_mark:
+    name_zh: 风起印记
+    polarity: positive
+    modifiers:
+      - {scope: move_power, op: mul, value: 1.20, when: {moving_first: true}}
+    notes: "先手攻击时，本次技能威力 +20%"
+
+  spirit_mark:
+    name_zh: 降灵印记
+    polarity: negative
+    trigger:
+      at: switch_in
+      lose_energy: 1
+    notes: "场上精灵离场后，更换入场的精灵失去 1 能量"
+
+  momentum_mark:
+    name_zh: 蓄势印记
+    polarity: mixed
+    modifiers:
+      - {scope: move_power, op: mul, value: 1.30, when: {move_category: attack}}
+      - {scope: energy_cost, op: add, value: 1, when: {move_category: attack}}
+    notes: "全攻击技能威力 +30%，且能耗 +1"
+
+  dragon_mark:
+    name_zh: 龙噬印记
+    polarity: positive
+    trigger:
+      at: after_skill
+      when: {energy_cost_gte: 3}
+      modifiers:
+        - {stat: atk, op: add_stage, value: 0.40}
+        - {stat: spatk, op: add_stage, value: 0.40}
+    notes: "释放 3 能耗技能后获得双攻 +40%（Wiki 图鉴）；术语表写 +30%，冲突待验证"
+
+  slow_mark:
+    name_zh: 减速印记
+    polarity: negative
+    modifiers:
+      - {stat: speed, op: add, value: -10}
+    notes: "速度 -10"
+
+  star_mark:
+    name_zh: 星陨印记
+    polarity: negative
+    trigger:
+      at: attacked_by_non_psychic
+      damage:
+        formula: "attacker_spatk / defender_spdef * 30 * stacks * 0.9"
+        element: psychic
+      consume_stacks: all
+    notes: "使用非幻系技能攻击拥有此印记的精灵时触发；公式为社区版，E3"
+
+  sprout_mark:
+    name_zh: 萌芽印记
+    polarity: positive
+    trigger:
+      at: gain_buff
+      extra_stacks: 1
+    notes: "获得增益时额外获得 1 层"
+
+  dark_mark:
+    name_zh: 暗涌印记
+    polarity: negative
+    trigger:
+      at: switch_in
+      apply_random_stat_debuff: 5
+    notes: "场上精灵离场后，更换入场的精灵获得随机 5 层属性减益"

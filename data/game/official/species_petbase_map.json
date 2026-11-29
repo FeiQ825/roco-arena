@@ -1,0 +1,2325 @@
+{
+ "schema_version": 1,
+ "evidence": "E2：NRC spirits.name/ability × PETBASE.name/pet_feature 双键匹配",
+ "note": "生产 services._combatant_from_member 用 petbase_id 作为引擎 species_id",
+ "counts": {
+  "spirits": 461,
+  "mapped": 459,
+  "unmapped": 2,
+  "methods": {
+   "name+feature": 304,
+   "name": 12,
+   "stem+feature": 139,
+   "stem": 4
+  }
+ },
+ "mapping": {
+  "NO.001": {
+   "petbase_id": "3004",
+   "feature_id": "200191",
+   "method": "name+feature"
+  },
+  "sp-0002": {
+   "petbase_id": "5025",
+   "feature_id": "280025",
+   "method": "name"
+  },
+  "NO.002": {
+   "petbase_id": "3001",
+   "feature_id": "200076",
+   "method": "name+feature"
+  },
+  "NO.003": {
+   "petbase_id": "3025",
+   "feature_id": "200076",
+   "method": "name+feature"
+  },
+  "NO.004-0005": {
+   "petbase_id": "3007",
+   "feature_id": "200076",
+   "method": "name+feature"
+  },
+  "NO.004-0006": {
+   "petbase_id": "8103",
+   "feature_id": "280002",
+   "method": "name+feature"
+  },
+  "NO.005": {
+   "petbase_id": "3003",
+   "feature_id": "200146",
+   "method": "name+feature"
+  },
+  "NO.006": {
+   "petbase_id": "3032",
+   "feature_id": "200146",
+   "method": "name+feature"
+  },
+  "NO.007-0009": {
+   "petbase_id": "3006",
+   "feature_id": "200146",
+   "method": "name+feature"
+  },
+  "NO.007-0010": {
+   "petbase_id": "8102",
+   "feature_id": "280003",
+   "method": "name+feature"
+  },
+  "NO.008": {
+   "petbase_id": "3002",
+   "feature_id": "200107",
+   "method": "name+feature"
+  },
+  "NO.009": {
+   "petbase_id": "3033",
+   "feature_id": "200107",
+   "method": "name+feature"
+  },
+  "NO.010-0013": {
+   "petbase_id": "3005",
+   "feature_id": "200107",
+   "method": "name+feature"
+  },
+  "NO.010-0014": {
+   "petbase_id": "8101",
+   "feature_id": "200018",
+   "method": "name"
+  },
+  "sp-0015": {
+   "petbase_id": "3742",
+   "feature_id": "200088",
+   "method": "stem+feature"
+  },
+  "sp-0016": {
+   "petbase_id": "3742",
+   "feature_id": "200088",
+   "method": "stem+feature"
+  },
+  "sp-0017": {
+   "petbase_id": "3742",
+   "feature_id": "200088",
+   "method": "stem+feature"
+  },
+  "sp-0018": {
+   "petbase_id": "3742",
+   "feature_id": "200088",
+   "method": "stem+feature"
+  },
+  "sp-0019": {
+   "petbase_id": "3742",
+   "feature_id": "200088",
+   "method": "stem+feature"
+  },
+  "sp-0020": {
+   "petbase_id": "3742",
+   "feature_id": "200088",
+   "method": "stem+feature"
+  },
+  "NO.011": {
+   "petbase_id": "5052",
+   "feature_id": "280004",
+   "method": "name+feature"
+  },
+  "sp-0022": {
+   "petbase_id": "3516",
+   "feature_id": "200108",
+   "method": "stem+feature"
+  },
+  "sp-0023": {
+   "petbase_id": "3516",
+   "feature_id": "200108",
+   "method": "stem+feature"
+  },
+  "sp-0024": {
+   "petbase_id": "3517",
+   "feature_id": "200108",
+   "method": "stem+feature"
+  },
+  "sp-0025": {
+   "petbase_id": "3517",
+   "feature_id": "200108",
+   "method": "stem+feature"
+  },
+  "sp-0026": {
+   "petbase_id": "3518",
+   "feature_id": "200108",
+   "method": "stem+feature"
+  },
+  "sp-0027": {
+   "petbase_id": "3518",
+   "feature_id": "200108",
+   "method": "stem+feature"
+  },
+  "NO.015": {
+   "petbase_id": "3045",
+   "feature_id": "200089",
+   "method": "name+feature"
+  },
+  "NO.016": {
+   "petbase_id": "3046",
+   "feature_id": "200089",
+   "method": "name+feature"
+  },
+  "NO.017": {
+   "petbase_id": "3047",
+   "feature_id": "200089",
+   "method": "name+feature"
+  },
+  "sp-0031": {
+   "petbase_id": "3533",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0032": {
+   "petbase_id": "3533",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0033": {
+   "petbase_id": "3533",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0034": {
+   "petbase_id": "3533",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0035": {
+   "petbase_id": "3284",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0036": {
+   "petbase_id": "3284",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0037": {
+   "petbase_id": "3284",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0038": {
+   "petbase_id": "3284",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0039": {
+   "petbase_id": "3287",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0040": {
+   "petbase_id": "3287",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0041": {
+   "petbase_id": "3287",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "sp-0042": {
+   "petbase_id": "3287",
+   "feature_id": "200124",
+   "method": "stem+feature"
+  },
+  "NO.020": {
+   "petbase_id": "8111",
+   "feature_id": "280023",
+   "method": "name+feature"
+  },
+  "NO.021": {
+   "petbase_id": "3145",
+   "feature_id": "200158",
+   "method": "name+feature"
+  },
+  "NO.022": {
+   "petbase_id": "3146",
+   "feature_id": "200158",
+   "method": "name+feature"
+  },
+  "NO.023": {
+   "petbase_id": "3147",
+   "feature_id": "200158",
+   "method": "name+feature"
+  },
+  "sp-0047": {
+   "petbase_id": "3500",
+   "feature_id": "200103",
+   "method": "stem+feature"
+  },
+  "sp-0048": {
+   "petbase_id": "3500",
+   "feature_id": "200103",
+   "method": "stem+feature"
+  },
+  "sp-0049": {
+   "petbase_id": "3501",
+   "feature_id": "200103",
+   "method": "stem+feature"
+  },
+  "sp-0050": {
+   "petbase_id": "3501",
+   "feature_id": "200103",
+   "method": "stem+feature"
+  },
+  "sp-0051": {
+   "petbase_id": "3502",
+   "feature_id": "200103",
+   "method": "stem+feature"
+  },
+  "sp-0052": {
+   "petbase_id": "3502",
+   "feature_id": "200103",
+   "method": "stem+feature"
+  },
+  "NO.027": {
+   "petbase_id": "3103",
+   "feature_id": "200102",
+   "method": "name+feature"
+  },
+  "NO.028": {
+   "petbase_id": "3104",
+   "feature_id": "200102",
+   "method": "name+feature"
+  },
+  "NO.029": {
+   "petbase_id": "3105",
+   "feature_id": "200102",
+   "method": "name+feature"
+  },
+  "NO.030": {
+   "petbase_id": "3010",
+   "feature_id": "200139",
+   "method": "name+feature"
+  },
+  "NO.031": {
+   "petbase_id": "3039",
+   "feature_id": "200139",
+   "method": "name+feature"
+  },
+  "NO.032": {
+   "petbase_id": "3136",
+   "feature_id": "200135",
+   "method": "name"
+  },
+  "NO.033": {
+   "petbase_id": "3137",
+   "feature_id": "200135",
+   "method": "name"
+  },
+  "sp-0061": {
+   "petbase_id": "3472",
+   "feature_id": "200135",
+   "method": "stem"
+  },
+  "sp-0062": {
+   "petbase_id": "3472",
+   "feature_id": "200135",
+   "method": "stem"
+  },
+  "sp-0063": {
+   "petbase_id": "3472",
+   "feature_id": "200135",
+   "method": "stem"
+  },
+  "sp-0064": {
+   "petbase_id": "3472",
+   "feature_id": "200135",
+   "method": "stem"
+  },
+  "NO.035-0065": {
+   "petbase_id": "3064",
+   "feature_id": "200155",
+   "method": "name+feature"
+  },
+  "NO.035-0066": {
+   "petbase_id": "8109",
+   "feature_id": "280015",
+   "method": "name+feature"
+  },
+  "NO.036": {
+   "petbase_id": "3315",
+   "feature_id": "200094",
+   "method": "name+feature"
+  },
+  "NO.037": {
+   "petbase_id": "3316",
+   "feature_id": "200094",
+   "method": "name+feature"
+  },
+  "NO.038": {
+   "petbase_id": "3317",
+   "feature_id": "200094",
+   "method": "name+feature"
+  },
+  "NO.039": {
+   "petbase_id": "3307",
+   "feature_id": "200074",
+   "method": "name+feature"
+  },
+  "sp-0071": {
+   "petbase_id": "3486",
+   "feature_id": "200074",
+   "method": "stem+feature"
+  },
+  "sp-0072": {
+   "petbase_id": "3486",
+   "feature_id": "200074",
+   "method": "stem+feature"
+  },
+  "sp-0073": {
+   "petbase_id": "3486",
+   "feature_id": "200074",
+   "method": "stem+feature"
+  },
+  "sp-0074": {
+   "petbase_id": "3486",
+   "feature_id": "200074",
+   "method": "stem+feature"
+  },
+  "sp-0075": {
+   "petbase_id": "3486",
+   "feature_id": "200074",
+   "method": "stem+feature"
+  },
+  "sp-0076": {
+   "petbase_id": "3486",
+   "feature_id": "200074",
+   "method": "stem+feature"
+  },
+  "NO.041": {
+   "petbase_id": "3029",
+   "feature_id": "200080",
+   "method": "name+feature"
+  },
+  "NO.042": {
+   "petbase_id": "3030",
+   "feature_id": "200080",
+   "method": "name+feature"
+  },
+  "NO.043-0079": {
+   "petbase_id": "3031",
+   "feature_id": "200080",
+   "method": "name+feature"
+  },
+  "NO.043-0080": {
+   "petbase_id": "8108",
+   "feature_id": "280013",
+   "method": "name+feature"
+  },
+  "sp-0081": {
+   "petbase_id": "3290",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0082": {
+   "petbase_id": "3290",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0083": {
+   "petbase_id": "3290",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0084": {
+   "petbase_id": "3290",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0085": {
+   "petbase_id": "3293",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0086": {
+   "petbase_id": "3293",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0087": {
+   "petbase_id": "3293",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0088": {
+   "petbase_id": "3293",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0089": {
+   "petbase_id": "3296",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0090": {
+   "petbase_id": "3296",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0091": {
+   "petbase_id": "3296",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "sp-0092": {
+   "petbase_id": "3296",
+   "feature_id": "200081",
+   "method": "stem+feature"
+  },
+  "NO.047": {
+   "petbase_id": "3070",
+   "feature_id": "200149",
+   "method": "name+feature"
+  },
+  "NO.048-0094": {
+   "petbase_id": "3071",
+   "feature_id": "200149",
+   "method": "name+feature"
+  },
+  "NO.048-0095": {
+   "petbase_id": "8112",
+   "feature_id": "280014",
+   "method": "name+feature"
+  },
+  "NO.049": {
+   "petbase_id": "3098",
+   "feature_id": "200091",
+   "method": "name+feature"
+  },
+  "NO.050": {
+   "petbase_id": "3099",
+   "feature_id": "200091",
+   "method": "name+feature"
+  },
+  "NO.051": {
+   "petbase_id": "3100",
+   "feature_id": "200091",
+   "method": "name+feature"
+  },
+  "NO.052": {
+   "petbase_id": "3367",
+   "feature_id": "200186",
+   "method": "name+feature"
+  },
+  "NO.053": {
+   "petbase_id": "3368",
+   "feature_id": "200186",
+   "method": "name+feature"
+  },
+  "NO.054": {
+   "petbase_id": "3060",
+   "feature_id": "200157",
+   "method": "name+feature"
+  },
+  "sp-0102": {
+   "petbase_id": "3481",
+   "feature_id": "200157",
+   "method": "stem+feature"
+  },
+  "sp-0103": {
+   "petbase_id": "3481",
+   "feature_id": "200157",
+   "method": "stem+feature"
+  },
+  "sp-0104": {
+   "petbase_id": "3482",
+   "feature_id": "200157",
+   "method": "stem+feature"
+  },
+  "sp-0105": {
+   "petbase_id": "3482",
+   "feature_id": "200157",
+   "method": "stem+feature"
+  },
+  "sp-0106": {
+   "petbase_id": "3440",
+   "feature_id": "200161",
+   "method": "stem+feature"
+  },
+  "sp-0107": {
+   "petbase_id": "3440",
+   "feature_id": "200161",
+   "method": "stem+feature"
+  },
+  "sp-0108": {
+   "petbase_id": "3441",
+   "feature_id": "200161",
+   "method": "stem+feature"
+  },
+  "sp-0109": {
+   "petbase_id": "3441",
+   "feature_id": "200161",
+   "method": "stem+feature"
+  },
+  "NO.059": {
+   "petbase_id": "3492",
+   "feature_id": "200220",
+   "method": "name+feature"
+  },
+  "NO.060": {
+   "petbase_id": "3165",
+   "feature_id": "200090",
+   "method": "name+feature"
+  },
+  "NO.061": {
+   "petbase_id": "3166",
+   "feature_id": "200090",
+   "method": "name+feature"
+  },
+  "NO.062": {
+   "petbase_id": "3167",
+   "feature_id": "200090",
+   "method": "name+feature"
+  },
+  "sp-0114": {
+   "petbase_id": "3299",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0115": {
+   "petbase_id": "3299",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0116": {
+   "petbase_id": "3299",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0117": {
+   "petbase_id": "3299",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0118": {
+   "petbase_id": "3302",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0119": {
+   "petbase_id": "3302",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0120": {
+   "petbase_id": "3302",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0121": {
+   "petbase_id": "3302",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0122": {
+   "petbase_id": "3305",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0123": {
+   "petbase_id": "3305",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0124": {
+   "petbase_id": "3305",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "sp-0125": {
+   "petbase_id": "3305",
+   "feature_id": "200078",
+   "method": "stem+feature"
+  },
+  "NO.066": {
+   "petbase_id": "3190",
+   "feature_id": "200163",
+   "method": "name+feature"
+  },
+  "NO.067": {
+   "petbase_id": "3191",
+   "feature_id": "200163",
+   "method": "name+feature"
+  },
+  "sp-0128": {
+   "petbase_id": "3475",
+   "feature_id": "200111",
+   "method": "stem+feature"
+  },
+  "NO.068": {
+   "petbase_id": "3192",
+   "feature_id": "200163",
+   "method": "name+feature"
+  },
+  "NO.069": {
+   "petbase_id": "3034",
+   "feature_id": "200077",
+   "method": "name+feature"
+  },
+  "NO.070": {
+   "petbase_id": "3027",
+   "feature_id": "200077",
+   "method": "name+feature"
+  },
+  "NO.071": {
+   "petbase_id": "3043",
+   "feature_id": "200083",
+   "method": "name+feature"
+  },
+  "NO.072": {
+   "petbase_id": "3044",
+   "feature_id": "200083",
+   "method": "name+feature"
+  },
+  "NO.073": {
+   "petbase_id": "3049",
+   "feature_id": "200177",
+   "method": "name+feature"
+  },
+  "NO.074": {
+   "petbase_id": "3101",
+   "feature_id": "200177",
+   "method": "name+feature"
+  },
+  "NO.075": {
+   "petbase_id": "3102",
+   "feature_id": "200177",
+   "method": "name+feature"
+  },
+  "sp-0137": {
+   "petbase_id": "3475",
+   "feature_id": "200111",
+   "method": "stem+feature"
+  },
+  "sp-0138": {
+   "petbase_id": "3476",
+   "feature_id": "200111",
+   "method": "stem+feature"
+  },
+  "sp-0139": {
+   "petbase_id": "3476",
+   "feature_id": "200111",
+   "method": "stem+feature"
+  },
+  "sp-0140": {
+   "petbase_id": "3477",
+   "feature_id": "200111",
+   "method": "stem+feature"
+  },
+  "sp-0141": {
+   "petbase_id": "3477",
+   "feature_id": "200111",
+   "method": "stem+feature"
+  },
+  "NO.079": {
+   "petbase_id": "3227",
+   "feature_id": "200182",
+   "method": "name+feature"
+  },
+  "sp-0143": {
+   "petbase_id": "3442",
+   "feature_id": "200164",
+   "method": "stem+feature"
+  },
+  "sp-0144": {
+   "petbase_id": "3442",
+   "feature_id": "200164",
+   "method": "stem+feature"
+  },
+  "sp-0145": {
+   "petbase_id": "3443",
+   "feature_id": "200164",
+   "method": "stem+feature"
+  },
+  "sp-0146": {
+   "petbase_id": "3443",
+   "feature_id": "200164",
+   "method": "stem+feature"
+  },
+  "NO.082": {
+   "petbase_id": "3058",
+   "feature_id": "200132",
+   "method": "name+feature"
+  },
+  "NO.083": {
+   "petbase_id": "3059",
+   "feature_id": "200132",
+   "method": "name+feature"
+  },
+  "NO.084-0149": {
+   "petbase_id": "3157",
+   "feature_id": "200132",
+   "method": "name+feature"
+  },
+  "NO.084-0150": {
+   "petbase_id": "8107",
+   "feature_id": "280006",
+   "method": "name+feature"
+  },
+  "NO.085": {
+   "petbase_id": "3142",
+   "feature_id": "200143",
+   "method": "name+feature"
+  },
+  "NO.086": {
+   "petbase_id": "3143",
+   "feature_id": "200143",
+   "method": "name+feature"
+  },
+  "NO.087": {
+   "petbase_id": "3144",
+   "feature_id": "200143",
+   "method": "name+feature"
+  },
+  "NO.088": {
+   "petbase_id": "3344",
+   "feature_id": "200126",
+   "method": "name+feature"
+  },
+  "NO.089": {
+   "petbase_id": "3345",
+   "feature_id": "200126",
+   "method": "name+feature"
+  },
+  "NO.090": {
+   "petbase_id": "3346",
+   "feature_id": "200126",
+   "method": "name+feature"
+  },
+  "NO.091": {
+   "petbase_id": "3571",
+   "feature_id": "200175",
+   "method": "name"
+  },
+  "NO.092": {
+   "petbase_id": "3069",
+   "feature_id": "200129",
+   "method": "name+feature"
+  },
+  "NO.093": {
+   "petbase_id": "3026",
+   "feature_id": "200082",
+   "method": "name+feature"
+  },
+  "NO.094": {
+   "petbase_id": "3035",
+   "feature_id": "200082",
+   "method": "name+feature"
+  },
+  "NO.095": {
+   "petbase_id": "3050",
+   "feature_id": "200099",
+   "method": "name+feature"
+  },
+  "NO.096": {
+   "petbase_id": "3175",
+   "feature_id": "200125",
+   "method": "name+feature"
+  },
+  "NO.097": {
+   "petbase_id": "3176",
+   "feature_id": "200125",
+   "method": "name+feature"
+  },
+  "NO.098": {
+   "petbase_id": "3177",
+   "feature_id": "200125",
+   "method": "name+feature"
+  },
+  "NO.099": {
+   "petbase_id": "3139",
+   "feature_id": "200136",
+   "method": "name+feature"
+  },
+  "NO.100": {
+   "petbase_id": "3140",
+   "feature_id": "200136",
+   "method": "name+feature"
+  },
+  "NO.101": {
+   "petbase_id": "3141",
+   "feature_id": "200136",
+   "method": "name+feature"
+  },
+  "NO.102": {
+   "petbase_id": "3276",
+   "feature_id": "200183",
+   "method": "name+feature"
+  },
+  "NO.103": {
+   "petbase_id": "3277",
+   "feature_id": "200183",
+   "method": "name+feature"
+  },
+  "NO.104": {
+   "petbase_id": "3278",
+   "feature_id": "200183",
+   "method": "name+feature"
+  },
+  "NO.105": {
+   "petbase_id": "3014",
+   "feature_id": "200100",
+   "method": "name+feature"
+  },
+  "NO.106": {
+   "petbase_id": "3015",
+   "feature_id": "200100",
+   "method": "name+feature"
+  },
+  "NO.107": {
+   "petbase_id": "3016",
+   "feature_id": "200100",
+   "method": "name+feature"
+  },
+  "NO.108": {
+   "petbase_id": "3115",
+   "feature_id": "200110",
+   "method": "name+feature"
+  },
+  "NO.109": {
+   "petbase_id": "3116",
+   "feature_id": "200110",
+   "method": "name+feature"
+  },
+  "NO.110-0176": {
+   "petbase_id": "3117",
+   "feature_id": "200110",
+   "method": "name+feature"
+  },
+  "NO.110-0177": {
+   "petbase_id": "5011",
+   "feature_id": "280005",
+   "method": "name+feature"
+  },
+  "NO.111": {
+   "petbase_id": "3170",
+   "feature_id": "200104",
+   "method": "name+feature"
+  },
+  "NO.112": {
+   "petbase_id": "3171",
+   "feature_id": "200104",
+   "method": "name+feature"
+  },
+  "NO.113": {
+   "petbase_id": "3109",
+   "feature_id": "200106",
+   "method": "name+feature"
+  },
+  "NO.114": {
+   "petbase_id": "3110",
+   "feature_id": "200106",
+   "method": "name+feature"
+  },
+  "NO.115-0182": {
+   "petbase_id": "3111",
+   "feature_id": "200106",
+   "method": "name+feature"
+  },
+  "NO.115-0183": {
+   "petbase_id": "8115",
+   "feature_id": "280011",
+   "method": "name+feature"
+  },
+  "NO.116": {
+   "petbase_id": "3062",
+   "feature_id": "200075",
+   "method": "name+feature"
+  },
+  "NO.117-0185": {
+   "petbase_id": "3063",
+   "feature_id": "200075",
+   "method": "name+feature"
+  },
+  "NO.117-0186": {
+   "petbase_id": "5002",
+   "feature_id": "280009",
+   "method": "name+feature"
+  },
+  "sp-0187": {
+   "petbase_id": "3496",
+   "feature_id": "200098",
+   "method": "stem+feature"
+  },
+  "sp-0188": {
+   "petbase_id": "3496",
+   "feature_id": "200098",
+   "method": "stem+feature"
+  },
+  "sp-0189": {
+   "petbase_id": "3497",
+   "feature_id": "200098",
+   "method": "stem+feature"
+  },
+  "sp-0190": {
+   "petbase_id": "3497",
+   "feature_id": "200098",
+   "method": "stem+feature"
+  },
+  "sp-0191": {
+   "petbase_id": "3498",
+   "feature_id": "200098",
+   "method": "stem+feature"
+  },
+  "sp-0192": {
+   "petbase_id": "3498",
+   "feature_id": "200098",
+   "method": "stem+feature"
+  },
+  "NO.121": {
+   "petbase_id": "3568",
+   "feature_id": "200222",
+   "method": "name+feature"
+  },
+  "NO.122": {
+   "petbase_id": "3569",
+   "feature_id": "200222",
+   "method": "name+feature"
+  },
+  "NO.123": {
+   "petbase_id": "3065",
+   "feature_id": "200156",
+   "method": "name+feature"
+  },
+  "NO.124": {
+   "petbase_id": "3066",
+   "feature_id": "200156",
+   "method": "name+feature"
+  },
+  "NO.125": {
+   "petbase_id": "3151",
+   "feature_id": "200185",
+   "method": "name+feature"
+  },
+  "NO.126": {
+   "petbase_id": "3152",
+   "feature_id": "200185",
+   "method": "name+feature"
+  },
+  "NO.127": {
+   "petbase_id": "3153",
+   "feature_id": "200185",
+   "method": "name+feature"
+  },
+  "NO.128": {
+   "petbase_id": "3239",
+   "feature_id": "200189",
+   "method": "name+feature"
+  },
+  "NO.129": {
+   "petbase_id": "3240",
+   "feature_id": "200189",
+   "method": "name+feature"
+  },
+  "NO.130": {
+   "petbase_id": "3241",
+   "feature_id": "200189",
+   "method": "name+feature"
+  },
+  "NO.131-0203": {
+   "petbase_id": "3011",
+   "feature_id": "200140",
+   "method": "name+feature"
+  },
+  "NO.131-0204": {
+   "petbase_id": "8104",
+   "feature_id": "280024",
+   "method": "name+feature"
+  },
+  "NO.132": {
+   "petbase_id": "3434",
+   "feature_id": "200278",
+   "method": "name+feature"
+  },
+  "NO.133": {
+   "petbase_id": "3435",
+   "feature_id": "200278",
+   "method": "name+feature"
+  },
+  "NO.134": {
+   "petbase_id": "3172",
+   "feature_id": "200118",
+   "method": "name"
+  },
+  "NO.135": {
+   "petbase_id": "3173",
+   "feature_id": "200118",
+   "method": "name"
+  },
+  "NO.136": {
+   "petbase_id": "3174",
+   "feature_id": "200118",
+   "method": "name"
+  },
+  "NO.137": {
+   "petbase_id": "3262",
+   "feature_id": "200120",
+   "method": "name+feature"
+  },
+  "NO.138": {
+   "petbase_id": "3263",
+   "feature_id": "200120",
+   "method": "name+feature"
+  },
+  "NO.139": {
+   "petbase_id": "3333",
+   "feature_id": "200123",
+   "method": "name+feature"
+  },
+  "NO.140": {
+   "petbase_id": "3334",
+   "feature_id": "200123",
+   "method": "name+feature"
+  },
+  "NO.141": {
+   "petbase_id": "3335",
+   "feature_id": "200123",
+   "method": "name+feature"
+  },
+  "NO.142": {
+   "petbase_id": "3121",
+   "feature_id": "200116",
+   "method": "name+feature"
+  },
+  "NO.143": {
+   "petbase_id": "3122",
+   "feature_id": "200116",
+   "method": "name+feature"
+  },
+  "NO.144-0217": {
+   "petbase_id": "3123",
+   "feature_id": "200116",
+   "method": "name+feature"
+  },
+  "NO.144-0218": {
+   "petbase_id": "8116",
+   "feature_id": "280012",
+   "method": "name+feature"
+  },
+  "NO.145": {
+   "petbase_id": "3410",
+   "feature_id": "200197",
+   "method": "name+feature"
+  },
+  "NO.147": {
+   "petbase_id": "3075",
+   "feature_id": "200150",
+   "method": "name+feature"
+  },
+  "NO.148": {
+   "petbase_id": "3076",
+   "feature_id": "200150",
+   "method": "name+feature"
+  },
+  "NO.149": {
+   "petbase_id": "3077",
+   "feature_id": "200150",
+   "method": "name+feature"
+  },
+  "NO.150": {
+   "petbase_id": "3395",
+   "feature_id": "200211",
+   "method": "name+feature"
+  },
+  "NO.151": {
+   "petbase_id": "3396",
+   "feature_id": "200211",
+   "method": "name+feature"
+  },
+  "NO.152": {
+   "petbase_id": "3480",
+   "feature_id": "200211",
+   "method": "name+feature"
+  },
+  "NO.153": {
+   "petbase_id": "3594",
+   "feature_id": "200249",
+   "method": "name+feature"
+  },
+  "NO.154": {
+   "petbase_id": "3595",
+   "feature_id": "200249",
+   "method": "name+feature"
+  },
+  "NO.155": {
+   "petbase_id": "3596",
+   "feature_id": "200249",
+   "method": "name+feature"
+  },
+  "NO.156": {
+   "petbase_id": "3600",
+   "feature_id": "200247",
+   "method": "name+feature"
+  },
+  "NO.157": {
+   "petbase_id": "3601",
+   "feature_id": "200247",
+   "method": "name+feature"
+  },
+  "NO.158": {
+   "petbase_id": "3602",
+   "feature_id": "200247",
+   "method": "name+feature"
+  },
+  "NO.159": {
+   "petbase_id": "3597",
+   "feature_id": "200248",
+   "method": "name+feature"
+  },
+  "NO.160": {
+   "petbase_id": "3598",
+   "feature_id": "200248",
+   "method": "name+feature"
+  },
+  "NO.161": {
+   "petbase_id": "3599",
+   "feature_id": "200248",
+   "method": "name+feature"
+  },
+  "NO.162": {
+   "petbase_id": "3499",
+   "feature_id": "200221",
+   "method": "name+feature"
+  },
+  "NO.163": {
+   "petbase_id": "3237",
+   "feature_id": "200180",
+   "method": "name+feature"
+  },
+  "sp-0238": {
+   "petbase_id": "3237",
+   "feature_id": "200180",
+   "method": "stem+feature"
+  },
+  "NO.164": {
+   "petbase_id": "3238",
+   "feature_id": "200180",
+   "method": "name+feature"
+  },
+  "sp-0240": {
+   "petbase_id": "3238",
+   "feature_id": "200180",
+   "method": "stem+feature"
+  },
+  "sp-0241": {
+   "petbase_id": "3467",
+   "feature_id": "200128",
+   "method": "stem+feature"
+  },
+  "sp-0242": {
+   "petbase_id": "3467",
+   "feature_id": "200128",
+   "method": "stem+feature"
+  },
+  "sp-0243": {
+   "petbase_id": "3468",
+   "feature_id": "200128",
+   "method": "stem+feature"
+  },
+  "sp-0244": {
+   "petbase_id": "3468",
+   "feature_id": "200128",
+   "method": "stem+feature"
+  },
+  "sp-0245": {
+   "petbase_id": "3469",
+   "feature_id": "200128",
+   "method": "stem+feature"
+  },
+  "sp-0246": {
+   "petbase_id": "3469",
+   "feature_id": "200128",
+   "method": "stem+feature"
+  },
+  "NO.168": {
+   "petbase_id": "3130",
+   "feature_id": "200131",
+   "method": "name+feature"
+  },
+  "NO.169": {
+   "petbase_id": "3131",
+   "feature_id": "200131",
+   "method": "name+feature"
+  },
+  "NO.170": {
+   "petbase_id": "3132",
+   "feature_id": "200131",
+   "method": "name+feature"
+  },
+  "NO.171": {
+   "petbase_id": "3511",
+   "feature_id": "200224",
+   "method": "name+feature"
+  },
+  "sp-0251": {
+   "petbase_id": "3511",
+   "feature_id": "200224",
+   "method": "stem+feature"
+  },
+  "NO.172": {
+   "petbase_id": "3512",
+   "feature_id": "200224",
+   "method": "name+feature"
+  },
+  "sp-0253": {
+   "petbase_id": "3512",
+   "feature_id": "200224",
+   "method": "stem+feature"
+  },
+  "NO.173": {
+   "petbase_id": "3513",
+   "feature_id": "200224",
+   "method": "name+feature"
+  },
+  "sp-0255": {
+   "petbase_id": "3513",
+   "feature_id": "200224",
+   "method": "stem+feature"
+  },
+  "NO.174": {
+   "petbase_id": "3378",
+   "feature_id": "200215",
+   "method": "name+feature"
+  },
+  "NO.175": {
+   "petbase_id": "3379",
+   "feature_id": "200215",
+   "method": "name+feature"
+  },
+  "NO.176": {
+   "petbase_id": "3380",
+   "feature_id": "200215",
+   "method": "name+feature"
+  },
+  "NO.177": {
+   "petbase_id": "3534",
+   "feature_id": "200232",
+   "method": "name+feature"
+  },
+  "NO.178": {
+   "petbase_id": "3535",
+   "feature_id": "200232",
+   "method": "name+feature"
+  },
+  "NO.179": {
+   "petbase_id": "3008",
+   "feature_id": "200079",
+   "method": "name"
+  },
+  "NO.180": {
+   "petbase_id": "3067",
+   "feature_id": "200079",
+   "method": "name"
+  },
+  "NO.181": {
+   "petbase_id": "3215",
+   "feature_id": "200178",
+   "method": "name+feature"
+  },
+  "NO.182": {
+   "petbase_id": "3216",
+   "feature_id": "200178",
+   "method": "name+feature"
+  },
+  "NO.183": {
+   "petbase_id": "3529",
+   "feature_id": "200227",
+   "method": "name+feature"
+  },
+  "NO.184": {
+   "petbase_id": "3530",
+   "feature_id": "200227",
+   "method": "name+feature"
+  },
+  "NO.185": {
+   "petbase_id": "3112",
+   "feature_id": "200109",
+   "method": "name+feature"
+  },
+  "NO.186": {
+   "petbase_id": "3113",
+   "feature_id": "200109",
+   "method": "name+feature"
+  },
+  "NO.187": {
+   "petbase_id": "3114",
+   "feature_id": "200109",
+   "method": "name+feature"
+  },
+  "sp-0270": {
+   "petbase_id": "3555",
+   "feature_id": "200236",
+   "method": "stem+feature"
+  },
+  "sp-0271": {
+   "petbase_id": "3555",
+   "feature_id": "200236",
+   "method": "stem+feature"
+  },
+  "sp-0272": {
+   "petbase_id": "3556",
+   "feature_id": "200236",
+   "method": "stem+feature"
+  },
+  "sp-0273": {
+   "petbase_id": "3556",
+   "feature_id": "200236",
+   "method": "stem+feature"
+  },
+  "sp-0274": {
+   "petbase_id": "3558",
+   "feature_id": "200237",
+   "method": "stem+feature"
+  },
+  "sp-0275": {
+   "petbase_id": "3558",
+   "feature_id": "200237",
+   "method": "stem+feature"
+  },
+  "sp-0276": {
+   "petbase_id": "3559",
+   "feature_id": "200238",
+   "method": "stem+feature"
+  },
+  "sp-0277": {
+   "petbase_id": "3559",
+   "feature_id": "200238",
+   "method": "stem+feature"
+  },
+  "sp-0278": {
+   "petbase_id": "3557",
+   "feature_id": "200212",
+   "method": "stem+feature"
+  },
+  "sp-0279": {
+   "petbase_id": "3557",
+   "feature_id": "200212",
+   "method": "stem+feature"
+  },
+  "NO.193": {
+   "petbase_id": "3255",
+   "feature_id": "200105",
+   "method": "name+feature"
+  },
+  "NO.194": {
+   "petbase_id": "3256",
+   "feature_id": "200105",
+   "method": "name+feature"
+  },
+  "NO.195": {
+   "petbase_id": "3093",
+   "feature_id": "200084",
+   "method": "name+feature"
+  },
+  "NO.196": {
+   "petbase_id": "3094",
+   "feature_id": "200084",
+   "method": "name+feature"
+  },
+  "NO.197": {
+   "petbase_id": "3095",
+   "feature_id": "200084",
+   "method": "name+feature"
+  },
+  "NO.198": {
+   "petbase_id": "3373",
+   "feature_id": "200096",
+   "method": "name+feature"
+  },
+  "NO.199": {
+   "petbase_id": "3374",
+   "feature_id": "200096",
+   "method": "name+feature"
+  },
+  "NO.200-0287": {
+   "petbase_id": "3375",
+   "feature_id": "200096",
+   "method": "name+feature"
+  },
+  "NO.200-0288": {
+   "petbase_id": "8118",
+   "feature_id": "280020",
+   "method": "name+feature"
+  },
+  "NO.201": {
+   "petbase_id": "3506",
+   "feature_id": "200223",
+   "method": "name+feature"
+  },
+  "NO.202": {
+   "petbase_id": "3507",
+   "feature_id": "200223",
+   "method": "name+feature"
+  },
+  "NO.203": {
+   "petbase_id": "3211",
+   "feature_id": "200174",
+   "method": "name+feature"
+  },
+  "NO.204-0292": {
+   "petbase_id": "3412",
+   "feature_id": "200174",
+   "method": "name+feature"
+  },
+  "NO.204-0293": {
+   "petbase_id": "8121",
+   "feature_id": "280018",
+   "method": "name+feature"
+  },
+  "NO.205": {
+   "petbase_id": "3188",
+   "feature_id": "200162",
+   "method": "name+feature"
+  },
+  "NO.206": {
+   "petbase_id": "3189",
+   "feature_id": "200162",
+   "method": "name+feature"
+  },
+  "NO.207": {
+   "petbase_id": "3195",
+   "feature_id": "200165",
+   "method": "name+feature"
+  },
+  "NO.208": {
+   "petbase_id": "3196",
+   "feature_id": "200165",
+   "method": "name+feature"
+  },
+  "NO.209": {
+   "petbase_id": "3197",
+   "feature_id": "200165",
+   "method": "name+feature"
+  },
+  "NO.210": {
+   "petbase_id": "3618",
+   "feature_id": "200235",
+   "method": "name+feature"
+  },
+  "NO.211": {
+   "petbase_id": "3619",
+   "feature_id": "200235",
+   "method": "name+feature"
+  },
+  "sp-0301": {
+   "petbase_id": "3225",
+   "feature_id": "200181",
+   "method": "stem+feature"
+  },
+  "sp-0302": {
+   "petbase_id": "3225",
+   "feature_id": "200181",
+   "method": "stem+feature"
+  },
+  "sp-0303": {
+   "petbase_id": "3226",
+   "feature_id": "200181",
+   "method": "stem+feature"
+  },
+  "sp-0304": {
+   "petbase_id": "3226",
+   "feature_id": "200181",
+   "method": "stem+feature"
+  },
+  "NO.214": {
+   "petbase_id": "3178",
+   "feature_id": "200133",
+   "method": "name+feature"
+  },
+  "NO.215": {
+   "petbase_id": "3179",
+   "feature_id": "200133",
+   "method": "name+feature"
+  },
+  "NO.216": {
+   "petbase_id": "3090",
+   "feature_id": "200153",
+   "method": "name+feature"
+  },
+  "NO.217": {
+   "petbase_id": "3091",
+   "feature_id": "200153",
+   "method": "name+feature"
+  },
+  "NO.218": {
+   "petbase_id": "3092",
+   "feature_id": "200153",
+   "method": "name+feature"
+  },
+  "NO.219": {
+   "petbase_id": "3521",
+   "feature_id": "200225",
+   "method": "name+feature"
+  },
+  "sp-0311": {
+   "petbase_id": "3433",
+   "feature_id": "200216",
+   "method": "stem+feature"
+  },
+  "sp-0312": {
+   "petbase_id": "3433",
+   "feature_id": "200216",
+   "method": "stem+feature"
+  },
+  "sp-0313": {
+   "petbase_id": "3433",
+   "feature_id": "200216",
+   "method": "stem+feature"
+  },
+  "sp-0314": {
+   "petbase_id": "3433",
+   "feature_id": "200216",
+   "method": "stem+feature"
+  },
+  "NO.221": {
+   "petbase_id": "3206",
+   "feature_id": "200172",
+   "method": "name+feature"
+  },
+  "NO.222": {
+   "petbase_id": "3207",
+   "feature_id": "200172",
+   "method": "name+feature"
+  },
+  "NO.223": {
+   "petbase_id": "3208",
+   "feature_id": "200172",
+   "method": "name+feature"
+  },
+  "NO.224": {
+   "petbase_id": "3209",
+   "feature_id": "200173",
+   "method": "name+feature"
+  },
+  "NO.225": {
+   "petbase_id": "3210",
+   "feature_id": "200173",
+   "method": "name+feature"
+  },
+  "NO.226": {
+   "petbase_id": "3357",
+   "feature_id": "200169",
+   "method": "name+feature"
+  },
+  "NO.227": {
+   "petbase_id": "3358",
+   "feature_id": "200169",
+   "method": "name+feature"
+  },
+  "NO.228-0322": {
+   "petbase_id": "3359",
+   "feature_id": "200169",
+   "method": "name+feature"
+  },
+  "NO.228-0323": {
+   "petbase_id": "8119",
+   "feature_id": "280016",
+   "method": "name+feature"
+  },
+  "NO.229": {
+   "petbase_id": "3406",
+   "feature_id": "200228",
+   "method": "name+feature"
+  },
+  "NO.230": {
+   "petbase_id": "3407",
+   "feature_id": "200228",
+   "method": "name+feature"
+  },
+  "NO.231": {
+   "petbase_id": "3250",
+   "feature_id": "200093",
+   "method": "name+feature"
+  },
+  "NO.232": {
+   "petbase_id": "3251",
+   "feature_id": "200093",
+   "method": "name+feature"
+  },
+  "NO.233": {
+   "petbase_id": "3252",
+   "feature_id": "200093",
+   "method": "name+feature"
+  },
+  "NO.234": {
+   "petbase_id": "3124",
+   "feature_id": "200122",
+   "method": "name+feature"
+  },
+  "NO.235": {
+   "petbase_id": "3479",
+   "feature_id": "200122",
+   "method": "name+feature"
+  },
+  "sp-0331": {
+   "petbase_id": "3479",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0332": {
+   "petbase_id": "3479",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "NO.236": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "name+feature"
+  },
+  "sp-0334": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0335": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0336": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0337": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0338": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0339": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0340": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0341": {
+   "petbase_id": "3465",
+   "feature_id": "200122",
+   "method": "stem+feature"
+  },
+  "sp-0342": {
+   "petbase_id": "3584",
+   "feature_id": "200240",
+   "method": "stem+feature"
+  },
+  "sp-0343": {
+   "petbase_id": "3584",
+   "feature_id": "200240",
+   "method": "stem+feature"
+  },
+  "sp-0344": {
+   "petbase_id": "3585",
+   "feature_id": "200240",
+   "method": "stem+feature"
+  },
+  "sp-0345": {
+   "petbase_id": "3585",
+   "feature_id": "200240",
+   "method": "stem+feature"
+  },
+  "NO.239": {
+   "petbase_id": "3384",
+   "feature_id": "200114",
+   "method": "name+feature"
+  },
+  "NO.240": {
+   "petbase_id": "3385",
+   "feature_id": "200114",
+   "method": "name+feature"
+  },
+  "NO.241": {
+   "petbase_id": "3386",
+   "feature_id": "200114",
+   "method": "name+feature"
+  },
+  "NO.242": {
+   "petbase_id": "3266",
+   "feature_id": "200167",
+   "method": "name+feature"
+  },
+  "NO.243": {
+   "petbase_id": "3267",
+   "feature_id": "200167",
+   "method": "name+feature"
+  },
+  "NO.244": {
+   "petbase_id": "3119",
+   "feature_id": "200115",
+   "method": "name+feature"
+  },
+  "NO.245": {
+   "petbase_id": "3120",
+   "feature_id": "200115",
+   "method": "name+feature"
+  },
+  "NO.246": {
+   "petbase_id": "3154",
+   "feature_id": "200187",
+   "method": "name+feature"
+  },
+  "NO.247": {
+   "petbase_id": "3155",
+   "feature_id": "200187",
+   "method": "name+feature"
+  },
+  "NO.248": {
+   "petbase_id": "3156",
+   "feature_id": "200187",
+   "method": "name+feature"
+  },
+  "NO.249": {
+   "petbase_id": "3083",
+   "feature_id": "200147",
+   "method": "name+feature"
+  },
+  "NO.250": {
+   "petbase_id": "3084",
+   "feature_id": "200147",
+   "method": "name+feature"
+  },
+  "NO.251": {
+   "petbase_id": "3085",
+   "feature_id": "200147",
+   "method": "name+feature"
+  },
+  "NO.252": {
+   "petbase_id": "3257",
+   "feature_id": "200117",
+   "method": "name+feature"
+  },
+  "NO.253": {
+   "petbase_id": "3258",
+   "feature_id": "200117",
+   "method": "name+feature"
+  },
+  "NO.254": {
+   "petbase_id": "3259",
+   "feature_id": "200117",
+   "method": "name+feature"
+  },
+  "NO.255": {
+   "petbase_id": "3081",
+   "feature_id": "200152",
+   "method": "name+feature"
+  },
+  "NO.256": {
+   "petbase_id": "3082",
+   "feature_id": "200152",
+   "method": "name+feature"
+  },
+  "NO.257": {
+   "petbase_id": "3350",
+   "feature_id": "200152",
+   "method": "name+feature"
+  },
+  "sp-0365": {
+   "petbase_id": "3539",
+   "feature_id": "200257",
+   "method": "stem+feature"
+  },
+  "sp-0366": {
+   "petbase_id": "3539",
+   "feature_id": "200257",
+   "method": "stem+feature"
+  },
+  "sp-0367": {
+   "petbase_id": "3540",
+   "feature_id": "200257",
+   "method": "stem+feature"
+  },
+  "sp-0368": {
+   "petbase_id": "3540",
+   "feature_id": "200257",
+   "method": "stem+feature"
+  },
+  "sp-0369": {
+   "petbase_id": "3541",
+   "feature_id": "200257",
+   "method": "stem+feature"
+  },
+  "sp-0370": {
+   "petbase_id": "3541",
+   "feature_id": "200257",
+   "method": "stem+feature"
+  },
+  "NO.261": {
+   "petbase_id": "3484",
+   "feature_id": "200234",
+   "method": "name+feature"
+  },
+  "NO.262": {
+   "petbase_id": "3547",
+   "feature_id": "200234",
+   "method": "name+feature"
+  },
+  "NO.263": {
+   "petbase_id": "3200",
+   "feature_id": "200170",
+   "method": "name+feature"
+  },
+  "NO.264": {
+   "petbase_id": "3201",
+   "feature_id": "200170",
+   "method": "name+feature"
+  },
+  "NO.265": {
+   "petbase_id": "3202",
+   "feature_id": "200170",
+   "method": "name+feature"
+  },
+  "NO.266": {
+   "petbase_id": "3086",
+   "feature_id": "200218",
+   "method": "name"
+  },
+  "NO.267": {
+   "petbase_id": "3087",
+   "feature_id": "200218",
+   "method": "name"
+  },
+  "NO.268": {
+   "petbase_id": "3088",
+   "feature_id": "200218",
+   "method": "name+feature"
+  },
+  "NO.269": {
+   "petbase_id": "3089",
+   "feature_id": "200148",
+   "method": "name+feature"
+  },
+  "NO.270": {
+   "petbase_id": "3704",
+   "feature_id": "200262",
+   "method": "name+feature"
+  },
+  "NO.271": {
+   "petbase_id": "3705",
+   "feature_id": "200262",
+   "method": "name+feature"
+  },
+  "NO.272": {
+   "petbase_id": "3444",
+   "feature_id": "200219",
+   "method": "name+feature"
+  },
+  "NO.273": {
+   "petbase_id": "3381",
+   "feature_id": "200112",
+   "method": "name+feature"
+  },
+  "NO.274": {
+   "petbase_id": "3072",
+   "feature_id": "200087",
+   "method": "name+feature"
+  },
+  "NO.275": {
+   "petbase_id": "3073",
+   "feature_id": "200087",
+   "method": "name+feature"
+  },
+  "NO.276": {
+   "petbase_id": "3074",
+   "feature_id": "200087",
+   "method": "name+feature"
+  },
+  "sp-0387": {
+   "petbase_id": "3454",
+   "feature_id": "200092",
+   "method": "stem+feature"
+  },
+  "sp-0388": {
+   "petbase_id": "3454",
+   "feature_id": "200092",
+   "method": "stem+feature"
+  },
+  "sp-0389": {
+   "petbase_id": "3455",
+   "feature_id": "200092",
+   "method": "stem+feature"
+  },
+  "sp-0390": {
+   "petbase_id": "3455",
+   "feature_id": "200092",
+   "method": "stem+feature"
+  },
+  "sp-0391": {
+   "petbase_id": "3456",
+   "feature_id": "200092",
+   "method": "stem+feature"
+  },
+  "sp-0392": {
+   "petbase_id": "3456",
+   "feature_id": "200092",
+   "method": "stem+feature"
+  },
+  "NO.280": {
+   "petbase_id": "3577",
+   "feature_id": "200267",
+   "method": "name+feature"
+  },
+  "NO.281": {
+   "petbase_id": "3578",
+   "feature_id": "200267",
+   "method": "name+feature"
+  },
+  "NO.282": {
+   "petbase_id": "3579",
+   "feature_id": "200268",
+   "method": "name+feature"
+  },
+  "NO.283": {
+   "petbase_id": "3038",
+   "feature_id": "200138",
+   "method": "name+feature"
+  },
+  "NO.284": {
+   "petbase_id": "3013",
+   "feature_id": "200138",
+   "method": "name+feature"
+  },
+  "NO.285": {
+   "petbase_id": "3545",
+   "feature_id": "200208",
+   "method": "name+feature"
+  },
+  "NO.286-0399": {
+   "petbase_id": "3546",
+   "feature_id": "200208",
+   "method": "name+feature"
+  },
+  "NO.286-0400": {
+   "petbase_id": "8120",
+   "feature_id": "280017",
+   "method": "name+feature"
+  },
+  "NO.287": {
+   "petbase_id": "3490",
+   "feature_id": "200209",
+   "method": "name+feature"
+  },
+  "NO.288": {
+   "petbase_id": "3491",
+   "feature_id": "200209",
+   "method": "name+feature"
+  },
+  "NO.289": {
+   "petbase_id": "3268",
+   "feature_id": "200230",
+   "method": "name+feature"
+  },
+  "NO.290": {
+   "petbase_id": "3269",
+   "feature_id": "200230",
+   "method": "name+feature"
+  },
+  "NO.291": {
+   "petbase_id": "3419",
+   "feature_id": "200204",
+   "method": "name+feature"
+  },
+  "NO.292": {
+   "petbase_id": "3420",
+   "feature_id": "200204",
+   "method": "name+feature"
+  },
+  "NO.293": {
+   "petbase_id": "3180",
+   "feature_id": "200141",
+   "method": "name+feature"
+  },
+  "NO.294": {
+   "petbase_id": "3181",
+   "feature_id": "200141",
+   "method": "name+feature"
+  },
+  "NO.295": {
+   "petbase_id": "3182",
+   "feature_id": "200141",
+   "method": "name+feature"
+  },
+  "NO.296": {
+   "petbase_id": "3603",
+   "feature_id": "200255",
+   "method": "name+feature"
+  },
+  "NO.297": {
+   "petbase_id": "3604",
+   "feature_id": "200255",
+   "method": "name+feature"
+  },
+  "NO.298": {
+   "petbase_id": "3605",
+   "feature_id": "200256",
+   "method": "name+feature"
+  },
+  "NO.299": {
+   "petbase_id": "3606",
+   "feature_id": "200242",
+   "method": "name+feature"
+  },
+  "NO.300": {
+   "petbase_id": "3607",
+   "feature_id": "200242",
+   "method": "name+feature"
+  },
+  "NO.301": {
+   "petbase_id": "3608",
+   "feature_id": "200242",
+   "method": "name+feature"
+  },
+  "NO.302": {
+   "petbase_id": "3609",
+   "feature_id": "200243",
+   "method": "name+feature"
+  },
+  "NO.303": {
+   "petbase_id": "3610",
+   "feature_id": "200244",
+   "method": "name+feature"
+  },
+  "NO.304": {
+   "petbase_id": "3611",
+   "feature_id": "200244",
+   "method": "name+feature"
+  },
+  "NO.305": {
+   "petbase_id": "3612",
+   "feature_id": "200244",
+   "method": "name+feature"
+  },
+  "NO.306": {
+   "petbase_id": "3613",
+   "feature_id": "200245",
+   "method": "name+feature"
+  },
+  "NO.307": {
+   "petbase_id": "3244",
+   "feature_id": "200192",
+   "method": "name+feature"
+  },
+  "NO.308": {
+   "petbase_id": "3245",
+   "feature_id": "200192",
+   "method": "name+feature"
+  },
+  "NO.309": {
+   "petbase_id": "3246",
+   "feature_id": "200192",
+   "method": "name+feature"
+  },
+  "NO.310": {
+   "petbase_id": "3309",
+   "feature_id": "200193",
+   "method": "name+feature"
+  },
+  "NO.311": {
+   "petbase_id": "3310",
+   "feature_id": "200193",
+   "method": "name+feature"
+  },
+  "NO.312": {
+   "petbase_id": "3311",
+   "feature_id": "200193",
+   "method": "name+feature"
+  },
+  "NO.313": {
+   "petbase_id": "3118",
+   "feature_id": "200202",
+   "method": "name+feature"
+  },
+  "NO.314": {
+   "petbase_id": "3526",
+   "feature_id": "200202",
+   "method": "name+feature"
+  },
+  "NO.315": {
+   "petbase_id": "3527",
+   "feature_id": "200253",
+   "method": "name+feature"
+  },
+  "NO.316": {
+   "petbase_id": "3528",
+   "feature_id": "200254",
+   "method": "name+feature"
+  },
+  "NO.317": {
+   "petbase_id": "3398",
+   "feature_id": "200137",
+   "method": "name+feature"
+  },
+  "NO.318": {
+   "petbase_id": "3399",
+   "feature_id": "200137",
+   "method": "name+feature"
+  },
+  "NO.319": {
+   "petbase_id": "3400",
+   "feature_id": "200137",
+   "method": "name+feature"
+  },
+  "NO.320": {
+   "petbase_id": "3382",
+   "feature_id": "200113",
+   "method": "name+feature"
+  },
+  "NO.321": {
+   "petbase_id": "3383",
+   "feature_id": "200113",
+   "method": "name+feature"
+  },
+  "NO.322": {
+   "petbase_id": "3457",
+   "feature_id": "200205",
+   "method": "name+feature"
+  },
+  "NO.323": {
+   "petbase_id": "3614",
+   "feature_id": "200251",
+   "method": "name+feature"
+  },
+  "NO.324": {
+   "petbase_id": "3615",
+   "feature_id": "200251",
+   "method": "name+feature"
+  },
+  "NO.325": {
+   "petbase_id": "3436",
+   "feature_id": "200203",
+   "method": "name+feature"
+  },
+  "NO.326": {
+   "petbase_id": "3437",
+   "feature_id": "200203",
+   "method": "name+feature"
+  },
+  "NO.327": {
+   "petbase_id": "3148",
+   "feature_id": "200160",
+   "method": "name+feature"
+  },
+  "NO.328": {
+   "petbase_id": "3149",
+   "feature_id": "200160",
+   "method": "name+feature"
+  },
+  "NO.329": {
+   "petbase_id": "3150",
+   "feature_id": "200160",
+   "method": "name+feature"
+  },
+  "NO.330": {
+   "petbase_id": "3198",
+   "feature_id": "200166",
+   "method": "name+feature"
+  },
+  "NO.331": {
+   "petbase_id": "3199",
+   "feature_id": "200166",
+   "method": "name+feature"
+  },
+  "NO.332": {
+   "petbase_id": "3203",
+   "feature_id": "200171",
+   "method": "name+feature"
+  },
+  "NO.333": {
+   "petbase_id": "3204",
+   "feature_id": "200171",
+   "method": "name+feature"
+  },
+  "NO.334": {
+   "petbase_id": "3205",
+   "feature_id": "200171",
+   "method": "name+feature"
+  },
+  "NO.335": {
+   "petbase_id": "3319",
+   "feature_id": "200095",
+   "method": "name+feature"
+  },
+  "NO.336": {
+   "petbase_id": "3320",
+   "feature_id": "200095",
+   "method": "name+feature"
+  },
+  "NO.337": {
+   "petbase_id": "3485",
+   "feature_id": "200241",
+   "method": "name+feature"
+  },
+  "NO.338": {
+   "petbase_id": "3473",
+   "feature_id": "200269",
+   "method": "name+feature"
+  },
+  "NO.339": {
+   "petbase_id": "3474",
+   "feature_id": "200269",
+   "method": "name+feature"
+  },
+  "NO.340": {
+   "petbase_id": "3744",
+   "feature_id": "200285",
+   "method": "name+feature"
+  },
+  "NO.341": {
+   "petbase_id": "3745",
+   "feature_id": "200285",
+   "method": "name+feature"
+  },
+  "NO.342": {
+   "petbase_id": "3161",
+   "feature_id": "200085",
+   "method": "name+feature"
+  },
+  "NO.343": {
+   "petbase_id": "3162",
+   "feature_id": "200085",
+   "method": "name+feature"
+  },
+  "NO.344": {
+   "petbase_id": "3372",
+   "feature_id": "200085",
+   "method": "name+feature"
+  },
+  "NO.345": {
+   "petbase_id": "3369",
+   "feature_id": "200210",
+   "method": "name+feature"
+  },
+  "NO.346": {
+   "petbase_id": "3370",
+   "feature_id": "200210",
+   "method": "name+feature"
+  },
+  "NO.347": {
+   "petbase_id": "3371",
+   "feature_id": "200210",
+   "method": "name+feature"
+  }
+ },
+ "unmapped": [
+  {
+   "species_id": "sp-0056",
+   "name": "迷障布莱克",
+   "ability": "地脉馈赠"
+  },
+  {
+   "species_id": "NO.146",
+   "name": "权杖-Ⅴ",
+   "ability": "机械变式"
+  }
+ ]
+}

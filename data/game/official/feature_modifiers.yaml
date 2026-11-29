@@ -1,0 +1,71 @@
+schema_version: 1
+note: 常驻监听特性修饰层（cast_moment=26，效果行仅含标记 1004117——规则改写参数在服务端，本表按官方描述 E0 数值锚定实现，标定待真实对局）
+modifiers:
+  '200117':
+    name_zh: 冰钻
+    power_per_enemy_total_cost:
+      bp_per_cost: 1000
+    evidence: 'E0 desc「敌方携带技能总能耗每有1点，自己攻击时威力+10%」；
+      数据链：200117 → order92 光环 20920260 → 敌方 20720020（order72）
+      → 20340060；本表按 desc 直接实现，buff 链仅作触发载体'
+  '200129':
+    name_zh: 快锤
+    priority_plus_if_cost_lt:
+      cost_lt: 3
+      plus: 1
+  '200127':
+    name_zh: 展翅
+    element_rewrite:
+      普通: 翼
+    slower_damage_taken_mult: 1.25
+  '200061':
+    name_zh: 狮吼
+    on_enter_damage_mult:
+      mult: 2.0
+      turns: 1
+  '200125':
+    name_zh: 咔咔冲刺
+    combo_on_first_strike: 1
+    evidence: E0 desc
+  '200128':
+    name_zh: 乘风连击
+    combo_after_element:
+      element: 翼
+      plus: 1
+    evidence: E0 desc
+  '200183':
+    name_zh: 自由飘
+    combo_per_buff:
+      buff_id: '21020040'
+      plus: 3
+    evidence: E0 desc
+  '200204':
+    name_zh: 侵蚀
+    combo_per_enemy_buff:
+      buff_ids:
+      - '20070010'
+      - '20070011'
+      - '20070012'
+      plus: 1
+    evidence: E0 desc 每有1层中毒
+  '200209':
+    name_zh: 无差别过滤
+    combo_fix: 2
+    evidence: E0 desc 连击数固定为2
+  '200249':
+    name_zh: 野性感官
+    priority_after_counter: 1
+    evidence: E0 desc
+  '280035':
+    name_zh: 强制过滤
+    combo_fix: 1
+    evidence: E0 desc 连击数固定为1
+  '280029':
+    name_zh: 相争
+    swift_priority: 1
+    first_skill_swift: true
+    evidence: E0 desc 本场首次技能迅捷 + 拥有迅捷效果的技能先手+1
+  '200093':
+    name_zh: 起飞加速
+    first_skill_swift: true
+    evidence: E0 desc 本场战斗首次使用的技能获得迅捷

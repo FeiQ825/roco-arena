@@ -1,0 +1,2714 @@
+{
+ "schema_version": 1,
+ "source": "BinData GROW_LEVEL_CONF（当前版，2026-11-28 解码）",
+ "attr_type_map": {
+  "1": "hp",
+  "2": "atk",
+  "3": "spatk",
+  "4": "defense",
+  "5": "spdef",
+  "6": "speed"
+ },
+ "levels": [
+  {
+   "growth_level": 1,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 2
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 1
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 1
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 1
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 1
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "growth_level": 2,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 4
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 2
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 2
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 2
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 2
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "growth_level": 3,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 6
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 3
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 3
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 3
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 3
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "growth_level": 4,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 8
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 4
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 4
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 4
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 4
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "growth_level": 5,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 10
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 5
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 5
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 5
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 5
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "growth_level": 6,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 12
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 6
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 6
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 6
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 6
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "growth_level": 7,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 14
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 7
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 7
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 7
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 7
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "growth_level": 8,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 16
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 8
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 8
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 8
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 8
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "growth_level": 9,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 18
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 9
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 9
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 9
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 9
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "growth_level": 10,
+   "required_level": 1,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 2
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 2400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 20
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 10
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 10
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 10
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 10
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "growth_level": 11,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 22
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 11
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 11
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 11
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 11
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "growth_level": 12,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 24
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 12
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 12
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 12
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 12
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "growth_level": 13,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 26
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 13
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 13
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 13
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 13
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 13
+    }
+   ]
+  },
+  {
+   "growth_level": 14,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 28
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 14
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 14
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 14
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 14
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 14
+    }
+   ]
+  },
+  {
+   "growth_level": 15,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 30
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 15
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 15
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 15
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 15
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 15
+    }
+   ]
+  },
+  {
+   "growth_level": 16,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 32
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 16
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 16
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 16
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 16
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "growth_level": 17,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 34
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 17
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 17
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 17
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 17
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 17
+    }
+   ]
+  },
+  {
+   "growth_level": 18,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 36
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 18
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 18
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 18
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 18
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 18
+    }
+   ]
+  },
+  {
+   "growth_level": 19,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 38
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 19
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 19
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 19
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 19
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 19
+    }
+   ]
+  },
+  {
+   "growth_level": 20,
+   "required_level": 25,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 5
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 4800
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 40
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 20
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 20
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 20
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 20
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 20
+    }
+   ]
+  },
+  {
+   "growth_level": 21,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 42
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 21
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 21
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 21
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 21
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 21
+    }
+   ]
+  },
+  {
+   "growth_level": 22,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 44
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 22
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 22
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 22
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 22
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 22
+    }
+   ]
+  },
+  {
+   "growth_level": 23,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 46
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 23
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 23
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 23
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 23
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 23
+    }
+   ]
+  },
+  {
+   "growth_level": 24,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 48
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 24
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 24
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 24
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 24
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "growth_level": 25,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 50
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 25
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 25
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 25
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 25
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 25
+    }
+   ]
+  },
+  {
+   "growth_level": 26,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 52
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 26
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 26
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 26
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 26
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 26
+    }
+   ]
+  },
+  {
+   "growth_level": 27,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 54
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 27
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 27
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 27
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 27
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 27
+    }
+   ]
+  },
+  {
+   "growth_level": 28,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 56
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 28
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 28
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 28
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 28
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 28
+    }
+   ]
+  },
+  {
+   "growth_level": 29,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 58
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 29
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 29
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 29
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 29
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 29
+    }
+   ]
+  },
+  {
+   "growth_level": 30,
+   "required_level": 35,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 10
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 9600
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 60
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 30
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 30
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 30
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 30
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "growth_level": 31,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 62
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 31
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 31
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 31
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 31
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 31
+    }
+   ]
+  },
+  {
+   "growth_level": 32,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 64
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 32
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 32
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 32
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 32
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 32
+    }
+   ]
+  },
+  {
+   "growth_level": 33,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 66
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 33
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 33
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 33
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 33
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 33
+    }
+   ]
+  },
+  {
+   "growth_level": 34,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 68
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 34
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 34
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 34
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 34
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 34
+    }
+   ]
+  },
+  {
+   "growth_level": 35,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 70
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 35
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 35
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 35
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 35
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 35
+    }
+   ]
+  },
+  {
+   "growth_level": 36,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 72
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 36
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 36
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 36
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 36
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "growth_level": 37,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 74
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 37
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 37
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 37
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 37
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 37
+    }
+   ]
+  },
+  {
+   "growth_level": 38,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 76
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 38
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 38
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 38
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 38
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 38
+    }
+   ]
+  },
+  {
+   "growth_level": 39,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 78
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 39
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 39
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 39
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 39
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 39
+    }
+   ]
+  },
+  {
+   "growth_level": 40,
+   "required_level": 45,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 15
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 14400
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 80
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 40
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 40
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 40
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 40
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "growth_level": 41,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 82
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 41
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 41
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 41
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 41
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 41
+    }
+   ]
+  },
+  {
+   "growth_level": 42,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 84
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 42
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 42
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 42
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 42
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 42
+    }
+   ]
+  },
+  {
+   "growth_level": 43,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 86
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 43
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 43
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 43
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 43
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 43
+    }
+   ]
+  },
+  {
+   "growth_level": 44,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 88
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 44
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 44
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 44
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 44
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 44
+    }
+   ]
+  },
+  {
+   "growth_level": 45,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 90
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 45
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 45
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 45
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 45
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 45
+    }
+   ]
+  },
+  {
+   "growth_level": 46,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 92
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 46
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 46
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 46
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 46
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 46
+    }
+   ]
+  },
+  {
+   "growth_level": 47,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 94
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 47
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 47
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 47
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 47
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 47
+    }
+   ]
+  },
+  {
+   "growth_level": 48,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 96
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 48
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 48
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 48
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 48
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 48
+    }
+   ]
+  },
+  {
+   "growth_level": 49,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 98
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 49
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 49
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 49
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 49
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 49
+    }
+   ]
+  },
+  {
+   "growth_level": 50,
+   "required_level": 55,
+   "items": [
+    {
+     "Type": 1,
+     "require_item_id": 100201,
+     "require_item_count": 30
+    },
+    {
+     "Type": 2,
+     "require_item_id": 1,
+     "require_item_count": 43200
+    }
+   ],
+   "attrs": [
+    {
+     "attr_type": 1,
+     "attr_name": "生命",
+     "stat": "hp",
+     "value": 100
+    },
+    {
+     "attr_type": 2,
+     "attr_name": "物攻",
+     "stat": "atk",
+     "value": 50
+    },
+    {
+     "attr_type": 3,
+     "attr_name": "魔攻",
+     "stat": "spatk",
+     "value": 50
+    },
+    {
+     "attr_type": 4,
+     "attr_name": "物防",
+     "stat": "defense",
+     "value": 50
+    },
+    {
+     "attr_type": 5,
+     "attr_name": "魔防",
+     "stat": "spdef",
+     "value": 50
+    },
+    {
+     "attr_type": 6,
+     "attr_name": "速度",
+     "stat": "speed",
+     "value": 50
+    }
+   ]
+  }
+ ]
+}

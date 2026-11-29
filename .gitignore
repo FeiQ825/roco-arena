@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# 系统 / 编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 本地环境变量与凭证
+.env
+.env.*
+!.env.example
+
+# 本地 AI 协作规则（含工作区约定，不进发布仓库）
+AGENTS.md
+
+# 游戏客户端原始文件（体积 1.3G+，非本仓库产出，禁止入库）
+data/device/
+
+# 可再生成产物（data_import/build_db.py 重建）
+data/roco.db
+data/roco.db-journal
+*.db-wal
+*.db-shm
+
+# 对弈运行日志（可由脚本重建；审计产物 execution_audit.json 入库）
+data/selfplay_battle_log.json
+
+# 运行时
+*.log
+
+# 交互对战产物（本地日志，不入库）
+data/vs_ai_battle_log.json
+data/replays/

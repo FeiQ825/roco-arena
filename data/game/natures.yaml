@@ -1,0 +1,65 @@
+# 性格数据（30 种 · 官方 NATURE_CONF，当前版本解包）
+# 来源：data/raw/current_version/NATURE_CONF.json（E0）
+#   positive_effect / negative_effect = 79..84 六维属性 id
+#   语义直接取官方 ATTRIBUTE_CONF（同目录，E0）：
+#     79=生命 80=物攻 81=魔攻 82=物防 83=魔防 84=速度
+#   例：id2 固执 +80/-81 = 物攻↑魔攻↓；id6 稳重 +82/-80 = 物防↑物攻↓。
+# 数值：positive_effect_proportion=1000、positive_effect_grow=200
+#   → 5 星正向 1000+5*200=2000bp=+20%；各星级 10%→20%。
+#   negative_effect_proportion=1000 且无 grow → 负向恒 -10%。
+#   官方表没有 PVP 专用性格字段（PETBASE/NATURE_CONF 之外无 nature 比例），
+#   因此 PVP 与常规同样按 -10% 生效。
+# 注意：性格作用于“最终面板”，不写回种族值。
+# 旧表（来自 aoe personalities.json 的页游名/方向）与 NATURE_CONF 对不上，
+# 已整体替换；只有“固执”一条旧方向碰巧一致。
+schema_version: 2
+evidence: E0
+source:
+  id: nature_conf_current
+  path: data/raw/current_version/NATURE_CONF.json
+  notes: "30 个主性格名 + 方向 + 比例；attribute id 语义由游戏内文本反推。"
+
+rules:
+  pvp:
+    positive: 0.20
+    negative: -0.10
+  normal:
+    positive_by_star: {0: 0.10, 1: 0.12, 2: 0.14, 3: 0.16, 4: 0.18, 5: 0.20}
+    negative: -0.10
+
+natures:
+  '1':  {name_zh: 大胆, up: atk,     down: defense}
+  '2':  {name_zh: 固执, up: atk,     down: spatk}
+  '3':  {name_zh: 调皮, up: atk,     down: spdef}
+  '4':  {name_zh: 勇敢, up: atk,     down: speed}
+  '5':  {name_zh: 逞强, up: atk,     down: hp}
+
+  '6':  {name_zh: 稳重, up: defense, down: atk}
+  '7':  {name_zh: 天真, up: defense, down: spatk}
+  '8':  {name_zh: 懒散, up: defense, down: spdef}
+  '9':  {name_zh: 悠闲, up: defense, down: speed}
+  '10': {name_zh: 坦率, up: defense, down: hp}
+
+  '11': {name_zh: 聪明, up: spatk,   down: atk}
+  '12': {name_zh: 专注, up: spatk,   down: defense}
+  '13': {name_zh: 偏执, up: spatk,   down: spdef}
+  '14': {name_zh: 冷静, up: spatk,   down: speed}
+  '15': {name_zh: 理性, up: spatk,   down: hp}
+
+  '16': {name_zh: 警惕, up: spdef,   down: atk}
+  '17': {name_zh: 温顺, up: spdef,   down: defense}
+  '18': {name_zh: 害羞, up: spdef,   down: spatk}
+  '19': {name_zh: 慎重, up: spdef,   down: speed}
+  '20': {name_zh: 焦虑, up: spdef,   down: hp}
+
+  '21': {name_zh: 胆小, up: speed,   down: atk}
+  '22': {name_zh: 急躁, up: speed,   down: defense}
+  '23': {name_zh: 开朗, up: speed,   down: spatk}
+  '24': {name_zh: 莽撞, up: speed,   down: spdef}
+  '25': {name_zh: 热情, up: speed,   down: hp}
+
+  '26': {name_zh: 沉默, up: hp,      down: atk}
+  '27': {name_zh: 忧郁, up: hp,      down: defense}
+  '28': {name_zh: 平和, up: hp,      down: spatk}
+  '29': {name_zh: 粗心, up: hp,      down: spdef}
+  '30': {name_zh: 踏实, up: hp,      down: speed}

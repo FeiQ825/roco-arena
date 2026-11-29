@@ -1,0 +1,83 @@
+# 特性触发器（示例集）
+# 只收录有 Wiki/官方文本依据的条目；未解析的特性不要凭名字猜效果。
+# 目标：先用这些条目跑通 Trigger DSL，再逐步补齐 170 个特性。
+schema_version: 1
+evidence: E0
+
+abilities:
+  dragon_ambition:
+    name_zh: 恶龙的奢望
+    evidence: E0
+    triggers:
+      - on_battle_start: [{stat: level, op: add, value: 39}]
+      - on_turn_end:     [{stat: level, op: add, value: -10}]
+      - passive:         [{stat: damage_taken, op: mul, value: 1.40,
+                            when: {level_below: 80}}]
+    notes: "初始等级 +39，回合结束等级 -10，低于 80 级时受到伤害 +40%"
+
+  sand_ruler:
+    name_zh: 流沙统治者
+    evidence: E0
+    triggers:
+      - passive: [{stat: speed, op: add, value: 50, when: {weather_is: sandstorm}}]
+    notes: "天气为沙暴时，自己获得速度 +50"
+
+  rain_lover:
+    name_zh: 雨天
+    evidence: E0
+    triggers:
+      - passive: [{stat: atk, op: mul, value: 2.0,
+                    when: {any: [{weather_is: rain}, {environment_is: water}]}}]
+      - passive: [{stat: spatk, op: mul, value: 2.0,
+                    when: {any: [{weather_is: rain}, {environment_is: water}]}}]
+    notes: "天气为雨天或处于其他水系环境中时，双攻 +100%"
+
+  prophet:
+    name_zh: 先知
+    evidence: E0
+    triggers:
+      - on_turn_start:
+          - {stat: speed, op: add, value: 50, when: {enemy_can_ko_self: true}}
+          - {stat: atk, op: mul, value: 1.5, when: {enemy_can_ko_self: true}}
+          - {stat: spatk, op: mul, value: 1.5, when: {enemy_can_ko_self: true}}
+    notes: "若敌方技能足够击败自己，回合开始时速度 +50、双攻 +50%"
+
+  sentinel:
+    name_zh: 哨兵
+    evidence: E0
+    triggers:
+      - on_turn_start:
+          - {stat: speed, op: add, value: 50, when: {enemy_can_ko_self: true}}
+      - on_after_action:
+          - {effect: escape, when: {enemy_can_ko_self: true}}
+    notes: "回合开始若敌方技能足够击败自己，速度 +50，行动后脱离"
+
+  undying_bird:
+    name_zh: 不死鸟
+    evidence: E0
+    triggers:
+      - on_lethal_once_per_battle:
+          - {effect: survive_with_hp, value: 1}
+          - {effect: apply_status_to_enemy, status: burn, stacks: 15}
+    notes: "每场战斗 1 次，受到致命伤害时保留 1 血，敌方获得 15 层灼烧"
+
+  imperial_drive:
+    name_zh: 御驾亲征
+    evidence: E0
+    triggers:
+      - on_faint: [{effect: lose_mp, value: 4}]
+    notes: "力竭时扣除 4 魔力；另有大幅提升种族资质的效果，待补"
+
+  poison_mushroom:
+    name_zh: 毒蘑菇
+    evidence: E0
+    triggers:
+      - on_turn_end: [{effect: steal_energy_from_enemy_team, value: 1}]
+    notes: "回合结束时偷取敌方场上所有精灵 1 能量"
+
+  encore:
+    name_zh: 安可
+    evidence: E0
+    triggers:
+      - on_after_skill: [{effect: return_to_field, when: {skill_element: light}}]
+    notes: "使用光系技能后，回合结束时自己返场"

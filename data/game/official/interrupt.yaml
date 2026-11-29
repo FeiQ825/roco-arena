@@ -1,0 +1,34 @@
+# 打断机制（desc_id=1011）——官方 desc 锚定表
+# 语义：应对成功先手执行时，打断对方的本回合行动（行动作废）。
+# 全部触发条件都是"应对状态/应对攻击/应对防御"分支（E0 desc 直述）。
+interrupt_skills:
+  # 应对附带打断（无附加效果）
+  "7020520": {name: 阻断}
+  "7020521": {name: 应对！阻断}
+  "7080130": {name: 地刺}
+  "7080131": {name: 应对！地刺}
+  "7140090": {name: 斩断}
+  "7140091": {name: 应对！斩断}
+  "7140180": {name: 硬门}      # 应对攻击：打断 + 90威力物伤（伤害走技能本体）
+  "7140181": {name: 应对！硬门}
+  "7140130": {name: 截拳, energy_refund_from_cost: true}   # 回复被打断技能能耗的能量
+  "7140131": {name: 应对！截拳, energy_refund_from_cost: true}
+  # 应对防御打断 + 对方下回合眩晕
+  "7000374": {name: 芳香诱引, stun_next_turn: true}
+  "7000375": {name: 应对！芳香诱引, stun_next_turn: true}
+  "7030270": {name: 芳香诱引, stun_next_turn: true}
+  "7030271": {name: 应对！芳香诱引, stun_next_turn: true}
+  "7021160": {name: 摇篮曲, stun_next_turn: true}
+  "7021161": {name: 应对！摇篮曲, stun_next_turn: true}
+  # 不实现（E3 存疑）：龙守望 7100300/7100301 的打断挂在 desc_id=3019 选择分支下，
+  # 选择系统未建，不替官方做默认选择
+
+interrupt_feature:
+  "200180":                      # 威慑（特性，288104 同名技行同文本）
+    atk_bonus: 0.3               # 打断时自己双攻+30%
+    interrupted_cooldown: 2      # 被打断的技能进入2回合冷却
+
+evidence:
+  trigger: E0     # 各技能 desc 直述触发分支
+  timing: E2      # 打断=对方本回合行动作废（"打断被应对技能"+应对先手序推导）
+  stun_duration: E0 # "敌方下回合获得眩晕"→ 1 回合

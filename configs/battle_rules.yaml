@@ -1,0 +1,65 @@
+# 战斗引擎开关与全局规则
+# 所有 E3/E4 项都可通过这里的开关关闭，默认值仅用于可运行基线。
+schema_version: 1
+
+turn:
+  # 官方 BATTLE_CONF 340005「PVP 排位赛」max_round=50（E0，见 official/pvp_battle_conf.json）
+  max_turns: 50
+  switch_ends_turn: true          # true=换人后本回合直接结束；false=换人方不行动、对方仍行动
+  reorder_after_action: false     # 行动后若等级/速度变化，是否重排后续行动（E4）
+  forced_switch_phase: true       # 濒死强制换人独立阶段
+
+damage:
+  # 公式常量全部来自官方 ATTR_GLOBAL_CONFIG（dam_param=41 / level_mag=45 /
+  # level_add=10 / dam_floor=2，E0）；结构经协议对账（比值法 24/28）
+  model: official_constants_v1
+  evidence: E0
+  crit_enabled: false             # E4：官方文本未证实暴击
+  accuracy_enabled: false         # E4：官方文本未证实命中/闪避
+  random_range: [0.90, 1.00]      # E3/E4：随机浮动，待校准
+  # 本系加成：已实测（2026-11-28 真机 PVP，恶魔叮 翼/幽 同威力对子）
+  # 总倍率 1.248 ≈ PETBASE.wing_enhance 2500（+25%），扣强化后残差 0.998
+  # → 加成全部由 PETBASE.<元素>_enhance 承担（E0 字段 + E2 实测），没有额外全局 stab。
+  # 引擎实现在 damage.py ELEMENT_ENHANCE_FIELD（18 个元素，不再只接草系）。
+  stab: 1.0
+  stab_evidence: E2
+  shield_applies_before_reduction: true
+  min_damage: 2                   # 官方 dam_floor=2（ATTR_GLOBAL_CONFIG，E0）
+
+stat_model:
+  # 面板公式：engine/panel.py（ATTR_GLOBAL_CONFIG 官方常量 + 协议 36 值反推 effort 权重）
+  model: panel_official_v1
+  evidence: E2
+  hp_policy_on_level_change: preserve_ratio  # preserve_ratio / delta
+
+game_time:
+  # order 133 条件容器：1=周末 / 2=其他时间 / 3=入夜（E2：由 desc 与 payload 对位推出）
+  # 官方真实时间在服务端；引擎按以下配置模拟，可用环境变量覆盖：
+  #   ROCO_GAME_TIME=weekend|weekday|night|day
+  weekend: false                  # E4 默认：非周末
+  night: false                    # E4 默认：非入夜
+  evidence: E2 条件码 / E4 默认值
+
+weather:
+  max_active: 1                   # 全场唯一
+  default_duration: 8
+  replace_policy: replace         # replace / extend / reject
+  end_turn_before_status: true    # E4：天气结算与状态的先后
+  environments_enabled: true      # 环境与天气分开建模
+
+status:
+  tick_at: turn_end
+  immune_respected: true
+  stack_decay_at: turn_end
+
+marks:
+  max_positive: 1                 # E0
+  max_negative: 1                 # E0
+  cleared_on_switch: false        # E0
+
+features:
+  abilities_enabled: true
+  marks_enabled: true
+  weather_enabled: true
+  items_enabled: false            # 道具数据未导入前关闭
+  dynamic_level_enabled: true     # 恶龙的奢望等

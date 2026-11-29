@@ -1,0 +1,548 @@
+{
+ "schema_version": 1,
+ "source": "PLAYER_MAGIC_CONF + SKILL_CONF + player_magic_rules.yaml（E0）",
+ "note": "selectable=官方已发布的 PVP 共鸣魔法（BAG_ITEM_CONF.is_release=true 且非剧情召唤）：光合治愈/愿力强化/进化之力。闪焰/节流/遁逃/噩梦/测试未发布；唤名/召唤亚瑟是剧情召唤。100011+ 是 NPC 变体。",
+ "counts": {
+  "rows": 33,
+  "selectable": 3
+ },
+ "player_magics": {
+  "100001": {
+   "id": 100001,
+   "skill_id": "7010010",
+   "name_zh": "光合治愈",
+   "desc": "对任意血脉的精灵使用，立即回复15%生命，每回合结束时回复15%生命，持续3回合。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": true,
+   "story": false,
+   "selectable": true,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100002": {
+   "id": 100002,
+   "skill_id": "7010020",
+   "round": 3,
+   "name_zh": "愿力强化",
+   "desc": "对任意系别血脉的精灵使用，本回合技能栏首个技能替换为【愿力冲击】，每场战斗可使用2次，冷却3回合。",
+   "uses": 2,
+   "cooldown": 3,
+   "released": true,
+   "story": false,
+   "selectable": true,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100003": {
+   "id": 100003,
+   "skill_id": "7010030",
+   "name_zh": "闪焰爆发",
+   "desc": "对火系或者火血脉的精灵使用，本回合技能威力提升150%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "火"
+    ],
+    "bloodlines": [
+     3
+    ]
+   }
+  },
+  "100004": {
+   "id": 100004,
+   "skill_id": "7010040",
+   "name_zh": "节流术",
+   "desc": "对水系或者水血脉的精灵使用，本回合技能不扣除能耗。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "水"
+    ],
+    "bloodlines": [
+     4
+    ]
+   }
+  },
+  "100005": {
+   "id": 100005,
+   "skill_id": "7010050",
+   "name_zh": "遁逃术",
+   "desc": "逃离当前战斗",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100006": {
+   "id": 100006,
+   "skill_id": "7010060",
+   "name_zh": "噩梦纠缠",
+   "desc": "对污染血脉的精灵使用，将其携带的技能替换为同系别同类型的随机技能，并增加10%全属性。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  },
+  "100007": {
+   "id": 100007,
+   "skill_id": "7010070",
+   "tag": 1,
+   "name_zh": "进化之力",
+   "desc": "对首领血脉的精灵使用，可以使该精灵在本场战斗中进化，部分精灵会激活远古血脉。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": true,
+   "story": false,
+   "selectable": true,
+   "target_rule": {
+    "bloodlines": [
+     19
+    ],
+    "requires_evolution": true
+   }
+  },
+  "100008": {
+   "id": 100008,
+   "skill_id": "7010013",
+   "name_zh": "光合治愈",
+   "desc": "萌萌使用，对任意血脉的精灵，立即恢复精灵15%生命，每回合结束恢复15%生命持续3回合。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100009": {
+   "id": 100009,
+   "skill_id": "7010075",
+   "name_zh": "唤名",
+   "desc": "文本待补充",
+   "uses": 1,
+   "cooldown": 0,
+   "released": true,
+   "story": true,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100010": {
+   "id": 100010,
+   "skill_id": "7010076",
+   "name_zh": "召唤亚瑟",
+   "desc": "文本待补充",
+   "uses": 1,
+   "cooldown": 0,
+   "released": true,
+   "story": true,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100011": {
+   "id": 100011,
+   "skill_id": "7010011",
+   "name_zh": "光合治愈",
+   "desc": "萌萌使用，对任意血脉的精灵，立即恢复精灵15%生命，每回合结束恢复15%生命持续3回合。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100012": {
+   "id": 100012,
+   "skill_id": "7010012",
+   "name_zh": "光合治愈",
+   "desc": "普通学生使用，对任意血脉的精灵，立即恢复精灵15%生命，每回合结束恢复15%生命持续3回合。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100013": {
+   "id": 100013,
+   "skill_id": "7010013",
+   "name_zh": "光合治愈",
+   "desc": "萌萌使用，对任意血脉的精灵，立即恢复精灵15%生命，每回合结束恢复15%生命持续3回合。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100014": {
+   "id": 100014,
+   "skill_id": "7010021",
+   "round": 3,
+   "name_zh": "愿力强化",
+   "desc": "可丽希亚使用，对任意系别血脉的精灵使用，使用后技能栏第一个技能本回合被替换为「愿力冲击」。",
+   "uses": 2,
+   "cooldown": 3,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100015": {
+   "id": 100015,
+   "skill_id": "7010022",
+   "round": 3,
+   "name_zh": "愿力强化",
+   "desc": "普通学生使用，对任意系别血脉的精灵使用，使用后技能栏第一个技能本回合被替换为「愿力冲击」。",
+   "uses": 2,
+   "cooldown": 3,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100016": {
+   "id": 100016,
+   "skill_id": "7010023",
+   "round": 3,
+   "name_zh": "愿力强化",
+   "desc": "费得使用，对任意系别血脉的精灵使用，使用后技能栏第一个技能本回合被替换为「愿力冲击」。",
+   "uses": 2,
+   "cooldown": 3,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100017": {
+   "id": 100017,
+   "skill_id": "7010024",
+   "round": 3,
+   "name_zh": "愿力强化",
+   "desc": "卡普使用，对任意系别血脉的精灵使用，使用后技能栏第一个技能本回合被替换为「愿力冲击」。",
+   "uses": 2,
+   "cooldown": 3,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "any": true
+   }
+  },
+  "100018": {
+   "id": 100018,
+   "skill_id": "7010031",
+   "name_zh": "闪焰爆发",
+   "desc": "沃尔克使用，对火系或者火血脉的精灵，本回合技能威力提升150%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "火"
+    ],
+    "bloodlines": [
+     3
+    ]
+   }
+  },
+  "100019": {
+   "id": 100019,
+   "skill_id": "7010032",
+   "name_zh": "闪焰爆发",
+   "desc": "普通学生使用，对火系或者火血脉的精灵，本回合技能威力提升150%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "火"
+    ],
+    "bloodlines": [
+     3
+    ]
+   }
+  },
+  "100020": {
+   "id": 100020,
+   "skill_id": "7010033",
+   "name_zh": "闪焰爆发",
+   "desc": "对火系或者火血脉的精灵使用，本回合技能威力提升150%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "火"
+    ],
+    "bloodlines": [
+     3
+    ]
+   }
+  },
+  "100021": {
+   "id": 100021,
+   "skill_id": "7010041",
+   "name_zh": "节流术",
+   "desc": "路易斯使用，对水系或者水血脉的精灵，本回合技能不扣除能耗。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "水"
+    ],
+    "bloodlines": [
+     4
+    ]
+   }
+  },
+  "100022": {
+   "id": 100022,
+   "skill_id": "7010042",
+   "name_zh": "节流术",
+   "desc": "普通学生使用，对水系或者水血脉的精灵，本回合技能不扣除能耗。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "水"
+    ],
+    "bloodlines": [
+     4
+    ]
+   }
+  },
+  "100023": {
+   "id": 100023,
+   "skill_id": "7010043",
+   "name_zh": "节流术",
+   "desc": "路易斯使用，对水系或者水血脉的精灵，本回合技能不扣除能耗。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "elements": [
+     "水"
+    ],
+    "bloodlines": [
+     4
+    ]
+   }
+  },
+  "100024": {
+   "id": 100024,
+   "skill_id": "7010061",
+   "name_zh": "噩梦纠缠",
+   "desc": "库伦使用，攻防提升30%，无法更换精灵",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  },
+  "100025": {
+   "id": 100025,
+   "skill_id": "7010062",
+   "name_zh": "噩梦纠缠",
+   "desc": "黑巫团使用，攻击，防御和速度属性提升10%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  },
+  "100026": {
+   "id": 100026,
+   "skill_id": "7010063",
+   "name_zh": "噩梦纠缠",
+   "desc": "黑巫团使用，攻击，防御和速度属性提升10%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  },
+  "100027": {
+   "id": 100027,
+   "skill_id": "7010064",
+   "name_zh": "噩梦纠缠",
+   "desc": "黑巫团使用，攻击，防御和速度属性提升10%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  },
+  "100028": {
+   "id": 100028,
+   "skill_id": "7010065",
+   "name_zh": "噩梦纠缠",
+   "desc": "恩佐使用，提升精灵属性，改变精灵技能。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  },
+  "100029": {
+   "id": 100029,
+   "skill_id": "7010071",
+   "name_zh": "进化之力",
+   "desc": "安妮使用，对首领血脉的精灵使用，可以使该精灵在本场战斗中进化，部分精灵会激活远古血脉",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     19
+    ],
+    "requires_evolution": true
+   }
+  },
+  "100030": {
+   "id": 100030,
+   "skill_id": "7010072",
+   "name_zh": "进化之力",
+   "desc": "皮卡使用，对首领血脉的精灵使用，可以使该精灵在本场战斗中进化，部分精灵会激活远古血脉",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     19
+    ],
+    "requires_evolution": true
+   }
+  },
+  "100031": {
+   "id": 100031,
+   "skill_id": "7010073",
+   "name_zh": "进化之力",
+   "desc": "博得使用，对首领血脉的精灵使用，可以使该精灵在本场战斗中进化，部分精灵会激活远古血脉",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     19
+    ],
+    "requires_evolution": true
+   }
+  },
+  "100032": {
+   "id": 100032,
+   "skill_id": "7010074",
+   "name_zh": "进化之力",
+   "desc": "万事通使用，对首领血脉的精灵使用，可以使该精灵在本场战斗中进化，部分精灵会激活远古血脉",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     19
+    ],
+    "requires_evolution": true
+   }
+  },
+  "100033": {
+   "id": 100033,
+   "skill_id": "7010066",
+   "name_zh": "噩梦纠缠",
+   "desc": "黑巫团使用，攻击，防御和速度属性提升10%。",
+   "uses": 1,
+   "cooldown": 0,
+   "released": false,
+   "story": false,
+   "selectable": false,
+   "target_rule": {
+    "bloodlines": [
+     23
+    ]
+   }
+  }
+ }
+}

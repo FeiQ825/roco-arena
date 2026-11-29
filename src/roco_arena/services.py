@@ -1,0 +1,790 @@
+"""Service layer: validation + orchestration. No SQL here."""
+
+from __future__ import annotations
+
+import json
+import random
+import sqlite3
+import uuid
+from pathlib import Path
+from typing import Any
+
+from . import repositories as repo
+from . import custom_store
+from .config import ROOT
+from .core.stats import apply_nature, load_natures, nature_by_name, resolve_nature_name
+from .engine.state import BattleState, FieldState, SideState
+
+NATURES = [n.name_zh for n in load_natures()[0].values()]
+CATEGORIES = {"physical", "magic", "defense", "status"}
+STAT_KEYS = ("hp", "atk", "def", "spatk", "spdef", "speed")
+
+
+class ValidationError(ValueError):
+    pass
+
+
+def _team_id() -> str:
+    return "t-" + uuid.uuid4().hex[:10]
+
+
+class DataService:
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def health(self) -> dict:
+        return repo.health(self.conn)
+
+    def species(self, q=None, element=None, limit=100) -> list[dict]:
+        return repo.species_list(self.conn, q, element, limit)
+
+    def species_get(self, sid: str) -> dict:
+        sp = repo.species_get(self.conn, sid)
+        if not sp:
+            raise ValidationError(f"unknown species: {sid}")
+        return sp
+
+    def moves(self, q=None, element=None, category=None, limit=200) -> list[dict]:
+        return repo.moves_list(self.conn, q, element, category, limit)
+
+    def move_get(self, mid: str) -> dict:
+        m = repo.move_get(self.conn, mid)
+        if not m:
+            raise ValidationError(f"unknown move: {mid}")
+        return m
+
+    def abilities(self) -> list[dict]:
+        return repo.abilities_list(self.conn)
+
+    def config(self, kind: str) -> list[dict]:
+        return repo.config_get(self.conn, kind)
+
+    def audit(self) -> dict:
+        return repo.audit_summary(self.conn)
+
+    def official(self, kind: str, q=None, limit=200) -> list[dict]:
+        if kind not in repo.OFFICIAL_KINDS:
+            raise ValidationError(f"unknown official kind: {kind}")
+        return repo.official_list(self.conn, kind, q, limit)
+
+    def official_get(self, kind: str, item_id: str) -> dict:
+        if kind not in repo.OFFICIAL_KINDS:
+            raise ValidationError(f"unknown official kind: {kind}")
+        row = repo.official_get(self.conn, kind, item_id)
+        if not row:
+            raise ValidationError(f"not found: {kind}/{item_id}")
+        return row
+
+
+class MoveService:
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def create(self, data: dict) -> dict:
+        name = (data.get("name_zh") or "").strip()
+        if not name:
+            raise ValidationError("name_zh is required")
+        if repo.one(self.conn, "SELECT 1 FROM moves WHERE name_zh=?", (name,)):
+            raise ValidationError(f"move name already exists: {name}")
+        element = data.get("element")
+        if not repo.one(self.conn, "SELECT 1 FROM config_entries WHERE kind='elements' AND id=?", (element,)):
+            raise ValidationError(f"unknown element: {element}")
+        category = data.get("category")
+        if category not in CATEGORIES:
+            raise ValidationError(f"category must be one of {sorted(CATEGORIES)}")
+        power = data.get("power")
+        if power is not None and (not isinstance(power, int) or power < 0):
+            raise ValidationError("power must be a non-negative integer or null")
+        cost = data.get("energy_cost", 0)
+        if not isinstance(cost, int) or not 0 <= cost <= 99:
+            raise ValidationError("energy_cost must be 0..99")
+        mid = data.get("id") or "mv-user-" + uuid.uuid4().hex[:8]
+        if repo.one(self.conn, "SELECT 1 FROM moves WHERE id=?", (mid,)):
+            raise ValidationError(f"move id already exists: {mid}")
+        payload = {
+            **data, "id": mid, "name_zh": name, "element": element, "category": category,
+            "power": power, "energy_cost": cost,
+        }
+        created = repo.move_create(self.conn, payload)
+        custom_store.append("moves", payload)
+        return created
+
+
+class SpeciesService:
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def create(self, data: dict) -> dict:
+        name = (data.get("name_zh") or "").strip()
+        if not name:
+            raise ValidationError("name_zh is required")
+        if repo.one(self.conn, "SELECT 1 FROM species WHERE name_zh=?", (name,)):
+            raise ValidationError(f"species name already exists: {name}")
+        sid = data.get("id") or "sp-user-" + uuid.uuid4().hex[:8]
+        if repo.one(self.conn, "SELECT 1 FROM species WHERE id=?", (sid,)):
+            raise ValidationError(f"species id already exists: {sid}")
+        elements = data.get("elements") or []
+        if not 1 <= len(elements) <= 2:
+            raise ValidationError("elements must contain 1 or 2 types")
+        for e in elements:
+            if not repo.one(self.conn, "SELECT 1 FROM config_entries WHERE kind='elements' AND id=?", (e,)):
+                raise ValidationError(f"unknown element: {e}")
+        stats = data.get("base_stats") or {}
+        for k in STAT_KEYS:
+            if not isinstance(stats.get(k), int) or not 0 <= stats[k] <= 999:
+                raise ValidationError(f"base_stats.{k} must be an integer 0..999")
+        move_pool = data.get("move_pool") or []
+        for mid in move_pool:
+            if not repo.one(self.conn, "SELECT 1 FROM moves WHERE id=?", (mid,)):
+                raise ValidationError(f"unknown move in move_pool: {mid}")
+        payload = {**data, "id": sid, "name_zh": name, "elements": elements,
+                   "base_stats": stats, "move_pool": move_pool}
+        created = repo.species_create(self.conn, payload)
+        custom_store.append("species", payload)
+        return created
+
+
+class TeamService:
+    def __init__(self, conn: sqlite3.Connection, data=None):
+        self.conn = conn
+        self._data = data
+
+    def _engine_data(self):
+        if self._data is None:
+            from .engine.data import EngineData
+            self._data = EngineData.load()
+        return self._data
+
+    def _player_magic_pool(self, pvp_config=None) -> list[str]:
+        """玩家可选魔法；自定义配置 allow_unreleased 时并入 allowed。"""
+        data = self._engine_data()
+        from .engine import player_magic as pm
+        ids = {str(o["skill_id"]) for o in pm.selectable_options(data)}
+        if pvp_config is not None:
+            ids |= {str(x) for x in (pvp_config.get("magic.allowed") or [])}
+        return sorted(x for x in ids if x in data.moves)
+
+    def _validate_magic(self, magic_skill: str | None,
+                        members: list[dict] | None = None,
+                        pvp_config=None) -> str | None:
+        if not magic_skill:
+            return None
+        data = self._engine_data()
+        from .engine import player_magic as pm
+        row = pm.option_for(data, magic_skill)
+        if not row:
+            raise ValidationError(f"unknown player magic: {magic_skill}")
+        allowed = (pvp_config.magic_allowed(data, row["skill_id"])
+                   if pvp_config is not None else row.get("selectable"))
+        if not allowed:
+            raise ValidationError(
+                f"magic {magic_skill} 不被当前 PVP 配置允许 "
+                f"(可选: {', '.join(self._player_magic_pool(pvp_config))})")
+        if members is not None and not any(
+                self._member_can_use_magic(data, row["skill_id"], m)
+                for m in members):
+            raise ValidationError(
+                f"magic {row['skill_id']} 没有合法目标："
+                f"{pm.requirement_text(data, row['skill_id'])}")
+        return str(row["skill_id"])
+
+    def _member_can_use_magic(self, data, magic_skill: str, m: dict) -> bool:
+        """队伍成员（species/bloodline/elements）是否满足魔法目标限制。"""
+        from .engine import player_magic as pm
+        mapping = getattr(data, "species_petbase_map", {}) or {}
+        pb = str((mapping.get(str(m.get("species_id"))) or {}).get(
+            "petbase_id") or m.get("species_id"))
+        return pm.rule_ok(data, magic_skill,
+                          blood_id=m.get("bloodline_id") or m.get("blood_id"),
+                          elements=data.pet_elements.get(pb) or [],
+                          species_id=pb)
+
+    def _evolution_chain_map(self) -> dict[str, str]:
+        """官方 PET_EVOLUTION_CONF：petbase → 进化链 key（同链只能带 1 只）。
+
+        NRC 的 alternate form 各自有独立 chain 字符串（如蹦蹦种子海神球/彩玉球），
+        不能直接用来去重；官方链把 3299/3302/3305 放在同一条。
+        """
+        cached = getattr(self, "_evo_map", None)
+        if cached is None:
+            path = ROOT / "data" / "game" / "official" / "evolution.json"
+            cached = {}
+            if path.exists():
+                rows = (json.loads(path.read_text(encoding="utf-8")) or {}).get("rows") or {}
+                for rid, row in rows.items():
+                    for item in row.get("evolution_chain") or []:
+                        pid = item.get("petbase_id")
+                        if pid:
+                            cached[str(pid)] = str(rid)
+            self._evo_map = cached
+        return cached
+
+    def _pick_moves(self, species_id: str, rng: random.Random) -> list[str]:
+        pool = [r["move_id"] for r in repo.rows(
+            self.conn, "SELECT move_id FROM learnsets WHERE species_id=?", (species_id,))]
+        if len(pool) < 4:
+            raise ValidationError(f"species {species_id} has fewer than 4 learnable moves")
+        # Prefer damaging moves so generated teams can actually fight.
+        strong = [r["move_id"] for r in repo.rows(self.conn, """
+            SELECT l.move_id FROM learnsets l JOIN moves m ON m.id=l.move_id
+            WHERE l.species_id=? AND m.power IS NOT NULL AND m.power > 0
+        """, (species_id,))]
+        chosen: list[str] = []
+        for mid in rng.sample(strong, min(len(strong), 2)):
+            if mid not in chosen:
+                chosen.append(mid)
+        rest = [m for m in pool if m not in chosen]
+        rng.shuffle(rest)
+        for mid in rest:
+            if len(chosen) >= 4:
+                break
+            chosen.append(mid)
+        return chosen[:4]
+
+    def generate(self, seed: int, size: int = 6, name: str | None = None,
+                 magic_skill: str | None = None,
+                 config_id: str | None = None) -> dict:
+        """随机合法队：官方 legal_petbase + PetSkillIndex 技能池 + 合法性格。
+
+        旧实现只按 NRC learnsets 抽，可能抽到非玩家形态（如首领/NPC 形态 8107）
+        和官方池外技能，违反“原版可携带”。这里以官方池为准：
+        - 精灵：species→PETBASE 映射且 legal_petbase=1；
+        - 技能：PetSkillIndex.move_pool_ids，且能在官方 SKILL_CONF 找到；
+        - 特性：该形态 PETBASE.pet_feature（默认合法特性）。
+        """
+        if not 1 <= size <= 6:
+            raise ValidationError("team size must be 1..6")
+        rng = random.Random(seed)
+        data = self._engine_data()
+        from .pvp.config import DEFAULT_CONFIG_ID, load_config
+        pvp_config = load_config(config_id or DEFAULT_CONFIG_ID)
+        chosen_magic = self._validate_magic(magic_skill, pvp_config=pvp_config)
+        from .engine import player_magic as pm
+        _magic_rule = (pm.option_for(data, chosen_magic) or {}).get("target_rule") or {}
+        legal_pb = {pid for pid, row in data.petbase.items()
+                    if int(row.get("legal_petbase") or 0) == 1}
+        mapping = getattr(data, "species_petbase_map", {}) or {}
+        species_rows = {r["id"]: dict(r) for r in repo.rows(
+            self.conn, "SELECT id,name_zh,evolution_chain_id FROM species")}
+        nrc_move_by_name = {r["name_zh"]: r["id"] for r in repo.rows(
+            self.conn, "SELECT id,name_zh FROM moves")}
+        candidates = []
+        for sid, row in mapping.items():
+            pb = str(row.get("petbase_id") or "")
+            sp = species_rows.get(sid)
+            if not sp or pb not in legal_pb:
+                continue
+            usable = []
+            for mid in dict.fromkeys((data.pet_skill_pools or {}).get(pb) or []):
+                mv = data.moves.get(str(mid))
+                nrc = nrc_move_by_name.get(mv.name_zh) if mv else None
+                if nrc:
+                    usable.append((str(mid), nrc, mv))
+            if len(usable) >= 4:
+                candidates.append((sid, pb, sp, usable))
+        if _magic_rule.get("requires_evolution"):
+            # 进化之力只能对 1041001 可进化形态使用；自动队直接只从中抽
+            candidates = [c for c in candidates if pm.can_evolve(data, c[1])]
+        rng.shuffle(candidates)
+        evo = self._evolution_chain_map()
+        chosen: list[tuple] = []
+        chains: set[str] = set()
+        for cand in candidates:
+            sid, pb, sp, _ = cand
+            chain = evo.get(pb) or sp["evolution_chain_id"] or sid
+            if chain in chains:
+                continue
+            chains.add(chain)
+            chosen.append(cand)
+            if len(chosen) >= size:
+                break
+        if len(chosen) < size:
+            raise ValidationError(f"only {len(chosen)} legal evolution chains available")
+        members = []
+        for sid, pb, sp, usable in chosen:
+            damaging = [u for u in usable
+                        if (u[2].power_params and (u[2].power_params[0] or 0) > 0)]
+            picked: list[tuple] = []
+            used_nrc: set[str] = set()
+            for u in rng.sample(damaging, min(2, len(damaging))):
+                picked.append(u)
+                used_nrc.add(u[1])
+            rest = [u for u in usable if u[1] not in used_nrc]
+            rng.shuffle(rest)
+            for u in rest:
+                if len(picked) >= 4:
+                    break
+                if u[1] in used_nrc:
+                    continue
+                picked.append(u)
+                used_nrc.add(u[1])
+            form = repo.one(self.conn, "SELECT * FROM forms WHERE species_id=? ORDER BY is_default DESC LIMIT 1",
+                            (sid,)) or {}
+            weight = None
+            height = None
+            if form.get("weight_min") is not None and form.get("weight_max") is not None:
+                weight = round(rng.uniform(form["weight_min"], form["weight_max"]), 3)
+            if form.get("height_min") is not None and form.get("height_max") is not None:
+                height = round(rng.uniform(form["height_min"], form["height_max"]), 3)
+            aptitude = {k: rng.randint(0, 10) for k in STAT_KEYS}
+            row = data.petbase.get(pb) or {}
+            members.append({
+                "species_id": sid, "form_id": form.get("id"),
+                "name": row.get("name") or sp["name_zh"],
+                "level": 60, "growth_level": 0, "star": 5,
+                "talent_rank": rng.choice(["一般般", "还不错", "相当好", "了不起"]),
+                "nature": rng.choice(NATURES), "aptitude": aptitude,
+                # 面板 talent 是 0-50 的个体值（ATTR_GLOBAL_CONFIG.talent_random_maximum=50）；
+                # 只写 talent_rank 字符串会让 panel_from_petbase 拿到 talent=0。
+                "talent": {"hp": rng.randint(0, 50), "attack": rng.randint(0, 50),
+                           "defense": rng.randint(0, 50),
+                           "special_attack": rng.randint(0, 50),
+                           "special_defense": rng.randint(0, 50),
+                           "speed": rng.randint(0, 50)},
+                "bloodline_id": rng.randint(1, 18),
+                "ability_id": str(row.get("pet_feature") or "") or None,
+                "moves": [u[1] for u in picked[:4]],
+                "weight_kg": weight, "height_m": height,
+                "source": "generated", "evidence": "E0 legal_petbase+PetSkillIndex",
+            })
+        team_id = _team_id()
+        rules = {"mode": "ranked", "size": size, "seed": seed,
+                 "config_id": pvp_config.id}
+        magics = [m for m in self._player_magic_pool(pvp_config) if m in data.moves]
+        if chosen_magic:
+            rules["magic_skill"] = chosen_magic
+            # 自动队要能用所选魔法：若队内没有满足血脉限制的目标，
+            # 给第一名成员换成对应血脉（进化→首领 19）。官方血脉是玩家自选，
+            # 自动队只是生成一个可用组合，不改变手动队。
+            need = [int(x) for x in _magic_rule.get("bloodlines") or []]
+            if need and not any(int(m.get("bloodline_id") or 0) in need
+                                for m in members):
+                members[0]["bloodline_id"] = need[0]
+        elif magics:
+            from .engine import player_magic as pm
+            mapping = getattr(data, "species_petbase_map", {}) or {}
+
+            # 过滤掉队内没有合法目标的魔法（如无污染血脉时的噩梦纠缠），
+            # 避免自动队随机到永远无法施放的魔法。
+            usable = []
+            for mid in magics:
+                if (pm.option_for(data, mid) or {}).get("target_rule", {}).get("any"):
+                    usable.append(mid)
+                    continue
+                for m in members:
+                    pb = str((mapping.get(str(m.get("species_id"))) or {}).get(
+                        "petbase_id") or m.get("species_id"))
+                    if pm.rule_ok(data, mid, blood_id=m.get("bloodline_id"),
+                                  elements=data.pet_elements.get(pb) or [],
+                                  species_id=pb):
+                        usable.append(mid)
+                        break
+            rules["magic_skill"] = rng.choice(usable or magics)
+        return repo.team_create(self.conn, team_id, name or f"自动队伍 seed={seed}",
+                                rules, members)
+
+    def create(self, data: dict) -> dict:
+        members = data.get("members") or []
+        if not 1 <= len(members) <= 6:
+            raise ValidationError("team must contain 1..6 members")
+        engine_data = self._engine_data()
+        evo = self._evolution_chain_map()
+        chains: set[str] = set()
+        normalized = []
+        for m in members:
+            sid = m.get("species_id")
+            sp = repo.one(self.conn, "SELECT * FROM species WHERE id=? OR name_zh=?", (sid, sid))
+            if not sp:
+                raise ValidationError(f"unknown species: {sid}")
+            mapped = (getattr(engine_data, "species_petbase_map", {}) or {}).get(
+                str(sp["id"])) or {}
+            pb_id = str(mapped.get("petbase_id") or sp["id"])
+            # 手动建队同样只允许 legal_petbase=1 的普通形态；首领形态
+            # （810x/50xx，legal=None）必须通过首领信物在战斗中变身，不能直接选。
+            pb_row = (engine_data.petbase or {}).get(pb_id) or {}
+            if int(pb_row.get("legal_petbase") or 0) != 1:
+                raise ValidationError(
+                    f"{sp['name_zh']}: not a legal PVP form (petbase={pb_id})")
+            chain = evo.get(pb_id) or sp["evolution_chain_id"] or sp["id"]
+            if chain in chains:
+                raise ValidationError(f"duplicate evolution chain: {chain}")
+            chains.add(chain)
+            moves = m.get("moves") or []
+            if len(moves) != 4:
+                raise ValidationError(f"{sp['name_zh']}: exactly 4 moves are required")
+            # 合法性口径必须与自动队同源：官方 PetSkillIndex/LEVEL_SKILL_CONF 池
+            # （data.pet_skill_pools）。NRC learnsets 只作无官方池时的历史兜底，
+            # 否则手动队可带官方池外技能。
+            official_pool = {str(x) for x in
+                             (getattr(engine_data, "pet_skill_pools", {}) or {}).get(pb_id, [])}
+            if official_pool:
+                learnable = official_pool
+            else:
+                learnable = {str(r["move_id"]) for r in repo.rows(
+                    self.conn, "SELECT move_id FROM learnsets WHERE species_id=?", (sp["id"],))}
+            for mid in moves:
+                if str(mid) not in learnable:
+                    raise ValidationError(
+                        f"{sp['name_zh']} cannot learn {mid} (official pool)")
+            form = repo.one(self.conn, "SELECT * FROM forms WHERE species_id=? ORDER BY is_default DESC LIMIT 1",
+                            (sp["id"],)) or {}
+            nature = m.get("nature")
+            if nature and resolve_nature_name(nature) is None:
+                raise ValidationError(f"{sp['name_zh']}: unknown nature {nature}")
+            if not 1 <= int(m.get("level", 60)) <= 100:
+                raise ValidationError(f"{sp['name_zh']}: level must be 1..100")
+            if not 0 <= int(m.get("star", 5)) <= 5:
+                raise ValidationError(f"{sp['name_zh']}: star must be 0..5")
+            if not 0 <= int(m.get("growth_level", 0)) <= 50:
+                raise ValidationError(f"{sp['name_zh']}: growth_level must be 0..50")
+            aptitude = m.get("aptitude") or {}
+            for k, v in aptitude.items():
+                if k not in STAT_KEYS or not 0 <= int(v) <= 10:
+                    raise ValidationError(f"{sp['name_zh']}: invalid aptitude {k}={v}")
+            weight = m.get("weight_kg")
+            if weight is None and form.get("weight_min") is not None and form.get("weight_max") is not None:
+                weight = round((form["weight_min"] + form["weight_max"]) / 2, 3)
+            height = m.get("height_m")
+            if height is None and form.get("height_min") is not None and form.get("height_max") is not None:
+                height = round((form["height_min"] + form["height_max"]) / 2, 3)
+            normalized.append({
+                **m, "species_id": sp["id"], "form_id": form.get("id") or m.get("form_id"),
+                "name": m.get("name") or sp["name_zh"], "weight_kg": weight, "height_m": height,
+                "source": "user", "evidence": "E3",
+            })
+        team_id = _team_id()
+        from .pvp.config import DEFAULT_CONFIG_ID, load_config
+        pvp_config = load_config(data.get("config_id") or DEFAULT_CONFIG_ID)
+        rules = {"mode": data.get("mode", "ranked"), "size": len(normalized),
+                 "config_id": pvp_config.id}
+        magic = self._validate_magic(data.get("magic_skill"), normalized,
+                                     pvp_config=pvp_config)
+        if magic:
+            rules["magic_skill"] = magic
+        return repo.team_create(self.conn, team_id, data.get("name") or "自定义队伍",
+                                rules, normalized)
+
+    def list(self) -> list[dict]:
+        return repo.teams_list(self.conn)
+
+    def get(self, team_id: str) -> dict:
+        t = repo.team_get(self.conn, team_id)
+        if not t:
+            raise ValidationError(f"unknown team: {team_id}")
+        return t
+
+    def delete(self, team_id: str) -> None:
+        if not repo.team_delete(self.conn, team_id):
+            raise ValidationError(f"unknown team: {team_id}")
+
+
+class BattleService:
+    """把两队接到 BattleEngine 上跑整场；结果/事件持久化。"""
+
+    def __init__(self, conn: sqlite3.Connection, data=None):
+        self.conn = conn
+        self._data = data
+
+    def _engine_data(self):
+        if self._data is None:
+            from .engine.data import EngineData
+            self._data = EngineData.load()
+        return self._data
+
+    def start(self, payload: dict) -> dict:
+        team_a_id = payload.get("team_a")
+        team_b_id = payload.get("team_b")
+        if not team_a_id or not team_b_id:
+            raise ValidationError("team_a and team_b are required (team ids)")
+        teams = TeamService(self.conn)
+        team_a = teams.get(team_a_id)
+        team_b = teams.get(team_b_id)
+        seed = int(payload.get("seed", 0))
+        from .pvp.config import DEFAULT_CONFIG_ID, load_config
+        config_id = str(payload.get("config_id") or DEFAULT_CONFIG_ID)
+        try:
+            pvp_config = load_config(config_id)
+        except ValueError as exc:
+            raise ValidationError(str(exc)) from exc
+        data = self._engine_data()
+
+        mode = self._resolve_mode(payload.get("mode") or "pvp_ranked")
+        team_num = int(mode.get("team_num") or 0)
+        if team_num:
+            for label, team in (("team_a", team_a), ("team_b", team_b)):
+                if len(team["members"]) != team_num:
+                    raise ValidationError(
+                        f"{mode.get('name_zh') or mode.get('pvp_mode_id')} requires "
+                        f"{team_num} members, {label} has {len(team['members'])}")
+        available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4
+        max_turns = (mode.get("battle") or {}).get("max_round") or 50
+
+        # PVP 配置入口约束：team.level/star/growth_level 支持 int 或 [min,max]
+        for label, team in (("team_a", team_a), ("team_b", team_b)):
+            for m in team["members"]:
+                if not pvp_config.team_ok("level", int(m.get("level", 60))):
+                    raise ValidationError(
+                        f"{label}: PVP 配置 {pvp_config.id} 等级要求不满足，"
+                        f"{m.get('name') or m.get('species_id')} 是 {m.get('level')} 级")
+                if not pvp_config.team_ok("star", int(m.get("star", 5))):
+                    raise ValidationError(
+                        f"{label}: PVP 配置 {pvp_config.id} 星级要求不满足，"
+                        f"{m.get('name') or m.get('species_id')} 是 {m.get('star')} 星")
+                if not pvp_config.team_ok("growth_level", int(m.get("growth_level", 0))):
+                    raise ValidationError(
+                        f"{label}: PVP 配置 {pvp_config.id} 成长等级要求不满足")
+
+        battle_id = "b-" + uuid.uuid4().hex[:10]
+        battle = BattleState(battle_id=battle_id, mode_id=mode.get("pvp_mode_id") or "pvp_ranked",
+                             seed=seed, config_id=pvp_config.id)
+        sides = {}
+        for side_key, team in (("player", team_a), ("opponent", team_b)):
+            combatants = [self._combatant_from_member(m, data, side_key=side_key, index=i)
+                          for i, m in enumerate(team["members"])]
+            side = SideState(side_key, team.get("name") or side_key,
+                             combatants, 0, available_hp)
+            try:
+                rules = json.loads(team.get("rules_json") or "{}")
+            except (TypeError, json.JSONDecodeError):
+                rules = {}
+            if rules.get("magic_skill"):
+                from .engine import player_magic as pm
+                mid = str(rules["magic_skill"])
+                if not pvp_config.magic_allowed(data, mid):
+                    raise ValidationError(
+                        f"team {team.get('name') or side_key}: magic {mid} 不被"
+                        f"PVP 配置 {pvp_config.id} 允许"
+                        f"（BAG_ITEM_CONF.is_release / magic.allowed）")
+                if not any(pm.target_ok(data, mid, c) for c in combatants):
+                    raise ValidationError(
+                        f"team {team.get('name') or side_key}: magic {mid} "
+                        f"在队伍中没有满足目标限制的精灵"
+                        f"（{pm.requirement_text(data, mid)}）")
+                side.magic_skill = mid
+                uses = pm.uses_of(data, mid)
+                if mid == "7010020":
+                    uses = int(pvp_config.get("magic.wish_uses", uses))
+                side.magic_uses = uses
+                side.magic_cooldown = 0
+            sides[side_key] = side
+        battle.sides = sides
+        battle.field = FieldState()
+
+        from . import repositories as _repo  # 局部避免循环
+        _repo.battle_create(self.conn, battle_id, battle.mode_id, seed,
+                            team_a_id, team_b_id)
+
+        agent_p = payload.get("agent_player", "random")
+        agent_o = payload.get("agent_opponent", "random")
+        ap = self._make_agent(agent_p, "player", seed)
+        ao = self._make_agent(agent_o, "opponent", seed + 1)
+
+        from .engine.runner import run_battle
+        result = run_battle(battle, data, seed, agent_player=ap, agent_opponent=ao,
+                            pvp_config=pvp_config)
+
+        _repo.battle_save_events(self.conn, battle_id, result.events)
+        summary = {
+            "battle_id": battle_id,
+            "mode": battle.mode_id,
+            "config_id": pvp_config.id,
+            "seed": seed,
+            "winner": result.winner,
+            "turns": result.turns,
+            "steps": result.steps,
+            "state_hash": result.state_hash,
+            "events_count": len(result.events),
+            "team_a": team_a_id,
+            "team_b": team_b_id,
+        }
+        _repo.battle_finish(self.conn, battle_id, result.winner, result.turns,
+                            json.dumps(summary, ensure_ascii=False))
+        return summary
+
+    def get(self, battle_id: str) -> dict:
+        from . import repositories as _repo
+        b = _repo.battle_get(self.conn, battle_id)
+        if not b:
+            raise ValidationError(f"unknown battle: {battle_id}")
+        return b
+
+    def events(self, battle_id: str) -> list[dict]:
+        from . import repositories as _repo
+        return _repo.battle_events_get(self.conn, battle_id)
+
+    def list(self, limit: int = 100) -> list[dict]:
+        from . import repositories as _repo
+        return _repo.battle_list(self.conn, limit)
+
+    # ---- helpers ----
+    def _resolve_mode(self, mode_key: str) -> dict:
+        data = self._engine_data()
+        for m in data.battle_modes:
+            if m.get("pvp_mode_id") == mode_key or m.get("name_zh") == mode_key:
+                return m
+        return data.default_mode()
+
+    # PVP 平衡口径（协议 Enter 36 个面板值均为 HP effort=100、其余=50）
+    PVP_EFFORT = {"hp": 100, "attack": 50, "defense": 50,
+                  "special_attack": 50, "special_defense": 50, "speed": 50}
+
+    def _combatant_from_member(self, m: dict, data, *, side_key: str = "team",
+                               index: int = 0) -> CombatantState:
+        from .engine.panel import panel_from_petbase
+        from .engine.state import CombatantState, MoveDef, MoveSlot, StatBlock
+        sp = repo.species_get(self.conn, m["species_id"])
+        # **键空间对齐（P0）**：species 表 id 是 NRC 的 `NO.037`，PETBASE 键是官方
+        # `3316`。不映射的话特性/本系强化/逐精灵字段全部 miss（特性链整体失效）。
+        mapped = (getattr(data, "species_petbase_map", {}) or {}).get(str(sp["id"])) or {}
+        pb_id = str(mapped.get("petbase_id") or sp["id"])
+        pb = data.petbase.get(pb_id) or {}
+        level = int(m.get("level", 60))
+        # 面板优先级：协议 Enter 的 attribute_info 原值 > PETBASE 种族值公式 > NRC 旧值。
+        # 公式由 ATTR_GLOBAL_CONFIG 常量 + 36 个真机面板反推（engine/panel.py）；
+        # 协议样本的 effort 固定 HP=100/其余=50，talent 为个体值（可缺省 0）。
+        override = m.get("panel") or {}
+        if override:
+            base = StatBlock(
+                hp=int(override.get("hp") or 1),
+                atk=int(override.get("attack") or override.get("atk") or 1),
+                defense=int(override.get("defense") or 1),
+                spatk=int(override.get("special_attack") or override.get("spatk") or 1),
+                spdef=int(override.get("special_defense") or override.get("spdef") or 1),
+                speed=int(override.get("speed") or 1),
+            )
+        elif any(int(pb.get(k) or 0) > 0 for k in
+                 ("hp_max_race", "phy_attack_race", "phy_defence_race",
+                  "spe_attack_race", "spe_defence_race", "speed_race")):
+            talent = m.get("talent") if isinstance(m.get("talent"), dict) else {}
+            effort = m.get("effort") if isinstance(m.get("effort"), dict) else {}
+            if not effort:
+                effort = self.PVP_EFFORT
+            panel = panel_from_petbase(pb, level=level, talent=talent, effort=effort)
+            base = StatBlock(hp=panel["hp"], atk=panel["attack"],
+                             defense=panel["defense"], spatk=panel["special_attack"],
+                             spdef=panel["special_defense"], speed=panel["speed"])
+        else:
+            base = StatBlock(
+                hp=sp["base_hp"], atk=sp["base_atk"], defense=sp["base_defense"],
+                spatk=sp["base_spatk"], spdef=sp["base_spdef"], speed=sp["base_speed"],
+            )
+        # 性格作用于「最终面板」（正向 +20%、负向 -10%，NATURE_CONF E0）。引擎的
+        # base_stats 就是当前面板口径，因此在构造时乘一次；之后 stages 仍按乘区叠加。
+        nature = resolve_nature_name(m.get("nature"))
+        # 协议 panel.base_value 已包含性格结果；有覆盖时不能再乘一次
+        if nature and not override:
+            try:
+                panel = apply_nature(base.as_dict(), nature, pvp=True,
+                                     star=int(m.get("star", 5)))
+                base = StatBlock(**{k: int(round(v)) for k, v in panel.items()})
+            except ValueError:
+                pass
+        # 官方 PetSkillIndex 是该形态的合法技能池。NRC 技能名有 407 个与官方
+        # 重名（如「防御」7000320/7020780，能耗不同），只按名字取全局首条会
+        # 拿到错误变体；有池时必须在池内按 NRC 元数据选同型。
+        pool = list((getattr(data, "pet_skill_pools", {}) or {}).get(pb_id) or [])
+        slots = []
+        for i, mid in enumerate(m.get("moves") or []):
+            move = self._move_from_db(mid, data, pool=pool)
+            if move is not None:
+                slots.append(MoveSlot(move, i))
+        feature_id = (m.get("ability_id") or sp.get("ability_id")
+                      or mapped.get("feature_id")
+                      or (str(pb.get("pet_feature")) if pb.get("pet_feature") else None))
+        # 形态系别优先官方 pet_elements（中文系别）；回退 NRC elements
+        elems = list((getattr(data, "pet_elements", {}) or {}).get(pb_id) or [])
+        if not elems:
+            elems = list(sp.get("elements") or [])
+        max_energy = int(m.get("max_energy") or pb.get("max_energy") or 10)
+        consume_role_hp = int(pb.get("consume_role_hp") or 1)
+        return CombatantState(
+            # 稳定实例键：不要用 id(m)（内存地址）——同一队伍重新读库会得到新
+            # dict，state_hash 因此跨请求不稳定，同 seed 不可复现。
+            instance_id=(m.get("instance_id")
+                         or f"{side_key}:{index}:{m['species_id']}"),
+            species_id=pb_id,
+            name=m.get("name") or sp["name_zh"],
+            level=int(m.get("level", 60)),
+            elements=elems,
+            base_stats=base,
+            weight_kg=m.get("weight_kg"),
+            height_m=m.get("height_m"),
+            ability_id=feature_id,
+            nature=nature,
+            blood_id=(int(m.get("blood_id") or m.get("bloodline_id") or 0) or None),
+            magic_skill=m.get("magic_skill"),
+            magic_uses=int(m.get("magic_uses") or (1 if m.get("magic_skill") else 0)),
+            hp=base.hp,
+            max_hp=base.hp,
+            energy=max_energy,
+            max_energy=max_energy,
+            consume_role_hp=consume_role_hp,
+            move_slots=slots,
+        )
+
+    @staticmethod
+    def _pick_official_variant(cands, row):
+        """同名官方技能里选与 NRC 行同型的变体（重名 407 组，不能按首条取）。"""
+        want_cat = row.get("category")
+        want_cost = int(row.get("energy_cost") or 0)
+        want_power = int(row.get("power") or 0)
+
+        def score(move) -> tuple:
+            cat = move.category
+            cat_ok = cat == want_cat or {str(cat), str(want_cat)} <= {"status", "defense"}
+            cost_ok = int(move.energy_cost or 0) == want_cost
+            power_ok = int((move.power_params or [0])[0] or 0) == want_power
+            sid = str(move.skill_id)
+            # 700xxxx 是系统/占位变体、788xxxx 是 boss/测试段；同分时优先正式技能
+            return (int(cat_ok), int(cost_ok), int(power_ok),
+                    -int(sid.startswith("700")), -int(sid.startswith("788")),
+                    -len(sid), sid)
+
+        return max(cands, key=score)
+
+    def _move_from_db(self, move_id: str, data, pool: list[str] | None = None):
+        from .engine.state import MoveDef
+        # 官方 skill id 直接命中（合法队伍可以直接携带官方 id，避免重名歧义）
+        direct = (getattr(data, "moves", {}) or {}).get(str(move_id))
+        if direct is not None:
+            return direct
+        row = repo.one(self.conn, "SELECT * FROM moves WHERE id=?", (move_id,))
+        if not row:
+            return None
+        name = row["name_zh"]
+        cands = []
+        if pool:
+            cands = [data.moves[x] for x in pool
+                     if x in data.moves and data.moves[x].name_zh == name]
+        if not cands:
+            cands = [m for m in data.moves.values() if m.name_zh == name]
+        if cands:
+            return self._pick_official_variant(cands, row)
+        raw = {}
+        if row.get("raw_json"):
+            try:
+                raw = json.loads(row["raw_json"])
+            except json.JSONDecodeError:
+                raw = {}
+        return MoveDef(
+            skill_id=row["id"],
+            name_zh=row["name_zh"],
+            element=row["element"],
+            category=row["category"],
+            power_params=[row["power"] or 0],
+            energy_cost=row["energy_cost"],
+            priority=row["priority"],
+            accuracy_bp=10000,
+            target_code=None,
+            damage_rule=None,
+            effects=[],
+            plugin_effects=list(raw.get("effects") or []),
+        )
+
+    def _make_agent(self, name: str, side_id: str, seed: int):
+        if name == "rule":
+            from .agents.rule_agent import RuleAgent
+            return RuleAgent(side_id, seed=seed,
+                             weights_path=ROOT / "configs" / "rules.yaml")
+        from .agents.random_agent import RandomAgent
+        return RandomAgent(side_id, seed=seed)

@@ -1,0 +1,115 @@
+schema_version: 1
+evidence: E0 描述数值
+note: 减伤乘区：**乘算**——持有者受到伤害 ×∏(1-pct)。协议观测 458→31（93.2%
+  减伤）超过加算 90% 上限，故独立相乘（E2 协议观测裁决）
+reductions:
+  '20173710':
+    name_zh: 月之祝福
+    desc: '黑手：非本系技能威力+25%
+
+      稳固：防御+20%
+
+      偏移：受到克制伤害-20%'
+    damage_taken_mult_bonus: -0.2
+  '20173720':
+    name_zh: 月之祝福
+    desc: '黑手：非本系技能威力+25%
+
+      稳固：防御+20%
+
+      偏移：受到克制伤害-20%
+
+      变换：使用与上回合不同技能，攻击+10%'
+    damage_taken_mult_bonus: -0.2
+  '20173730':
+    name_zh: 月之祝福
+    desc: '黑手：非本系技能威力+25%
+
+      稳固：防御+20%
+
+      偏移：受到克制伤害-20%
+
+      变换：使用与上回合不同技能，攻击+10%
+
+      '
+    damage_taken_mult_bonus: -0.2
+  '20173740':
+    name_zh: 月之祝福
+    desc: '黑手：非本系技能威力+25%
+
+      稳固：防御+20%
+
+      偏移：受到克制伤害-20%
+
+      变换：使用与上回合不同技能，攻击+10%
+
+      '
+    damage_taken_mult_bonus: -0.2
+  '20173750':
+    name_zh: 月之祝福
+    desc: '黑手：非本系技能威力+25%
+
+      稳固：防御+20%
+
+      偏移：受到克制伤害-20%
+
+      变换：使用与上回合不同技能，攻击+10%
+
+      '
+    damage_taken_mult_bonus: -0.2
+  '20173760':
+    name_zh: 月之祝福
+    desc: '黑手：非本系技能威力+25%
+
+      稳固：防御+20%
+
+      偏移：受到克制伤害-20%
+
+      变换：使用与上回合不同技能，攻击+10%
+
+      '
+    damage_taken_mult_bonus: -0.2
+  '20173763':
+    name_zh: 偏移
+    desc: 受到克制伤害-20%
+    damage_taken_mult_bonus: -0.2
+  '20231380':
+    name_zh: 找回初心！
+    desc: 造成的伤害+100%，受到的伤害-50%
+    damage_taken_mult_bonus: -0.5
+  '20290020':
+    name_zh: 云行雨施
+    desc: 生命高于50%造成伤害+20%；低于50%受到伤害-20%。
+    damage_taken_mult_bonus: -0.2
+  '20400310':
+    name_zh: 抗性皮肤
+    desc: 每4回合清除身上的大部分异常状态，回合结束受到的伤害-20%。
+    damage_taken_mult_bonus: -0.2
+  '20400320':
+    name_zh: 抗性皮肤
+    desc: 每4回合清除身上的大部分异常状态，回合结束受到的伤害-20%。
+    damage_taken_mult_bonus: -0.2
+  '28800004':
+    name_zh: 草原守护
+    desc: 受到伤害-40%
+    damage_taken_mult_bonus: -0.4
+  '28800005':
+    name_zh: 草原守护
+    desc: 受到伤害-10%
+    damage_taken_mult_bonus: -0.1
+  '28810001':
+    name_zh: 坚毅品格
+    desc: 生命低于50%受到伤害-20%
+    damage_taken_mult_bonus: -0.2
+  '28810019':
+    name_zh: 云行雨施
+    desc: 生命高于50%造成伤害+40%；低于50%受到伤害-40%。
+    damage_taken_mult_bonus: -0.4
+  '29990001':
+    name_zh: 光系道具
+    desc: 双防+2%，抵抗时受到伤害-1%
+    damage_taken_mult_bonus: -0.01
+  '29990005':
+    name_zh: 水系道具
+    desc: 先手造成伤害+2%，后手受到伤害-2%
+    damage_taken_mult_bonus: -0.02

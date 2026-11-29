@@ -1,0 +1,323 @@
+{
+ "schema_version": 1,
+ "source": {
+  "matrix": "data/game/official/type_restraint_official.yaml（TYPE_DICTIONARY 当前版本解码，E0）",
+  "multipliers": "data/raw/current_version/BATTLE_GLOBAL_CONFIG.json（E0）"
+ },
+ "evidence": "E0",
+ "elements": [
+  {
+   "zh": "无",
+   "en": "none",
+   "code": 1,
+   "order": 1,
+   "deprecated": false
+  },
+  {
+   "zh": "普通",
+   "en": "normal",
+   "code": 2,
+   "order": 2,
+   "deprecated": false
+  },
+  {
+   "zh": "草",
+   "en": "grass",
+   "code": 3,
+   "order": 3,
+   "deprecated": false
+  },
+  {
+   "zh": "火",
+   "en": "fire",
+   "code": 4,
+   "order": 4,
+   "deprecated": false
+  },
+  {
+   "zh": "水",
+   "en": "water",
+   "code": 5,
+   "order": 5,
+   "deprecated": false
+  },
+  {
+   "zh": "光",
+   "en": "light",
+   "code": 6,
+   "order": 6,
+   "deprecated": false
+  },
+  {
+   "zh": "岩（废弃！）",
+   "en": "earth",
+   "code": 7,
+   "order": 7,
+   "deprecated": true
+  },
+  {
+   "zh": "地",
+   "en": "stone",
+   "code": 8,
+   "order": 8,
+   "deprecated": false
+  },
+  {
+   "zh": "冰",
+   "en": "ice",
+   "code": 9,
+   "order": 9,
+   "deprecated": false
+  },
+  {
+   "zh": "龙",
+   "en": "dragon",
+   "code": 10,
+   "order": 10,
+   "deprecated": false
+  },
+  {
+   "zh": "电",
+   "en": "electric",
+   "code": 11,
+   "order": 11,
+   "deprecated": false
+  },
+  {
+   "zh": "毒",
+   "en": "toxic",
+   "code": 12,
+   "order": 12,
+   "deprecated": false
+  },
+  {
+   "zh": "虫",
+   "en": "insect",
+   "code": 13,
+   "order": 13,
+   "deprecated": false
+  },
+  {
+   "zh": "武",
+   "en": "fighting",
+   "code": 14,
+   "order": 14,
+   "deprecated": false
+  },
+  {
+   "zh": "翼",
+   "en": "wing",
+   "code": 15,
+   "order": 15,
+   "deprecated": false
+  },
+  {
+   "zh": "萌",
+   "en": "fairy",
+   "code": 16,
+   "order": 16,
+   "deprecated": false
+  },
+  {
+   "zh": "幽",
+   "en": "ghost",
+   "code": 17,
+   "order": 17,
+   "deprecated": false
+  },
+  {
+   "zh": "恶",
+   "en": "dark",
+   "code": 18,
+   "order": 18,
+   "deprecated": false
+  },
+  {
+   "zh": "机械",
+   "en": "mechanic",
+   "code": 19,
+   "order": 19,
+   "deprecated": false
+  },
+  {
+   "zh": "幻",
+   "en": "phantom",
+   "code": 20,
+   "order": 20,
+   "deprecated": false
+  }
+ ],
+ "single": {
+  "冰": {
+   "无": 0.5,
+   "火": 2.0,
+   "水": 0.5,
+   "光": 0.5,
+   "地": 2.0,
+   "冰": 0.5,
+   "武": 2.0,
+   "机械": 2.0
+  },
+  "地": {
+   "普通": 0.5,
+   "草": 2.0,
+   "火": 0.5,
+   "水": 2.0,
+   "冰": 2.0,
+   "电": 0.5,
+   "毒": 0.5,
+   "武": 2.0,
+   "翼": 0.5,
+   "机械": 2.0
+  },
+  "幽": {
+   "普通": 0.5,
+   "光": 2.0,
+   "毒": 0.5,
+   "虫": 0.5,
+   "武": 0.5,
+   "幽": 2.0,
+   "恶": 2.0
+  },
+  "机械": {
+   "普通": 0.5,
+   "草": 0.5,
+   "火": 2.0,
+   "水": 2.0,
+   "冰": 0.5,
+   "龙": 0.5,
+   "毒": 0.5,
+   "虫": 0.5,
+   "武": 2.0,
+   "翼": 0.5,
+   "萌": 0.5,
+   "机械": 0.5,
+   "幻": 0.5
+  },
+  "火": {
+   "草": 0.5,
+   "水": 2.0,
+   "地": 2.0,
+   "冰": 0.5,
+   "虫": 0.5,
+   "萌": 0.5,
+   "机械": 0.5
+  },
+  "水": {
+   "草": 2.0,
+   "火": 0.5,
+   "电": 2.0,
+   "机械": 0.5
+  },
+  "光": {
+   "草": 2.0,
+   "幽": 2.0,
+   "恶": 0.5,
+   "幻": 0.5
+  },
+  "龙": {
+   "草": 0.5,
+   "火": 0.5,
+   "水": 0.5,
+   "冰": 2.0,
+   "龙": 2.0,
+   "电": 0.5,
+   "翼": 0.5,
+   "萌": 2.0
+  },
+  "毒": {
+   "草": 0.5,
+   "地": 2.0,
+   "毒": 0.5,
+   "虫": 0.5,
+   "武": 0.5,
+   "萌": 0.5,
+   "恶": 2.0,
+   "幻": 2.0
+  },
+  "虫": {
+   "草": 0.5,
+   "火": 2.0,
+   "武": 0.5,
+   "翼": 2.0
+  },
+  "翼": {
+   "草": 0.5,
+   "冰": 2.0,
+   "电": 2.0,
+   "虫": 0.5,
+   "武": 0.5
+  },
+  "草": {
+   "火": 2.0,
+   "水": 0.5,
+   "光": 0.5,
+   "地": 0.5,
+   "冰": 2.0,
+   "电": 0.5,
+   "毒": 2.0,
+   "虫": 2.0,
+   "翼": 2.0
+  },
+  "恶": {
+   "光": 2.0,
+   "虫": 2.0,
+   "武": 2.0,
+   "萌": 2.0,
+   "幽": 0.5,
+   "恶": 0.5
+  },
+  "电": {
+   "地": 2.0,
+   "电": 0.5,
+   "翼": 0.5,
+   "机械": 0.5
+  },
+  "武": {
+   "地": 0.5,
+   "虫": 0.5,
+   "翼": 2.0,
+   "萌": 2.0,
+   "恶": 0.5,
+   "幻": 2.0
+  },
+  "萌": {
+   "毒": 2.0,
+   "虫": 0.5,
+   "武": 0.5,
+   "恶": 2.0,
+   "机械": 2.0
+  },
+  "幻": {
+   "虫": 2.0,
+   "武": 0.5,
+   "幽": 2.0,
+   "幻": 0.5
+  },
+  "普通": {
+   "武": 2.0,
+   "幽": 0.5
+  }
+ },
+ "multipliers": {
+  "restraint": 1.0,
+  "double_restraint": 2.0,
+  "triple_restraint": 3.0,
+  "restrained": 0.5,
+  "double_restrained": 0.75,
+  "triple_restrained": 0.99
+ },
+ "dual_rule": {
+  "pure_restraint": {
+   "1": 2.0,
+   "2": 3.0,
+   "3": 3.0
+  },
+  "pure_restrained": {
+   "1": 0.5,
+   "2": 0.75,
+   "3": 0.99
+  },
+  "mixed": "克制倍率 × 抵抗倍率（官方无常量，推断）"
+ }
+}

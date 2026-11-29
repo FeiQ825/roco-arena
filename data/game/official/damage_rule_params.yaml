@@ -1,0 +1,131 @@
+# damage_rule 参数语义提案
+# 来源：SKILL_CONF.damage_rule + 同技能描述反推（E3 proposal）
+# 用途：给技能插件写公式时的参数槽位参考；未确认前不进引擎默认值。
+schema_version: 1
+evidence: E3
+status: proposal
+
+rules:
+  4:
+    name_zh: 吹火
+    desc: 每次使用后，本技能威力永久+20。
+    dam_para: [50, 20, 1]
+    inferred: {base_power: 0, per_use_power: 20, unknown_3: 1}
+    note: dam_para[0]=50 可能是固定威力加成或初始威力，待实测。
+  5:
+    name_zh: 光能聚集
+    desc: 每次使用其他草系技能后，本技能威力永久+60。
+    dam_para: [100, 3, 0, 0, 60, 1, 1]
+    inferred: {base_power: 100, element_filter: 3, per_event_power: 60}
+  9:
+    name_zh: 能量刃
+    desc: 每应对成功1次，本技能威力永久+90。
+    dam_para: [80, 90, 1, 0]
+    inferred: {base_power: 80, per_counter_power: 90}
+  10:
+    name_zh: 垂死反击
+    desc: 自己每失去5%生命，本次技能威力+5。
+    dam_para: [80, 500, 5, 0]
+    inferred: {base_power: 80, lost_hp_bp: 500, per_step_power: 5}
+  11:
+    name_zh: 流星火雨
+    desc: 每次击败敌方，本技能威力永久+75。
+    dam_para: [75, 75, 1]
+    inferred: {base_power: 75, per_kill_power: 75}
+  12:
+    name_zh: 山火
+    desc: 每使用1次其他火系技能，本技能威力永久翻倍。
+    dam_para: [15, 4, 10000, 1]
+    inferred: {base_power: 15, element_filter: 4, double_bp: 10000}
+  13:
+    name_zh: 迫近攻击
+    desc: 每次使用后，本技能威力永久+45。
+    dam_para: [90, 0, 45, 1, 1]
+    inferred: {base_power: 90, per_use_power: 45}
+  14:
+    name_zh: 见招拆招
+    desc: 若上回合使用状态技能，本次技能威力+55。
+    dam_para: [65, 2, 0, 55, 0, 0]
+    inferred: {base_power: 65, condition: last_turn_status, bonus_power: 55}
+  15:
+    name_zh: 触底强击
+    desc: 使用后若能量耗尽，本次技能威力+120。
+    dam_para: [95, 0, 0, 120]
+    inferred: {base_power: 95, condition: energy_empty, bonus_power: 120}
+  16:
+    name_zh: 气势一击
+    desc: 若上回合应对成功，本次技能威力+180。
+    dam_para: [80, 0, 180]
+    inferred: {base_power: 80, condition: last_turn_counter, bonus_power: 180}
+  18:
+    name_zh: 穿膛
+    desc: 若敌方能量小于等于2，造成5倍伤害。
+    dam_para: [65, 1, 2, 0, 260]
+    inferred: {base_power: 65, compare: energy_lte, threshold: 2, mult_bp: 50000 or 260}
+    note: 260 可能是倍率编码（260%），待实测。
+  19:
+    name_zh: 碎冰冰
+    desc: 敌方每有1层冻结，本次技能威力+20。
+    dam_para: [40, 0, 1, 20580010, 0, 20]
+    inferred: {base_power: 40, per_status_stacks: 20, status_ref: 20580010}
+  22:
+    name_zh: 应对！听桥
+    desc: 减伤60%，应对攻击：对敌方造成武系物理伤害，威力与被应对技能相等。
+    dam_para: [0, 100]
+    inferred: {mirror_power: true}
+  24:
+    name_zh: 钢钻
+    desc: 技能威力为两侧技能威力和的三分之一，传动1。
+    dam_para: [0, 1, 33]
+    inferred: {neighbor_power_share_bp: 3333}
+  27:
+    name_zh: 坟场搏击
+    desc: 敌方每有1能量，本次技能威力-10%。
+    dam_para: [180, -1800]
+    inferred: {base_power: 180, per_enemy_energy_bp: -1000 or -1800}
+    note: -1800 与描述 -10% 不一致，待实测。
+  29:
+    name_zh: 极寒领域
+    desc: 若敌方有冻结，本次技能威力+60，应对状态：使敌方获得2层冻结。
+    dam_para: [105, 1, 20580010, 0, 60, 0, 1]
+    inferred: {base_power: 105, per_status_power: 60, status_ref: 20580010}
+  32:
+    name_zh: 落雷
+    desc: 每次入场，本技能威力永久+40。
+    dam_para: [35, 0, 40]
+    inferred: {base_power: 35, per_entry_power: 40}
+  35:
+    name_zh: 吨位压制
+    desc: 敌方体重越低，威力越高。
+    dam_para: [0, 160, 130, 100, 70, 40, 10, 1]
+    inferred: {weight_tiers_bp: [160, 130, 100, 70, 40, 10], fallback: 1}
+  36:
+    name_zh: 魔能爆
+    desc: 使用时消耗所有能量，消耗越高，伤害越高。
+    dam_para: [1, 450000, 700000, 900000, 1100000, 1350000, 1550000, 1650000, 1800000, 1900000, 2000000, 2100000]
+    inferred: {consume_all_energy: true, energy_tiers_bp: [450000, 700000, 900000, 1100000, 1350000, 1550000, 1650000, 1800000, 1900000, 2000000, 2100000]}
+  37:
+    name_zh: 筛管奔流
+    desc: 自己生命大于80%时，本次技能威力+75。
+    dam_para: [80, 1, 1, 1, 80, 1, 75]
+    inferred: {base_power: 80, condition: self_hp_gt_80pct, bonus_power: 75}
+  38:
+    name_zh: 鸣沙陷阱
+    desc: 物防比敌方越高，本次技能威力越高。
+    dam_para: [60, 4, 0, 20, 40, 60, 80, 90, 100, 110, 120, 130, 140]
+    inferred: {base_power: 60, def_ratio_tiers: [20, 40, 60, 80, 90, 100, 110, 120, 130, 140]}
+  39:
+    name_zh: 绵里藏针
+    desc: 若自己上回合未使用攻击技能，本技能威力永久+20。
+    dam_para: [60, 2, 1, 20, 2, 2]
+    inferred: {base_power: 60, condition: last_turn_no_attack, bonus_power: 20}
+  40:
+    name_zh: 牵连
+    desc: 敌方每有1只力竭精灵，本次技能威力+30。
+    dam_para: [85, 2, 1, 30]
+    inferred: {base_power: 85, per_fainted_power: 30}
+  41:
+    name_zh: 骑士裁决
+    desc: 本技能威力等于敌方精灵技能总能耗的15倍。
+    dam_para: [0, 1, 15]
+    inferred: {enemy_total_energy_cost_mult: 15}
