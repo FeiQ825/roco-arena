@@ -182,7 +182,7 @@ async function openPet(id) {
       <div class="section"><h3>进化链</h3>${chain}</div>
       <div class="section"><h3>技能池（${p.moves.length}）</h3>${moves}</div>
       ${p.description ? `<div class="section"><h3>图鉴描述</h3>
-        <p class="muted">${esc(p.description)}</p></div>` : ""}`);
+        <p class="muted">${esc(plain(p.description))}</p></div>` : ""}`);
     $$("#drawer [data-skill]").forEach((r) => r.onclick = () => openSkill(r.dataset.skill));
   } catch (e) { toast(e.message, true); }
 }
@@ -268,7 +268,7 @@ async function openSkill(id) {
         <div><b>${s.energy_cost}</b><span>耗能</span></div>
         <div><b>${s.priority > 0 ? "+" + s.priority : s.priority}</b><span>先手</span></div>
       </div></div>
-      ${s.desc ? `<div class="section"><h3>描述</h3><p>${esc(s.desc)}</p></div>` : ""}
+      ${s.desc ? `<div class="section"><h3>描述</h3><p>${esc(plain(s.desc))}</p></div>` : ""}
       ${s.counter_types && s.counter_types.length ? `<div class="section"><h3>应对类型</h3>
         <p>${esc(s.counter_types.join(" / "))}</p></div>` : ""}
       <div class="section"><h3>效果引用（${(s.effects || []).length}）</h3>
@@ -449,6 +449,35 @@ const TALENT_KEYS = [["hp", "HP"], ["attack", "攻"], ["defense", "防"],
 const WEATHER_NAMES = { rain: "雨天", snowstorm: "暴风雪", sandstorm: "沙暴",
   thunder: "雷鸣", aurora_dream: "霞光梦境" };
 const CATEGORY_ZH = { physical: "物攻", magic: "魔攻", status: "变化", defense: "防御" };
+const plain = (v) => String(v ?? "").replace(/<[^>]+>/g, "").trim();
+
+let SIM_INDEX = null;
+
+function simIndex() {
+  if (SIM_INDEX) return SIM_INDEX;
+  const m = SIM.meta;
+  SIM_INDEX = {
+    pets: m.pets.map((p) => ({
+      value: p.id, label: p.name,
+      meta: `${(p.elements || []).join("/") || "无系别"} · ${p.id}`,
+    })),
+    moves: m.moves.map((x) => ({
+      value: x.id, label: x.name,
+      meta: [x.element || "无系别", CATEGORY_ZH[x.category] || x.category,
+        x.power ? `威力 ${x.power}` : "", `耗能 ${x.cost}`].filter(Boolean).join(" · "),
+    })),
+    features: [{ value: "", label: "精灵自带", meta: "使用精灵的官方特性" }]
+      .concat(m.features.map((f) => ({
+        value: f.id, label: f.name, meta: (plain(f.desc) || "").slice(0, 48),
+      }))),
+    environments: [{ value: "", label: "无场地规则", meta: "" }]
+      .concat(m.environments.map((e) => ({
+        value: e.id, label: e.name, meta: (e.desc || "").slice(0, 48),
+      }))),
+    weathers: m.weathers.map((w) => ({ value: w.id, label: w.name, meta: w.notes || "" })),
+  };
+  return SIM_INDEX;
+}
 
 function simDefaultCfg() {
   return {
@@ -484,15 +513,75 @@ async function showDamage() {
   }
 }
 
-function simOptions(list, selected, blank = null) {
-  const rows = (SIM.meta && SIM.meta[list] || []).map((x) =>
-    `<option value="${esc(x.id)}" ${String(x.id) === String(selected) ? "selected" : ""}>${esc(x.name)}</option>`);
-  return (blank !== null ? `<option value="">${esc(blank)}</option>` : "") + rows.join("");
+function simOptions(list, selected) {
+  return (SIM.meta && SIM.meta[list] || []).map((x) =>
+    `<option value="${esc(x.id)}" ${String(x.id) === String(selected) ? "selected" : ""}>${esc(x.name)}</option>`).join("");
 }
 
-function simDatalist(list, id) {
-  return `<datalist id="${id}">${(SIM.meta && SIM.meta[list] || []).map((x) =>
-    `<option value="${esc(x.id)}">${esc(x.name)}${x.elements ? " · " + esc(x.elements.join("/")) : ""}</option>`).join("")}</datalist>`;
+/* 可搜索、可点击的选择器：输入过滤 + 点击/回车选择，替代原生 datalist。 */
+function comboHtml(kind, path, value) {
+  const items = simIndex()[kind];
+  const it = items.find((x) => x.value === String(value || ""));
+  return `<div class="combo" data-combo="${kind}" data-path="${path}" data-value="${esc(value || "")}">
+    <input type="text" value="${esc(it ? it.label : "")}" placeholder="点击或输入搜索"
+      autocomplete="off" spellcheck="false">
+    <div class="combo-list" hidden></div>
+  </div>`;
+}
+
+function setSimPath(path, value) {
+  if (path === "environment.environments.0") {
+    SIM.cfg.environment.environments = value ? [value] : [];
+    return;
+  }
+  const parts = path.split(".");
+  let obj = SIM.cfg;
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    if (typeof obj[parts[i]] !== "object" || obj[parts[i]] === null) obj[parts[i]] = {};
+    obj = obj[parts[i]];
+  }
+  obj[parts[parts.length - 1]] = value;
+}
+
+function bindCombos() {
+  $$("#main .combo").forEach((box) => {
+    const input = $("input", box);
+    const list = $(".combo-list", box);
+    const items = simIndex()[box.dataset.combo];
+    let hits = [];
+    const paint = (q) => {
+      const needle = q.trim().toLowerCase();
+      hits = needle
+        ? items.filter((x) => `${x.label} ${x.meta}`.toLowerCase().includes(needle))
+        : items;
+      list.innerHTML = `<div class="combo-count">共 ${hits.length} 项${needle ? "" : "，输入可缩小范围"}</div>`
+        + (hits.map((x, i) =>
+          `<button type="button" data-i="${i}"><span>${esc(x.label)}</span>
+            <span class="meta">${esc(x.meta)}</span></button>`).join("")
+          || '<div class="combo-empty">没有匹配项</div>');
+      list.hidden = false;
+    };
+    const pick = (x) => {
+      box.dataset.value = x.value;
+      input.value = x.label;
+      list.hidden = true;
+      setSimPath(box.dataset.path, x.value);
+      renderDamage();
+      simCalc();
+    };
+    input.onfocus = () => { input.select(); paint(""); };
+    input.oninput = () => paint(input.value);
+    input.onblur = () => setTimeout(() => { list.hidden = true; }, 150);
+    input.onkeydown = (e) => {
+      if (e.key === "Escape") { list.hidden = true; input.blur(); }
+      if (e.key === "Enter") { e.preventDefault(); if (hits[0]) pick(hits[0]); }
+    };
+    list.onmousedown = (e) => {
+      e.preventDefault();
+      const b = e.target.closest("button[data-i]");
+      if (b) pick(hits[Number(b.dataset.i)]);
+    };
+  });
 }
 
 function simSide(side, label) {
@@ -510,9 +599,8 @@ function simSide(side, label) {
     <h3>${label}</h3>
     <div class="name">${esc(pet ? pet.name : c.pet_id)}</div>
     <div class="sub">${esc(pet && pet.elements ? pet.elements.join(" / ") : "")} · ${esc(c.pet_id)}</div>
-    <div class="field" style="margin-top:10px"><label>精灵（名字或 ID）</label>
-      <input type="text" list="sim-pets-${side}" data-sim="${side}.pet_id" value="${esc(c.pet_id)}">
-      ${simDatalist("pets", `sim-pets-${side}`)}</div>
+    <div class="field" style="margin-top:10px"><label>精灵</label>
+      ${comboHtml("pets", `${side}.pet_id`, c.pet_id)}</div>
     <div class="field-row">
       <div class="field"><label>等级</label>
         <input type="number" min="1" max="100" data-sim="${side}.level" value="${c.level}"></div>
@@ -521,8 +609,7 @@ function simSide(side, label) {
           <option value="">无</option>${simOptions("natures", c.nature)}</select></div>
     </div>
     <div class="field"><label>特性</label>
-      <select data-sim="${side}.feature_id">
-        <option value="">精灵自带</option>${simOptions("features", c.feature_id)}</select></div>
+      ${comboHtml("features", `${side}.feature_id`, c.feature_id)}</div>
     <div class="field"><label>能力等级（%）</label><div class="stage-grid">${stages}</div></div>
     <div class="field"><label>状态</label><div class="chips-sm">${statusChips}</div></div>
     <details><summary class="muted" style="font-size:11px;cursor:pointer">天赋（0-50，可选）</summary>
@@ -536,13 +623,9 @@ function simCenter() {
   const weathers = (SIM.meta.weathers || []).map((w) =>
     `<option value="${esc(w.id)}" ${w.id === c.environment.weather ? "selected" : ""}>${esc(w.name)}</option>`).join("");
   const env = (c.environment.environments || [])[0] || "";
-  const envRows = (SIM.meta.environments || []).map((x) =>
-    `<option value="${esc(x.id)}" ${String(x.id) === String(env) ? "selected" : ""}>${esc(x.name)}</option>`).join("");
   return `<div class="sim-card">
     <h3>技能与战斗环境</h3>
-    <div class="field"><label>技能（名字或 ID）</label>
-      <input type="text" list="sim-moves" data-sim="move_id" value="${esc(c.move_id)}">
-      ${simDatalist("moves", "sim-moves")}</div>
+    <div class="field"><label>技能</label>${comboHtml("moves", "move_id", c.move_id)}</div>
     <div class="sub" style="margin:-4px 0 12px">
       ${esc(mv ? mv.name : c.move_id)} · ${esc(mv ? mv.element || "无系别" : "")}
       · ${esc(mv ? CATEGORY_ZH[mv.category] || mv.category : "")} · 威力 ${mv ? mv.power : 0} · 耗能 ${mv ? mv.cost : 0}</div>
@@ -556,7 +639,7 @@ function simCenter() {
         </select></div>
     </div>
     <div class="field"><label>场地规则（可选）</label>
-      <select id="sim-env"><option value="">无</option>${envRows}</select></div>
+      ${comboHtml("environments", "environment.environments.0", env)}</div>
     <div class="field-row">
       <div class="field"><label>连击数</label>
         <input type="number" min="1" max="10" data-sim="options.hits" value="${c.options.hits}"></div>
@@ -618,6 +701,7 @@ function renderDamage() {
 }
 
 function bindSim() {
+  bindCombos();
   $$("#main [data-sim]").forEach((el) => {
     el.onchange = () => { readSim(); renderDamage(); simCalc(); };
   });
@@ -634,11 +718,6 @@ function bindSim() {
       simCalc();
     };
   });
-  const env = $("#sim-env");
-  if (env) env.onchange = () => {
-    SIM.cfg.environment.environments = env.value ? [env.value] : [];
-    simCalc();
-  };
   const rnd = $("#sim-random");
   if (rnd) rnd.onclick = () => {
     SIM.cfg.options.random = !SIM.cfg.options.random;

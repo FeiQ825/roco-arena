@@ -15,6 +15,7 @@ Web 早期版本读的是 NRC 社区 `species` 表（461 只），会让人误�
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from typing import Any
 
@@ -26,6 +27,12 @@ OFFICIAL = ROOT / "data" / "game" / "official"
 PVP_EFFORT = {"hp": 100, "attack": 50, "defense": 50,
               "special_attack": 50, "special_defense": 50, "speed": 50}
 CATEGORY_ZH = {"physical": "物攻", "magic": "魔攻", "status": "变化", "defense": "防御"}
+# 官方 desc 带 <desc_id=3019>选择</> / <span color=…> 这类富文本标记；API 只给纯文字。
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def clean_text(text: Any) -> str:
+    return TAG_RE.sub("", str(text or "")).strip()
 
 
 @lru_cache(maxsize=1)
@@ -211,7 +218,7 @@ def get_pet(pid: str) -> dict[str, Any] | None:
             "priority": mv.priority,
         })
     item.update({
-        "description": row.get("description") or "",
+        "description": clean_text(row.get("description")),
         "form": row.get("form"),
         "max_energy": row.get("max_energy"),
         "consume_role_hp": row.get("consume_role_hp"),
@@ -267,7 +274,7 @@ def get_skill(sid: str) -> dict[str, Any] | None:
         "id": mv.skill_id, "name": mv.name_zh, "element": mv.element,
         "category": mv.category, "category_zh": CATEGORY_ZH.get(mv.category or "", ""),
         "power": mv.base_power(), "energy_cost": mv.energy_cost,
-        "priority": mv.priority, "desc": mv.desc,
+        "priority": mv.priority, "desc": clean_text(mv.desc),
         "player": str(mv.skill_id) in player_skills(),
         "skill_type": mv.skill_type, "counter_types": mv.counter_types,
         "damage_rule": mv.damage_rule,
