@@ -58,6 +58,8 @@ class CombatantState:
     height_m: float | None = None
     ability_id: str | None = None
     nature: str | None = None
+    # 仅伤害模拟器用：覆盖 PETBASE.pet_feature（换特性试算）；战斗内为 None。
+    feature_override: str | None = None
 
     hp: int = 0
     max_hp: int = 0

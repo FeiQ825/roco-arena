@@ -81,7 +81,7 @@
     },
     {
      "file": "state.py",
-     "line": 167,
+     "line": 169,
      "code": "dmg = int(amount * (abs(bp) - 10000) / 10000)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -89,7 +89,7 @@
     },
     {
      "file": "state.py",
-     "line": 175,
+     "line": 177,
      "code": "over_bp = int((amount - missing) * 10000 / self.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -97,7 +97,7 @@
     },
     {
      "file": "state.py",
-     "line": 167,
+     "line": 169,
      "code": "dmg = int(amount * (abs(bp) - 10000) / 10000)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -105,7 +105,7 @@
     },
     {
      "file": "state.py",
-     "line": 198,
+     "line": 200,
      "code": "healed = self.heal(int(self.max_hp * bp / 10000) * gained)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -216,7 +216,7 @@
     },
     {
      "file": "state.py",
-     "line": 67,
+     "line": 69,
      "code": "max_energy: int = 10",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"

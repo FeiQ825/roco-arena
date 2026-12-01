@@ -9,7 +9,9 @@
 
 > A local, data-driven battle simulator for *Roco Kingdom: World*.
 
-![本地 Web：精灵图鉴、面板与技能表](docs/assets/web-species.png)
+![精灵图鉴：629 只玩家精灵、系别筛选与 60 级面板](docs/assets/web-species.png)
+
+![伤害模拟：双方配置、天气/场地/状态与实时伤害](docs/assets/web-damage.png)
 
 ## 快速开始
 
@@ -45,7 +47,8 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 - **PVP**：6 个官方模式、`team_num` 强制、换人/逃跑/道具规则、
   `config0_official` 锁死基准，自定义配置可继承覆盖。
 - **回放与抓包**：多局回放、导出、系列赛；pcap → protobuf → 战斗事件。
-- **本地 Web**：精灵图鉴、技能表、队伍生成、对局与回放浏览。
+- **本地 Web**：精灵图鉴、技能表、**伤害模拟器**（双方配置 + 天气/场地/状态/能力等级，
+  实时出伤害、范围与剩余生命）、队伍生成、对局与回放浏览。
 
 ## 常用命令
 
@@ -56,7 +59,7 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 .venv/bin/python -m roco_arena team generate --seed 7 --size 6
 .venv/bin/python -m roco_arena bench --battles 10
 .venv/bin/python data_import/audit_all.py --check
-.venv/bin/python -m pytest -q                    # 731 passed, 1 skipped
+.venv/bin/python -m pytest -q                    # 744 passed, 1 skipped
 ```
 
 ## 文档

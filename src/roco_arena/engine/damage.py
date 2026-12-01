@@ -453,6 +453,14 @@ DAMAGE_RULE_HANDLERS: dict[int, Callable[[DamageContext], float]] = {
 
 
 def _feature_id(data: EngineData, combatant: CombatantState) -> str | None:
+    """伤害公式里读取的特性 id。
+
+    `feature_override` 只由伤害模拟器设置（换特性试算）；正常战斗为空，
+    仍按 PETBASE.pet_feature 取。
+    """
+    override = getattr(combatant, "feature_override", None)
+    if override:
+        return str(override)
     row = data.petbase.get(str(getattr(combatant, "species_id", "")))
     if not row:
         return None

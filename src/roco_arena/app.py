@@ -327,5 +327,22 @@ def skills_detail(skill_id: str):
     return out
 
 
+# ---- 伤害模拟器：同一套 DamageModel.compute，供 Web 试算 ----
+
+@app.get("/api/damage/meta")
+def damage_meta():
+    from . import simulator
+    return simulator.meta()
+
+
+@app.post("/api/damage/simulate")
+def damage_simulate(payload: dict):
+    from . import simulator
+    try:
+        return simulator.simulate(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 if WEB_DIR.exists():
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

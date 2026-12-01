@@ -397,6 +397,7 @@ function setView(view) {
   $$("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   if (view === "dex") { renderDex(); loadDex(true); }
   if (view === "skills") { renderSkills(); loadSkills(true); }
+  if (view === "damage") showDamage();
   if (view === "battle") renderBattle();
   if (view === "configs") loadConfigs();
 }
@@ -437,3 +438,284 @@ document.addEventListener("keydown", (e) => {
     $("#main").innerHTML = `<p class="empty">数据加载失败：${esc(e.message)}</p>`;
   }
 })();
+
+/* ---------------- 伤害模拟 ---------------- */
+
+const SIM = { meta: null, cfg: null, result: null, saved: [], timer: null };
+const STAGE_NAMES = [["atk", "攻"], ["defense", "防"], ["spatk", "魔攻"],
+  ["spdef", "魔防"], ["speed", "速"]];
+const TALENT_KEYS = [["hp", "HP"], ["attack", "攻"], ["defense", "防"],
+  ["special_attack", "魔攻"], ["special_defense", "魔防"], ["speed", "速"]];
+const WEATHER_NAMES = { rain: "雨天", snowstorm: "暴风雪", sandstorm: "沙暴",
+  thunder: "雷鸣", aurora_dream: "霞光梦境" };
+const CATEGORY_ZH = { physical: "物攻", magic: "魔攻", status: "变化", defense: "防御" };
+
+function simDefaultCfg() {
+  return {
+    attacker: { pet_id: "3001", level: 60, nature: "", feature_id: "",
+      stages: {}, statuses: [], talent: {} },
+    defender: { pet_id: "3002", level: 60, nature: "", feature_id: "",
+      stages: {}, statuses: [], talent: {} },
+    move_id: "7020360",
+    environment: { weather: "", order_rule: "normal", environments: [] },
+    options: { random: false, hits: 1, seed: 7 },
+  };
+}
+
+function simMetaItem(list, id) {
+  return (SIM.meta && SIM.meta[list] || []).find((x) => x.id === String(id)) || null;
+}
+
+async function ensureSimMeta() {
+  if (SIM.meta) return;
+  SIM.meta = await api("/api/damage/meta");
+  try { SIM.saved = JSON.parse(localStorage.getItem("rocoSimSaved") || "[]"); }
+  catch { SIM.saved = []; }
+}
+
+async function showDamage() {
+  try {
+    await ensureSimMeta();
+    if (!SIM.cfg) SIM.cfg = simDefaultCfg();
+    renderDamage();
+    simCalc();
+  } catch (e) {
+    $("#main").innerHTML = `<p class="empty">模拟器加载失败：${esc(e.message)}</p>`;
+  }
+}
+
+function simOptions(list, selected, blank = null) {
+  const rows = (SIM.meta && SIM.meta[list] || []).map((x) =>
+    `<option value="${esc(x.id)}" ${String(x.id) === String(selected) ? "selected" : ""}>${esc(x.name)}</option>`);
+  return (blank !== null ? `<option value="">${esc(blank)}</option>` : "") + rows.join("");
+}
+
+function simDatalist(list, id) {
+  return `<datalist id="${id}">${(SIM.meta && SIM.meta[list] || []).map((x) =>
+    `<option value="${esc(x.id)}">${esc(x.name)}${x.elements ? " · " + esc(x.elements.join("/")) : ""}</option>`).join("")}</datalist>`;
+}
+
+function simSide(side, label) {
+  const c = SIM.cfg[side];
+  const pet = simMetaItem("pets", c.pet_id);
+  const statusChips = (SIM.meta.statuses || []).map((s) =>
+    `<button class="chip ${c.statuses.includes(s.id) ? "on" : ""}" data-status="${side}:${s.id}">${esc(s.name)}</button>`).join("");
+  const stages = STAGE_NAMES.map(([key, label]) =>
+    `<label class="stage">${label}<input type="number" data-sim="${side}.stages.${key}"
+      value="${c.stages[key] || 0}" min="-100" max="300" step="10"></label>`).join("");
+  const talents = TALENT_KEYS.map(([key, label]) =>
+    `<label class="stage">${label}<input type="number" data-talent="${side}.${key}"
+      value="${c.talent[key] || 0}" min="0" max="50"></label>`).join("");
+  return `<div class="sim-card">
+    <h3>${label}</h3>
+    <div class="name">${esc(pet ? pet.name : c.pet_id)}</div>
+    <div class="sub">${esc(pet && pet.elements ? pet.elements.join(" / ") : "")} · ${esc(c.pet_id)}</div>
+    <div class="field" style="margin-top:10px"><label>精灵（名字或 ID）</label>
+      <input type="text" list="sim-pets-${side}" data-sim="${side}.pet_id" value="${esc(c.pet_id)}">
+      ${simDatalist("pets", `sim-pets-${side}`)}</div>
+    <div class="field-row">
+      <div class="field"><label>等级</label>
+        <input type="number" min="1" max="100" data-sim="${side}.level" value="${c.level}"></div>
+      <div class="field"><label>性格</label>
+        <select data-sim="${side}.nature">
+          <option value="">无</option>${simOptions("natures", c.nature)}</select></div>
+    </div>
+    <div class="field"><label>特性</label>
+      <select data-sim="${side}.feature_id">
+        <option value="">精灵自带</option>${simOptions("features", c.feature_id)}</select></div>
+    <div class="field"><label>能力等级（%）</label><div class="stage-grid">${stages}</div></div>
+    <div class="field"><label>状态</label><div class="chips-sm">${statusChips}</div></div>
+    <details><summary class="muted" style="font-size:11px;cursor:pointer">天赋（0-50，可选）</summary>
+      <div class="stage-grid" style="margin-top:6px">${talents}</div></details>
+  </div>`;
+}
+
+function simCenter() {
+  const c = SIM.cfg;
+  const mv = simMetaItem("moves", c.move_id);
+  const weathers = (SIM.meta.weathers || []).map((w) =>
+    `<option value="${esc(w.id)}" ${w.id === c.environment.weather ? "selected" : ""}>${esc(w.name)}</option>`).join("");
+  const env = (c.environment.environments || [])[0] || "";
+  const envRows = (SIM.meta.environments || []).map((x) =>
+    `<option value="${esc(x.id)}" ${String(x.id) === String(env) ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+  return `<div class="sim-card">
+    <h3>技能与战斗环境</h3>
+    <div class="field"><label>技能（名字或 ID）</label>
+      <input type="text" list="sim-moves" data-sim="move_id" value="${esc(c.move_id)}">
+      ${simDatalist("moves", "sim-moves")}</div>
+    <div class="sub" style="margin:-4px 0 12px">
+      ${esc(mv ? mv.name : c.move_id)} · ${esc(mv ? mv.element || "无系别" : "")}
+      · ${esc(mv ? CATEGORY_ZH[mv.category] || mv.category : "")} · 威力 ${mv ? mv.power : 0} · 耗能 ${mv ? mv.cost : 0}</div>
+    <div class="field-row">
+      <div class="field"><label>天气</label>
+        <select data-sim="environment.weather"><option value="">无</option>${weathers}</select></div>
+      <div class="field"><label>行动顺序</label>
+        <select data-sim="environment.order_rule">
+          <option value="normal" ${c.environment.order_rule === "normal" ? "selected" : ""}>正常</option>
+          <option value="slower_first" ${c.environment.order_rule === "slower_first" ? "selected" : ""}>慢速先手</option>
+        </select></div>
+    </div>
+    <div class="field"><label>场地规则（可选）</label>
+      <select id="sim-env"><option value="">无</option>${envRows}</select></div>
+    <div class="field-row">
+      <div class="field"><label>连击数</label>
+        <input type="number" min="1" max="10" data-sim="options.hits" value="${c.options.hits}"></div>
+      <div class="field"><label>随机浮动（0.9–1.0）</label>
+        <label class="chip ${c.options.random ? "on" : ""}" id="sim-random" style="height:32px;display:flex;align-items:center;justify-content:center">
+          ${c.options.random ? "已开启" : "关闭"}</label></div>
+    </div>
+    <div id="sim-result">${renderSimResult()}</div>
+  </div>`;
+}
+
+function renderSimResult() {
+  const r = SIM.result;
+  if (!r) return '<p class="muted" style="font-size:12px">计算中…</p>';
+  if (r.is_attack === false) return `<p class="muted" style="font-size:12px">${esc(r.message)}</p>`;
+  const range = r.total_min !== r.total_max
+    ? `<div class="dmg-range">范围 <b>${r.total_min} – ${r.total_max}</b>${r.random ? " · 随机浮动" : ""}</div>` : "";
+  const tags = [];
+  if (r.type_mult !== 1) tags.push(`<span class="mult ${r.type_mult > 1 ? "up" : "down"}">克制 ×${r.type_mult}</span>`);
+  if (r.weather_mult !== 1) tags.push(`<span class="mult ${r.weather_mult > 1 ? "up" : "down"}">天气 ×${r.weather_mult}</span>`);
+  if (r.reduction_pct > 0) tags.push(`<span class="mult down">减伤 ${r.reduction_pct}%</span>`);
+  if (r.unsupported_rule) tags.push(`<span class="mult down">规则 ${r.unsupported_rule} 未实现</span>`);
+  return `<div class="dmg-hero"><b>${r.total}</b><span>伤害${r.hits > 1 ? ` × ${r.hits} 段` : ""}</span></div>
+    ${range}
+    <div class="mult-tags">${tags.join("") || '<span class="mult">无倍率修正</span>'}</div>
+    <div class="hp-line"><span>目标 HP</span><span>${r.remaining} / ${r.defender.hp}</span></div>
+    <div class="hp-bar"><i style="width:${r.hp_percent}%"></i></div>
+    <div class="hp-line"><span>剩余 ${r.hp_percent}%</span>
+      <span>威力 ${r.power} · 耗能 ${r.move.cost}</span></div>
+    <div class="sim-actions"><button class="btn" id="sim-save">保存到对比</button></div>`;
+}
+
+function renderCompare() {
+  if (!SIM.saved.length) return "";
+  const rows = SIM.saved.map((s, i) => `<tr>
+    <td>${esc(s.attacker)} → ${esc(s.defender)}</td>
+    <td>${esc(s.move)}</td>
+    <td>${esc(s.env || "—")}</td>
+    <td class="num"><b>${s.damage}</b>${s.min !== s.max ? ` <span class="muted">(${s.min}-${s.max})</span>` : ""}</td>
+    <td class="num">${s.hp}%</td>
+    <td><div class="row-actions">
+      <button class="mini" data-load="${i}">载入</button>
+      <button class="mini" data-del="${i}">删除</button></div></td>
+  </tr>`).join("");
+  return `<div class="sim-card compare">
+    <h3>对比（${SIM.saved.length}）</h3>
+    <div class="table-wrap"><table><thead><tr>
+      <th>配置</th><th>技能</th><th>环境</th><th>伤害</th><th>剩余</th><th></th>
+    </tr></thead><tbody>${rows}</tbody></table></div>
+  </div>`;
+}
+
+function renderDamage() {
+  $("#main").innerHTML = `
+    <div class="toolbar"><div class="count">伤害模拟 · 与引擎 DamageModel 同一实现，改动即时计算</div></div>
+    <div class="sim-grid">${simSide("attacker", "攻击方")}${simCenter()}${simSide("defender", "防御方")}</div>
+    <div id="sim-compare">${renderCompare()}</div>`;
+  bindSim();
+}
+
+function bindSim() {
+  $$("#main [data-sim]").forEach((el) => {
+    el.onchange = () => { readSim(); renderDamage(); simCalc(); };
+  });
+  $$("#main [data-talent]").forEach((el) => {
+    el.onchange = () => { readTalents(); simCalc(); };
+  });
+  $$("#main [data-status]").forEach((b) => {
+    b.onclick = () => {
+      const [side, id] = b.dataset.status.split(":");
+      const list = SIM.cfg[side].statuses;
+      const i = list.indexOf(id);
+      if (i >= 0) list.splice(i, 1); else list.push(id);
+      renderDamage();
+      simCalc();
+    };
+  });
+  const env = $("#sim-env");
+  if (env) env.onchange = () => {
+    SIM.cfg.environment.environments = env.value ? [env.value] : [];
+    simCalc();
+  };
+  const rnd = $("#sim-random");
+  if (rnd) rnd.onclick = () => {
+    SIM.cfg.options.random = !SIM.cfg.options.random;
+    renderDamage();
+    simCalc();
+  };
+  const save = $("#sim-save");
+  if (save) save.onclick = simSave;
+  $$("#main [data-load]").forEach((b) => {
+    b.onclick = () => {
+      SIM.cfg = JSON.parse(JSON.stringify(SIM.saved[Number(b.dataset.load)].cfg));
+      renderDamage();
+      simCalc();
+    };
+  });
+  $$("#main [data-del]").forEach((b) => {
+    b.onclick = () => {
+      SIM.saved.splice(Number(b.dataset.del), 1);
+      localStorage.setItem("rocoSimSaved", JSON.stringify(SIM.saved));
+      renderDamage();
+    };
+  });
+}
+
+function readSim() {
+  $$("#main [data-sim]").forEach((el) => {
+    const path = el.dataset.sim.split(".");
+    let obj = SIM.cfg;
+    for (let i = 0; i < path.length - 1; i += 1) {
+      if (typeof obj[path[i]] !== "object" || obj[path[i]] === null) obj[path[i]] = {};
+      obj = obj[path[i]];
+    }
+    const key = path[path.length - 1];
+    obj[key] = el.type === "number" ? Number(el.value) || 0 : el.value;
+  });
+}
+
+function readTalents() {
+  ["attacker", "defender"].forEach((side) => { SIM.cfg[side].talent = {}; });
+  $$("#main [data-talent]").forEach((el) => {
+    const [side, key] = el.dataset.talent.split(".");
+    const v = Number(el.value) || 0;
+    if (v) SIM.cfg[side].talent[key] = v;
+  });
+}
+
+function simSchedule() {
+  clearTimeout(SIM.timer);
+  SIM.timer = setTimeout(simCalc, 200);
+}
+
+async function simCalc() {
+  if (state.view !== "damage") return;
+  try {
+    SIM.result = await api("/api/damage/simulate", {
+      method: "POST", body: JSON.stringify(SIM.cfg),
+    });
+    const box = $("#sim-result");
+    if (box) box.innerHTML = renderSimResult();
+  } catch (e) { toast(e.message, true); }
+}
+
+function simSave() {
+  const r = SIM.result;
+  if (!r || r.is_attack === false) return;
+  const atk = simMetaItem("pets", SIM.cfg.attacker.pet_id);
+  const dfn = simMetaItem("pets", SIM.cfg.defender.pet_id);
+  const envName = WEATHER_NAMES[SIM.cfg.environment.weather] || "";
+  SIM.saved.unshift({
+    attacker: atk ? atk.name : SIM.cfg.attacker.pet_id,
+    defender: dfn ? dfn.name : SIM.cfg.defender.pet_id,
+    move: r.move.name, env: envName,
+    damage: r.total, min: r.total_min, max: r.total_max, hp: r.hp_percent,
+    cfg: JSON.parse(JSON.stringify(SIM.cfg)),
+  });
+  SIM.saved = SIM.saved.slice(0, 12);
+  localStorage.setItem("rocoSimSaved", JSON.stringify(SIM.saved));
+  renderDamage();
+  toast("已加入对比");
+}
