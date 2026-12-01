@@ -56,7 +56,7 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 .venv/bin/python -m roco_arena team generate --seed 7 --size 6
 .venv/bin/python -m roco_arena bench --battles 10
 .venv/bin/python data_import/audit_all.py --check
-.venv/bin/python -m pytest -q                    # 733 passed, 1 skipped
+.venv/bin/python -m pytest -q                    # 731 passed, 1 skipped
 ```
 
 ## 文档

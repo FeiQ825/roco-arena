@@ -1,187 +1,33 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>roco-arena · 洛克王国战斗数据主程序</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>roco-arena · 洛克竞技场</title>
+<link rel="stylesheet" href="/style.css?v=20261201">
 </head>
 <body>
-<header>
-  <div class="brand">
-    <strong>roco-arena</strong>
-    <span class="sub">洛克王国：世界 · 数据 / 队伍 / 模拟</span>
-  </div>
-  <div id="health" class="health">正在连接…</div>
+<header class="top">
+  <div class="brand">roco<span>arena</span></div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="搜索精灵或技能…" autocomplete="off">
+  </label>
+  <div class="stats" id="stats"></div>
 </header>
 
-<nav>
-  <button class="tab active" data-tab="species">精灵图鉴</button>
-  <button class="tab" data-tab="moves">技能</button>
-  <button class="tab" data-tab="teams">队伍</button>
-  <button class="tab" data-tab="replays">回放</button>
-  <button class="tab" data-tab="pvpconfigs">PVP配置</button>
-  <button class="tab" data-tab="audit">技能审计</button>
-  <button class="tab" data-tab="add">添加数据</button>
-  <button class="tab" data-tab="about">关于</button>
-</nav>
+<div class="shell">
+  <nav class="side" id="nav">
+    <button data-view="dex" class="active">图鉴</button>
+    <button data-view="skills">技能</button>
+    <button data-view="battle">对战</button>
+    <button data-view="configs">配置</button>
+  </nav>
+  <main id="main"></main>
+</div>
 
-<main>
-  <section id="tab-species" class="panel active">
-    <div class="toolbar">
-      <input id="species-search" placeholder="搜索名称 / 编号">
-      <select id="species-element"><option value="">全部系别</option></select>
-      <span id="species-count" class="muted"></span>
-    </div>
-    <div class="layout">
-      <div id="species-list" class="cards"></div>
-      <aside id="species-detail" class="detail"><p class="muted">点击一只精灵查看详情</p></aside>
-    </div>
-  </section>
-
-  <section id="tab-moves" class="panel">
-    <div class="toolbar">
-      <input id="move-search" placeholder="搜索技能名 / id">
-      <select id="move-element"><option value="">全部系别</option></select>
-      <select id="move-category">
-        <option value="">全部类别</option>
-        <option value="physical">物攻</option>
-        <option value="magic">魔攻</option>
-        <option value="defense">防御</option>
-        <option value="status">状态</option>
-      </select>
-      <span id="move-count" class="muted"></span>
-    </div>
-    <div class="layout">
-      <div id="move-list" class="list"></div>
-      <aside id="move-detail" class="detail"><p class="muted">点击一个技能查看详情</p></aside>
-    </div>
-  </section>
-
-  <section id="tab-teams" class="panel">
-    <div class="toolbar">
-      <label>seed <input id="team-seed" type="number" value="1" min="0"></label>
-      <label>数量
-        <select id="team-size"><option>6</option><option>3</option><option>1</option></select>
-      </label>
-      <label>玩家魔法
-        <select id="team-magic"><option value="">随机</option></select>
-      </label>
-      <label>config <input id="team-config" value="config0_official" style="width:10em"></label>
-      <button id="team-generate" class="primary">自动生成队伍</button>
-      <span id="team-hint" class="muted">按 seed 随机生成合法队伍（6 只、进化链不重复、4 技能）</span>
-    </div>
-    <div class="layout">
-      <div id="team-list" class="list"></div>
-      <aside id="team-detail" class="detail"><p class="muted">点击队伍查看成员</p></aside>
-    </div>
-  </section>
-
-  <section id="tab-replays" class="panel">
-    <div class="toolbar">
-      <select id="replay-select"><option value="">选择回放文件</option></select>
-      <button id="replay-load">读取</button>
-      <label>第 <input id="replay-index" type="number" min="1" value="1" style="width:4.5em"> 局</label>
-      <span id="replay-count" class="muted">0 局</span>
-      <button id="replay-prev">上一局</button>
-      <button id="replay-next">下一局</button>
-      <button id="replay-go">跳转</button>
-      <button id="replay-export" class="primary">导出当前对局</button>
-    </div>
-    <div class="toolbar">
-      <label>系列赛 team_a <input id="series-a" placeholder="t-..."></label>
-      <label>team_b <input id="series-b" placeholder="t-..."></label>
-      <label>局数 <input id="series-count" type="number" min="1" max="20" value="3" style="width:4em"></label>
-      <label>config <input id="series-config" value="config0_official"></label>
-      <button id="series-create">生成系列回放</button>
-      <span id="replay-hint" class="muted">一个回放文件可包含多局；可跳转/导出单局</span>
-    </div>
-    <div class="layout">
-      <div id="replay-list" class="list"></div>
-      <aside id="replay-detail" class="detail"><p class="muted">选择回放文件查看对局</p></aside>
-    </div>
-  </section>
-
-  <section id="tab-pvpconfigs" class="panel">
-    <div class="toolbar">
-      <select id="config-select"><option value="">选择 PVP 配置</option></select>
-      <button id="config-load">查看</button>
-      <button id="config-delete">删除自定义</button>
-      <span id="config-hint" class="muted">config0_official 锁死；其他配置可编辑</span>
-    </div>
-    <div class="layout">
-      <div class="list">
-        <h3>配置 JSON</h3>
-        <textarea id="config-json" rows="24" style="width:100%;font-family:monospace"></textarea>
-        <button id="config-save" class="primary">保存为自定义配置</button>
-      </div>
-      <aside id="config-detail" class="detail"><p class="muted">选择配置查看内容</p></aside>
-    </div>
-  </section>
-
-  <section id="tab-audit" class="panel">
-    <h2>技能审计（自动初筛）</h2>
-    <p class="muted">来源：社区 DB 描述 + 关键词规则；不是“官方已还原”。</p>
-    <div id="audit-summary" class="cards"></div>
-    <div id="audit-tags" class="chips"></div>
-  </section>
-
-  <section id="tab-add" class="panel">
-    <h2>添加技能</h2>
-    <form id="form-move" class="form">
-      <div class="grid3">
-        <label>名称 <input name="name_zh" required></label>
-        <label>系别 <select name="element" class="element-select" required></select></label>
-        <label>类别
-          <select name="category">
-            <option value="physical">物攻</option><option value="magic">魔攻</option>
-            <option value="defense">防御</option><option value="status">状态</option>
-          </select>
-        </label>
-        <label>威力 <input name="power" type="number" min="0" value="60"></label>
-        <label>耗能 <input name="energy_cost" type="number" min="0" value="2"></label>
-        <label>先手 <input name="priority" type="number" value="0"></label>
-      </div>
-      <label>描述 <textarea name="description" rows="2"></textarea></label>
-      <label>效果 JSON（数组，示例见下）
-        <textarea name="effects" rows="3">[{"kind":"damage"}]</textarea>
-      </label>
-      <p class="muted">示例：<code>[{"kind":"damage"},{"kind":"apply_status","params":{"status":"burn","stacks":2}}]</code></p>
-      <button class="primary" type="submit">保存技能</button>
-    </form>
-
-    <h2>添加精灵</h2>
-    <form id="form-species" class="form">
-      <div class="grid3">
-        <label>名称 <input name="name_zh" required></label>
-        <label>系别（逗号分隔，1–2 个） <input name="elements" placeholder="grass,poison" required></label>
-        <label>编号（可空） <input name="id" placeholder="sp-user-001"></label>
-        <label>生命 <input name="hp" type="number" value="80"></label>
-        <label>物攻 <input name="atk" type="number" value="80"></label>
-        <label>物防 <input name="defense" type="number" value="80"></label>
-        <label>魔攻 <input name="spatk" type="number" value="80"></label>
-        <label>魔防 <input name="spdef" type="number" value="80"></label>
-        <label>速度 <input name="speed" type="number" value="80"></label>
-      </div>
-      <label>可学技能 id（逗号分隔） <textarea name="move_pool" rows="2" placeholder="mv0001,mv0002"></textarea></label>
-      <button class="primary" type="submit">保存精灵</button>
-    </form>
-    <p id="add-status" class="muted"></p>
-  </section>
-
-  <section id="tab-about" class="panel">
-    <h2>一个主程序</h2>
-    <p>SQLite 静态数据 + 个体数据 + FastAPI + 本地 Web + CLI。战斗引擎、协议、视觉是同一进程里的模块，不另起服务。</p>
-    <ul>
-      <li>数据库：<code>data/roco.db</code>，由 <code>python -m roco_arena build-db</code> 自动导入。</li>
-      <li>扩展规范：<code>docs/架构与扩展.md</code>；技能 = 数据 + 效果 + 公式 + 钩子。</li>
-      <li>术语：<code>docs/术语.md</code>；协议与面板：<code>docs/协议与面板.md</code>。</li>
-      <li>战斗走 <code>POST /api/battles</code>，事件落库并可按回放导出。</li>
-    </ul>
-  </section>
-</main>
-
+<aside id="drawer" class="drawer" aria-hidden="true"></aside>
 <div id="toast" class="toast"></div>
-<script src="/app.js"></script>
+<script src="/app.js?v=20261201"></script>
 </body>
 </html>

@@ -11,11 +11,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import __version__
-from . import repositories as repo
 from .config import ROOT, WEB_DIR
-from .core.stats import apply_nature, load_natures
 from .db import connect
-from .services import BattleService, DataService, MoveService, SpeciesService, TeamService, ValidationError
+from .services import BattleService, DataService, TeamService, ValidationError
 
 app = FastAPI(title="roco-arena", version=__version__)
 
@@ -36,43 +34,6 @@ async def validation_handler(_, exc: ValidationError):
 @app.exception_handler(NotImplementedError)
 async def not_implemented_handler(_, exc: NotImplementedError):
     return JSONResponse(status_code=501, content={"detail": str(exc)})
-
-
-class MoveIn(BaseModel):
-    id: str | None = None
-    name_zh: str
-    element: str
-    category: str
-    power: int | None = None
-    energy_cost: int = 0
-    priority: int = 0
-    hit_count: int = 1
-    accuracy: float | None = None
-    description: str = ""
-    effects: list[dict[str, Any]] = Field(default_factory=list)
-    power_formula: dict[str, Any] | None = None
-    tags: list[str] = Field(default_factory=list)
-
-
-class StatsIn(BaseModel):
-    hp: int
-    atk: int
-    defense: int
-    spatk: int
-    spdef: int
-    speed: int
-
-
-class SpeciesIn(BaseModel):
-    id: str | None = None
-    name_zh: str
-    elements: list[str]
-    base_stats: StatsIn
-    ability_id: str | None = None
-    evolution_chain_id: str | None = None
-    move_pool: list[str] = Field(default_factory=list)
-    weight_kg: float | None = None
-    height_m: float | None = None
 
 
 class MemberIn(BaseModel):
@@ -124,83 +85,8 @@ def health(conn: sqlite3.Connection = Depends(get_conn)):
     return DataService(conn).health()
 
 
-@app.get("/api/species")
-def species_list(q: str | None = None, element: str | None = None,
-                 limit: int = Query(100, ge=1, le=1000),
-                 conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).species(q, element, limit)
-
-
-@app.get("/api/species/{species_id}")
-def species_detail(species_id: str, conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).species_get(species_id)
-
-
-@app.get("/api/species/{species_id}/natures")
-def species_natures(species_id: str, pvp: bool = True, star: int = Query(5, ge=0, le=5),
-                    conn: sqlite3.Connection = Depends(get_conn)):
-    sp = DataService(conn).species_get(species_id)
-    panel = {
-        "hp": sp["base_hp"], "atk": sp["base_atk"], "defense": sp["base_defense"],
-        "spatk": sp["base_spatk"], "spdef": sp["base_spdef"], "speed": sp["base_speed"],
-    }
-    natures, _ = load_natures()
-    out = []
-    for nid, nd in natures.items():
-        adjusted = apply_nature(panel, nid, pvp=pvp, star=star)
-        mods = {k: round(adjusted[k] / panel[k], 4) for k in panel}
-        out.append({
-            "id": nid, "name_zh": nd.name_zh, "up": nd.up, "down": nd.down,
-            "modifiers": mods, "adjusted_base": {k: round(v, 2) for k, v in adjusted.items()},
-        })
-    return {
-        "species": sp["name_zh"], "species_id": sp["id"], "base_stats": panel,
-        "pvp": pvp, "star": star,
-        "note": "性格不改变种族值；adjusted_base 只是 base×倍率的示意，最终面板需 StatModel 校准。",
-        "natures": out,
-    }
-
-
-@app.post("/api/species", status_code=201)
-def species_create(data: SpeciesIn, conn: sqlite3.Connection = Depends(get_conn)):
-    payload = data.model_dump()
-    payload["base_stats"] = {
-        "hp": data.base_stats.hp, "atk": data.base_stats.atk, "def": data.base_stats.defense,
-        "spatk": data.base_stats.spatk, "spdef": data.base_stats.spdef, "speed": data.base_stats.speed,
-    }
-    return SpeciesService(conn).create(payload)
-
-
-@app.get("/api/moves")
-def moves_list(q: str | None = None, element: str | None = None, category: str | None = None,
-               limit: int = Query(200, ge=1, le=2000),
-               conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).moves(q, element, category, limit)
-
-
-@app.get("/api/moves/{move_id}")
-def move_detail(move_id: str, conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).move_get(move_id)
-
-
-@app.post("/api/moves", status_code=201)
-def move_create(data: MoveIn, conn: sqlite3.Connection = Depends(get_conn)):
-    return MoveService(conn).create(data.model_dump())
-
-
-@app.get("/api/abilities")
-def abilities(conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).abilities()
-
-
-@app.get("/api/config/{kind}")
-def config(kind: str, conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).config(kind)
-
-
-@app.get("/api/audit/summary")
-def audit(conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).audit()
+# 旧的 NRC 只读接口（/api/species、/api/moves、/api/abilities、/api/official、
+# /api/config、/api/audit）已删除：Web 与 API 统一走官方 PETBASE（见下方 /api/dex）。
 
 
 @app.get("/api/teams")
@@ -295,18 +181,6 @@ def team_detail(team_id: str, conn: sqlite3.Connection = Depends(get_conn)):
 def team_delete(team_id: str, conn: sqlite3.Connection = Depends(get_conn)):
     TeamService(conn).delete(team_id)
     return None
-
-
-@app.get("/api/official/{kind}")
-def official_list(kind: str, q: str | None = None,
-                  limit: int = Query(200, ge=1, le=2000),
-                  conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).official(kind, q, limit)
-
-
-@app.get("/api/official/{kind}/{item_id}")
-def official_detail(kind: str, item_id: str, conn: sqlite3.Connection = Depends(get_conn)):
-    return DataService(conn).official_get(kind, item_id)
 
 
 @app.post("/api/battles", status_code=201)
@@ -408,6 +282,49 @@ def battle_events_stream(battle_id: str, conn: sqlite3.Connection = Depends(get_
         yield "data: {\"kind\": \"stream_end\"}\n\n"
 
     return StreamingResponse(gen(), media_type="text/event-stream")
+
+
+# ---- 图鉴（官方 PETBASE 口径）----
+# 旧 Web 读 NRC species（461）；这里以官方表为准：玩家口径 629 / 全表 1315。
+
+@app.get("/api/dex/meta")
+def dex_meta():
+    from . import dex
+    return dex.meta()
+
+
+@app.get("/api/dex")
+def dex_list(q: str | None = None, element: int | None = None,
+             scope: str = "player",
+             limit: int = Query(60, ge=1, le=200), offset: int = Query(0, ge=0)):
+    from . import dex
+    return dex.list_pets(q or "", element, scope, limit, offset)
+
+
+@app.get("/api/dex/{pet_id}")
+def dex_detail(pet_id: str):
+    from . import dex
+    out = dex.get_pet(pet_id)
+    if out is None:
+        raise HTTPException(status_code=404, detail=f"unknown petbase: {pet_id}")
+    return out
+
+
+@app.get("/api/skills")
+def skills_list(q: str | None = None, element: str | None = None,
+                category: str | None = None, scope: str = "player",
+                limit: int = Query(80, ge=1, le=200), offset: int = Query(0, ge=0)):
+    from . import dex
+    return dex.list_skills(q or "", element, category, scope, limit, offset)
+
+
+@app.get("/api/skills/{skill_id}")
+def skills_detail(skill_id: str):
+    from . import dex
+    out = dex.get_skill(skill_id)
+    if out is None:
+        raise HTTPException(status_code=404, detail=f"unknown skill: {skill_id}")
+    return out
 
 
 if WEB_DIR.exists():

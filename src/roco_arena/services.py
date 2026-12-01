@@ -8,13 +8,11 @@ import sqlite3
 import uuid
 
 from . import repositories as repo
-from . import custom_store
 from .config import ROOT
 from .core.stats import apply_nature, load_natures, resolve_nature_name
 from .engine.state import BattleState, CombatantState, FieldState, SideState
 
 NATURES = [n.name_zh for n in load_natures()[0].values()]
-CATEGORIES = {"physical", "magic", "defense", "status"}
 STAT_KEYS = ("hp", "atk", "def", "spatk", "spdef", "speed")
 
 
@@ -27,125 +25,13 @@ def _team_id() -> str:
 
 
 class DataService:
+    """只保留运行状态；精灵/技能/官方表的读取统一走 `dex.py`（官方 PETBASE）。"""
+
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
 
     def health(self) -> dict:
         return repo.health(self.conn)
-
-    def species(self, q=None, element=None, limit=100) -> list[dict]:
-        return repo.species_list(self.conn, q, element, limit)
-
-    def species_get(self, sid: str) -> dict:
-        sp = repo.species_get(self.conn, sid)
-        if not sp:
-            raise ValidationError(f"unknown species: {sid}")
-        return sp
-
-    def moves(self, q=None, element=None, category=None, limit=200) -> list[dict]:
-        return repo.moves_list(self.conn, q, element, category, limit)
-
-    def move_get(self, mid: str) -> dict:
-        m = repo.move_get(self.conn, mid)
-        if not m:
-            raise ValidationError(f"unknown move: {mid}")
-        return m
-
-    def abilities(self) -> list[dict]:
-        return repo.abilities_list(self.conn)
-
-    def config(self, kind: str) -> list[dict]:
-        return repo.config_get(self.conn, kind)
-
-    def audit(self) -> dict:
-        return repo.audit_summary(self.conn)
-
-    def official(self, kind: str, q=None, limit=200) -> list[dict]:
-        if kind not in repo.OFFICIAL_KINDS:
-            raise ValidationError(f"unknown official kind: {kind}")
-        return repo.official_list(self.conn, kind, q, limit)
-
-    def official_get(self, kind: str, item_id: str) -> dict:
-        if kind not in repo.OFFICIAL_KINDS:
-            raise ValidationError(f"unknown official kind: {kind}")
-        row = repo.official_get(self.conn, kind, item_id)
-        if not row:
-            raise ValidationError(f"not found: {kind}/{item_id}")
-        return row
-
-
-class MoveService:
-    def __init__(self, conn: sqlite3.Connection):
-        self.conn = conn
-
-    def create(self, data: dict) -> dict:
-        name = (data.get("name_zh") or "").strip()
-        if not name:
-            raise ValidationError("name_zh is required")
-        if repo.one(self.conn, "SELECT 1 FROM moves WHERE name_zh=?", (name,)):
-            raise ValidationError(f"move name already exists: {name}")
-        element = data.get("element")
-        if not repo.one(self.conn, "SELECT 1 FROM config_entries WHERE kind='elements' AND id=?", (element,)):
-            raise ValidationError(f"unknown element: {element}")
-        category = data.get("category")
-        if category not in CATEGORIES:
-            raise ValidationError(f"category must be one of {sorted(CATEGORIES)}")
-        power = data.get("power")
-        if power is not None and (not isinstance(power, int) or power < 0):
-            raise ValidationError("power must be a non-negative integer or null")
-        cost = data.get("energy_cost", 0)
-        if not isinstance(cost, int) or not 0 <= cost <= 99:
-            raise ValidationError("energy_cost must be 0..99")
-        mid = data.get("id") or "mv-user-" + uuid.uuid4().hex[:8]
-        if repo.one(self.conn, "SELECT 1 FROM moves WHERE id=?", (mid,)):
-            raise ValidationError(f"move id already exists: {mid}")
-        payload = {
-            **data, "id": mid, "name_zh": name, "element": element, "category": category,
-            "power": power, "energy_cost": cost,
-        }
-        # 先落自定义文件再写库：文件损坏时 strict 读取会在这里报 400，
-        # 而不是库里有、重建后丢；也不会把损坏文件覆盖成只剩这一条。
-        try:
-            custom_store.append("moves", payload)
-        except ValueError as exc:
-            raise ValidationError(str(exc)) from exc
-        return repo.move_create(self.conn, payload)
-
-
-class SpeciesService:
-    def __init__(self, conn: sqlite3.Connection):
-        self.conn = conn
-
-    def create(self, data: dict) -> dict:
-        name = (data.get("name_zh") or "").strip()
-        if not name:
-            raise ValidationError("name_zh is required")
-        if repo.one(self.conn, "SELECT 1 FROM species WHERE name_zh=?", (name,)):
-            raise ValidationError(f"species name already exists: {name}")
-        sid = data.get("id") or "sp-user-" + uuid.uuid4().hex[:8]
-        if repo.one(self.conn, "SELECT 1 FROM species WHERE id=?", (sid,)):
-            raise ValidationError(f"species id already exists: {sid}")
-        elements = data.get("elements") or []
-        if not 1 <= len(elements) <= 2:
-            raise ValidationError("elements must contain 1 or 2 types")
-        for e in elements:
-            if not repo.one(self.conn, "SELECT 1 FROM config_entries WHERE kind='elements' AND id=?", (e,)):
-                raise ValidationError(f"unknown element: {e}")
-        stats = data.get("base_stats") or {}
-        for k in STAT_KEYS:
-            if not isinstance(stats.get(k), int) or not 0 <= stats[k] <= 999:
-                raise ValidationError(f"base_stats.{k} must be an integer 0..999")
-        move_pool = data.get("move_pool") or []
-        for mid in move_pool:
-            if not repo.one(self.conn, "SELECT 1 FROM moves WHERE id=?", (mid,)):
-                raise ValidationError(f"unknown move in move_pool: {mid}")
-        payload = {**data, "id": sid, "name_zh": name, "elements": elements,
-                   "base_stats": stats, "move_pool": move_pool}
-        try:
-            custom_store.append("species", payload)
-        except ValueError as exc:
-            raise ValidationError(str(exc)) from exc
-        return repo.species_create(self.conn, payload)
 
 
 class TeamService:

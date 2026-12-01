@@ -1,34 +1,10 @@
+"""Web/API 集成测试：队伍、对战、图鉴（官方 PETBASE 口径）。
+
+旧的 NRC 只读接口（/api/species、/api/moves、/api/abilities、/api/official、
+/api/config、/api/audit）已删除，读数据统一走 /api/dex 与 /api/skills。
+"""
+
 from __future__ import annotations
-
-import os
-import subprocess
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def test_custom_move_survives_rebuild(client, db_file, monkeypatch):
-    move = {
-        "name_zh": "测试重建",
-        "element": "normal",
-        "category": "physical",
-        "power": 40,
-        "energy_cost": 1,
-        "description": "测试自定义数据在 rebuild 后仍然存在。",
-        "effects": [{"kind": "damage"}],
-        "tags": ["damage"],
-    }
-    r = client.post("/api/moves", json=move)
-    assert r.status_code == 201, r.text
-    env = {**os.environ, "ROCO_ARENA_CUSTOM_DIR": str(db_file.parent / "custom")}
-    subprocess.run(
-        [sys.executable, str(ROOT / "data_import" / "build_db.py"), "--db", str(db_file), "--force"],
-        check=True, capture_output=True, text=True, env=env,
-    )
-    r = client.get("/api/moves", params={"q": "测试重建"})
-    assert r.status_code == 200
-    assert r.json(), "custom move should be re-imported after rebuild"
 
 
 def test_health(client):
@@ -36,84 +12,74 @@ def test_health(client):
     assert r.status_code == 200
     data = r.json()
     assert data["status"] == "ok"
+    # SQLite 静态/个体库仍在（队伍与对战用），官方表另外有产物
     assert data["counts"]["species"] >= 461
     assert data["counts"]["moves"] >= 491
+    assert data["counts"]["official_petbase"] == 1315
 
 
-def test_species_search_and_detail(client):
-    r = client.get("/api/species", params={"q": "迪莫", "limit": 20})
-    assert r.status_code == 200
-    rows = r.json()
-    assert rows
-    sid = next(row["id"] for row in rows if row["id"] == "NO.001")
-    r = client.get(f"/api/species/{sid}")
-    assert r.status_code == 200
-    sp = r.json()
-    assert sp["elements"]
-    assert sp["moves"]
+def test_legacy_read_endpoints_are_gone(client):
+    """旧读接口必须保持 404：防止 Web 又回到 NRC 461 只的口径。"""
+    for path in ("/api/species", "/api/moves", "/api/abilities",
+                 "/api/official/skills", "/api/config/elements", "/api/audit/summary"):
+        assert client.get(path).status_code == 404, path
 
 
-def test_species_natures_are_offsets_not_base_changes(client):
-    r = client.get("/api/species/NO.001/natures", params={"pvp": True, "star": 5})
-    assert r.status_code == 200, r.text
-    data = r.json()
-    assert len(data["natures"]) == 30
-    by_name = {n["name_zh"]: n for n in data["natures"]}
-    # 固执: atk +20%, spatk -10%（NATURE_CONF 负向同样生效）
-    assert by_name["固执"]["adjusted_base"]["atk"] == round(data["base_stats"]["atk"] * 1.2, 2)
-    assert by_name["固执"]["adjusted_base"]["spatk"] == round(data["base_stats"]["spatk"] * 0.9, 2)
-    # 胆小: speed +20%, atk -10%
-    assert by_name["胆小"]["adjusted_base"]["speed"] == round(data["base_stats"]["speed"] * 1.2, 2)
-    assert by_name["胆小"]["adjusted_base"]["atk"] == round(data["base_stats"]["atk"] * 0.9, 2)
-    # 稳重: 物防 +20%, 物攻 -10%
-    assert by_name["稳重"]["adjusted_base"]["defense"] == round(data["base_stats"]["defense"] * 1.2, 2)
-    assert by_name["稳重"]["adjusted_base"]["atk"] == round(data["base_stats"]["atk"] * 0.9, 2)
-    # normal 5-star: 固执 spatk -10%
-    r2 = client.get("/api/species/NO.001/natures", params={"pvp": False, "star": 5})
-    norm = {n["name_zh"]: n for n in r2.json()["natures"]}
-    assert norm["固执"]["adjusted_base"]["spatk"] == round(data["base_stats"]["spatk"] * 0.9, 2)
+def test_dex_meta(client):
+    d = client.get("/api/dex/meta").json()
+    assert d["pets_all"] == 1315
+    assert d["pets_player"] == 629
+    assert d["skills_all"] == 2091
+    assert d["skills_player"] == 608
+    assert d["features_all"] == 597
+    assert len(d["elements"]) == 18
+    assert {e["name"] for e in d["elements"]} >= {"草", "火", "水", "光", "恶"}
 
 
-def test_create_move_and_species(client):
-    move = {
-        "name_zh": "测试重压",
-        "element": "stone",
-        "category": "physical",
-        "power": 80,
-        "energy_cost": 3,
-        "description": "双方体重差越大，威力越高。",
-        "effects": [{"kind": "damage"}],
-        "power_formula": {"id": "weight_diff_tiers", "params": {"tiers": [[0, 4, 20]]}},
-        "tags": ["damage", "weight_diff"],
-    }
-    r = client.post("/api/moves", json=move)
-    assert r.status_code == 201, r.text
-    mid = r.json()["id"]
-    r = client.get(f"/api/moves/{mid}")
-    assert r.status_code == 200
-    assert r.json()["raw"]["power_formula"]["id"] == "weight_diff_tiers"
+def test_dex_list_scopes_and_filters(client):
+    p = client.get("/api/dex", params={"scope": "player", "limit": 5}).json()
+    assert p["total"] == 629 and len(p["items"]) == 5
+    assert all(item["player"] for item in p["items"])
 
-    species = {
-        "name_zh": "测试巨兽",
-        "elements": ["stone"],
-        "base_stats": {"hp": 100, "atk": 100, "defense": 90, "spatk": 50, "spdef": 80, "speed": 40},
-        "move_pool": [mid],
-    }
-    r = client.post("/api/species", json=species)
-    assert r.status_code == 201, r.text
-    sid = r.json()["id"]
-    r = client.get(f"/api/species/{sid}")
-    assert r.status_code == 200
-    assert r.json()["moves"][0]["name_zh"] == "测试重压"
+    a = client.get("/api/dex", params={"scope": "all", "limit": 5}).json()
+    assert a["total"] == 1315
+
+    q = client.get("/api/dex", params={"q": "迪莫", "limit": 10}).json()
+    assert q["total"] > 0
+    assert all("迪莫" in i["name"] for i in q["items"])
+
+    e = client.get("/api/dex", params={"element": 3, "limit": 10}).json()
+    assert e["total"] > 0
+    assert all(any(x["code"] == 3 for x in i["elements"]) for i in e["items"])
+
+    none = client.get("/api/dex", params={"q": "不存在的精灵zzz"}).json()
+    assert none["total"] == 0 and none["items"] == []
 
 
-def test_invalid_species_rejected(client):
-    r = client.post("/api/species", json={
-        "name_zh": "坏精灵",
-        "elements": ["not_a_type"],
-        "base_stats": {"hp": 1, "atk": 1, "defense": 1, "spatk": 1, "spdef": 1, "speed": 1},
-    })
-    assert r.status_code == 400
+def test_dex_detail(client):
+    d = client.get("/api/dex/3001").json()
+    assert d["name"] == "喵喵"
+    assert d["elements"] == [{"code": 3, "name": "草"}]
+    assert d["panel"]["hp"] > 0
+    assert len(d["panel"]) == 6
+    assert d["feature"]["name"] == "氧循环"
+    assert d["moves"] and len(d["moves"]) > 4
+    assert d["evolution"] and len(d["evolution"]["members"]) >= 2
+    assert client.get("/api/dex/not-a-pet").status_code == 404
+
+
+def test_skills_endpoints(client):
+    p = client.get("/api/skills", params={"limit": 5}).json()
+    assert p["total"] == 608 and len(p["items"]) == 5
+    assert all(i["player"] for i in p["items"])
+
+    a = client.get("/api/skills", params={"scope": "all", "limit": 5}).json()
+    assert a["total"] == 2091
+
+    s = client.get("/api/skills/7020360").json()
+    assert s["name"] == "抓挠"
+    assert s["category"] == "physical" and s["power"] > 0
+    assert client.get("/api/skills/not-a-skill").status_code == 404
 
 
 def test_generate_team_is_deterministic(client):
@@ -141,33 +107,6 @@ def test_team_validation_duplicate_chain(client):
         ],
     }
     r = client.post("/api/teams", json=payload)
-    assert r.status_code == 400
-
-
-def test_official_endpoints(client):
-    r = client.get("/api/official/skills", params={"q": "抓挠"})
-    assert r.status_code == 200
-    rows = r.json()
-    assert rows and rows[0]["skill_id"] == "7020360"
-    assert rows[0]["priority"] == 0
-
-    r = client.get("/api/official/battle_modes")
-    assert r.status_code == 200
-    assert len(r.json()) == 6
-
-    r = client.get("/api/official/natures")
-    assert r.status_code == 200
-    assert len(r.json()) == 31
-
-    r = client.get("/api/official/effects", params={"limit": 2000})
-    assert r.status_code == 200
-    assert len(r.json()) == 1395  # 当前版 EFFECT_CONF
-
-    r = client.get("/api/official/skills/7020360")
-    assert r.status_code == 200
-    assert r.json()["name_zh"] == "抓挠"
-
-    r = client.get("/api/official/not_a_kind")
     assert r.status_code == 400
 
 
@@ -240,12 +179,3 @@ def test_create_team_rejects_nonlegal_form(client):
     r = client.post("/api/teams", json=payload)
     assert r.status_code == 400, r.text
     assert "legal" in r.text
-
-
-def test_audit_summary(client):
-    r = client.get("/api/audit/summary")
-    assert r.status_code == 200
-    data = r.json()
-    assert data["total"] >= 491
-    assert data["audited"] >= 491
-    assert data["by_status"]
