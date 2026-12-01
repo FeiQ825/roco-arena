@@ -770,13 +770,13 @@ class EffectResolver:
         from .effect_prefixes import apply_prefix_effects
         if apply_prefix_effects(self, ctx, EffectView(
                 eid=eid, order=order, etype=etype, groups=groups,
-                p0=p0, params_flat=params_flat), eff_def):
+                p0=p0, params_flat=params_flat), eff_def, ref):
             return
 
         from .effect_orders import apply_order_effects
         if apply_order_effects(self, ctx, EffectView(
                 eid=eid, order=order, etype=etype, groups=groups,
-                p0=p0, params_flat=params_flat)):
+                p0=p0, params_flat=params_flat), ref):
             return
 
         ctx.log({"kind": "effect_unresolved", "effect_id": eid,

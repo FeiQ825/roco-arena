@@ -46,7 +46,6 @@ class RuleAgent:
         data = (ctx.tools or {}).get("data")
         if engine is None or data is None:
             # 没有引擎上下文时退化为随机（不应发生在 runner 中）
-            import random as _r
             legal = [a for a in obs.legal_actions if a.kind not in ("wait", "flee")] \
                 or obs.legal_actions
             return AgentDecision(action=self._pick(legal, self.rng),
@@ -58,13 +57,10 @@ class RuleAgent:
         enemy = engine.state.sides[enemy_id].active
         dmg_model = DamageModel(data, engine.rules)
 
-        affordable = self._affordable_moves(engine, cur)
         best_move = None
         best_move_score = None
         for slot in cur.active_moves():
             m = slot.move
-            if m not in [s.move for s in cur.active_moves()]:
-                continue
             cost = engine._energy_cost(cur, m)
             if cur.energy < cost or cur.cooldowns.get(slot.slot_index, 0) > 0:
                 continue
@@ -103,11 +99,11 @@ class RuleAgent:
                     cur.move_slots[a.move_slot].move is best_move[0]:
                 score = 10.0 + best_move_score * 0.1
                 why = "best_move"
-                if hp_ratio <= self._w("heal_when_low", {}).get("hp_threshold", 0.35) and has_heal:
+                if hp_ratio <= self._rule("heal_when_low").get("hp_threshold", 0.35) and has_heal:
                     score += self._w("heal_when_low", 40.0)
                     why = "heal_when_low"
             elif a.kind == "gather":
-                low = cur.energy <= self._w("energy_management", {}).get("low_energy", 2)
+                low = cur.energy <= self._rule("energy_management").get("low_energy", 2)
                 score = self._w("energy_management", 15.0) if low else 1.0
                 why = "gather_low_energy" if low else "gather"
             elif a.kind == "switch":
@@ -135,12 +131,20 @@ class RuleAgent:
     def _w(self, key: str, default):
         w = self.w.get(key)
         if isinstance(w, dict):
-            return w.get("weight", default if not isinstance(default, dict) else default)
+            return w.get("weight", default)
         if w is None:
             if isinstance(default, dict):
                 return default
             return default
         return w
+
+    def _rule(self, key: str) -> dict[str, Any]:
+        """规则的整体参数（hp_threshold / low_energy …）。
+
+        `_w` 只返回权重数值；规则配置缺省或被写成标量时按空规则处理。
+        """
+        w = self.w.get(key)
+        return w if isinstance(w, dict) else {}
 
     def _affordable_moves(self, engine, cur):
         out = []

@@ -2149,7 +2149,6 @@ def order151_rules(data: EngineData, actor: CombatantState) -> list[dict]:
             continue
         try:
             threshold = int((groups[0] or [0])[0] or 0)
-            mode_a = int((groups[2] or [0])[0] or 0)
             mode_b = int((groups[3] or [0])[0] or 0)
             mode_c = int((groups[4] or [0])[0] or 0)
         except (TypeError, ValueError, IndexError):
@@ -2158,8 +2157,10 @@ def order151_rules(data: EngineData, actor: CombatantState) -> list[dict]:
                     if isinstance(v, int) and str(v) in data.buffs]
         if not payloads:
             continue
-        # 模式B/C 对位：1/1 = 每点能量（草木苏醒时），2/2 = 每阈值过量生命（贪得/月相）；
-        # 1/2 混合 = 累计回复类（维管束重构，玩家池不可达）→ 不施加
+        # 判据用第 3/4 组对位（第 2 组是与阈值轴的另一个维度，单独用会把
+        # 「每过量5%生命」的贪得无厌误判成按能量计价）：
+        #   1/1 = 每点能量（草木苏醒时）；2/2 = 每阈值过量生命（贪得/月相）；
+        #   1/2 混合 = 累计回复类（维管束重构，玩家池不可达）→ 不施加
         if mode_b == 1 and mode_c == 1:
             out.append({"kind": "energy", "threshold_bp": 0,
                         "payloads": payloads, "reset_on_attack": True})
@@ -2894,46 +2895,83 @@ def order84_active(data: EngineData, actor: CombatantState) -> bool:
 
 
 # ---------------- 按血量条件族（order 43 / ET_BUFF_BY_HP）----------------
-# 结构：[阈值万分比],[payload buff 列表],[比较码],[payload effect],[比较码]
-# 锚点：撕咬 7180110「生命低于50% → 本次连击数+2」→ [5000],[0],[299903],[1032002],[299903]
-#       极限撕裂 7180130「生命高于50% → 使用后双攻-50%」→ [5000],[buff×10],[299901],[0],[0]
-# 比较码：299903 = 低于阈值，299901 = 高于阈值（两条 desc 与码位一一对应）
+# 结构（E0）：[阈值万分比],[高于阈值载荷],[高于目标码],[低于阈值载荷],[低于目标码]
+# 载荷元素：buff id → 施加 1 层（出现次数即层数）；effect id → 递归执行（可继续按阈值分支）。
+# 目标码是官方占位技能 2999xxx 的 desc：299901 对自己赋予 BUFF / 299902 对对手赋予 BUFF /
+# 299903 对自己赋予 EFFECT / 299904 对对手赋予 EFFECT；1 = 施法者自身（result_target_type=1，E2）。
+# 锚点：极限撕裂 1043003「生命高于 50% → 使用后自己获得双攻 -50%」
+#         = [5000],[物攻降×5, 魔攻降×5],[299901],[0],[0]
+#       撕咬 1043002「生命低于 50% → 本次技能连击数 +2」= [5000],[0],[299903],[1032002],[299903]
+#       困兽 1043009「生命低于 50% → 本次攻击吸血 50%」= [5000],[0],[299901],[20540023],[299901]
+#       嫁祸 1043005 → 1043006 → 1043007「每失去 25% 生命连击 +2」= 逐档链式阈值行
+# 旧版把 299901/299903 当"比较码"：只有单侧锚点时恰好成立，双侧行会取错分支
+# （困兽低血不触发、高血反而触发），且低于阈值一侧直接挂 buff 的形态（1043007）被丢弃。
 ORDER_BY_HP = 43
-HP_BELOW = 299903
-HP_ABOVE = 299901
+TARGET_SELF_BUFF = 299901
+TARGET_ENEMY_BUFF = 299902
+TARGET_SELF_EFFECT = 299903
+TARGET_ENEMY_EFFECT = 299904
+_ENEMY_TARGET_CODES = (TARGET_ENEMY_BUFF, TARGET_ENEMY_EFFECT)
 
 
-def order43_hp_rule(data: EngineData, move) -> dict | None:
-    """技能是否带「按血量条件」规则。"""
+def _hp_branch(data: EngineData, payload: list, scope) -> dict:
+    buffs, effects = [], []
+    for v in payload:
+        s = str(v)
+        if s in data.buffs:
+            buffs.append(s)
+        elif s in data.effects:
+            effects.append(s)
+    return {"buffs": buffs, "effects": effects,
+            "target": "enemy" if scope in _ENEMY_TARGET_CODES else "self"}
+
+
+def order43_parse(data: EngineData, groups: list) -> dict | None:
+    """order 43 参数组 → {threshold, above, below}；形状不符返回 None。"""
+    if len(groups) < 3 or not isinstance(groups[1], list):
+        return None
+    try:
+        threshold = int((groups[0] or [0])[0] or 0)
+    except (TypeError, ValueError, IndexError):
+        return None
+    below_payload = groups[3] if len(groups) > 3 and isinstance(groups[3], list) else []
+    above_scope = groups[2][0] if len(groups) > 2 and groups[2] else TARGET_SELF_BUFF
+    below_scope = groups[4][0] if len(groups) > 4 and groups[4] else TARGET_SELF_EFFECT
+    return {"threshold": threshold,
+            "above": _hp_branch(data, groups[1], above_scope),
+            "below": _hp_branch(data, below_payload, below_scope)}
+
+
+def order43_branch(actor: CombatantState, rule: dict) -> tuple[str, dict]:
+    """按当前生命取分支：高于阈值 → ("above", 载荷)，否则 ("below", 载荷)。
+
+    官方文案只写"高于/低于"，等于阈值时归 below。
+    """
+    hp_bp = actor.hp * 10000 // max(1, actor.max_hp)
+    name = "above" if hp_bp > rule["threshold"] else "below"
+    return name, rule[name]
+
+
+def order43_hp_rule(data: EngineData, move, *, moments=None) -> dict | None:
+    """技能是否带「按血量条件」规则（取首个 order 43 引用）。
+
+    `moments` 给定时只取这些 cast_moment 的引用：turn 侧只处理解释器在 moment=11
+    不执行的 cm=7 行（撕咬连击 / 困兽吸血要在伤害计算前就位），cm=11 行交给
+    effect_orders 的同一解析，避免同一行施加两次。
+    """
     if move is None:
         return None
     for ref in getattr(move, "effects", []) or []:
+        if moments is not None and ref.get("cast_moment") not in moments:
+            continue
         eff = data.effects.get(str(ref.get("effect_id")))
         if not eff or int(eff.get("effect_order") or 0) != ORDER_BY_HP:
             continue
         groups = [(p.get("params") or []) for p in (eff.get("effect_param") or [])]
-        if not groups:
-            continue
-        try:
-            threshold = int((groups[0] or [0])[0] or 0)
-        except (TypeError, ValueError, IndexError):
-            continue
-        codes = {v for p in groups for v in p if isinstance(v, int)}
-        buffs = [str(v) for p in groups for v in p if isinstance(v, int) and str(v) in data.buffs]
-        effects = [str(v) for p in groups for v in p if isinstance(v, int) and str(v) in data.effects]
-        compare = HP_ABOVE if HP_ABOVE in codes and HP_BELOW not in codes else HP_BELOW
-        return {"threshold": threshold, "compare": compare,
-                "buffs": list(dict.fromkeys(buffs)), "effects": effects}
+        rule = order43_parse(data, groups)
+        if rule:
+            return rule
     return None
-
-
-def order43_condition_ok(actor: CombatantState, rule: dict) -> bool:
-    if not actor.max_hp:
-        return False
-    ratio = actor.hp * 10000 // max(1, actor.max_hp)
-    if rule["compare"] == HP_BELOW:
-        return ratio < rule["threshold"]
-    return ratio > rule["threshold"]
 
 
 # ---------------- buff 转化族（order 42 / ET_BUFF_CONVERT）----------------

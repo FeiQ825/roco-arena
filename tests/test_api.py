@@ -223,9 +223,12 @@ def test_rule_agent_battle(client):
     assert r.status_code == 201, r.text
     result = r.json()
     assert result["winner"] in ("player", "opponent", None)
-    # Rule Agent 不应产生非法动作事件
+    # Rule Agent 不应产生非法动作事件；智能体异常由 runner 降级为兜底动作，
+    # 但会记 agent_error——出现即说明规则智能体没在正常决策。
     events = client.get(f"/api/battles/{result['battle_id']}/events").json()
     assert not any(e["kind"] == "invalid_action" for e in events)
+    assert not any(e["kind"] == "agent_error" for e in events), [
+        e for e in events if e["kind"] == "agent_error"][:3]
 
 
 def test_create_team_rejects_nonlegal_form(client):

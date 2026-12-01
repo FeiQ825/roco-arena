@@ -21310,7 +21310,7 @@
    "numeric": false,
    "mechanical": false,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     1
@@ -21380,7 +21380,7 @@
    "numeric": false,
    "mechanical": false,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     1

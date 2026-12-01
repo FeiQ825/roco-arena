@@ -6,14 +6,12 @@ import json
 import random
 import sqlite3
 import uuid
-from pathlib import Path
-from typing import Any
 
 from . import repositories as repo
 from . import custom_store
 from .config import ROOT
-from .core.stats import apply_nature, load_natures, nature_by_name, resolve_nature_name
-from .engine.state import BattleState, FieldState, SideState
+from .core.stats import apply_nature, load_natures, resolve_nature_name
+from .engine.state import BattleState, CombatantState, FieldState, SideState
 
 NATURES = [n.name_zh for n in load_natures()[0].values()]
 CATEGORIES = {"physical", "magic", "defense", "status"}
@@ -105,9 +103,13 @@ class MoveService:
             **data, "id": mid, "name_zh": name, "element": element, "category": category,
             "power": power, "energy_cost": cost,
         }
-        created = repo.move_create(self.conn, payload)
-        custom_store.append("moves", payload)
-        return created
+        # 先落自定义文件再写库：文件损坏时 strict 读取会在这里报 400，
+        # 而不是库里有、重建后丢；也不会把损坏文件覆盖成只剩这一条。
+        try:
+            custom_store.append("moves", payload)
+        except ValueError as exc:
+            raise ValidationError(str(exc)) from exc
+        return repo.move_create(self.conn, payload)
 
 
 class SpeciesService:
@@ -139,9 +141,11 @@ class SpeciesService:
                 raise ValidationError(f"unknown move in move_pool: {mid}")
         payload = {**data, "id": sid, "name_zh": name, "elements": elements,
                    "base_stats": stats, "move_pool": move_pool}
-        created = repo.species_create(self.conn, payload)
-        custom_store.append("species", payload)
-        return created
+        try:
+            custom_store.append("species", payload)
+        except ValueError as exc:
+            raise ValidationError(str(exc)) from exc
+        return repo.species_create(self.conn, payload)
 
 
 class TeamService:
@@ -499,7 +503,10 @@ class BattleService:
         teams = TeamService(self.conn)
         team_a = teams.get(team_a_id)
         team_b = teams.get(team_b_id)
-        seed = int(payload.get("seed", 0))
+        try:
+            seed = int(payload.get("seed", 0))
+        except (TypeError, ValueError):
+            raise ValidationError("seed must be an integer") from None
         from .pvp.config import DEFAULT_CONFIG_ID, load_config
         config_id = str(payload.get("config_id") or DEFAULT_CONFIG_ID)
         try:
@@ -517,7 +524,8 @@ class BattleService:
                         f"{mode.get('name_zh') or mode.get('pvp_mode_id')} requires "
                         f"{team_num} members, {label} has {len(team['members'])}")
         available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4
-        max_turns = (mode.get("battle") or {}).get("max_round") or 50
+        # 回合上限由引擎按 mode_id 读官方 BATTLE_CONF.max_round（turn.BattleEngine），
+        # 这里不再重复计算。
 
         # PVP 配置入口约束：team.level/star/growth_level 支持 int 或 [min,max]
         for label, team in (("team_a", team_a), ("team_b", team_b)):
@@ -617,12 +625,22 @@ class BattleService:
         return _repo.battle_list(self.conn, limit)
 
     # ---- helpers ----
+    # 缺省模式别名：API/CLI 不传 mode 或传 ranked/pvp_ranked 时走默认模式（闪耀大赛）
+    DEFAULT_MODE_KEYS = ("pvp_ranked", "ranked", "default")
+
     def _resolve_mode(self, mode_key: str) -> dict:
+        """按 pvp_mode_id / name_zh 取模式；缺省别名走默认模式，拼错直接报错。
+
+        模式决定队伍人数、生命格与回合上限；静默回退会让拼错的 mode 换一套规则开打。
+        """
         data = self._engine_data()
+        key = str(mode_key or "").strip()
+        if not key or key in self.DEFAULT_MODE_KEYS:
+            return data.default_mode()
         for m in data.battle_modes:
-            if m.get("pvp_mode_id") == mode_key or m.get("name_zh") == mode_key:
+            if str(m.get("pvp_mode_id")) == key or m.get("name_zh") == key:
                 return m
-        return data.default_mode()
+        raise ValidationError(f"unknown battle mode: {mode_key}")
 
     # PVP 平衡口径（协议 Enter 36 个面板值均为 HP effort=100、其余=50）
     PVP_EFFORT = {"hp": 100, "attack": 50, "defense": 50,
@@ -631,7 +649,7 @@ class BattleService:
     def _combatant_from_member(self, m: dict, data, *, side_key: str = "team",
                                index: int = 0) -> CombatantState:
         from .engine.panel import panel_from_petbase
-        from .engine.state import CombatantState, MoveDef, MoveSlot, StatBlock
+        from .engine.state import MoveSlot, StatBlock
         sp = repo.species_get(self.conn, m["species_id"])
         # **键空间对齐（P0）**：species 表 id 是 NRC 的 `NO.037`，PETBASE 键是官方
         # `3316`。不映射的话特性/本系强化/逐精灵字段全部 miss（特性链整体失效）。

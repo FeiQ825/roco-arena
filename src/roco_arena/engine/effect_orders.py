@@ -35,10 +35,14 @@ class EffectView:
             return default
 
 
-def apply_order_effects(resolver, ctx, view: EffectView) -> bool:
-    """按 order 分派；返回 True 表示已消费。"""
+def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None) -> bool:
+    """按 order 分派；返回 True 表示已消费。
+
+    `ref` 是触发本效果的 skill_result 引用行；order 43 生命阈值链式触发
+    （嫁祸 1043005 → 1043006）递归执行子效果时原样透传。
+    """
     eid, order, etype = view.eid, view.order, view.etype
-    groups, p0, params_flat = view.groups, view.p0, view.params_flat
+    groups, p0 = view.groups, view.p0
     g = view.g
 
     # ---- order 67 effect 轴：让对方离开战场（超级咆哮 7800380）----
@@ -563,35 +567,31 @@ def apply_order_effects(resolver, ctx, view: EffectView) -> bool:
                  "evidence": "E0 desc 交换携带的技能"})
         return True
 
-    # ---- order 43 形态：按生命阈值 —— buff 直挂（高于）/ effect 链（低于）----
-    # 极限撕裂 1043003：生命>50% → 自身双攻-50%（payload=buff）
-    # 嫁祸 1043005：生命<75% → 链式 1043006（连击+2），payload=effect
-    if order == 43 and len(groups) >= 3 and isinstance(groups[1], list):
-        payloads = [str(v) for v in groups[1]
-                    if isinstance(v, int) and str(v) in ctx.data.buffs]
-        chain = [v for v in (groups[3] if len(groups) > 3 and isinstance(groups[3], list) else [])
-                 if isinstance(v, int) and str(v) in ctx.data.effects]
-        target_code = groups[2][0] if groups[2] else None
-        hp_pct = ctx.user.hp / max(1, ctx.user.max_hp) * 10000
-        if payloads and target_code == 299901:
-            if hp_pct > float(p0 or 0):
-                for pid in payloads:
+    # ---- order 43 按生命阈值分支（E0 结构，解析见 buff_orders.order43_parse）----
+    # [阈值],[高于阈值载荷],[目标码],[低于阈值载荷],[目标码]；载荷里 buff 施加 1 层、
+    # effect 递归执行（嫁祸 1043005 → 1043006 → 1043007 逐档连击 +2/+4/+6）。
+    if order == 43:
+        from . import buff_orders as _bo43
+        rule = _bo43.order43_parse(ctx.data, groups)
+        if rule:
+            name, br = _bo43.order43_branch(ctx.user, rule)
+            if br["buffs"] or br["effects"]:
+                target = (ctx.target if br["target"] == "enemy" and ctx.target is not None
+                          else ctx.user)
+                for pid in br["buffs"]:
                     bdef = ctx.data.buffs[pid]
                     base_row = ctx.data.buff_bases.get(
                         str((bdef.get("buff_base_ids") or [None])[0]))
-                    bufmod.apply_buff(ctx.user, bdef, base_row, stacks=1,
+                    bufmod.apply_buff(target, bdef, base_row, stacks=1,
                                       source_uid=ctx.user.instance_id)
-                ctx.log({"kind": "conditional_self_debuff", "effect_id": eid,
-                         "payloads": payloads, "hp_bp": int(hp_pct),
-                         "evidence": "E0 desc 生命高于阈值"})
-            return True
-        if chain:
-            if hp_pct <= float(p0 or 0):
-                for cid in chain:
-                    resolver._apply_official_effect(ctx, ctx.data.effects[str(cid)], ref)
-                ctx.log({"kind": "conditional_chain", "effect_id": eid,
-                         "chain": chain, "hp_bp": int(hp_pct),
-                         "evidence": "E0 desc 生命低于阈值链式触发"})
+                for cid in br["effects"]:
+                    resolver._apply_official_effect(ctx, ctx.data.effects[cid], ref)
+                ctx.log({"kind": "hp_threshold_payload", "effect_id": eid,
+                         "hp_bp": ctx.user.hp * 10000 // max(1, ctx.user.max_hp),
+                         "threshold_bp": rule["threshold"], "branch": name,
+                         "target": target.instance_id, "buffs": br["buffs"],
+                         "effects": br["effects"],
+                         "evidence": "E0 order43 [阈值],[高于载荷],[目标码],[低于载荷],[目标码]"})
             return True
 
     return False

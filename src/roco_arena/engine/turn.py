@@ -12,7 +12,7 @@ from . import triggers as featmod
 from . import marks as markmod
 from .damage import DamageContext, DamageModel
 from .effects import EffectContext, EffectResolver
-from .state import Action, BattleState, CombatantState, SideState
+from .state import Action, BattleState, CombatantState
 from .turn_magic import MagicMixin
 from .turn_status import StatusMixin
 from .turn_switch import SwitchMixin
@@ -984,34 +984,40 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                           "payloads": _rule42["payloads"],
                           "evidence": "E0 order 42（ET_BUFF_CONVERT）"})
 
-        # order 43（ET_BUFF_BY_HP）：按血量条件施加 payload
+        # order 43（ET_BUFF_BY_HP）：按血量条件施加 payload。
+        # 只接解释器在 moment=11 不执行的 cm=7 引用（撕咬连击 / 困兽吸血要在伤害计算前就位）；
+        # cm=11 引用（极限撕裂）由 effect_orders 的同一解析执行，这里不再重复施加。
         from . import buff_orders as _bo43hp
-        _rule43 = _bo43hp.order43_hp_rule(self.data, move)
-        if _rule43 and _bo43hp.order43_condition_ok(actor, _rule43):
-            for eid in _rule43["effects"]:
-                eff = self.data.effects.get(eid) or {}
-                if int(eff.get("effect_order") or 0) == 32:      # ET_MULTIPLE = 连击数
-                    groups = [(p.get("params") or []) for p in eff.get("effect_param") or []]
-                    try:
-                        n = int((groups[0] or [1])[0] or 1)
-                    except (TypeError, ValueError, IndexError):
-                        n = 1
-                    actor.ability_state["combo_bonus_once"] = (
-                        int(actor.ability_state.get("combo_bonus_once") or 0) + n)
-            if _rule43["buffs"]:
-                from . import buffs as _bm43hp
-                for bid in _rule43["buffs"]:
-                    bdef = self.data.buffs.get(bid)
-                    if not bdef:
-                        continue
-                    base = self.data.buff_bases.get(
-                        str((bdef.get("buff_base_ids") or [None])[0]))
-                    _bm43hp.apply_buff(actor, bdef, base, stacks=1,
-                                       source_uid=actor.instance_id)
-            self.log({"kind": "hp_condition_payload", "side": side_id,
-                      "skill": move.skill_id, "threshold": _rule43["threshold"],
-                      "compare": _rule43["compare"],
-                      "evidence": "E0 order 43（ET_BUFF_BY_HP）"})
+        _rule43 = _bo43hp.order43_hp_rule(self.data, move, moments={7})
+        if _rule43:
+            _name43, _br43 = _bo43hp.order43_branch(actor, _rule43)
+            if _br43["buffs"] or _br43["effects"]:
+                _tgt43 = enemy if (_br43["target"] == "enemy" and enemy is not None) else actor
+                for _eid43 in _br43["effects"]:
+                    _eff43 = self.data.effects.get(_eid43) or {}
+                    if int(_eff43.get("effect_order") or 0) == 32:      # ET_MULTIPLE = 连击数
+                        groups = [(p.get("params") or []) for p in _eff43.get("effect_param") or []]
+                        try:
+                            n = int((groups[0] or [1])[0] or 1)
+                        except (TypeError, ValueError, IndexError):
+                            n = 1
+                        actor.ability_state["combo_bonus_once"] = (
+                            int(actor.ability_state.get("combo_bonus_once") or 0) + n)
+                if _br43["buffs"]:
+                    from . import buffs as _bm43hp
+                    for _bid43 in _br43["buffs"]:
+                        bdef = self.data.buffs.get(_bid43)
+                        if not bdef:
+                            continue
+                        base = self.data.buff_bases.get(
+                            str((bdef.get("buff_base_ids") or [None])[0]))
+                        _bm43hp.apply_buff(_tgt43, bdef, base, stacks=1,
+                                           source_uid=actor.instance_id)
+                self.log({"kind": "hp_condition_payload", "side": side_id,
+                          "skill": move.skill_id, "threshold": _rule43["threshold"],
+                          "branch": _name43,
+                          "buffs": _br43["buffs"], "effects": _br43["effects"],
+                          "evidence": "E0 order 43（ET_BUFF_BY_HP）"})
 
         # 守护技（Skill_Type=3）：本回合减伤 buff 只持续本回合，回合末移除
         if _cat == "defense":
@@ -1637,7 +1643,6 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         if not payloads:
             return
         if timing == bford.EVENT_FAINT:
-            from . import buffs as bufmod
             enemy = None
             if side_id:
                 enemy = self.state.sides[self.state.opponent_of(side_id)].active
@@ -2110,7 +2115,6 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         """order 86（E0 desc）：驱散敌方 1 层印记，成功后己方获得 1 次随机奉献。"""
         from . import buff_orders as _bo86
         from . import buffs as _bm86
-        import random as _rnd
         st = self.state
         for sid in st.side_ids():
             cur = st.sides[sid].active
@@ -3045,7 +3049,6 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         """
         from . import buff_orders as _bo151
         from . import buffs as _bm151
-        from .effects import EffectContext as _EC151
         for sid in self.state.side_ids():
             cur = self.state.sides[sid].active
             if cur is None or not cur.is_alive():

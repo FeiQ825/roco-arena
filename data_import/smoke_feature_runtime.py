@@ -23,9 +23,11 @@ from roco_arena.engine.panel import panel_from_petbase
 OFF = ROOT / "data" / "game" / "official"
 OUT = OFF / "feature_smoke.json"
 
+# effect_failed：单条 effect 抛异常（resolve 不中断）。是代码缺陷而不是"未解码"，
+# 同样不能记 ok。
 UNRESOLVED = {"unknown_effect", "effect_unresolved", "unsupported_rule",
               "feature_trigger_unknown", "feature_trigger_pending",
-              "container_branch_pending", "unknown_feature_ref"}
+              "container_branch_pending", "unknown_feature_ref", "effect_failed"}
 
 
 def _owner(data, fid: str) -> str | None:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from ..agents.base import AgentContext, AgentDecision
+from ..agents.base import AgentContext
 from ..agents.bridge import fallback_action, observation_from_state, to_engine_action
 from .data import EngineData
 from .state import BattleState
@@ -50,16 +50,26 @@ def run_battle(state: BattleState, data: EngineData, seed: int,
         legal_o = engine.legal_actions("opponent")
         obs_p = observation_from_state(engine.state, "player", legal_p)
         obs_o = observation_from_state(engine.state, "opponent", legal_o)
+        # 智能体崩溃降级为兜底动作，但必须留痕：否则 Agent 的 bug 会被当成"它自己选的"
+        # （RuleAgent 曾整场抛 AttributeError 而测试全绿）。
         try:
             dec_p = ap.decide(obs_p, ctx)
             a_p = to_engine_action(dec_p, legal_p)
-        except Exception:
+        except Exception as exc:      # noqa: BLE001 —— 降级可接受，静默不可接受
             a_p = fallback_action(legal_p)
+            engine.log({"kind": "agent_error", "side": "player",
+                        "agent": type(ap).__name__,
+                        "error": f"{type(exc).__name__}: {exc}",
+                        "fallback": a_p.kind})
         try:
             dec_o = ao.decide(obs_o, ctx)
             a_o = to_engine_action(dec_o, legal_o)
-        except Exception:
+        except Exception as exc:      # noqa: BLE001
             a_o = fallback_action(legal_o)
+            engine.log({"kind": "agent_error", "side": "opponent",
+                        "agent": type(ao).__name__,
+                        "error": f"{type(exc).__name__}: {exc}",
+                        "fallback": a_o.kind})
         engine.step(a_p, a_o)
         if on_event:
             for e in engine.state.events[seen:]:

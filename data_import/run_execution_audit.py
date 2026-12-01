@@ -25,9 +25,11 @@ from roco_arena.engine import (BattleEngine, BattleState, CombatantState,
                                StatBlock)
 from roco_arena.engine.state import Action
 
+# effect_failed：单条 effect 抛异常（resolve 不中断技能链）。它是代码缺陷而不是
+# "未解码"，同样不能记 ok——应对！阻断的 NameError 曾因此被判 run_ok。
 UNKNOWN_MARKS = ("unknown_effect", "effect_unresolved", "unsupported_rule",
                  "feature_condition_pending", "container_branch_pending",
-                 "feature_trigger_unknown")
+                 "feature_trigger_unknown", "effect_failed")
 
 
 def main() -> int:

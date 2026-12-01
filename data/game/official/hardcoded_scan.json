@@ -25,16 +25,16 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2933,
-     "code": "ratio = actor.hp * 10000 // max(1, actor.max_hp)",
+     "line": 2950,
+     "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
      ]
     },
     {
      "file": "effect_orders.py",
-     "line": 575,
-     "code": "hp_pct = ctx.user.hp / max(1, ctx.user.max_hp) * 10000",
+     "line": 590,
+     "code": "\"hp_bp\": ctx.user.hp * 10000 // max(1, ctx.user.max_hp),",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
      ]
@@ -113,7 +113,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2178,
+     "line": 2182,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -121,7 +121,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3128,
+     "line": 3131,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -129,7 +129,7 @@
     },
     {
      "file": "turn.py",
-     "line": 1046,
+     "line": 1052,
      "code": "pay = int(actor.max_hp * conv_bp / 10000) * missing",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -137,7 +137,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2197,
+     "line": 2201,
      "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -145,7 +145,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2191,
+     "line": 2195,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -208,7 +208,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2515,
+     "line": 2516,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"

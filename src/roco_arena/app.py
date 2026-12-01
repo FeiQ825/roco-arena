@@ -10,13 +10,14 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import __version__
 from . import repositories as repo
 from .config import ROOT, WEB_DIR
 from .core.stats import apply_nature, load_natures
 from .db import connect
 from .services import BattleService, DataService, MoveService, SpeciesService, TeamService, ValidationError
 
-app = FastAPI(title="roco-arena", version="0.2.0")
+app = FastAPI(title="roco-arena", version=__version__)
 
 
 def get_conn() -> Generator[sqlite3.Connection, None, None]:

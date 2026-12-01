@@ -40,6 +40,8 @@ UNRESOLVED_KINDS = {
     "container_branch_pending", "unknown_feature_ref",
     # 常驻监听（cm=26）没有运行时：之前被静默放过，这里必须计入缺口
     "feature_trigger_pending", "feature_trigger_unknown",
+    # 单条 effect 抛异常（resolve 不中断技能链）：是代码缺陷，不是"未解码"，同样计入缺口
+    "effect_failed",
 }
 
 

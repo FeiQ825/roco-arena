@@ -181,3 +181,25 @@ def test_vigilant_exit_on_zero_energy(data):
     evs = st.events[n0:]
     assert any(e["kind"] == "exit_marked" and e.get("feature") == "警惕" for e in evs)
     assert any(e["kind"] == "switch_in" and e["instance_id"] == "p-2" for e in evs)
+
+
+def test_counter_variant_chain_executes(data):
+    """应对变体里的 1003xxx「打断！」容器递归执行其参数 effect，不得静默失败。
+
+    官方结构（E0）：应对！阻断 7020521 = [1003001（order 3，add_des「打断！」，参数
+    [1],[1004055],[3]）]。旧实现递归时引用了未定义的 ref，NameError 被 resolve 的
+    effect_failed 吞掉——16 个「应对！」变体的附加效果一个都没执行过。
+    """
+    player = _pet(data, "p-1", "3001", "7020520")   # 阻断：应对状态
+    foe = _pet(data, "e-1", "3002", REST)
+    st = _state(data, player, foe)
+    engine = BattleEngine(st, data, seed=1)
+    engine.battle_start()
+
+    n0 = len(st.events)
+    engine.step(Action("move", move_slot=0), Action("move", move_slot=0))
+    evs = st.events[n0:]
+    assert any(e["kind"] == "counter_success" and e["side"] == "player" for e in evs)
+    chain = [e for e in evs if e["kind"] == "effect_chain" and e.get("effect_id") == "1003001"]
+    assert chain and chain[0]["chain"] == ["1004055"], "容器应展开到 1004055"
+    assert not any(e["kind"] == "effect_failed" for e in evs)

@@ -13,10 +13,12 @@ from . import buffs as bufmod
 from .effects import _apply_weather_state, stat_attrs_of
 
 
-def apply_prefix_effects(resolver, ctx, view, eff_def) -> bool:
+def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) -> bool:
     """按 effect id 前缀分派；返回 True 表示已消费。
 
     `eff_def` 是当前 EFFECT_CONF 行（兜底分支按 add_des 判能量族时需要）。
+    `ref` 是触发本效果的 skill_result 引用行；引用链（1034 队伍历史 /
+    1003 应对容器 / 1053 按层缩放）递归执行子效果时原样透传。
     """
     eid, order, etype = view.eid, view.order, view.etype
     groups, p0, params_flat = view.groups, view.p0, view.params_flat

@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import importlib
 import re
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,9 @@ from ..config import ROOT
 
 CONFIG_DIR = ROOT / "configs" / "pvp"
 DEFAULT_CONFIG_ID = "config0_official"
+# 配置 id 即文件名（<id>.yaml）：首字符字母数字，其后允许 ._-
+# 不允许纯点号（".."），更不允许路径分隔符。
+_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 
 # 代码内兜底；config0 文件是权威，缺失时仍能启动
 _DEFAULTS: dict[str, Any] = {
@@ -153,11 +157,18 @@ def _set_dotted(doc: dict[str, Any], dotted: str, value: Any) -> None:
         cur[parts[-1]] = value
 
 
-def _normalize(doc: dict[str, Any], path: Path | None = None) -> PVPConfig:
+def _normalize(doc: dict[str, Any], path: Path | None = None,
+               _chain: tuple[str, ...] = ()) -> PVPConfig:
     doc = copy.deepcopy(doc)
     base_id = doc.pop("extends", None)
     if base_id:
-        base = load_config(str(base_id)).as_dict()
+        # extends 链成环（自引用 / A→B→A）会无限递归到 RecursionError；
+        # 保存时就会 400，读取时给出可定位的错误而不是 500。
+        own = str(doc.get("id") or "<unnamed>")
+        chain = _chain + (own,)
+        if str(base_id) in chain:
+            raise ValueError("PVP 配置 extends 成环: " + " -> ".join(chain + (str(base_id),)))
+        base = load_config(str(base_id), _chain=chain).as_dict()
         merged = _deep_merge(base, doc)
     else:
         merged = _deep_merge(_DEFAULTS, doc)
@@ -186,21 +197,21 @@ def list_configs() -> list[PVPConfig]:
     for path in sorted(CONFIG_DIR.glob("*.yaml")):
         try:
             out.append(_normalize(_read(path), path))
-        except Exception:
+        except Exception as exc:      # noqa: BLE001 —— 单个坏文件不该拖垮整个列表
+            # 但也不能无声消失：服务器日志里要能看到是哪个文件、为什么。
+            warnings.warn(f"PVP 配置 {path.name} 解析失败，已跳过: {exc}",
+                          stacklevel=2)
             continue
     return out
 
 
-def load_config(config_id: str | None = None) -> PVPConfig:
+def load_config(config_id: str | None = None, *, _chain: tuple[str, ...] = ()) -> PVPConfig:
     want = str(config_id or DEFAULT_CONFIG_ID)
-    if re.fullmatch(r"[A-Za-z0-9_.-]+", want):
-        path = CONFIG_DIR / f"{want}.yaml"
-        if path.exists():
-            return _normalize(_read(path), path)
-    # 允许直接传相对路径（仅 configs/pvp 下）
+    if not _ID_RE.fullmatch(want):
+        raise ValueError(f"非法 PVP 配置 id: {want}")
     path = CONFIG_DIR / f"{want}.yaml"
     if path.exists():
-        return _normalize(_read(path), path)
+        return _normalize(_read(path), path, _chain=_chain)
     if want == DEFAULT_CONFIG_ID:
         return _normalize({**_DEFAULTS, "id": DEFAULT_CONFIG_ID,
                            "name": "官方 PVP 基准（内置兜底）", "locked": True})
@@ -213,8 +224,8 @@ def save_config(doc: dict[str, Any], *, config_id: str | None = None) -> PVPConf
     cid = str(config_id or data.get("id") or "").strip()
     if not cid:
         raise ValueError("配置缺少 id")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", cid):
-        raise ValueError("配置 id 只允许字母数字/._-，最长 64")
+    if not _ID_RE.fullmatch(cid):
+        raise ValueError("配置 id 须以字母数字开头，只允许字母数字/._-，最长 64")
     path = CONFIG_DIR / f"{cid}.yaml"
     if path.exists():
         existing = _normalize(_read(path), path)
@@ -223,17 +234,23 @@ def save_config(doc: dict[str, Any], *, config_id: str | None = None) -> PVPConf
     data["id"] = cid
     data.setdefault("schema_version", 1)
     data["locked"] = False
+    # 先校验再落盘：extends 成环 / 语法错误在写文件前就拒绝，否则会留下一个
+    # 一读就 RecursionError 的毒配置（之后列接口 500、用它开战也 500）。
+    cfg = _normalize(data, path)
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False),
                     encoding="utf-8")
-    return _normalize(data, path)
+    return cfg
 
 
 def delete_config(config_id: str) -> None:
-    path = CONFIG_DIR / f"{config_id}.yaml"
+    cid = str(config_id)
+    if not _ID_RE.fullmatch(cid):
+        raise ValueError(f"非法 PVP 配置 id: {cid}")
+    path = CONFIG_DIR / f"{cid}.yaml"
     if not path.exists():
-        raise ValueError(f"未知 PVP 配置: {config_id}")
+        raise ValueError(f"未知 PVP 配置: {cid}")
     cfg = _normalize(_read(path), path)
     if cfg.locked:
-        raise ValueError(f"配置 {config_id} 已锁定，不能删除")
+        raise ValueError(f"配置 {cid} 已锁定，不能删除")
     path.unlink()

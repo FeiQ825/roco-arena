@@ -662,16 +662,15 @@ class FeatureRuntime:
                              "feature_id": feature.skill_id,
                              "count": n34, "payloads": r34["payloads"],
                              "element_code": r34["element_code"],
-                             "kind": r34["kind"], "variant": r34["variant"],
+                             "entry_kind": r34["kind"], "variant": r34["variant"],
                              "evidence": "E0 effect order34 参数位 + desc"})
-        rule, owner_ref = None, None
+        rule = None
         for ref in feature.effects or []:
             bdef = data.buffs.get(str(ref.get("effect_id")))
             if not bdef:
                 continue
             rule = bo.entry_debt_rule(data, bdef)
             if rule:
-                owner_ref = ref
                 break
         if not rule:
             if did:
