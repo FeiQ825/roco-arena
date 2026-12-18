@@ -634,6 +634,19 @@ class BattleService:
                 data=data)
             if _viol:
                 raise ValidationError(_viol)
+        # 同一条进化链只能上 1 只（TeamService.create 已限制；旧库/外部导入兜底）。
+        _evo = teams._evolution_chain_map()
+        _mapping = getattr(data, "species_petbase_map", {}) or {}
+        for label, team in (("team_a", team_a), ("team_b", team_b)):
+            _chains: set[str] = set()
+            for m in team["members"]:
+                sid = str(m.get("species_id") or "")
+                pb = str((_mapping.get(sid) or {}).get("petbase_id") or sid)
+                chain = _evo.get(pb) or m.get("evolution_chain_id") or sid
+                if chain in _chains:
+                    raise ValidationError(
+                        f"{label}: duplicate evolution chain: {chain}")
+                _chains.add(chain)
         available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4
         # 回合上限由引擎按 mode_id 读官方 BATTLE_CONF.max_round（turn.BattleEngine），
         # 这里不再重复计算。
