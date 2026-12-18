@@ -31,17 +31,26 @@ def test_mode_rules_parsed():
     from roco_arena.pvp import mode_rules as mr
     r7001 = mr.parse(_mode("7001"))
     assert r7001["bloodlines"] == {19} and r7001["pool"] and len(r7001["pool"]) == 181
+    assert r7001["required"] == 3
     r8001 = mr.parse(_mode("8001"))
     assert r8001["bloodlines"] is None and len(r8001["pool"]) == 13
+    assert r8001["required"] == 1
     r10001 = mr.parse(_mode("10001"))
     assert r10001["bloodlines"] == {23, 24}
-    assert mr.parse(_mode("9001")) == {"pool": None, "bloodlines": None, "elements": None}
-    assert mr.parse(_mode("1001")) == {"pool": None, "bloodlines": None, "elements": None}
+    assert r10001["required"] == 3
+    assert mr.parse(_mode("9001")) == {
+        "pool": None, "bloodlines": None, "elements": None, "required": 0}
+    assert mr.parse(_mode("1001")) == {
+        "pool": None, "bloodlines": None, "elements": None, "required": 0}
     assert mr.parse(_mode("3001"))["elements"] == {"水"}
     assert mr.parse(_mode("4001"))["elements"] == {"虫"}
 
 
 def test_generation_satisfies_mode_rules(client):
+    from roco_arena.engine import EngineData
+    data = EngineData.load()
+    mapping = data.species_petbase_map
+    pool_8001 = mr_pool("8001")
     for mid in ("7001", "8001", "9001", "10001"):
         r = client.post("/api/teams/generate",
                         json={"seed": 77, "size": 3, "mode": mid})
@@ -53,9 +62,76 @@ def test_generation_satisfies_mode_rules(client):
         if mid == "10001":
             assert all(int(m["bloodline_id"]) in (23, 24) for m in members)
         if mid == "8001":
-            pool = {"焰火", "魔力猫", "水蓝蓝", "喵喵", "火花", "水灵", "火神",
-                    "喵呜", "叶冕魔力猫", "圣水守护", "烈火战神", "武斗酷猫", "波波拉"}
-            assert {m["name"] for m in members} <= pool
+            pbs = [
+                str((mapping.get(m["species_id"]) or {}).get("petbase_id") or "")
+                for m in members
+            ]
+            assert sum(pb in pool_8001 for pb in pbs) >= 1
+
+
+def mr_pool(mid):
+    """返回某模式 rule1 精灵池（测试用，避免重复读 JSON）。"""
+    raw = _mode(mid)["raw"]
+    return {str(x) for r in raw.get("rule_list") or []
+            if r.get("rule") == 1 for x in r.get("para") or []}
+
+
+def _manual_team(client, data, petbases, name):
+    species_by_pb = {}
+    for sid, row in data.species_petbase_map.items():
+        species_by_pb.setdefault(str(row.get("petbase_id") or ""), sid)
+    members = []
+    for pb in petbases:
+        sid = species_by_pb[pb]
+        moves = list((data.pet_skill_pools or {}).get(pb) or [])[:4]
+        assert len(moves) == 4, (pb, moves)
+        members.append({"species_id": sid, "moves": moves})
+    r = client.post("/api/teams", json={"name": name, "members": members})
+    assert r.status_code == 201, r.text
+    return r.json()["team_id"]
+
+
+def test_8001_requires_at_least_one_starter_pool_member_not_whole_team(client):
+    """8001 rule_num=1：只需 1 只御三家池精灵，其余 2 只可为任意合法精灵。"""
+    from roco_arena.engine import EngineData
+    data = EngineData.load()
+    ok = _manual_team(client, data, ["3001", "3004", "3008"], "8001-ok")
+    ok2 = _manual_team(client, data, ["3002", "3010", "3014"], "8001-ok2")
+    bad = _manual_team(client, data, ["3004", "3008", "3010"], "8001-bad")
+
+    r = client.post("/api/battles", json={
+        "team_a": ok, "team_b": ok2, "seed": 2, "mode": "8001",
+        "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 201, r.text
+
+    # bad 队 0 只匹配；即使对手 ok 队有 1 只匹配，也不能合并两队计数放行。
+    r = client.post("/api/battles", json={
+        "team_a": bad, "team_b": ok, "seed": 2, "mode": "8001",
+        "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 400, r.text
+    assert "至少需要 1 只" in r.text
+
+
+def test_8001_generation_can_fill_non_pool_slots(client):
+    """自动队只保证至少 1 只来自 13 池，不应把其余 2 个位置也锁死在该池。"""
+    from roco_arena.engine import EngineData
+    data = EngineData.load()
+    mapping = data.species_petbase_map
+    pool = mr_pool("8001")
+    saw_outside = False
+    for seed in range(1, 21):
+        r = client.post("/api/teams/generate",
+                        json={"seed": seed, "size": 3, "mode": "8001"})
+        assert r.status_code == 201, (seed, r.text)
+        pbs = [
+            str((mapping.get(m["species_id"]) or {}).get("petbase_id") or "")
+            for m in r.json()["members"]
+        ]
+        assert sum(pb in pool for pb in pbs) >= 1, (seed, pbs)
+        saw_outside = saw_outside or any(pb not in pool for pb in pbs)
+    assert saw_outside
 
 
 def test_battle_accepts_mode_generated_team(client):

@@ -248,7 +248,9 @@ class TeamService:
         if _magic_rule.get("requires_evolution"):
             # 进化之力只能对 1041001 可进化形态使用；自动队直接只从中抽
             candidates = [c for c in candidates if pm.can_evolve(data, c[1])]
-        # 模式阵容限制（PVP_CONF.rule_list）：rule1 可携带池 / rule3 血脉
+        # 模式阵容限制（PVP_CONF.rule_list + rule_num）：rule1 条件精灵池 /
+        # rule3 血脉；至少 rule_num 只同时满足，官方客户端达到数量后其余成员
+        # 可自由选择（8001 rule_num=1）。
         _rules = _mode_rules.parse(_mode_obj)
         _rand_pool = _mode_rules.random_pet_pool(_mode_obj, data)
         if _rand_pool:
@@ -263,29 +265,45 @@ class TeamService:
                 if len(_u2) >= 4:
                     filtered.append((_sid, _pb, _sp, _u2))
             candidates = filtered
-        if _rules["pool"]:
-            candidates = [c for c in candidates if str(c[1]) in _rules["pool"]]
         if _rules.get("elements"):
             _need_elems = set(_rules["elements"])
             candidates = [
                 c for c in candidates
                 if _need_elems & set((data.pet_elements or {}).get(str(c[1])) or [])
             ]
-        _blood_pool = (sorted(_rules["bloodlines"]) if _rules["bloodlines"]
+        _rule_pool = _rules["pool"]
+        _rule_bloodlines = _rules["bloodlines"]
+        _rule_required = (int(_rules.get("required") or 0)
+                          if (_rule_pool is not None or _rule_bloodlines is not None)
+                          else 0)
+        _blood_pool = (sorted(_rule_bloodlines) if _rule_bloodlines
                        else list(range(1, 19)))
         rng.shuffle(candidates)
         evo = self._evolution_chain_map()
         chosen: list[tuple] = []
         chains: set[str] = set()
-        for cand in candidates:
-            sid, pb, sp, _ = cand
-            chain = evo.get(pb) or sp["evolution_chain_id"] or sid
-            if chain in chains:
-                continue
-            chains.add(chain)
-            chosen.append(cand)
-            if len(chosen) >= size:
-                break
+
+        def _take(cands: list[tuple], limit: int) -> None:
+            for cand in cands:
+                if len(chosen) >= limit:
+                    break
+                sid, pb, sp, _ = cand
+                chain = evo.get(pb) or sp["evolution_chain_id"] or sid
+                if chain in chains:
+                    continue
+                chains.add(chain)
+                chosen.append(cand)
+
+        if _rule_required > 0:
+            _need_rule = min(_rule_required, size)
+            _matching = [c for c in candidates
+                         if _rule_pool is None or str(c[1]) in _rule_pool]
+            _take(_matching, _need_rule)
+            if len(chosen) < _need_rule:
+                raise ValidationError(
+                    f"only {len(chosen)} legal evolution chains satisfy mode rule "
+                    f"(need {_need_rule})")
+        _take(candidates, size)
         if len(chosen) < size:
             raise ValidationError(f"only {len(chosen)} legal evolution chains available")
         members = []
@@ -539,15 +557,17 @@ class BattleService:
                     raise ValidationError(
                         f"{mode.get('name_zh') or mode.get('pvp_mode_id')} requires "
                         f"{team_num} members, {label} has {len(team['members'])}")
-        # 模式阵容限制（PVP_CONF.rule_list：rule1 可携带池 / rule3 血脉）
+        # 模式阵容限制（PVP_CONF.rule_list + rule_num）：按单队校验，不能把
+        # 双方合并计数（否则 8001 required=1 可被另一队多出的御三家抵消）。
         from .pvp import mode_rules as _mode_rules
-        _viol = _mode_rules.validate(
-            mode, list(team_a["members"]) + list(team_b["members"]),
-            getattr(data, "species_petbase_map", {}) or {},
-            pet_elements=getattr(data, "pet_elements", {}) or {},
-            data=data)
-        if _viol:
-            raise ValidationError(_viol)
+        for label, team in (("team_a", team_a), ("team_b", team_b)):
+            _viol = _mode_rules.validate(
+                mode, list(team["members"]),
+                getattr(data, "species_petbase_map", {}) or {},
+                pet_elements=getattr(data, "pet_elements", {}) or {},
+                data=data)
+            if _viol:
+                raise ValidationError(_viol)
         available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4
         # 回合上限由引擎按 mode_id 读官方 BATTLE_CONF.max_round（turn.BattleEngine），
         # 这里不再重复计算。

@@ -37,7 +37,9 @@
 | 10001 | 奇异对决（奇异/污染血脉） | 3 | 2 |
 
 模式阵容限制（`PVP_CONF.rule_list` / `des`，E0）：7001 全员首领血脉 + 181 池；
-8001 限定 13 池；10001 全员血脉 23/24；**3001 激流对决全队必须有水系**；
+8001 至少 1 只来自 13 只御三家池、其余 2 只不限（`rule_num=1`；客户端
+`UMG_Pet_TeamReplace_C.lua` 达到匹配数后忽略 rule_list）；10001 全员血脉 23/24；
+**3001 激流对决全队必须有水系**；
 **4001 虫虫对决全队必须有虫系**；9001/1001–6001 无额外限制。
 命运对决 **2001 / 9001** 的随机精灵从官方 `PVP_RANDOM_PET_LIBRARY_CONF`（176 池）抽取。
 排位模式 **5001** 开启 `pvp_rank_is_open_limit_pet_skill=1`：`PVP_RANK_SKILL_BAN_CONF`
@@ -63,9 +65,11 @@
 - 技能 carrier：cast_moment=24 的状态载体在入场挂载（orders 6/17/19/35/40/53/64/67/68/73/89/93/100/132/142/151/160；order17 中 tt=None 的入场展开、tt=7 的回合末展开；order64 scope=1 按 1–4 号位匹配；order150 选择分支与 order151 累计回复另有路径；117/52/43 等消费端自读 move.effects 不重复挂）。order68 按事件通知（冻结/中毒/减益/偷能/蓄力）驱动计数，覆盖冷冻、恋恋不舍、灵扰、深红龙击、画龙点睛、投毒。
 - 模式：team_num 强制、can_switch/can_escape/flee、同速权重、双方同时换人/应对、
   传动回合开始、面板公式进生产。
-- 模式阵容限制：`mode_rules` 读取 `PVP_CONF.rule_list`（rule1 精灵池 / rule3 血脉）
-  与 3001/4001 官方描述系别限制（水/虫）、排位 5001 的 pet×skill 禁用；
-  `TeamService.generate` 按同一规则过滤，`BattleService.start` 再次校验，不满足返回 400。
+- 模式阵容限制：`mode_rules` 读取 `PVP_CONF.rule_list` + `rule_num`（rule1 精灵池 /
+  rule3 血脉；至少 `rule_num` 只同时满足全部 rule_list 限制）与 3001/4001 官方
+  描述系别限制（水/虫）、排位 5001 的 pet×skill 禁用；`TeamService.generate`
+  先保证 `rule_num` 个匹配位，再填剩余位；`BattleService.start` 按**单队**再次
+  校验（不合并双方计数），不满足返回 400。
 - 防御类技能连续使用限制：`config0_official.turn.defense_no_repeat=true`；
   `legal_actions` 过滤 + `_execute_action` 拦截（事件 `defense_blocked`），
   换人/普通行动后解除（`last_turn_category`）。
