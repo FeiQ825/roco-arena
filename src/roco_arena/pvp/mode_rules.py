@@ -45,6 +45,27 @@ def parse(mode: dict[str, Any] | None) -> dict[str, Any]:
     return {"pool": pool, "bloodlines": bloodlines, "elements": elements}
 
 
+def pet_skill_bans(mode: dict[str, Any] | None, data) -> dict[str, set[str]]:
+    """排位赛 pet×skill 禁用（PVP_RANK_SKILL_BAN_CONF）。
+
+    启用条件：模式行 `raw.pvp_rank_is_open_limit_pet_skill == 1`（当前仅 5001 排位）。
+    表按 `skill_ban_group_id=1` 分组，`is_open=1` 的行生效；
+    返回 {petbase_id: set(skill_id)}。
+    """
+    raw = (mode or {}).get("raw") or {}
+    if int(raw.get("pvp_rank_is_open_limit_pet_skill") or 0) != 1:
+        return {}
+    groups = getattr(data, "pvp_skill_bans", {}) or {}
+    group = groups.get("1") if isinstance(groups, dict) else None
+    if not isinstance(group, dict):
+        return {}
+    out: dict[str, set[str]] = {}
+    for pb, ids in group.items():
+        if isinstance(ids, (list, tuple, set)):
+            out[str(pb)] = {str(x) for x in ids}
+    return out
+
+
 def resolve_petbase(member: dict, mapping: dict) -> str:
     """队伍成员 → 官方 PETBASE id（与 services._combatant_from_member 同口径）。"""
     sid = str(member.get("species_id") or "")

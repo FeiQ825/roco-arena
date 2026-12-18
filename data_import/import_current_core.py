@@ -266,6 +266,37 @@ def main() -> int:
         "modes": modes, "battle_types": battle_types,
     })
 
+    # ---- pvp_skill_bans.json（排位赛 pet×skill 禁用，PVP_RANK_SKILL_BAN_CONF）----
+    bans_path = SRC / "PVP_RANK_SKILL_BAN_CONF.json"
+    if bans_path.exists():
+        bans_rows = json.loads(bans_path.read_text(encoding="utf-8")).get("RocoDataRows") or {}
+        grouped: dict[str, dict[str, list[str]]] = {}
+        for row in bans_rows.values():
+            if int(row.get("is_open") or 0) != 1:
+                continue
+            gid = str(row.get("skill_ban_group_id") or 1)
+            pb_id = str(row.get("pet_base_id") or "")
+            if not pb_id:
+                continue
+            skills_banned = [str(x) for x in (row.get("skill_id") or [])]
+            if not skills_banned:
+                continue
+            bucket = grouped.setdefault(gid, {}).setdefault(pb_id, [])
+            for sid in skills_banned:
+                if sid not in bucket:
+                    bucket.append(sid)
+        write("pvp_skill_bans.json", {
+            "schema_version": 1,
+            "source": "当前版本 PVP_RANK_SKILL_BAN_CONF（E0）",
+            "note": "排位模式 5001 的 pvp_rank_is_open_limit_pet_skill=1 时启用；"
+                    "skill_ban_group_id=1，is_open=1 的行生效。",
+            "counts": {"rows": len(bans_rows),
+                       "groups": len(grouped),
+                       "ban_pairs": sum(len(v) for g in grouped.values()
+                                        for v in g.values())},
+            "bans": grouped,
+        })
+
     print(f"迁移完成: skills={len(skills)} features={len(features)}({fcounts}) "
           f"effects={len(eff)} buffs={len(buffs)} bases={len(bb)} "
           f"meta={len(meta)}(应对配对 {n_paired}/{n_var}) "

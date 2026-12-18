@@ -180,6 +180,16 @@ class TeamService:
         from .pvp import mode_rules as _mode_rules
         _mode_obj = _mode_rules.find_mode(data, mode)
         _rules = _mode_rules.parse(_mode_obj)
+        _bans = _mode_rules.pet_skill_bans(_mode_obj, data)
+        if _bans:
+            filtered = []
+            for cand in candidates:
+                _sid, _pb, _sp, _usable = cand
+                _bset = _bans.get(str(_pb), set())
+                _u2 = [u for u in _usable if str(u[0]) not in _bset]
+                if len(_u2) >= 4:
+                    filtered.append((_sid, _pb, _sp, _u2))
+            candidates = filtered
         if _rules["pool"]:
             candidates = [c for c in candidates if str(c[1]) in _rules["pool"]]
         if _rules.get("elements"):
@@ -487,6 +497,19 @@ class BattleService:
                 side.magic_uses = uses
                 side.magic_cooldown = 0
             sides[side_key] = side
+        # 排位赛 pet×skill 禁用校验（PVP_RANK_SKILL_BAN_CONF；模式 5001 开启）
+        _bans = _mode_rules.pet_skill_bans(mode, data)
+        if _bans:
+            for side_key, side in sides.items():
+                for c in side.team:
+                    bset = _bans.get(str(c.species_id))
+                    if not bset:
+                        continue
+                    for ms in c.move_slots:
+                        if ms.move.skill_id in bset:
+                            raise ValidationError(
+                                f"排位赛禁用技能：{c.name}（{c.species_id}）不能携带 "
+                                f"{ms.move.name_zh}（{ms.move.skill_id}）")
         battle.sides = sides
         battle.field = FieldState()
 

@@ -106,3 +106,56 @@ def test_water_and_bug_modes_generate_and_validate_elements(client):
     })
     assert r.status_code == 400, r.text
     assert "激流对决" in r.text
+
+
+def test_ranked_skill_ban_table_and_battle_rejection(client):
+    """排位 5001 启用 PVP_RANK_SKILL_BAN_CONF：水蓝蓝不能携带润泽 7050220。"""
+    from roco_arena.engine import EngineData
+    from roco_arena.pvp import mode_rules as mr
+    data = EngineData.load()
+    bans = mr.pet_skill_bans(_mode("5001"), data)
+    assert "3002" in bans and "7050220" in bans["3002"]
+    assert mr.pet_skill_bans(_mode("1001"), data) == {}
+
+    # 用一次普通生成拿到 6 个不同进化链的合法物种，再改造成 6 人手动队；
+    # 其中 1 只换成水蓝蓝 NO.008 并携带禁用技能 7050220。
+    gen = client.post("/api/teams/generate", json={"seed": 11, "size": 6}).json()
+    mapping = data.species_petbase_map
+    keep = []
+    for m in gen["members"]:
+        pb = str((mapping.get(m["species_id"]) or {}).get("petbase_id") or "")
+        if pb in ("3002", "3033", "3005") or m["name"] in ("水蓝蓝", "波波拉", "水灵"):
+            continue
+        pool = list((data.pet_skill_pools or {}).get(pb) or [])[:4]
+        keep.append({"species_id": m["species_id"], "moves": pool})
+    assert len(keep) >= 5
+    members = keep[:5] + [{
+        "species_id": "NO.008",
+        "moves": ["7050220", "7050160", "7020780", "7020880"],
+    }]
+    bad = client.post("/api/teams", json={"name": "禁用技能测试", "members": members})
+    assert bad.status_code == 201, bad.text
+    ok = client.post("/api/teams/generate",
+                     json={"seed": 11, "size": 6, "mode": "5001"}).json()
+    r = client.post("/api/battles", json={
+        "team_a": bad.json()["team_id"], "team_b": ok["team_id"],
+        "seed": 2, "mode": "5001",
+        "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 400, r.text
+    assert "排位赛禁用技能" in r.text
+
+
+def test_ranked_generation_avoids_banned_pet_skill(client):
+    """排位 5001 自动队生成的队伍可正常开战（不携带禁用组合）。"""
+    for seed in (21, 22):
+        ta = client.post("/api/teams/generate",
+                         json={"seed": seed, "size": 6, "mode": "5001"}).json()
+        tb = client.post("/api/teams/generate",
+                         json={"seed": seed + 100, "size": 6, "mode": "5001"}).json()
+        r = client.post("/api/battles", json={
+            "team_a": ta["team_id"], "team_b": tb["team_id"],
+            "seed": 3, "mode": "5001",
+            "agent_player": "random", "agent_opponent": "random",
+        })
+        assert r.status_code == 201, (seed, r.text)

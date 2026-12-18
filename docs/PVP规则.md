@@ -39,6 +39,8 @@
 模式阵容限制（`PVP_CONF.rule_list` / `des`，E0）：7001 全员首领血脉 + 181 池；
 8001 限定 13 池；10001 全员血脉 23/24；**3001 激流对决全队必须有水系**；
 **4001 虫虫对决全队必须有虫系**；9001/1001–6001 无额外限制。
+排位模式 **5001** 开启 `pvp_rank_is_open_limit_pet_skill=1`：`PVP_RANK_SKILL_BAN_CONF`
+（如 水蓝蓝/波波拉/水灵 禁带 润泽 `7050220`；火羽/烈钻鸟/长尾火鸟 禁带 幽灵爆发 `7170170`）。
 
 ## 2. 引擎已实现（玩家口径）
 
@@ -61,8 +63,8 @@
 - 模式：team_num 强制、can_switch/can_escape/flee、同速权重、双方同时换人/应对、
   传动回合开始、面板公式进生产。
 - 模式阵容限制：`mode_rules` 读取 `PVP_CONF.rule_list`（rule1 精灵池 / rule3 血脉）
-  与 3001/4001 官方描述系别限制（水/虫）；`TeamService.generate` 按同一规则过滤，
-  `BattleService.start` 再次校验，不满足返回 400。
+  与 3001/4001 官方描述系别限制（水/虫）、排位 5001 的 pet×skill 禁用；
+  `TeamService.generate` 按同一规则过滤，`BattleService.start` 再次校验，不满足返回 400。
 - 防御类技能连续使用限制：`config0_official.turn.defense_no_repeat=true`；
   `legal_actions` 过滤 + `_execute_action` 拦截（事件 `defense_blocked`），
   换人/普通行动后解除（`last_turn_category`）。
