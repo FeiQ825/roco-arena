@@ -469,6 +469,11 @@ class FeatureRuntime:
         sync = getattr(self.engine, "_sync_order100_skill_counters", None)
         if callable(sync):
             sync()
+        # order 93/101 迸发计时：入场后首次行动可用；连续负荷 +1 次。
+        # 必须放在 feature 判空之前：无特性精灵的技能自身也可带 order93 carrier。
+        from . import buff_orders as _bo101
+        if any(True for _ in _bo101._bases_of(self.engine.data, cur, _bo101.ORDER_BURST)):
+            cur.ability_state["burst_left"] = 1 + _bo101.order101_extend(self.engine.data, cur)
         feature = self.feature_of(cur)
         if not feature:
             return
@@ -496,10 +501,6 @@ class FeatureRuntime:
                                      "total_cost": total,
                                      "threshold": _rule72["threshold"],
                                      "evidence": "E0 order 72"})
-        # order 93/101 迸发计时：入场后首次行动可用；连续负荷 +1 次
-        from . import buff_orders as _bo101
-        if any(True for _ in _bo101._bases_of(self.engine.data, cur, _bo101.ORDER_BURST)):
-            cur.ability_state["burst_left"] = 1 + _bo101.order101_extend(self.engine.data, cur)
         # order 84 衡量：入场时复制敌方当前所有正向增益
         if _bo114.order84_active(self.engine.data, cur):
             from . import buffs as _bm84

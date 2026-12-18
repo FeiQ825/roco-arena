@@ -1109,6 +1109,15 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             self.log({"kind": "first_action_bonus", "side": side_id,
                       "instance_id": actor.instance_id, "slot": slot.slot_index,
                       "use_count": slot.use_count, "evidence": "E0 order 15"})
+        # order 93 kind=4：迸发使本技能使用次数额外 +N（双联脉冲 7110350）
+        from . import buff_orders as _bo_burst
+        _burst_uses = _bo_burst.burst_use_count_add(self.data, actor, move)
+        if _burst_uses:
+            slot.use_count += _burst_uses
+            self.log({"kind": "order93_use_count", "side": side_id,
+                      "target": actor.instance_id, "skill": move.skill_id,
+                      "delta": _burst_uses, "use_count": slot.use_count,
+                      "evidence": "E0 order93 kind4 → order108 code5"})
         # 最近使用技能（order 161 翻垃圾桶：敌方最近使用过的技能）
         side.last_move_id = move.skill_id
         # 队伍级技能使用史（order 100「入场前己方精灵每放1次X系技能」，E0 参数）

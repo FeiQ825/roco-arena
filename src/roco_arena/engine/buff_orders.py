@@ -1420,6 +1420,45 @@ def burst_cost_add(data: EngineData, actor: CombatantState, move) -> int:
                if k == _BURST_COST and isinstance(v, int))
 
 
+def _burst_payload_use_count(data: EngineData, payload: int) -> int:
+    """order93 类型4 的 payload：若为 order108 属性码5（使用次数），返回加值。
+
+    双联脉冲 7110350 → 20930100(base 2093010 [7110350],[4],[21080090]) →
+    21080090(base 2108009 order108 [5],[1],[1],[1]) = 本技能使用次数+1。
+    """
+    bdef = data.buffs.get(str(payload))
+    if not bdef:
+        return 0
+    total = 0
+    for base_id in bdef.get("buff_base_ids") or []:
+        base = data.buff_bases.get(str(base_id))
+        if not base or int(base.get("buffbase_order") or 0) != ORDER_PRIORITY_MOD:
+            continue
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 4:
+            continue
+        try:
+            attr = int((groups[0] or [0])[0] or 0)
+            mode = int((groups[2] or [1])[0] or 1)
+            val = int((groups[3] or [0])[0] or 0)
+        except (TypeError, ValueError, IndexError):
+            continue
+        if attr == 5 and mode == 1:
+            total += val
+    return total
+
+
+def burst_use_count_add(data: EngineData, actor: CombatantState, move) -> int:
+    """order 93 类型 4：迸发使本技能使用次数额外增加（E0 双联脉冲）。"""
+    if burst_left(actor) <= 0:
+        return 0
+    total = 0
+    for kind, val in _burst_rows(data, actor, move):
+        if kind == 4 and isinstance(val, int) and val:
+            total += _burst_payload_use_count(data, val)
+    return total
+
+
 # ---------------- 监视 buff 触发族（order 63 静态判定）----------------
 # 结构：[0],[0],[0],[监视 buff 列表],[payload 列表],[模式]
 # 锚点（E0 desc）：冰钻 [20580010],[20580010]（目标有冻结→施加冻结 buff）；
