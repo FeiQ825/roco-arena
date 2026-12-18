@@ -547,11 +547,15 @@ class TeamService:
             height = m.get("height_m")
             if height is None and form.get("height_min") is not None and form.get("height_max") is not None:
                 height = round((form["height_min"] + form["height_max"]) / 2, 3)
-            normalized.append({
-                **m, "species_id": sp["id"], "form_id": form.get("id") or m.get("form_id"),
-                "name": m.get("name") or sp["name_zh"], "weight_kg": weight, "height_m": height,
-                "source": "user", "evidence": "E3",
-            })
+            _member = {**m, "species_id": sp["id"],
+                       "form_id": form.get("id") or m.get("form_id"),
+                       "name": m.get("name") or sp["name_zh"],
+                       "weight_kg": weight, "height_m": height,
+                       "source": "user", "evidence": "E3"}
+            # 新队伍必须分配新的 instance_id；直接把已有 team_get 成员回传时，
+            # 旧 instance_id 会触发 spirit_instances 主键冲突（服务层 roundtrip）。
+            _member.pop("instance_id", None)
+            normalized.append(_member)
         team_id = _team_id()
         from .pvp.config import DEFAULT_CONFIG_ID, load_config
         pvp_config = load_config(data.get("config_id") or DEFAULT_CONFIG_ID)

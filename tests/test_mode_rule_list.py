@@ -293,6 +293,26 @@ def test_ambiguous_mode_name_is_rejected(client):
     assert "ambiguous battle mode" in g.text
 
 
+def test_generated_team_members_roundtrip_direct_service(db_file):
+    """Service 层：team_get 成员带 instance_id，重新 create 必须分配新实例而非主键冲突。"""
+    import sqlite3
+    from roco_arena.services import TeamService
+
+    conn = sqlite3.connect(db_file)
+    conn.row_factory = sqlite3.Row
+    svc = TeamService(conn)
+    modes = ("1001", "2001", "3001", "4001", "5001",
+             "6001", "7001", "8001", "9001", "10001")
+    for mid in modes:
+        team = svc.generate(seed=7, mode=mid)
+        old_ids = {m["instance_id"] for m in team["members"]}
+        created = svc.create({"name": f"direct-rt-{mid}",
+                              "members": team["members"]})
+        assert [m["species_id"] for m in created["members"]] == \
+               [m["species_id"] for m in team["members"]]
+        assert {m["instance_id"] for m in created["members"]}.isdisjoint(old_ids)
+
+
 def test_random_modes_use_official_random_pet_library(client):
     """命运对决 2001 / 9001 只能从 PVP_RANDOM_PET_LIBRARY_CONF 抽精灵。"""
     from roco_arena.engine import EngineData
