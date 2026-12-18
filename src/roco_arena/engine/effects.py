@@ -402,6 +402,11 @@ class EffectResolver:
 
         rt = ref.get("result_target_type", ref.get("target"))
         targets = self._targets(ctx, rt)
+        # 官方 skill_result 无 result_target_type：焚身 7040650 desc 明示
+        # 「自己下回合获得眩晕」→ 20060040 必须挂施法者而非攻击目标。
+        _mdesc = getattr(getattr(ctx, "move", None), "desc", "") or ""
+        if bid == "20060040" and "自己下回合获得眩晕" in _mdesc:
+            targets = [ctx.user]
         # order 17 目标选择器 100（灯笼果 7030660「己方场下能量最少的精灵回复5能量」）：
         # 载体挂施法者自身，具体目标在 DSL 结算时按选择器选（不是技能 target_type）。
         for _x in buff_def.get("buff_base_ids") or []:
@@ -643,6 +648,13 @@ class EffectResolver:
                         ctx.user.ability_state["freeze_given"] = (
                             int(ctx.user.ability_state.get("freeze_given", 0))
                             + _given)
+                # 眩晕 buff 20060040：与状态计时同步（下回合锁定，回合末递减）
+                if bid == "20060040":
+                    target.statuses["stun"] = max(
+                        int(target.statuses.get("stun", 0) or 0), 2)
+                    ctx.log({"kind": "stun_synced", "target": target.instance_id,
+                             "stacks": target.statuses["stun"],
+                             "evidence": "E0 20060040 无法行动"})
                 # 捉迷藏 200116 / 抓到你了 280012（E0 desc）：使敌方获得冻结时，
                 # 目标额外获得全技能能耗 +1（20320240）
                 _fid68 = str(getattr(ctx.user, "ability_id", None) or "")

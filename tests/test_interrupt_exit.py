@@ -203,3 +203,23 @@ def test_counter_variant_chain_executes(data):
     chain = [e for e in evs if e["kind"] == "effect_chain" and e.get("effect_id") == "1003001"]
     assert chain and chain[0]["chain"] == ["1004055"], "容器应展开到 1004055"
     assert not any(e["kind"] == "effect_failed" for e in evs)
+
+
+def test_fenshen_self_stun_and_recovery(data):
+    """焚身 7040650：自己下回合眩晕（order6 mode3 + 20060040 计时），1 回合后恢复。"""
+    player = _pet(data, "p-1", "3001", "7040650")
+    foe = _pet(data, "e-1", "3002", PLAIN)
+    st = _state(data, player, foe)
+    engine = BattleEngine(st, data, seed=1)
+    engine.battle_start()
+
+    engine.step(Action("move", move_slot=0), Action("gather"))
+    assert player.statuses.get("stun") == 1
+    assert any(x.buff_id == "20060040" for x in player.active_buffs)
+    assert not any(x.buff_id == "20060040" for x in foe.active_buffs)
+    assert engine.legal_actions("player") == [Action("wait")]
+
+    engine.step(Action("wait"), Action("gather"))
+    assert not player.statuses.get("stun")
+    assert not any(x.buff_id == "20060040" for x in player.active_buffs)
+    assert any(a.kind == "move" for a in engine.legal_actions("player"))

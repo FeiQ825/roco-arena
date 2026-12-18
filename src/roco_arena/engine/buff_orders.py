@@ -2388,6 +2388,27 @@ def order141_cost_mult(data: EngineData, actor: CombatantState) -> int:
 ORDER_SLOT_RESTRICT = 6
 
 
+def order6_action_bans(data: EngineData, actor: CombatantState) -> set[int]:
+    """order6 mode=3：禁止行动码（E0 样本）。
+
+    2006001 深度睡眠 [2] / 2006003 眩晕 [1,2] → 无法行动；
+    2006006 封禁聚能 [1] → 禁止聚能。1=gather, 2=move。
+    """
+    out: set[int] = set()
+    for base in _bases_of(data, actor, ORDER_SLOT_RESTRICT):
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 4:
+            continue
+        try:
+            mode = int((groups[0] or [0])[0] or 0)
+        except (TypeError, ValueError, IndexError):
+            continue
+        if mode != 3:
+            continue
+        out.update(int(v) for v in groups[3] if isinstance(v, int) and v > 0)
+    return out
+
+
 def slot_restriction(data: EngineData, actor: CombatantState) -> set[int] | None:
     """返回允许的槽位索引集合（0-based）；无限制返回 None。"""
     allowed: set[int] | None = None

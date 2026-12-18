@@ -205,6 +205,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         if cur.statuses.get("stun") or any(
                 b.buff_id in ("20060020", "20060021") for b in getattr(cur, 'active_buffs', [])):
             return [Action("wait")]
+        from . import buff_orders as _bo6_ban
+        _action_bans = _bo6_ban.order6_action_bans(self.data, cur)
+        if 1 in _action_bans and 2 in _action_bans:
+            return [Action("wait")]
         if not cur.is_alive():
             # E4 工程默认：力竭强制下场不受"禁止更换"拦截（官方数据无反证，
             # 不放行则无解局面；见 switch_lock.yaml evidence）
@@ -212,7 +216,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 actions.append(Action("switch", switch_slot=i))
             return actions or [Action("wait")]
 
-        actions.append(Action("gather"))
+        if 1 not in _action_bans:
+            actions.append(Action("gather"))
         # 逃跑：BATTLE_CONF.can_escape=1（PVP 全模式）。AI 不使用，但合法动作必须暴露。
         if self.can_escape:
             actions.append(Action("flee"))
@@ -221,6 +226,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         from . import buff_orders as _bo6
         allowed_slots = _bo6.slot_restriction(self.data, cur)
         for slot in cur.active_moves():
+            if 2 in _action_bans:
+                break
             if allowed_slots is not None and slot.slot_index not in allowed_slots:
                 continue
             cd = cur.cooldowns.get(slot.slot_index, 0)
@@ -3218,6 +3225,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 cur.statuses["stun"] -= 1
                 if cur.statuses["stun"] <= 0:
                     cur.statuses.pop("stun", None)
+                    if bufmod.get_buff(cur, "20060040") is not None:
+                        bufmod.remove_buff(cur, "20060040")
                     self.log({"kind": "stun_end", "side": sid,
                               "target": cur.instance_id})
 
