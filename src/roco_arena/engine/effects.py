@@ -352,7 +352,12 @@ class EffectResolver:
                         for x in (_buf6.get("buff_base_ids") or [])
                     }
                     _tt6 = int(getattr(ctx.move, "target_code", 0) or 0)
-                    if 94 in _ord6 or (142 in _ord6 and _tt6 == 9):
+                    # order142 自施加载体：target_code=9 或引用显式 target=1（自己）。
+                    # 甜心续航 7160200 的 21420050（target=1，desc「自己…回复40%」）
+                    # 必须在本回合落地后才能经 2142005→20640920→1005040 回血。
+                    _rt6 = int(ref.get("target") or 0)
+                    if 94 in _ord6 or (142 in _ord6
+                                       and (_tt6 == 9 or _rt6 == 1)):
                         _hit = True
             # cast_moment=9 特殊时点：两类已锚定 buff 在技能结算时直接施加：
             # - order48 mode=5「返场」（远程访问 7110370，DESC_NOTE 1024 E0）

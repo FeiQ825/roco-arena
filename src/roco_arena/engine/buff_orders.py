@@ -1330,14 +1330,20 @@ def slot_position_payloads(data: EngineData, actor: CombatantState,
     """
     _init_refs(data)
     bases = list(_bases_of(data, actor, ORDER_SLOT_POSITION))
+    # 去重：技能行的 117 ref 挂上 buff 后，_bases_of 已能读到同一 base，
+    # 不能再从 move.effects 重复追加（否则 21170010 被算两次：9 层变 18 层）。
+    seen = {str(b.get("id")) for b in bases
+            if isinstance(b, dict) and b.get("id") is not None}
     for ref in getattr(move, "effects", []) or []:
         bdef = data.buffs.get(str(ref.get("effect_id")))
         if not bdef:
             continue
         for x in bdef.get("buff_base_ids") or []:
             base = data.buff_bases.get(str(x))
-            if base and base.get("buffbase_order") == ORDER_SLOT_POSITION:
+            if (base and base.get("buffbase_order") == ORDER_SLOT_POSITION
+                    and str(base.get("id")) not in seen):
                 bases.append(base)
+                seen.add(str(base.get("id")))
     out: list[str] = []
     for base in bases:
         grp = [(bp.get("params") or [None])[0]

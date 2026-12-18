@@ -64,6 +64,40 @@ def main() -> int:
             if eid and lv:
                 legacy_levels[(k, str(eid))] = int(lv)
 
+    # 目标类型回退源：当前版 skill_result 同样移除了 result_target_type。
+    # 仅当 aoe 快照与当前版的 desc 和 skill_result 序列（effect_id/cast_moment）
+    # 完全一致时，才按引用序号回填；描述/序列变动的一律不回填，避免旧版目标污染。
+    # 官方实证（aoe BinData）：7160200 甜心续航的 4 条引用依次为
+    # [2(敌方), 1(自己), 1(自己), 2(敌方)]，与 desc「自己和敌方获得萌化」一致。
+    # order40 监视族已有专门运行时（守护者/海象冰屋/天光等），aoe 快照的
+    # result_target_type=5（UNDER_ALLY）会让监视载体落到场下而脱离现有入口结算，
+    # 因此 order40 buff 不回填 target，维持原有专门路径。
+    order40_buffs: set[str] = set()
+    for _bid, _bdef in buf.items():
+        if any(int((bb.get(str(x)) or {}).get("buffbase_order") or 0) == 40
+               for x in (_bdef.get("buff_base_ids") or [])):
+            order40_buffs.add(str(_bid))
+
+    legacy_targets: dict[str, list[int | None]] = {}
+    for k, s in aoe_sk.items():
+        cur_s = sk.get(k)
+        if not cur_s:
+            continue
+        if (cur_s.get("desc") or "") != (s.get("desc") or ""):
+            continue
+        a_refs = s.get("skill_result") or []
+        c_refs = cur_s.get("skill_result") or []
+        if len(a_refs) != len(c_refs):
+            continue
+        if any((ar.get("effect_id"), ar.get("cast_moment"))
+               != (cr.get("effect_id"), cr.get("cast_moment"))
+               for ar, cr in zip(a_refs, c_refs)):
+            continue
+        rts = [None if str(ar.get("effect_id")) in order40_buffs
+               else ar.get("result_target_type") for ar in a_refs]
+        if any(rt is not None for rt in rts):
+            legacy_targets[str(k)] = rts
+
     codes = (yaml.safe_load((OUT / "element_codes.yaml").read_text(encoding="utf-8")) or {}).get("codes", {})
     dam2zh = {int(k): v.get("zh") for k, v in codes.items() if isinstance(v, dict) and v.get("zh")}
 
@@ -93,10 +127,15 @@ def main() -> int:
             "damage_rule": s.get("damage_rule"),
             "Skill_Type": s.get("Skill_Type"),
             "skill_feature": s.get("skill_feature"),
-            "effects": [e for e in (normalize_effect(sr, eff, buf,
-                        legacy_levels.get((sid, str(sr.get("effect_id"))))
-                        if sr.get("effect_id") else None)
-                        for sr in s.get("skill_result") or []) if e],
+            "effects": [e for e in (
+                normalize_effect(
+                    sr, eff, buf,
+                    legacy_levels.get((sid, str(sr.get("effect_id"))))
+                    if sr.get("effect_id") else None,
+                    (legacy_targets.get(sid) or [])[i]
+                    if i < len(legacy_targets.get(sid) or []) else None,
+                )
+                for i, sr in enumerate(s.get("skill_result") or [])) if e],
             "priority": (s.get("skill_priority") - 5) if s.get("skill_priority") is not None else None,
             "evidence": "E0",
             "raw": s,
@@ -234,7 +273,9 @@ def main() -> int:
     return 0
 
 
-def normalize_effect(sr: dict, eff: dict, buf: dict, legacy_level: int | None = None) -> dict:
+def normalize_effect(sr: dict, eff: dict, buf: dict,
+                     legacy_level: int | None = None,
+                     legacy_target: int | None = None) -> dict:
     eid = sr.get("effect_id")
     if not eid:
         return {}
@@ -242,8 +283,12 @@ def normalize_effect(sr: dict, eff: dict, buf: dict, legacy_level: int | None = 
     kind = "buff" if e in buf else ("effect" if e in eff else "unknown")
     # 等级：当前版 skill_result 无 buff_group_level → aoe 快照回退（desc 可交叉验证）
     level = sr.get("buff_group_level") or legacy_level
+    # 目标：当前版同样无 result_target_type → 仅在 desc + 序列完全一致时回退
+    target = sr.get("result_target_type")
+    if target is None:
+        target = legacy_target
     out = {"effect_id": eid, "kind": kind, "cast_moment": sr.get("cast_moment"),
-           "target": sr.get("result_target_type"),
+           "target": target,
            "success_rate_bp": sr.get("success_rate"), "level": level}
     return {k: v for k, v in out.items() if v is not None}
 
