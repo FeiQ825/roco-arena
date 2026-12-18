@@ -24409,12 +24409,14 @@
      "effect_id": 21450010,
      "kind": "buff",
      "cast_moment": 26,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 20111570,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -24606,6 +24608,7 @@
      "effect_id": 21360012,
      "kind": "buff",
      "cast_moment": 26,
+     "target": 1,
      "level": 1
     },
     {
@@ -24624,12 +24627,14 @@
      "effect_id": 20173050,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 1004117,
      "kind": "effect",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -24797,12 +24802,14 @@
      "effect_id": 20350840,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 1004117,
      "kind": "effect",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -24961,12 +24968,14 @@
      "effect_id": 20641080,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 1004117,
      "kind": "effect",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -81641,6 +81650,7 @@
      "effect_id": 21460320,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -90686,12 +90696,14 @@
      "effect_id": 21460200,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 1042015,
      "kind": "effect",
-     "cast_moment": 11
+     "cast_moment": 11,
+     "target": 1
     }
    ],
    "priority": 0,
@@ -94361,12 +94373,14 @@
      "effect_id": 1004002,
      "kind": "effect",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 21460210,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -96478,6 +96492,7 @@
      "effect_id": 20760050,
      "kind": "buff",
      "cast_moment": 6,
+     "target": 1,
      "level": 1
     }
    ],
@@ -98800,6 +98815,7 @@
      "effect_id": 1031557,
      "kind": "effect",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -98948,18 +98964,21 @@
      "effect_id": 21150010,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 21200020,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 20640970,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -107080,18 +107099,21 @@
     {
      "effect_id": 1031559,
      "kind": "effect",
-     "cast_moment": 6
+     "cast_moment": 6,
+     "target": 1
     },
     {
      "effect_id": 21460300,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 20580010,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 2,
      "level": 1
     }
    ],
@@ -107172,12 +107194,14 @@
      "effect_id": 21460300,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 20580010,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 2,
      "level": 5
     }
    ],
@@ -113530,17 +113554,20 @@
      "effect_id": 20171660,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 1031561,
      "kind": "effect",
-     "cast_moment": 11
+     "cast_moment": 11,
+     "target": 1
     },
     {
      "effect_id": 20173030,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -113622,12 +113649,14 @@
      "effect_id": 20171660,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     },
     {
      "effect_id": 20173040,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -116030,12 +116059,14 @@
      "effect_id": 20350830,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 3
     },
     {
      "effect_id": 1031562,
      "kind": "effect",
-     "cast_moment": 11
+     "cast_moment": 11,
+     "target": 1
     }
    ],
    "priority": 0,
@@ -116109,6 +116140,7 @@
      "effect_id": 20350830,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 6
     }
    ],
@@ -125348,12 +125380,14 @@
     {
      "effect_id": 1032003,
      "kind": "effect",
-     "cast_moment": 6
+     "cast_moment": 6,
+     "target": 1
     },
     {
      "effect_id": 21460260,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],
@@ -137224,12 +137258,14 @@
     {
      "effect_id": 1016021,
      "kind": "effect",
-     "cast_moment": 11
+     "cast_moment": 11,
+     "target": 1
     },
     {
      "effect_id": 21460290,
      "kind": "buff",
      "cast_moment": 11,
+     "target": 1,
      "level": 1
     }
    ],

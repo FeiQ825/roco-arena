@@ -35,6 +35,12 @@ BUFF_TYPE_POLARITY = {"1": "positive", "2": "negative", "3": "neutral",
 FEATURE_RANGES = [("pet", 200000, 200999), ("boss", 280000, 280999),
                   ("worldboss", 7800000, 7899999), ("hidden", 299000, 299999)]
 COUNTER_TAGS = {"1015": "status", "1016": "attack", "1017": "defense"}
+_INVISIBLE_DESC_CHARS = str.maketrans("", "", "\u200b\u200c\u200d\ufeff")
+
+
+def desc_key(text: str | None) -> str:
+    """比较描述是否仅差零宽字符/空白（客户端文本常见格式化噪声）。"""
+    return "".join((text or "").translate(_INVISIBLE_DESC_CHARS).split())
 
 
 def load(name: str) -> dict:
@@ -83,7 +89,7 @@ def main() -> int:
         cur_s = sk.get(k)
         if not cur_s:
             continue
-        if (cur_s.get("desc") or "") != (s.get("desc") or ""):
+        if desc_key(cur_s.get("desc")) != desc_key(s.get("desc")):
             continue
         a_refs = s.get("skill_result") or []
         c_refs = cur_s.get("skill_result") or []
