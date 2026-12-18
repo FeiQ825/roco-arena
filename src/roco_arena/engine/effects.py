@@ -265,19 +265,25 @@ class EffectResolver:
             # 蓄势待发/回血回能…），desc 明确是使用技能的直接结果，不是登场触发。
             _cm = int(cm) if cm is not None else None
             _hit = _cm == moment or (moment == 11 and _cm == 12)
-            # cast_moment=9 特殊时点：order48 mode=5「返场」buff（远程访问 7110370）
-            # 按 DESC_NOTE_CONF 1024（E0）在技能结算时直接施加，交返场运行时处理。
-            if (not _hit and moment == 11 and _cm == 9
-                    and _bo_imm.is_return_buff(ctx.data, str(eid))):
-                _hit = True
+            # cast_moment=9 特殊时点：两类已锚定 buff 在技能结算时直接施加：
+            # - order48 mode=5「返场」（远程访问 7110370，DESC_NOTE 1024 E0）
+            # - order102「萌化」（退化 7020770 → 21020040，E0 desc 敌方获得1层萌化）
+            if not _hit and moment == 11 and _cm == 9:
+                _b9 = str(eid)
+                if (_bo_imm.is_return_buff(ctx.data, _b9)
+                        or _bo_imm.is_cute_order_buff(ctx.data, _b9)):
+                    _hit = True
             if moment is not None and cm is not None and not _hit:
                 # order 19（受击触发）/ 38（保命监听）都是**状态型 buff**：条件与 payload
                 # 都写在 buff 参数里，引用时就必须挂上，不能因 cast_moment=7（"使用后"）被跳过。
                 # 典型：应对！火焰护盾 → 20190050（敌方 6 层灼烧）、应对！血气 → 20380110。
                 _b_state = ctx.data.buffs.get(str(eid))
-                if _b_state and any(
+                # cm=24 是「携带技能状态载体」：已在 on_enter/_mount_skill_state_carriers
+                # 挂给持有者自己，使用技能时不能再把同一 buff 当状态挂给目标
+                # （否则排气 20190470 / 感电 20730110 会敌我双挂）。
+                if (int(cm or 0) != 24 and _b_state and any(
                         (ctx.data.buff_bases.get(str(x)) or {}).get("buffbase_order") in (19, 38, 73)
-                        for x in _b_state.get("buff_base_ids") or []):
+                        for x in _b_state.get("buff_base_ids") or [])):
                     self._apply_official_buff(ctx, _b_state, ref)
                     continue
                 if moment == 11 and int(cm) in (6, 9, 24):

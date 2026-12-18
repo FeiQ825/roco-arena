@@ -3057,6 +3057,16 @@ def is_return_buff(data: EngineData, buff_id: str) -> bool:
     return TRANSE_RETURN in _order48_mode_of_buff(data, buff_id)
 
 
+def is_cute_order_buff(data: EngineData, buff_id: str) -> bool:
+    """该 buff 是否 order102（萌化）族（退化 7020770 的 21020040 等 cm=9 引用）。"""
+    bdef = data.buffs.get(str(buff_id)) or {}
+    for base_id in bdef.get("buff_base_ids") or []:
+        base = data.buff_bases.get(str(base_id)) or {}
+        if int(base.get("buffbase_order") or 0) == ORDER_102:
+            return True
+    return False
+
+
 def order48_buff_ids(data: EngineData, actor: CombatantState, mode: int) -> list[str]:
     """持有者身上 order48 param[0]=mode 的 buff id 列表（按携带顺序）。"""
     out: list[str] = []

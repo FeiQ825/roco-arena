@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3645,
+     "line": 3655,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -41,7 +41,7 @@
     },
     {
      "file": "effects.py",
-     "line": 393,
+     "line": 399,
      "code": "success_rate = ref.get(\"success_rate\", ref.get(\"success_rate_bp\", 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -49,7 +49,7 @@
     },
     {
      "file": "effects.py",
-     "line": 394,
+     "line": 400,
      "code": "if success_rate < 10000 and ctx.rng is not None:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -57,7 +57,7 @@
     },
     {
      "file": "effects.py",
-     "line": 395,
+     "line": 401,
      "code": "if ctx.rng.random() * 10000 >= success_rate:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -232,7 +232,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3165,
+     "line": 3175,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"

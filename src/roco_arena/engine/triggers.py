@@ -366,12 +366,22 @@ class FeatureRuntime:
                              "condition_code": cond, "payloads": payloads,
                              "game_time": gt, "evidence": "E2 order 133"})
 
+    # cm=24「携带技能状态」可挂载的 buff 族：消费者只读 active_buffs / _bases_of。
+    # 未列入的：
+    #   117/52/43/42/106/91/76/62/37/8 —— 消费端自带 move.effects 自读，挂载会双计；
+    #   150 —— 选择分支载荷（choices.yaml 选择系统处理）；
+    #   100/17/151 —— 需额外展开路径，见各自实现/未解事项。
+    _SKILL_CARRIER_ORDERS = {
+        6, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 132, 142, 160,
+    }
+
     def _mount_skill_state_carriers(self, side_id: str,
                                     cur: CombatantState) -> None:
-        """挂载真实技能自带的 order40/68 状态载体（cast_moment=24）。
+        """挂载真实技能自带的常驻状态载体（cast_moment=24）。
 
         例如冷冻 7090500 → 20680190(68)+20401170(40)，恋恋不舍 7160440 →
-        20680240(68)+20401190(40)，离岸流 7050550 → 23105530(40) 等。
+        20680240(68)+20401190(40)，借用 7020841 → 21320010(132)，
+        双联脉冲 7110350 → 20930100(93) 等。
         选择分支载荷是 order150，不在此挂载。
         """
         data = self.engine.data
@@ -391,7 +401,7 @@ class FeatureRuntime:
                     int((data.buff_bases.get(str(x)) or {}).get("buffbase_order") or 0)
                     for x in bdef.get("buff_base_ids") or []
                 }
-                if not (orders & {40, 68}):
+                if not (orders & self._SKILL_CARRIER_ORDERS):
                     continue
                 base = data.buff_bases.get(
                     str((bdef.get("buff_base_ids") or [None])[0]))
