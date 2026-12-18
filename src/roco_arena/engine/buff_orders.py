@@ -1209,8 +1209,12 @@ def _bases_of(data: EngineData, actor: CombatantState, order: int):
         row = data.petbase.get(str(getattr(actor, "species_id", ""))) or {}
         fid = row.get("pet_feature") or None
     feat = data.features.get(str(fid)) if fid else None
+    removed = getattr(actor, "ability_state", {}).get("removed_buffs") or set()
     for ref in (feat.effects if feat else []) or []:
-        bdef = data.buffs.get(str(ref.get("effect_id")))
+        _ref_id = str(ref.get("effect_id"))
+        if _ref_id in removed:
+            continue
+        bdef = data.buffs.get(_ref_id)
         if not bdef:
             continue
         for base_id in bdef.get("buff_base_ids") or []:
@@ -3085,7 +3089,7 @@ def buff_fatal_save_limit(data: EngineData, actor: CombatantState) -> int | None
 
 
 def consume_buff_fatal_save(data: EngineData, actor: CombatantState) -> None:
-    """用掉一次：移除该 order38 保命 buff（守护技语境是一次性的）。"""
+    """用掉一次：order38 保命 buff 扣 1 层（化茧 2 层可触发 2 次）。"""
     from . import buffs as _bm
 
     for b in list(getattr(actor, "active_buffs", []) or []):
@@ -3094,7 +3098,11 @@ def consume_buff_fatal_save(data: EngineData, actor: CombatantState) -> None:
             continue
         if any((data.buff_bases.get(str(x)) or {}).get("buffbase_order") == ORDER_FATAL_SAVE
                for x in bdef.get("buff_base_ids") or []):
-            _bm.remove_buff(actor, b.buff_id)
+            stacks = int(getattr(b, "stacks", 1) or 1) - 1
+            if stacks <= 0:
+                _bm.remove_buff(actor, b.buff_id)
+            else:
+                b.stacks = stacks
             return
 
 
@@ -3664,6 +3672,9 @@ def order119_cost_down(data: EngineData, owner: CombatantState, slot) -> int:
 ORDER_WATCH_ENEMY = 4
 
 
+GUARDIAN_PAYLOAD = "20320380"
+
+
 def order40_watch_rules(data: EngineData, owner: CombatantState) -> list[dict]:
     out: list[dict] = []
     for base in _bases_of(data, owner, ORDER_CHECK_BUFF_LAYER):
@@ -3691,9 +3702,22 @@ def order40_watch_rules(data: EngineData, owner: CombatantState) -> list[dict]:
         payloads = [str(v) for v in groups[2]
                     if isinstance(v, int)
                     and (str(v) in data.buffs or str(v) in data.effects)]
-        if watch and payloads:
-            out.append({"watch": watch, "per": per, "target": target,
-                        "payloads": payloads, "base_id": str(base.get("id"))})
+        if not (watch and payloads):
+            continue
+        # 计数来源：target=4 是敌方场上；target=2 绝大多数是自身/己方计数
+        # （未来可期 20010300、冷冻 20680200、离岸流 23105510 等），海象冰屋
+        # 的 20580010 走「自己赋予的冻结」累计，守护者只在入场结算一次。
+        scope = "enemy"
+        if target == 2:
+            if "20580010" in watch:
+                scope = "freeze_given"
+            elif set(watch) & GUARDIAN_WATCH and GUARDIAN_PAYLOAD in payloads:
+                scope = "guardian"
+            else:
+                scope = "self"
+        out.append({"watch": watch, "per": per, "target": target,
+                    "scope": scope, "payloads": payloads,
+                    "base_id": str(base.get("id"))})
     return out
 
 

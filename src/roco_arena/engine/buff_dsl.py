@@ -106,6 +106,7 @@ class BuffDsl:
         from .buffs import BuffInstance
         buffs = list(getattr(owner, "active_buffs", []))
         seen = {getattr(b, "buff_id", None) for b in buffs}
+        removed = getattr(owner, "ability_state", {}).get("removed_buffs") or set()
         fid = getattr(owner, "ability_id", None)
         if not fid:
             row = self.data.petbase.get(str(getattr(owner, "species_id", ""))) or {}
@@ -113,7 +114,7 @@ class BuffDsl:
         feat = self.data.features.get(str(fid)) if fid else None
         for ref in (feat.effects if feat else []) or []:
             bid = str(ref.get("effect_id"))
-            if bid in seen or bid not in self.data.buffs:
+            if bid in seen or bid in removed or bid not in self.data.buffs:
                 continue
             seen.add(bid)
             bdef = self.data.buffs[bid]

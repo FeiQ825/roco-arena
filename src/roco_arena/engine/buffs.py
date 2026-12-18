@@ -100,6 +100,11 @@ def apply_buff(target, buff_def: dict[str, Any], buff_base: dict[str, Any] | Non
                 target.ability_state.setdefault("mark_events", []).append(
                     {"replaced": old.buff_id, "new": bid, "class": cls})
 
+    # 重新施加时解除「已被移除的静态 buff」标记
+    _removed = target.ability_state.get("removed_buffs")
+    if _removed:
+        _removed.discard(bid)
+
     # 检查已有同类 buff
     for existing in target.active_buffs:
         if existing.buff_id == bid:
@@ -143,7 +148,15 @@ def remove_buff(target, buff_id: str) -> BuffInstance | None:
     """移除指定 buff_id 的 BuffInstance。"""
     for i, b in enumerate(target.active_buffs):
         if b.buff_id == buff_id:
-            return target.active_buffs.pop(i)
+            inst = target.active_buffs.pop(i)
+            # 记录移除：特性静态引用（如未来可期的 20400010/20350080）被
+            # 官方效果驱散后，不能由静态回退重新合成。
+            try:
+                target.ability_state.setdefault("removed_buffs", set()).add(
+                    str(buff_id))
+            except AttributeError:
+                pass
+            return inst
     return None
 
 

@@ -767,8 +767,11 @@ class FeatureRuntime:
         enemy = state.sides[state.opponent_of(side_id)].active
         used_code = data.element_zh2code.get(move.element)
         fired_any = False
+        removed = user.ability_state.get("removed_buffs") or set()
         for ref in feature.effects:
             if not ref.get("effect_id"):
+                continue
+            if str(ref.get("effect_id")) in removed:
                 continue
             base = self._base_trigger(data, ref)
             if not base or base.get("trigger_type") != TT_ON_SKILL_USE:
@@ -926,8 +929,11 @@ class FeatureRuntime:
         feature = self.feature_of(cur)
         if not feature:
             return
+        removed = cur.ability_state.get("removed_buffs") or set()
         for ref in feature.effects:
             if not ref.get("effect_id"):
+                continue
+            if str(ref.get("effect_id")) in removed:
                 continue
             base = self._base_trigger(data, ref)
             tt = base.get("trigger_type") if base else None

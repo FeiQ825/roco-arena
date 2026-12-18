@@ -47,3 +47,22 @@ def test_guardian_cost_reduction_from_ally_moe(data):
     assert any(e.get("kind") == "order40_guardian" for e in st.events)
     assert not any(e.get("kind") == "feature_trigger_unknown"
                    and e.get("feature_id") == "200109" for e in st.events)
+
+
+def test_guardian_cost_reduction_survives_turn_end(data):
+    """入场结算的能耗-1 属持久 buff，回合末 order40 刷新不能清掉。"""
+    a = _pet(data, "a", ("7021150",), ability="200109")
+    b = _pet(data, "bench")
+    c = _pet(data, "c")
+    bm.apply_buff(b, data.buffs["21020040"], data.buff_bases["2102004"],
+                  stacks=2, source_uid="team")
+    st = BattleState(battle_id="t109b", mode_id="1001")
+    st.sides["player"] = SideState("player", "A", [a, b], 0, 4)
+    st.sides["opponent"] = SideState("opponent", "B", [c], 0, 4)
+    st.field = FieldState()
+    eng = BattleEngine(st, data, seed=1)
+    eng.battle_start()
+    assert bm.get_buff(a, "20320380").stacks == 2
+    eng._refresh_field_scale()
+    inst = bm.get_buff(a, "20320380")
+    assert inst is not None and inst.stacks == 2

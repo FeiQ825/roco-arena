@@ -2833,6 +2833,42 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self.log({"kind": "feature_buff_applied", "instance_id": owner.instance_id,
                   "buff_id": str(buff_id), "stacks": target, "reason": reason})
 
+    def _run_gain_prelude_effects(self, side_id: str, cur: CombatantState,
+                                  buff_id: str) -> None:
+        """order17 trigger_type=None 的 effect payload：buff 获得时展开一次。
+
+        未来可期 20230170 的 base 2017007 → 1004005 清除计数器链
+        (20400010/20350080/20010300)，保证「锻炼完毕」只转化一次。
+        """
+        bdef = self.data.buffs.get(str(buff_id))
+        if not bdef:
+            return
+        enemy = self.state.sides[self.state.opponent_of(side_id)].active
+        ctx = EffectContext(
+            user=cur, target=enemy, move=self.data.moves.get("7020360"),
+            slot=None, field=self.state.field, data=self.data, rng=self.rng,
+            log=lambda e, _s=side_id: self.log({**e, "side": _s}),
+            state=self.state, user_side=side_id,
+        )
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = self.data.buff_bases.get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != 17:
+                continue
+            if base.get("trigger_type") is not None:
+                continue
+            groups = [(p.get("params") or [])
+                      for p in base.get("buffbase_param") or []]
+            if not groups:
+                continue
+            effects = [str(v) for v in groups[0]
+                       if isinstance(v, int) and str(v) in self.data.effects]
+            for eid in dict.fromkeys(effects):
+                self.effect_resolver.resolve(ctx, [{"effect_id": eid}],
+                                             moment=None)
+                self.log({"kind": "prelude_effect_on_gain", "side": side_id,
+                          "buff_id": str(buff_id), "effect_id": eid,
+                          "evidence": "E0 order17 tt=None effect payload"})
+
     def _refresh_field_scale(self) -> None:
         """order 158：双方场上不同增益/印记种类数 → 自身属性层数。
 
@@ -2864,9 +2900,17 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             if str(self._fid(self.data, cur) or "") == "200243":
                 continue
             for rule in _bo.order40_watch_rules(self.data, cur):
-                if rule.get("target") == 2:
-                    total = int(cur.ability_state.get("freeze_given", 0) or 0) \
-                        if "20580010" in rule["watch"] else 0
+                scope = rule.get("scope") or (
+                    "enemy" if rule.get("target") == 4 else "self")
+                if scope == "guardian":
+                    # 守护者只在入场按其他己方萌化结算一次，回合末不能清掉
+                    continue
+                if scope == "freeze_given":
+                    total = int(cur.ability_state.get("freeze_given", 0) or 0)
+                elif scope == "self":
+                    # target=2 的其余条目：watch 列表是自身计数/状态
+                    # （未来可期 20010300、冷冻 20680200、离岸流 23105510 等）
+                    total = _bo.watched_stacks(cur, rule["watch"])
                 else:
                     total = _bo.watched_stacks(enemy, rule["watch"])
                 want = total // int(rule["per"] or 1)
@@ -2878,11 +2922,15 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 # （海象冰屋 [20010100,20010100] → 每层冻结 +20%）
                 from collections import Counter as _Counter
                 for pid, times in _Counter(buff_payloads).items():
+                    had_buff = bufmod.get_buff(cur, pid) is not None
                     self._set_owned_stacks(cur, pid, want * times,
                                            "order40_watch")
+                    if not had_buff and want * times > 0:
+                        self._run_gain_prelude_effects(sid, cur, pid)
                 self.log({"kind": "order40_watch", "side": sid,
                           "instance_id": cur.instance_id,
                           "target": rule.get("target"),
+                          "scope": scope,
                           "watched": rule["watch"], "stacks": total,
                           "payloads": buff_payloads,
                           "evidence": "E0 order40 参数位 + desc"})
