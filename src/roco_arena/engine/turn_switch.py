@@ -142,6 +142,9 @@ class SwitchMixin:
                           "effect_id": pid, "from": old.instance_id,
                           "to": incoming.instance_id, "evidence": "E0 order 10"})
         self.features.on_enter(side_id)
+        refresh160 = getattr(self, "_refresh_order160_buffs", None)
+        if callable(refresh160):
+            refresh160()
         opp = self.state.sides[self.state.opponent_of(side_id)].active
         markmod.switch_in_marks(self.data, incoming, opp,
                                 lambda e: self.log({**e, "side": side_id}))
@@ -382,6 +385,9 @@ class SwitchMixin:
             cur.charge_hit_power = None
             # 立即入场：重跑入场钩子（on_enter 同时刷新 entered_turn）
             self.features.on_enter(sid)
+            refresh160 = getattr(self, "_refresh_order160_buffs", None)
+            if callable(refresh160):
+                refresh160()
             markmod.switch_in_marks(
                 self.data, cur, st.sides[st.opponent_of(sid)].active,
                 lambda e, _s=sid: self.log({**e, "side": _s}))

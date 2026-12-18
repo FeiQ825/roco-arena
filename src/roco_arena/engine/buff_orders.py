@@ -199,19 +199,45 @@ def _scope_matches(data: EngineData, grp: list, move,
     return False
 
 
-def skill_power_add(data: EngineData, actor: CombatantState, move,
-                    slot=None) -> int:
-    """order 64 op=1：技能威力平加（"威力+35"）。"""
-    add = 0
+def _skill_power_rows(data: EngineData, actor: CombatantState, move,
+                      slot=None):
+    """order 64 op=1 匹配行 → (mode, val, stacks)。
+
+    第 4 组 mode：1=威力平加、2=万分比、3=倍率（如阳火增辉 20000=×2）。
+    """
     for grp, stacks in _strength_rows(data, actor):
         if len(grp) < 5 or grp[2] != _STRENGTH_OP_POWER:
             continue
         if not _scope_matches(data, grp, move, actor=actor, slot=slot):
             continue
+        mode = int(grp[3]) if isinstance(grp[3], int) else 1
         val = grp[4]
-        if isinstance(val, int) and val > 0:
-            add += val * stacks
-    return add
+        if isinstance(val, int):
+            yield mode, val, stacks
+
+
+def skill_power_add(data: EngineData, actor: CombatantState, move,
+                    slot=None) -> int:
+    """order 64 op=1 mode=1：技能威力平加（"威力+35" / "-60"）。"""
+    return sum(val * stacks for mode, val, stacks in
+               _skill_power_rows(data, actor, move, slot=slot) if mode == 1)
+
+
+def skill_power_pct_bp(data: EngineData, actor: CombatantState, move,
+                       slot=None) -> int:
+    """order 64 op=1 mode=2：技能威力万分比加成（热成像/冷光源 +10000）。"""
+    return sum(val * stacks for mode, val, stacks in
+               _skill_power_rows(data, actor, move, slot=slot) if mode == 2)
+
+
+def skill_power_multiplier(data: EngineData, actor: CombatantState, move,
+                           slot=None) -> float:
+    """order 64 op=1 mode=3：技能威力倍率（阳火增辉每层 ×2）。"""
+    mult = 1.0
+    for mode, val, stacks in _skill_power_rows(data, actor, move, slot=slot):
+        if mode == 3 and val > 0:
+            mult *= (val / 10000.0) ** max(1, int(stacks))
+    return mult
 
 
 def skill_cost_add(data: EngineData, actor: CombatantState, move,
@@ -3350,6 +3376,27 @@ def order160_active(data: EngineData, actor: CombatantState,
         if zh in last_turn_elements:
             return True
     return False
+
+
+def order160_payloads(data: EngineData, actor: CombatantState,
+                      last_turn_elements: set[str]) -> list[str]:
+    """order 160 条件成立时本回合授予自己的 payload buff（热成像/冷光源）。"""
+    out: list[str] = []
+    for base in _bases_of(data, actor, ORDER_LAST_TURN_ELEMENT):
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 5:
+            continue
+        try:
+            code = int((groups[0] or [0])[0] or 0)
+        except (TypeError, ValueError, IndexError):
+            code = 0
+        zh = {v: k for k, v in (data.element_zh2code or {}).items()}.get(code)
+        if zh is None or zh not in last_turn_elements:
+            continue
+        for v in groups[4]:
+            if isinstance(v, int) and str(v) in data.buffs:
+                out.append(str(v))
+    return list(dict.fromkeys(out))
 
 
 # ---------------- 致死预判族（order 130）----------------

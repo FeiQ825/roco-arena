@@ -545,6 +545,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self._apply_hp_threshold_buffs()
         # order 39 天气条件增益（得寸进尺：雨天 → 双攻+100%）
         self._apply_weather_buffs()
+        # order 160 上回合系别条件：热成像/冷光源本回合 payload
+        self._refresh_order160_buffs()
         # order 130 致死预判（预警/哨兵：敌方技能能打死我 → 速度+50）
         self._apply_lethal_watch()
 
@@ -2334,6 +2336,46 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 for pid in orule["payloads"]:
                     _apply_buff(cur, sid, pid, orule["weather"],
                                 "order40_weather")
+
+    def _refresh_order160_buffs(self) -> None:
+        """order 160：上回合双方使用过的系别 → 本回合热成像/冷光源 payload。
+
+        payload buff（20642000/20642010）由 order64 op1 mode2 结算为对应系别
+        +100% 威力；条件消失时移除，避免跨回合残留。
+        """
+        from . import buff_orders as _bo160
+        st = self.state
+        last: set[str] = set()
+        for s in st.sides.values():
+            last |= set(getattr(s, "last_turn_elements", set()) or set())
+        for sid in st.side_ids():
+            cur = st.sides[sid].active
+            if cur is None or not cur.is_alive():
+                continue
+            payloads = _bo160.order160_payloads(self.data, cur, last)
+            owned = cur.ability_state.setdefault("order160_owned", set())
+            for pid in list(owned):
+                if pid in payloads:
+                    continue
+                bufmod.remove_buff(cur, pid)
+                owned.discard(pid)
+                self.log({"kind": "order160_removed", "side": sid,
+                          "target": cur.instance_id, "buff_id": pid,
+                          "evidence": "E0 order 160 条件消失"})
+            for pid in payloads:
+                bdef = self.data.buffs.get(pid)
+                if not bdef:
+                    continue
+                if bufmod.get_buff(cur, pid) is None:
+                    base = self.data.buff_bases.get(
+                        str((bdef.get("buff_base_ids") or [None])[0]))
+                    bufmod.apply_buff(cur, bdef, base, stacks=1,
+                                      source_uid=cur.instance_id)
+                    self.log({"kind": "order160_applied", "side": sid,
+                              "target": cur.instance_id, "buff_id": pid,
+                              "last_turn_elements": sorted(last),
+                              "evidence": "E0 order 160 上回合系别"})
+                owned.add(pid)
 
     def _try_fatal_save(self, side_id: str, cur: CombatantState) -> bool:
         """order 38 致命伤害保命（不死鸟/化茧，desc E0）。

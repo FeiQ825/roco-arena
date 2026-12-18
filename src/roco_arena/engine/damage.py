@@ -495,10 +495,17 @@ class DamageModel:
         _slot_p, _ = _bo_slot.slot_mods(self.data, getattr(ctx, "slot", None))
         if _slot_p:
             power += _slot_p
-        # 技能强化族（order 64 op=1）：威力平加（漫反射"威力+35"，E0 desc）
+        # 技能强化族（order 64 op=1）：mode1 平加 / mode2 万分比 / mode3 倍率
         from . import buff_orders as _bo
-        power += _bo.skill_power_add(self.data, ctx.attacker, move,
-                                     slot=getattr(ctx, "slot", None))
+        _slot_pos = getattr(ctx, "slot", None)
+        power += _bo.skill_power_add(self.data, ctx.attacker, move, slot=_slot_pos)
+        _o64_bp = _bo.skill_power_pct_bp(self.data, ctx.attacker, move, slot=_slot_pos)
+        if _o64_bp:
+            power = power * (1.0 + _o64_bp / 10000.0)
+        _o64_mult = _bo.skill_power_multiplier(self.data, ctx.attacker, move,
+                                               slot=_slot_pos)
+        if _o64_mult != 1.0:
+            power = power * _o64_mult
         # 投毒 7120310：敌方已≥2次中毒且目标带中毒 → 本技能威力 +25（E0 desc）
         power += _bo.poison_skill_power_add(self.data, ctx.attacker,
                                             ctx.defender, move)
@@ -568,19 +575,8 @@ class DamageModel:
                 pct += float(mk.get("per_stack_bp") or 0) / 10000.0 * st
             elif k == "power_pct_element" and mk.get("element") == move.element:
                 pct += float(mk.get("per_stack_bp") or 0) / 10000.0 * st
-        # order 160 冷光源：上回合双方有人用过翼系 → 本回合冰系技能威力 ×2（E0 desc）
-        _ctx_state = getattr(ctx, "state", None)
-        if getattr(move, "element", None) == "冰" and _ctx_state is not None:
-            from . import buff_orders as _bo160
-            last = set()
-            for s in getattr(_ctx_state, "sides", {}).values():
-                last |= getattr(s, "last_turn_elements", set()) or set()
-            if last and _bo160.order160_active(self.data, ctx.attacker, last):
-                pct += 1.0
-                # 记录便于审计
-                if hasattr(ctx, "log") and ctx.log:
-                    ctx.log({"kind": "order160_applied", "target": ctx.attacker.instance_id,
-                             "element": "冰", "evidence": "E0 order 160"})
+        # order 160 的冷光源/热成像由 turn._refresh_order160_buffs 在回合开始
+        # 按上回合系别施加 20642010/20642000，再由上面的 order64 mode2 结算。
         # order 21 先手威力（顺风/扇风 desc「若先于敌方攻击，本次技能威力+50%」E0）
         if ctx.first_strike:
             from . import buff_orders as _bo21
