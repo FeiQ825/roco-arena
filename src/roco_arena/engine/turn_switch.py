@@ -85,16 +85,23 @@ class SwitchMixin:
         from . import buff_orders as _bo107
         _holder = self.state.sides[self.state.opponent_of(side_id)].active
         if _holder is not None and _holder.is_alive():
-            _payloads107 = []
+            # 同一个 payload id 在 base 里重复 N 次 = 施加 N 层（如嘲弄
+            # 20010100×7 = 速度+70%）。跨技能去重时只能取 max 次数，不能把
+            # 重复次数压成 1，也不能让行动后的 107 钩子再叠一遍。
+            _counts107: dict[str, int] = {}
+
+            def _merge107(ids: list[str]) -> None:
+                local: dict[str, int] = {}
+                for pid in ids:
+                    local[pid] = local.get(pid, 0) + 1
+                for pid, n in local.items():
+                    _counts107[pid] = max(_counts107.get(pid, 0), n)
+
             for _ms in (_holder.move_slots or []):
-                for _pid in _bo107.enemy_switched_payloads(
-                        self.data, _holder, _ms.move):
-                    if _pid not in _payloads107:
-                        _payloads107.append(_pid)
-            for _pid in _bo107.enemy_switched_payloads(self.data, _holder):
-                if _pid not in _payloads107:
-                    _payloads107.append(_pid)
-            if _payloads107:
+                _merge107(_bo107.enemy_switched_payloads(
+                    self.data, _holder, _ms.move))
+            _merge107(_bo107.enemy_switched_payloads(self.data, _holder))
+            if _counts107:
                 from .effects import EffectContext as _EC107
                 _ctx107 = _EC107(
                     user=_holder, target=_holder,
@@ -105,12 +112,17 @@ class SwitchMixin:
                     state=self.state,
                     user_side=self.state.opponent_of(side_id),
                 )
+                _refs107 = [
+                    {"effect_id": pid}
+                    for pid, n in _counts107.items() for _ in range(max(1, n))
+                ]
                 self.effect_resolver.resolve(
-                    _ctx107, [{"effect_id": pid} for pid in _payloads107],
-                    moment=None)
+                    _ctx107, _refs107, moment=None)
+                _holder_side = self.state.opponent_of(side_id)
+                self._turn_meta.setdefault(_holder_side, {})["order107_applied"] = True
                 self.log({"kind": "order107_enemy_switched",
-                          "holder_side": self.state.opponent_of(side_id),
-                          "payloads": _payloads107,
+                          "holder_side": _holder_side,
+                          "payloads": [str(r["effect_id"]) for r in _refs107],
                           "evidence": "E0 order 107"})
         # 离场继承族（order 10）：离场者的 payload 转交给入场者
         # 锚点：木桶戏法"换入者以木桶状态登场" / 普1"下个入场精灵回复20%生命"

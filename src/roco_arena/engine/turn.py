@@ -1035,6 +1035,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # 天光 7060220：技能系别随天气（order85 标记，伤害前生效）
         move = self._weather_element_rewrite(move)
         _cat = self._action_category(move)
+        _prev107 = bool((self._turn_meta.get(side_id) or {}).get("order107_applied"))
         self._turn_meta[side_id] = {
             "category": _cat,
             "attack": bool(move.is_attack()),
@@ -1043,6 +1044,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             "element": move.element,
             "cost": int(move.energy_cost or 0),
         }
+        # 换人阶段可能已结算 order107；行动阶段重写 meta 时要保留防重标记。
+        if _prev107:
+            self._turn_meta[side_id]["order107_applied"] = True
 
         # order 42（ET_BUFF_CONVERT）：毒雾「敌方所有增益 → 同层数中毒」
         from . import buff_orders as _bo42
@@ -3610,7 +3614,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             for pid in bo.slot_position_payloads(self.data, actor,
                                                  slot.slot_index + 1, slot.move):
                 apply_to(actor, pid, "117_slot_position")
-        if (self._turn_meta.get(enemy_side_id) or {}).get("switched"):
+        if ((self._turn_meta.get(enemy_side_id) or {}).get("switched")
+                and not (self._turn_meta.get(side_id) or {}).get("order107_applied")):
             for pid in bo.enemy_switched_payloads(self.data, actor, move):
                 apply_to(actor, pid, "107_enemy_switched")
 
