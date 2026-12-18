@@ -2902,6 +2902,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         200310 和弦共振：每有 1 种不同印记 → 魔攻 +50%（payload 20011588）
         """
         from . import buff_orders as _bo
+        # order 100 mode 3 技能载体计数（过充电/离岸流）：先同步再跑 order40 监视
+        self._sync_order100_skill_counters()
         st = self.state
         actives = [st.sides[s].active for s in st.side_ids()
                    if st.sides[s].active is not None and st.sides[s].active.is_alive()]
@@ -2919,59 +2921,120 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                           "source": rule["source"], "kinds": n,
                           "payloads": rule["payloads"],
                           "evidence": "E0 order158 参数位 + desc"})
-            # order 40：目标=敌方（宇宙之眼）/ 目标=2（海象冰屋：自己赋予的冻结层数）
-            enemy = st.sides[st.opponent_of(sid)].active
-            # 变形活画 200243 的 order40 链在行动时由 _refresh_dynamic_ability_buffs
-            # 动态同步速度；破坏攻击顺序的 turn-end 刷新跳过，避免覆盖临时层数。
-            if str(self._fid(self.data, cur) or "") == "200243":
+            self._refresh_order40_watch(sid)
+
+    def _sync_order100_skill_counters(self) -> None:
+        """order 100 mode 3 技能载体：按聚能/系别技能使用次数同步计数 buff。
+
+        过充电 7110470 → 23110480([21],mode3,payload 23110471)：
+          聚能次数 → 23110471(max1) → order40 23110490 → 23110470 本技能威力+30
+        离岸流 7050550 → 23105520([5],mode3,payload 23105510)：
+          水系技能使用次数 → 23105510(max2) → order40 23105530 → 23105500 本技能能耗-3
+        """
+        from . import buff_orders as _bo
+        changed: set[str] = set()
+        for sid in self.state.side_ids():
+            side = self.state.sides[sid]
+            cur = side.active
+            if cur is None or not cur.is_alive():
                 continue
-            for rule in _bo.order40_watch_rules(self.data, cur):
-                scope = rule.get("scope") or (
-                    "enemy" if rule.get("target") == 4 else "self")
-                if scope == "guardian":
-                    # 守护者只在入场按其他己方萌化结算一次，回合末不能清掉
+            enemy_side = self.state.sides[self.state.opponent_of(sid)]
+            for b in list(cur.active_buffs):
+                bdef = self.data.buffs.get(b.buff_id)
+                if not bdef:
                     continue
-                if scope == "freeze_given":
-                    total = int(cur.ability_state.get("freeze_given", 0) or 0)
-                elif scope == "self":
-                    # target=2 的其余条目：watch 列表是自身计数/状态
-                    # （未来可期 20010300、冷冻 20680200、离岸流 23105510 等）
-                    total = _bo.watched_stacks(cur, rule["watch"])
-                else:
-                    total = _bo.watched_stacks(enemy, rule["watch"])
-                want = total // int(rule["per"] or 1)
-                buff_payloads = [p for p in rule["payloads"]
-                                 if p in self.data.buffs]
-                if len(buff_payloads) != len(rule["payloads"]):
-                    continue            # effect payload 非可达段，留给专门运行时
-                # payload 在参数里重复 N 次 = 每触发一次施加 N 层
-                # （海象冰屋 [20010100,20010100] → 每层冻结 +20%）
-                from collections import Counter as _Counter
-                owned = cur.ability_state.setdefault("order40_owned", set())
-                base_key = str(rule.get("base_id") or rule.get("target"))
-                for pid, times in _Counter(buff_payloads).items():
-                    own_key = f"{base_key}:{pid}"
-                    want_stacks = want * times
-                    if want_stacks <= 0 and own_key not in owned:
-                        # 该规则从未授予过此 buff：不能清掉由 order68 等其它
-                        # 路径施加的同名 payload（灵扰 20642070 等）。
+                rule = _bo.entry_debt_rule(self.data, bdef)
+                if not rule or int(rule.get("mode") or 0) != 3:
+                    continue
+                n = _bo.entry_debt_count(self.data, rule, side, enemy_side)
+                for pid in dict.fromkeys(rule["payloads"]):
+                    pb = self.data.buffs.get(pid)
+                    if not pb:
                         continue
-                    had_buff = bufmod.get_buff(cur, pid) is not None
-                    self._set_owned_stacks(cur, pid, want_stacks,
-                                           "order40_watch")
-                    if want_stacks > 0:
-                        owned.add(own_key)
-                        if not had_buff:
-                            self._run_gain_prelude_effects(sid, cur, pid)
+                    cap = int(pb.get("add_max") or 0) or int(n)
+                    want = max(0, min(int(n), cap))
+                    inst = bufmod.get_buff(cur, pid)
+                    have = int(getattr(inst, "stacks", 0) or 0) if inst else 0
+                    if want == have:
+                        continue
+                    if want <= 0:
+                        if inst is not None:
+                            bufmod.remove_buff(cur, pid)
+                    elif inst is None:
+                        base = self.data.buff_bases.get(
+                            str((pb.get("buff_base_ids") or [None])[0]))
+                        bufmod.apply_buff(cur, pb, base, stacks=want,
+                                          source_uid=cur.instance_id)
                     else:
-                        owned.discard(own_key)
-                self.log({"kind": "order40_watch", "side": sid,
-                          "instance_id": cur.instance_id,
-                          "target": rule.get("target"),
-                          "scope": scope,
-                          "watched": rule["watch"], "stacks": total,
-                          "payloads": buff_payloads,
-                          "evidence": "E0 order40 参数位 + desc"})
+                        inst.stacks = want
+                    changed.add(sid)
+                    self.log({"kind": "order100_skill_counter", "side": sid,
+                              "target": cur.instance_id, "buff_id": pid,
+                              "stacks": want, "count": n,
+                              "evidence": "E0 order100 mode3 聚能/系别技能次数"})
+        for sid in changed:
+            self._refresh_order40_watch(sid)
+
+    def _refresh_order40_watch(self, sid: str) -> None:
+        """order 40 监视族单方刷新（从 _refresh_field_scale 抽出，供入场/回合末复用）。"""
+        from . import buff_orders as _bo
+        st = self.state
+        cur = st.sides[sid].active
+        if cur is None or not cur.is_alive():
+            return
+        # order 40：目标=敌方（宇宙之眼）/ 目标=2（海象冰屋：自己赋予的冻结层数）
+        enemy = st.sides[st.opponent_of(sid)].active
+        # 变形活画 200243 的 order40 链在行动时由 _refresh_dynamic_ability_buffs
+        # 动态同步速度；破坏攻击顺序的 turn-end 刷新跳过，避免覆盖临时层数。
+        if str(self._fid(self.data, cur) or "") == "200243":
+            return
+        for rule in _bo.order40_watch_rules(self.data, cur):
+            scope = rule.get("scope") or (
+                "enemy" if rule.get("target") == 4 else "self")
+            if scope == "guardian":
+                # 守护者只在入场按其他己方萌化结算一次，回合末不能清掉
+                continue
+            if scope == "freeze_given":
+                total = int(cur.ability_state.get("freeze_given", 0) or 0)
+            elif scope == "self":
+                # target=2 的其余条目：watch 列表是自身计数/状态
+                # （未来可期 20010300、冷冻 20680200、离岸流 23105510 等）
+                total = _bo.watched_stacks(cur, rule["watch"])
+            else:
+                total = _bo.watched_stacks(enemy, rule["watch"])
+            want = total // int(rule["per"] or 1)
+            buff_payloads = [p for p in rule["payloads"]
+                             if p in self.data.buffs]
+            if len(buff_payloads) != len(rule["payloads"]):
+                continue            # effect payload 非可达段，留给专门运行时
+            # payload 在参数里重复 N 次 = 每触发一次施加 N 层
+            # （海象冰屋 [20010100,20010100] → 每层冻结 +20%）
+            from collections import Counter as _Counter
+            owned = cur.ability_state.setdefault("order40_owned", set())
+            base_key = str(rule.get("base_id") or rule.get("target"))
+            for pid, times in _Counter(buff_payloads).items():
+                own_key = f"{base_key}:{pid}"
+                want_stacks = want * times
+                if want_stacks <= 0 and own_key not in owned:
+                    # 该规则从未授予过此 buff：不能清掉由 order68 等其它
+                    # 路径施加的同名 payload（灵扰 20642070 等）。
+                    continue
+                had_buff = bufmod.get_buff(cur, pid) is not None
+                self._set_owned_stacks(cur, pid, want_stacks,
+                                       "order40_watch")
+                if want_stacks > 0:
+                    owned.add(own_key)
+                    if not had_buff:
+                        self._run_gain_prelude_effects(sid, cur, pid)
+                else:
+                    owned.discard(own_key)
+            self.log({"kind": "order40_watch", "side": sid,
+                      "instance_id": cur.instance_id,
+                      "target": rule.get("target"),
+                      "scope": scope,
+                      "watched": rule["watch"], "stacks": total,
+                      "payloads": buff_payloads,
+                      "evidence": "E0 order40 参数位 + desc"})
 
     def _refresh_level_features(self) -> None:
         """order 167 / 168：等级变化与等级阈值属性。

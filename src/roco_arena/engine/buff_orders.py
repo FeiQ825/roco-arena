@@ -1727,6 +1727,19 @@ def entry_debt_count(data: EngineData, rule: dict, side, enemy_side) -> int:
         return int(side.counters)
     if rule["mode"] == MODE_BY_ENEMY_GATHER:
         return int(enemy_side.gathers)
+    if rule["mode"] == 3:
+        # mode 3（过充电 7110470 / 离岸流 7050550）：元素码 21=聚能次数，
+        # 其他元素码 = 己方该系技能使用次数（同 mode4 的 element_uses 口径）。
+        total = 0
+        code_to_zh = {v: k for k, v in (data.element_zh2code or {}).items()}
+        for e in rule.get("elements") or []:
+            if int(e) == 21:
+                total += int(getattr(side, "gathers", 0) or 0)
+            else:
+                zh = code_to_zh.get(int(e))
+                if zh:
+                    total += int((side.element_uses or {}).get(zh, 0))
+        return total
     if rule["mode"] == MODE_BY_TEAM_ELEMENT:
         code_to_zh = {v: k for k, v in (data.element_zh2code or {}).items()}
         return sum(side.element_uses.get(code_to_zh.get(c, ""), 0)

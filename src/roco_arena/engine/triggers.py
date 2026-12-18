@@ -372,7 +372,7 @@ class FeatureRuntime:
     #   150 —— 选择分支载荷（choices.yaml 选择系统处理）；
     #   100/17/151 —— 需额外展开路径，见各自实现/未解事项。
     _SKILL_CARRIER_ORDERS = {
-        6, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 132, 142, 160,
+        6, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 100, 132, 142, 160,
     }
 
     def _mount_skill_state_carriers(self, side_id: str,
@@ -432,6 +432,10 @@ class FeatureRuntime:
             _ms.entry_count += 1
         # 技能状态载体（cast_moment=24）：order40/68 需要常驻监听，不能等施放后才挂
         self._mount_skill_state_carriers(side_id, cur)
+        # 过充电/离岸流等 order100 mode3 技能载体：入场即按当前聚能/系别次数同步计数
+        sync = getattr(self.engine, "_sync_order100_skill_counters", None)
+        if callable(sync):
+            sync()
         feature = self.feature_of(cur)
         if not feature:
             return
