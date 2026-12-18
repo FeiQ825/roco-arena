@@ -344,10 +344,10 @@ async function runBattle() {
   $("#b-status").textContent = "生成队伍…";
   try {
     const a = await api("/api/teams/generate", {
-      method: "POST", body: JSON.stringify({ seed, size }),
+      method: "POST", body: JSON.stringify({ seed, size, mode }),
     });
     const b = await api("/api/teams/generate", {
-      method: "POST", body: JSON.stringify({ seed: seed + 1, size }),
+      method: "POST", body: JSON.stringify({ seed: seed + 1, size, mode }),
     });
     state.battle.teams = [a, b];
     $("#b-status").textContent = "对战中…";

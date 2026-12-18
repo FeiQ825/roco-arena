@@ -68,6 +68,7 @@ class GenerateIn(BaseModel):
     name: str | None = None
     magic_skill: str | None = None
     config_id: str | None = None
+    mode: str | None = None       # PVP_CONF 模式（7001/8001/10001 有 rule_list 限制）
 
 
 class ReplaySeriesIn(BaseModel):
@@ -169,7 +170,8 @@ def team_create(data: TeamIn, conn: sqlite3.Connection = Depends(get_conn)):
 def team_generate(data: GenerateIn, conn: sqlite3.Connection = Depends(get_conn)):
     return TeamService(conn).generate(data.seed, data.size, data.name,
                                       magic_skill=data.magic_skill,
-                                      config_id=data.config_id)
+                                      config_id=data.config_id,
+                                      mode=data.mode)
 
 
 @app.get("/api/teams/{team_id}")

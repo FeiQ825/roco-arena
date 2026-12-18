@@ -198,8 +198,10 @@ def test_battle_modes_endpoint_lists_official_modes(client):
 
 def test_new_3v3_mode_battle_via_api(client):
     """新 3v3 模式（7001 极速对决）可正常开打并出结果。"""
-    ta = client.post("/api/teams/generate", json={"seed": 31, "size": 3}).json()
-    tb = client.post("/api/teams/generate", json={"seed": 32, "size": 3}).json()
+    ta = client.post("/api/teams/generate",
+                     json={"seed": 31, "size": 3, "mode": "7001"}).json()
+    tb = client.post("/api/teams/generate",
+                     json={"seed": 32, "size": 3, "mode": "7001"}).json()
     r = client.post("/api/battles", json={
         "team_a": ta["team_id"], "team_b": tb["team_id"],
         "seed": 3, "mode": "7001",

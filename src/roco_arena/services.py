@@ -133,7 +133,8 @@ class TeamService:
 
     def generate(self, seed: int, size: int = 6, name: str | None = None,
                  magic_skill: str | None = None,
-                 config_id: str | None = None) -> dict:
+                 config_id: str | None = None,
+                 mode: str | None = None) -> dict:
         """随机合法队：官方 legal_petbase + PetSkillIndex 技能池 + 合法性格。
 
         旧实现只按 NRC learnsets 抽，可能抽到非玩家形态（如首领/NPC 形态 8107）
@@ -175,6 +176,14 @@ class TeamService:
         if _magic_rule.get("requires_evolution"):
             # 进化之力只能对 1041001 可进化形态使用；自动队直接只从中抽
             candidates = [c for c in candidates if pm.can_evolve(data, c[1])]
+        # 模式阵容限制（PVP_CONF.rule_list）：rule1 可携带池 / rule3 血脉
+        from .pvp import mode_rules as _mode_rules
+        _mode_obj = _mode_rules.find_mode(data, mode)
+        _rules = _mode_rules.parse(_mode_obj)
+        if _rules["pool"]:
+            candidates = [c for c in candidates if str(c[1]) in _rules["pool"]]
+        _blood_pool = (sorted(_rules["bloodlines"]) if _rules["bloodlines"]
+                       else list(range(1, 19)))
         rng.shuffle(candidates)
         evo = self._evolution_chain_map()
         chosen: list[tuple] = []
@@ -231,7 +240,7 @@ class TeamService:
                            "special_attack": rng.randint(0, 50),
                            "special_defense": rng.randint(0, 50),
                            "speed": rng.randint(0, 50)},
-                "bloodline_id": rng.randint(1, 18),
+                "bloodline_id": rng.choice(_blood_pool),
                 "ability_id": str(row.get("pet_feature") or "") or None,
                 "moves": [u[1] for u in picked[:4]],
                 "weight_kg": weight, "height_m": height,
@@ -247,6 +256,9 @@ class TeamService:
             # 给第一名成员换成对应血脉（进化→首领 19）。官方血脉是玩家自选，
             # 自动队只是生成一个可用组合，不改变手动队。
             need = [int(x) for x in _magic_rule.get("bloodlines") or []]
+            if _rules["bloodlines"]:
+                # 模式本身限制血脉时，只在允许集合里挑
+                need = [x for x in need if x in _rules["bloodlines"]]
             if need and not any(int(m.get("bloodline_id") or 0) in need
                                 for m in members):
                 members[0]["bloodline_id"] = need[0]
@@ -409,6 +421,13 @@ class BattleService:
                     raise ValidationError(
                         f"{mode.get('name_zh') or mode.get('pvp_mode_id')} requires "
                         f"{team_num} members, {label} has {len(team['members'])}")
+        # 模式阵容限制（PVP_CONF.rule_list：rule1 可携带池 / rule3 血脉）
+        from .pvp import mode_rules as _mode_rules
+        _viol = _mode_rules.validate(
+            mode, list(team_a["members"]) + list(team_b["members"]),
+            getattr(data, "species_petbase_map", {}) or {})
+        if _viol:
+            raise ValidationError(_viol)
         available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4
         # 回合上限由引擎按 mode_id 读官方 BATTLE_CONF.max_round（turn.BattleEngine），
         # 这里不再重复计算。
