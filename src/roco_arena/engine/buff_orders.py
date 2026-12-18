@@ -849,13 +849,29 @@ def order53_power_bonus(data: EngineData, actor: CombatantState,
 ORDER_KILL_BUFF = 46
 
 
-def kill_payloads(data: EngineData, actor: CombatantState) -> list[str]:
-    """击败触发：返回要施加的 payload id 列表（重复项保留，按次数施加）。"""
+def order46_skill_handled(data: EngineData, buff_id: str) -> bool:
+    """直接技能行的 order46 击败载体（由 _apply_kill_triggers 消费）。"""
+    bdef = data.buffs.get(str(buff_id))
+    if not bdef:
+        return False
+    return any(
+        int((data.buff_bases.get(str(x)) or {}).get("buffbase_order") or 0)
+        == ORDER_KILL_BUFF
+        for x in (bdef.get("buff_base_ids") or [])
+    )
+
+
+def kill_payloads(data: EngineData, actor: CombatantState,
+                  move=None) -> list[str]:
+    """击败触发：返回要施加的 payload id 列表（重复项保留，按次数施加）。
+
+    同时读取持有者 active_buffs 与本次击杀技能自带的 order46 引用
+    （吞噬 7020590 / 趁火打劫 7180340 / 坍缩 7190230 的 cm=6 载体）。
+    """
     out: list[str] = []
-    for b in getattr(actor, "active_buffs", []):
-        bdef = data.buffs.get(b.buff_id)
+    def add_from_buff(bdef: dict | None) -> None:
         if not bdef:
-            continue
+            return
         for base_id in bdef.get("buff_base_ids") or []:
             base = data.buff_bases.get(str(base_id))
             if not base or base.get("buffbase_order") != ORDER_KILL_BUFF:
@@ -866,6 +882,10 @@ def kill_payloads(data: EngineData, actor: CombatantState) -> list[str]:
             for pid in groups[3].get("params") or []:
                 if str(pid) in data.buffs or str(pid) in data.effects:
                     out.append(str(pid))
+    for b in getattr(actor, "active_buffs", []):
+        add_from_buff(data.buffs.get(b.buff_id))
+    for ref in getattr(move, "effects", None) or []:
+        add_from_buff(data.buffs.get(str(ref.get("effect_id") or "")))
     return out
 
 
@@ -1725,6 +1745,67 @@ def order63_skill_payloads(data: EngineData, actor: CombatantState,
                 for x in bdef.get("buff_base_ids") or [])
             out.append((pid, count if is_star else 1))
     return out
+
+
+def order40_team_combo_handled(data: EngineData, buff_id: str) -> bool:
+    """直接技能行的 order40 target=3 双方计数连击载体（月光合奏）。"""
+    bdef = data.buffs.get(str(buff_id))
+    if not bdef:
+        return False
+    for bid in bdef.get("buff_base_ids") or []:
+        base = data.buff_bases.get(str(bid))
+        if not base or int(base.get("buffbase_order") or 0) != ORDER_CHECK_BUFF_LAYER:
+            continue
+        groups = [(p.get("params") or []) for p in base.get("buffbase_param") or []]
+        if len(groups) < 5:
+            continue
+        try:
+            target = int((groups[4] or [0])[0] or 0)
+        except (TypeError, ValueError, IndexError):
+            continue
+        if target == 3:
+            return True
+    return False
+
+
+def order40_team_combo_bonus(data: EngineData, state, move) -> int:
+    """order40 target=3：双方队伍所有精灵每有 1 层 watch buff → 本次连击 +N。
+
+    E0 锚点：月光合奏 7160280「双方携带的所有精灵每有1层萌化，本次技能连击数+1」
+    → buff 20400390 base 2040039 `[21020040],[5,1],[21080150],[1],[3],[0]`。
+    """
+    total = 0
+    for ref in getattr(move, "effects", None) or []:
+        bdef = data.buffs.get(str(ref.get("effect_id") or ""))
+        if not bdef:
+            continue
+        for bid in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(bid))
+            if not base or int(base.get("buffbase_order") or 0) != ORDER_CHECK_BUFF_LAYER:
+                continue
+            groups = [(p.get("params") or []) for p in base.get("buffbase_param") or []]
+            if len(groups) < 5:
+                continue
+            try:
+                target = int((groups[4] or [0])[0] or 0)
+            except (TypeError, ValueError, IndexError):
+                continue
+            if target != 3:
+                continue
+            watch = [str(v) for v in groups[0] if str(v) in data.buffs]
+            payloads = [str(v) for v in groups[2] if str(v) in data.buffs]
+            bonus = sum(_combo_payload_value(data, [pid]) for pid in payloads)
+            if not watch or bonus <= 0:
+                continue
+            stacks = 0
+            for side in (getattr(state, "sides", {}) or {}).values():
+                for pet in getattr(side, "team", []) or []:
+                    stacks += sum(int(getattr(b, "stacks", 1) or 1)
+                                  for b in getattr(pet, "active_buffs", []) or []
+                                  if b.buff_id in watch)
+            if stacks > 0:
+                total += stacks * bonus
+    return total
 
 
 def watched_payloads(data: EngineData, actor: CombatantState,

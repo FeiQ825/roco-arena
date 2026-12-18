@@ -344,6 +344,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         data63 = _bo45.order63_combo_bonus(self.data, actor, enemy, move)
         if data63:
             extra += data63
+        # order40 target=3：双方队伍萌化层数 → 月光合奏连击 +N
+        data40 = _bo45.order40_team_combo_bonus(self.data, self.state, move)
+        if data40:
+            extra += data40
         # order 108 属性码 3：身上实际挂载的连击 buff（嫁祸 21080150 ×6）
         extra += _bo45.order108_combo_add(self.data, actor)
         pb = actor_mod.get("combo_per_buff")
@@ -1943,13 +1947,14 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                                       "use_count": slot.use_count,
                                       "evidence": "E0 order 108 code5"})
 
-    def _apply_kill_triggers(self, killer, victim) -> None:
+    def _apply_kill_triggers(self, killer, victim, move=None) -> None:
         """击败触发族（order 46 BFT_KILL_BUFF，E0 desc：吞噬/恶魔的晚宴/疾行）。
 
         params[3] = payload 列表；重复 N 次 = 施加 N 次（恶魔的晚宴 20011528×5 = 双攻+50%）。
         """
         from . import buff_orders as bford
-        self._apply_trigger_payloads(killer, killer, bford.kill_payloads(self.data, killer),
+        self._apply_trigger_payloads(killer, killer,
+                                     bford.kill_payloads(self.data, killer, move=move),
                                      "kill_trigger", effect_target=victim)
 
     def _apply_counter_triggers(self, side_id: str, move, is_counter_exec: bool) -> None:
@@ -2620,7 +2625,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                                    if str(ms.slot_index) == si), None)
                         if s2 is not None:
                             s2.ko_count += 1
-                        self._apply_kill_triggers(c, cur)
+                        self._apply_kill_triggers(
+                            c, cur, move=(s2.move if s2 is not None else None))
         # 官方逐精灵生命格消耗（PETBASE.consume_role_hp，E0；默认 1）
         loss = int(getattr(cur, "consume_role_hp", 1) or 1)
         # order 104 魔力格修正：正=少扣（诈死 +1），负=多扣（御驾亲征 -3 → 共扣 4）

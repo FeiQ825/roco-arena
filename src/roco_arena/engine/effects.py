@@ -387,6 +387,14 @@ class EffectResolver:
                     if (int(cm) == 6
                             and _bo_imm.order63_skill_handled(ctx.data, str(eid))):
                         continue
+                    # 技能行 order46 击败载体由 _apply_kill_triggers 消费。
+                    if (int(cm) == 6
+                            and _bo_imm.order46_skill_handled(ctx.data, str(eid))):
+                        continue
+                    # 技能行 order40 target=3 双方计数连击由 _total_segments 直接读。
+                    if (int(cm) == 6
+                            and _bo_imm.order40_team_combo_handled(ctx.data, str(eid))):
+                        continue
                     ctx.log({"kind": "effect_deferred", "effect_id": str(eid),
                              "cast_moment": int(cm),
                              "note": "条件/选择/特殊时点，当前框架未建"})
