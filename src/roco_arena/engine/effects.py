@@ -301,6 +301,12 @@ class EffectResolver:
                 eff_def = ctx.data.effects.get(eid_str)
                 if eff_def:
                     self._apply_official_effect(ctx, eff_def, ref)
+                    if getattr(ctx, "state", None) is not None:
+                        from . import buff_orders as _bo68n
+                        _et = (ctx.user if int(eff_def.get("type") or 0) == 1
+                               else ctx.target)
+                        _bo68n.order68_notify(ctx.data, ctx.state, eid_str,
+                                              _et, log=ctx.log)
                     continue
 
                 # 未解码
@@ -686,6 +692,10 @@ class EffectResolver:
                                      "trigger": _kind294, "buff_id": bid,
                                      "payload": _pid294,
                                      "evidence": "E0 200294 desc 每回合各1次"})
+                # order68 技能 carrier：监视冻结/中毒/减益等 buff 出现
+                from . import buff_orders as _bo68n
+                _bo68n.order68_notify(ctx.data, getattr(ctx, "state", None),
+                                      bid, target, log=ctx.log)
             else:
                 ctx.log({"kind": "buff_failed", "buff_id": bid, "name": name,
                          "target": target.instance_id})

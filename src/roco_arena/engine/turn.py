@@ -1121,6 +1121,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 actor.charge_stack += 1
                 actor.charge_count += 1
                 actor.charging_move = move.skill_id if cm else None
+                # order68 蓄力监听：深红龙击/画龙点睛等技能 carrier 计数
+                from . import buff_orders as _bo68c
+                _bo68c.order68_notify(self.data, self.state, "20880010",
+                                      actor, log=self.log)
                 cf = (ch.get("features") or {}).get(self._fid(self.data, actor) or "") or {}
                 if cf.get("cost_down_per_charge"):
                     down = int(cf["cost_down_per_charge"])   # 洄游：全技能能耗永久-2
@@ -2921,12 +2925,24 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 # payload 在参数里重复 N 次 = 每触发一次施加 N 层
                 # （海象冰屋 [20010100,20010100] → 每层冻结 +20%）
                 from collections import Counter as _Counter
+                owned = cur.ability_state.setdefault("order40_owned", set())
+                base_key = str(rule.get("base_id") or rule.get("target"))
                 for pid, times in _Counter(buff_payloads).items():
+                    own_key = f"{base_key}:{pid}"
+                    want_stacks = want * times
+                    if want_stacks <= 0 and own_key not in owned:
+                        # 该规则从未授予过此 buff：不能清掉由 order68 等其它
+                        # 路径施加的同名 payload（灵扰 20642070 等）。
+                        continue
                     had_buff = bufmod.get_buff(cur, pid) is not None
-                    self._set_owned_stacks(cur, pid, want * times,
+                    self._set_owned_stacks(cur, pid, want_stacks,
                                            "order40_watch")
-                    if not had_buff and want * times > 0:
-                        self._run_gain_prelude_effects(sid, cur, pid)
+                    if want_stacks > 0:
+                        owned.add(own_key)
+                        if not had_buff:
+                            self._run_gain_prelude_effects(sid, cur, pid)
+                    else:
+                        owned.discard(own_key)
                 self.log({"kind": "order40_watch", "side": sid,
                           "instance_id": cur.instance_id,
                           "target": rule.get("target"),

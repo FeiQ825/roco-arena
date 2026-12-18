@@ -347,6 +347,48 @@ class FeatureRuntime:
                              "condition_code": cond, "payloads": payloads,
                              "game_time": gt, "evidence": "E2 order 133"})
 
+    def _mount_skill_state_carriers(self, side_id: str,
+                                    cur: CombatantState) -> None:
+        """挂载真实技能自带的 order40/68 状态载体（cast_moment=24）。
+
+        例如冷冻 7090500 → 20680190(68)+20401170(40)，恋恋不舍 7160440 →
+        20680240(68)+20401190(40)，离岸流 7050550 → 23105530(40) 等。
+        选择分支载荷是 order150，不在此挂载。
+        """
+        data = self.engine.data
+        removed = cur.ability_state.get("removed_buffs") or set()
+        present = {str(b.buff_id) for b in (cur.active_buffs or [])}
+        for slot in getattr(cur, "move_slots", []) or []:
+            for ref in getattr(slot.move, "effects", None) or []:
+                if int(ref.get("cast_moment") or 0) != 24:
+                    continue
+                bid = str(ref.get("effect_id") or "")
+                if not bid or bid in removed or bid in present:
+                    continue
+                bdef = data.buffs.get(bid)
+                if not bdef:
+                    continue
+                orders = {
+                    int((data.buff_bases.get(str(x)) or {}).get("buffbase_order") or 0)
+                    for x in bdef.get("buff_base_ids") or []
+                }
+                if not (orders & {40, 68}):
+                    continue
+                base = data.buff_bases.get(
+                    str((bdef.get("buff_base_ids") or [None])[0]))
+                stacks = int(ref.get("level") or 1)
+                inst = bufmod.apply_buff(cur, bdef, base, stacks=stacks,
+                                         source_uid=cur.instance_id)
+                if inst is not None:
+                    present.add(bid)
+                    self.engine.log({"kind": "skill_state_mounted",
+                                     "side": side_id,
+                                     "target": cur.instance_id,
+                                     "buff_id": bid, "stacks": inst.stacks,
+                                     "move": slot.move.skill_id,
+                                     "orders": sorted(orders),
+                                     "evidence": "E0 skill_result cm=24"})
+
     def on_enter(self, side_id: str) -> None:
         """登场时：即时型 ref（目标 buff 所有 base 无 trigger_type）入场即挂，含换人再上场。
 
@@ -357,6 +399,8 @@ class FeatureRuntime:
         # 入场次数（rule 32 落雷「每次入场，威力永久+40」）：每次真正登场 +1
         for _ms in getattr(cur, "move_slots", []) or []:
             _ms.entry_count += 1
+        # 技能状态载体（cast_moment=24）：order40/68 需要常驻监听，不能等施放后才挂
+        self._mount_skill_state_carriers(side_id, cur)
         feature = self.feature_of(cur)
         if not feature:
             return

@@ -2,7 +2,7 @@
 
 锚点（E0 desc / 官方结构）：
 - 49 降灵/棘刺：param[1]=1 → 给敌方印记 payload（降灵 2049002 → effect 1019011）
-- 63/68 监视 buff：冰钻/心灵洞悉/洄游/威慑 → 目标有 watched buff 时施加 payload
+- 63 静态监视 buff（冰钻/心灵洞悉）；68 改为事件监听（技能 carrier 见 test_order68_skill_carriers.py）
 - 89 血脉索引：模式 1 + 18 个血脉槽，blood=19（首领）→ 20010855
 - 102 萌化：param[0]=1 → 给敌方萌化 payload（示弱 → 20010791/20172280）
 - 142 自身 payload：超级糖果 2142001 → 20640890
@@ -73,13 +73,16 @@ def test_watched_payload_63(data):
     assert bo.watched_payloads(data, a, b) == ["20940010"]
 
 
-def test_watched_payload_68(data):
+def test_watched_payload_68_is_event_triggered(data):
+    """order68 不再是静态「目标已有 buff」判定，而是技能 carrier 事件监听。"""
     a = _mk(data, "a")
     b = _mk(data, "b")
-    _apply(data, a, "20680010")
+    _apply(data, a, "20680190")          # 冷冻技能 carrier（order68）
+    _apply(data, b, "20580010")          # 冻结
     assert bo.watched_payloads(data, a, b) == []
-    _apply(data, b, "20070010")          # 中毒
-    assert bo.watched_payloads(data, a, b) == ["20070010", "20070010"]
+    rules = bo.order68_move_rules(data, a)
+    assert rules and "20580010" in rules[0]["watch"]
+    assert "20680200" in rules[0]["payloads"]
 
 
 # ---------------- order 89 ----------------

@@ -1423,13 +1423,13 @@ def burst_cost_add(data: EngineData, actor: CombatantState, move) -> int:
                if k == _BURST_COST and isinstance(v, int))
 
 
-# ---------------- 监视 buff 触发族（order 63 / 68 共用结构）----------------
+# ---------------- 监视 buff 触发族（order 63 静态判定）----------------
 # 结构：[0],[0],[0],[监视 buff 列表],[payload 列表],[模式]
 # 锚点（E0 desc）：冰钻 [20580010],[20580010]（目标有冻结→施加冻结 buff）；
-#   心灵洞悉"敌方获得星陨，层数等于敌方印记层数" [印记ids],[星陨]；
-#   洄游"每次进入蓄力状态，获得全技能能耗永久-2" [20880010,20880020],[20320222×2]；
-#   威慑"打断敌方时，自己获得双攻+30%" [1003001],[20620031]
-ORDER_WATCHED = (63, 68)
+#   心灵洞悉"敌方获得星陨，层数等于敌方印记层数" [印记ids],[星陨]。
+# order68 是事件触发族（获得/进入时计数），由 order68_notify 处理，不能再走
+# 这里的静态「目标身上已有 buff」路径，否则会把计数 buff 误加到敌方。
+ORDER_WATCHED = (63,)
 
 
 def watched_payloads(data: EngineData, actor: CombatantState,
@@ -1450,6 +1450,150 @@ def watched_payloads(data: EngineData, actor: CombatantState,
                 continue
             out.extend(payload)
     return out
+
+
+# ---------------- order 68 技能 carrier 事件监听 ----------------
+# 真实技能（非特性行）在 skill_result.cast_moment=24 携带 order68 buff：
+#   冷冻 7090500 → 20680190 监视 20580010(冻结)，payload 20680200 计数（上限2）
+#   恋恋不舍 7160440 → 20680240 监视减益列表，payload 20680220 计数（上限3）
+#   灵扰 7170380 → 20680180 监视偷能 effect 1018xxx，payload 20642070 等
+#   投毒 7120310 → 23120311 监视 20070010(中毒)，payload 23120312
+# 参数位：[0],[0],[0],[watch],[payload],[mode 0/1=自己 2=敌方],[概率],[flag],[0]
+# 只处理 mode 0/1（payload 给自己）的真实技能 carrier；特性同族已有专项实现。
+ORDER_MOVE_TRIGGER = 68
+CHARGE_WATCH_IDS = frozenset({"20880010", "20880020", "20880030"})
+
+
+def order68_move_carriers(data: EngineData) -> set[str]:
+    """被真实技能行（非 data.features）引用的 order68 carrier buff id 集合。"""
+    cached = getattr(data, "_order68_move_carriers_cache", None)
+    if cached is not None:
+        return cached
+    out: set[str] = set()
+    features = getattr(data, "features", None) or {}
+    for mid, move in (getattr(data, "moves", None) or {}).items():
+        if str(mid) in features:
+            continue
+        for ref in getattr(move, "effects", None) or []:
+            bid = str(ref.get("effect_id") or "")
+            bdef = data.buffs.get(bid)
+            if not bdef:
+                continue
+            if any(int((data.buff_bases.get(str(x)) or {}).get("buffbase_order") or 0)
+                   == ORDER_MOVE_TRIGGER
+                   for x in bdef.get("buff_base_ids") or []):
+                out.add(bid)
+    setattr(data, "_order68_move_carriers_cache", out)
+    return out
+
+
+def order68_watch_ids(data: EngineData) -> set[str]:
+    """所有真实技能 carrier 监视的 buff/effect id 并集（快速过滤）。"""
+    cached = getattr(data, "_order68_watch_ids_cache", None)
+    if cached is not None:
+        return cached
+    out: set[str] = set()
+    for bid in order68_move_carriers(data):
+        bdef = data.buffs.get(bid) or {}
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != ORDER_MOVE_TRIGGER:
+                continue
+            groups = [(p.get("params") or []) for p in base.get("buffbase_param") or []]
+            if len(groups) > 3:
+                out.update(str(v) for v in groups[3] if isinstance(v, int))
+    setattr(data, "_order68_watch_ids_cache", out)
+    return out
+
+
+def order68_move_rules(data: EngineData, owner: CombatantState) -> list[dict]:
+    """持有者身上由真实技能携带的 order68 规则（仅 mode 0/1 自目标 payload）。"""
+    carriers = order68_move_carriers(data)
+    out: list[dict] = []
+    for b in getattr(owner, "active_buffs", []) or []:
+        if str(b.buff_id) not in carriers:
+            continue
+        bdef = data.buffs.get(str(b.buff_id)) or {}
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != ORDER_MOVE_TRIGGER:
+                continue
+            groups = [(p.get("params") or []) for p in base.get("buffbase_param") or []]
+            if len(groups) < 5:
+                continue
+            watch = [str(v) for v in groups[3] if isinstance(v, int)]
+            payloads = [str(v) for v in groups[4]
+                        if isinstance(v, int) and str(v) in data.buffs]
+            if not watch or not payloads:
+                continue
+            try:
+                mode = int((groups[5] or [0])[0] or 0) if len(groups) > 5 else 0
+            except (TypeError, ValueError, IndexError):
+                mode = 0
+            if mode not in (0, 1):
+                continue
+            out.append({"watch": watch, "payloads": payloads, "mode": mode,
+                        "owner_buff": str(b.buff_id)})
+    return out
+
+
+def _safe_active(state, sid: str) -> CombatantState | None:
+    """空队伍/无 active 时安全返回 None（测试与异常局面防护）。"""
+    if state is None:
+        return None
+    side = (getattr(state, "sides", None) or {}).get(sid)
+    if side is None or not getattr(side, "team", None):
+        return None
+    try:
+        return side.active
+    except (IndexError, KeyError):
+        return None
+
+
+def order68_notify(data: EngineData, state, watched_id: str,
+                   event_target: CombatantState | None,
+                   log=None) -> int:
+    """order68 事件通知：技能 carrier 在监视 buff/effect 出现时给自身 payload。"""
+    if state is None or event_target is None:
+        return 0
+    wid = str(watched_id)
+    if wid not in order68_watch_ids(data):
+        return 0
+    from . import buffs as _bm
+    fired = 0
+    for sid in state.side_ids():
+        owner = _safe_active(state, sid)
+        if owner is None or not owner.is_alive():
+            continue
+        for rule in order68_move_rules(data, owner):
+            if wid not in rule["watch"]:
+                continue
+            if set(rule["watch"]) & CHARGE_WATCH_IDS:
+                if event_target is not owner:
+                    continue
+            else:
+                enemy = _safe_active(state, state.opponent_of(sid))
+                if event_target is not enemy:
+                    continue
+            applied = []
+            for pid in rule["payloads"]:
+                bdef = data.buffs.get(pid)
+                if not bdef:
+                    continue
+                base = data.buff_bases.get(
+                    str((bdef.get("buff_base_ids") or [None])[0]))
+                inst = _bm.apply_buff(owner, bdef, base, stacks=1,
+                                      source_uid=owner.instance_id)
+                if inst is not None:
+                    applied.append(pid)
+                    fired += 1
+            if log is not None:
+                log({"kind": "order68_trigger", "side": sid,
+                     "owner": owner.instance_id, "watched_id": wid,
+                     "event_target": event_target.instance_id,
+                     "payloads": applied, "owner_buff": rule["owner_buff"],
+                     "evidence": "E0 order68 技能 carrier"})
+    return fired
 
 
 # ---------------- 入场欠账族（order 100）----------------
