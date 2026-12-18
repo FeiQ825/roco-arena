@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import sqlite3
 
+import pytest
+
 from roco_arena.engine import EngineData
-from roco_arena.services import TeamService, blood_skill_allowed
+from roco_arena.services import BattleService, TeamService, ValidationError, blood_skill_allowed
 
 
 def _normal_moves(data: EngineData, pb: str, n: int = 3) -> list[str]:
@@ -92,3 +94,64 @@ def test_generated_teams_never_equip_foreign_elemental_blood_skills(db_file):
                     assert allowed in matched, (
                         seed, pb, bloodline, name, matched, allowed)
     assert checked > 0
+
+
+def test_generated_team_with_evolution_magic_keeps_blood_skill_legal(db_file):
+    """进化之力需首位改首领血脉 19 时，不能留下改血脉前的旧血脉技能。"""
+    data = EngineData.load()
+    conn = sqlite3.connect(db_file)
+    conn.row_factory = sqlite3.Row
+    svc = TeamService(conn)
+    for seed in range(1, 41):
+        team = svc.generate(seed, size=6, mode="1001", magic_skill="7010070")
+        assert int(team["members"][0]["bloodline_id"]) == 19
+        for m in team["members"]:
+            pb = str((data.species_petbase_map.get(str(m["species_id"])) or {})
+                     .get("petbase_id") or "")
+            blood = int(m.get("bloodline_id") or 0)
+            for mid in m["moves"]:
+                row = conn.execute("SELECT name_zh FROM moves WHERE id=?",
+                                   (mid,)).fetchone()
+                if not row:
+                    continue
+                for sid in (data.pet_skill_pools.get(pb) or []):
+                    mv = data.moves.get(str(sid))
+                    if mv and mv.name_zh == row["name_zh"]:
+                        assert blood_skill_allowed(data, pb, blood, str(sid)), (
+                            seed, pb, blood, mv.name_zh)
+
+
+def test_battle_start_rejects_legacy_mismatched_blood_skill(db_file):
+    """绕过 create 的旧库非法队也必须在 start 兜底拒绝。"""
+    import roco_arena.repositories as repo
+
+    data = EngineData.load()
+    conn = sqlite3.connect(db_file)
+    conn.row_factory = sqlite3.Row
+    svc = TeamService(conn)
+    valid = svc.generate(11, size=6, mode="1001")
+    members = [dict(m) for m in valid["members"]]
+    for i, m in enumerate(members):
+        m["instance_id"] = f"legacy-bad-{i}"
+    first = dict(members[0])
+    pb = str((data.species_petbase_map.get(str(first["species_id"])) or {})
+             .get("petbase_id") or "")
+    bmap = data.pet_blood_skills.get(pb) or {}
+    assert bmap
+    wrong = str(next(iter(bmap.values())))
+    normal = [str(x) for x in (data.pet_skill_pools.get(pb) or [])
+              if str(x) in data.moves and str(x) not in set(bmap.values())][:3]
+    first.update({"bloodline_id": "19", "moves": [wrong, *normal]})
+    members[0] = first
+    repo.team_create(conn, "t-legacy-bad-blood-skill", "legacy bad blood skill",
+                     {}, members)
+    battles = BattleService(conn)
+    with pytest.raises(ValidationError, match="血脉技能不匹配"):
+        battles.start({
+            "team_a": "t-legacy-bad-blood-skill",
+            "team_b": valid["team_id"],
+            "mode": "1001",
+            "seed": 1,
+            "agent_player": "random",
+            "agent_opponent": "random",
+        })

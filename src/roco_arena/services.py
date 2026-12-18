@@ -319,6 +319,12 @@ class TeamService:
                           else 0)
         _blood_pool = (sorted(_rule_bloodlines) if _rule_bloodlines
                        else list(range(1, 19)))
+        # 显式魔法要求某条血脉时（如进化之力 7010070 需要首领 19），先在首位
+        # 选候选中预留该血脉，保证之后不会把已装配的普通血脉技能改到非法血脉上。
+        _magic_blood_need = [int(x) for x in (_magic_rule.get("bloodlines") or [])]
+        if _rule_bloodlines:
+            _magic_blood_need = [x for x in _magic_blood_need
+                                 if x in _rule_bloodlines]
         rng.shuffle(candidates)
         evo = self._evolution_chain_map()
         chosen: list[tuple] = []
@@ -350,6 +356,8 @@ class TeamService:
         members = []
         for sid, pb, sp, usable in chosen:
             bloodline = rng.choice(_blood_pool)
+            if _magic_blood_need and not members:
+                bloodline = _magic_blood_need[0]
             usable = [u for u in usable
                       if blood_skill_allowed(data, pb, bloodline, u[0])]
             damaging = [u for u in usable
@@ -703,6 +711,19 @@ class BattleService:
                         "队伍中有精灵携带奇异技能，将无法进行匹配："
                         f"{c.name}（{c.species_id}）携带 "
                         f"{_hit.name_zh}（{_hit.skill_id}）")
+        # 普通 1..18 血脉的血脉技能合法性必须在开战入口兜底，防止旧库/外部导入
+        # 绕过 TeamService.create/generate 的过滤。
+        for side in sides.values():
+            for c in side.team:
+                for ms in c.move_slots:
+                    if blood_skill_allowed(data, str(c.species_id),
+                                           int(c.blood_id or 0),
+                                           ms.move.skill_id):
+                        continue
+                    raise ValidationError(
+                        f"血脉技能不匹配：{c.name}（{c.species_id}）血脉 "
+                        f"{c.blood_id or 0} 不能携带 {ms.move.name_zh}"
+                        f"（{ms.move.skill_id}）")
         battle.sides = sides
         battle.field = FieldState()
 
