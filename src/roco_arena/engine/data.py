@@ -34,6 +34,8 @@ class MoveDef:
     is_counter_variant: bool = False          # 本行是应对！变体
     counter_base: str | None = None           # 变体 → 基础技能 id
     desc: str | None = None                   # 官方描述原文（层数解析/审计用）
+    energy_rule: int | None = None            # SKILL_CONF.energy_rule（动态能耗族）
+    energy_cost_rule: list[int] = field(default_factory=list)  # 官方 energy_cost 全数组
 
     def is_attack(self) -> bool:
         return self.category in ("physical", "magic")
@@ -444,6 +446,7 @@ def _mk_move(skill_id: str, s: dict[str, Any],
     """
     meta = meta or {}
     counter_variants = counter_variants or {}
+    raw = s.get("raw") if isinstance(s.get("raw"), dict) else {}
     return MoveDef(
         skill_id=skill_id,
         name_zh=s.get("name_zh") or "",
@@ -462,6 +465,10 @@ def _mk_move(skill_id: str, s: dict[str, Any],
         is_counter_variant=bool(meta.get("is_counter_variant")),
         counter_base=meta.get("base_id"),
         desc=s.get("description") or s.get("desc"),
+        energy_rule=(raw.get("energy_rule") if isinstance(raw, dict) else None) or None,
+        energy_cost_rule=(list(raw.get("energy_cost") or [])
+                          if isinstance(raw, dict)
+                          and isinstance(raw.get("energy_cost"), list) else []),
     )
 
 

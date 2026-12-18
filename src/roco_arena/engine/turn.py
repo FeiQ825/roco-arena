@@ -468,6 +468,13 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # 四轴机床 200229（order 119）：4 号位技能本场未使用过 → 能耗 -3
         if slot is not None:
             delta += _bo.order119_cost_down(self.data, actor, slot)
+        # energy_rule 动态能耗（SKILL_CONF.energy_rule；官方 Enum）
+        # 永久累计（重击/水炮/跳水/冲撞/岩土暴击…）+ 当场条件（彼岸之手/硬化/
+        # 毒液渗透/四维降解/清洗/间歇泉/蹦跶/月蚀/限时特惠/气沉丹田）
+        from . import energy_rules as _er
+        if slot is not None:
+            delta += int(getattr(slot, "energy_rule_delta", 0) or 0)
+        delta += _er.dynamic_delta(self, actor, move, slot)
         # order 79 对流：增减反转（E0 desc）
         if _bo.order79_invert(self.data, actor):
             delta = -delta
@@ -1239,6 +1246,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                           "evidence": "E0 order 29 应对状态：冻结翻倍（每回合只翻一次）"})
             enemy.last_hit_by = f"{actor.instance_id}|{slot.slot_index}"
             enemy.ability_state["damaged_this_turn"] = True
+            from . import energy_rules as _er_hit
+            _er_hit.on_attacked(self, enemy_side_id, enemy)
             self.log({
                 "kind": "damage_dealt", "side": side_id, "target": enemy.instance_id,
                 "amount": damage, "power": last_result.power, "type_mult": last_result.type_mult,
@@ -1390,6 +1399,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
         # 巧变（order 146）：使用后变成池内随机技能，能耗-1（E0 池定义；能耗-1 E3）
         self._apply_qiaobian(side_id, slot)
+
+        # energy_rule：使用后永久能耗变化 / 其他槽位触发 / 重置（E0 desc）
+        from . import energy_rules as _er_use
+        _er_use.after_use(self, side_id, actor, move, slot, is_counter_exec)
 
         # 特性被动（BUFFBASE.trigger_type=12 / cast_moment=11，含系别过滤）
         self.features.after_skill_use(side_id, move)
@@ -1837,12 +1850,15 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                   "clause": spec.get("clause"),
                   "evidence": "E0 desc 巧变池；能耗-1 E3"})
         slot.move = chosen
+        slot.energy_rule_delta = 0
+        slot.energy_rule_reset_at = 0
 
     @staticmethod
     def _swap_skill_identity(a, b) -> None:
         """交换两槽的技能身份与计数（保留 slot_index / 冷却键）。"""
         for attr in ("move", "use_count", "entry_count", "counter_successes",
-                     "ko_count", "original_move"):
+                     "ko_count", "original_move", "energy_rule_delta",
+                     "energy_rule_reset_at"):
             va, vb = getattr(a, attr), getattr(b, attr)
             setattr(a, attr, vb)
             setattr(b, attr, va)
@@ -2396,6 +2412,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         if cur is None:
             return
         cur.counter_successes += 1     # 精灵级：供 rule 9「每应对成功1次」读取
+        from . import energy_rules as _er_cnt
+        _er_cnt.on_counter_success(self, side_id, slot_index)
         for ms in cur.move_slots:
             if ms.slot_index == slot_index:
                 ms.counter_successes += 1
@@ -2862,6 +2880,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                                               lambda e: self.log({**e, "side": sid}))
             # 声明式 Buff 族回合末触发（order 17 ASSIGN："每回合回X能量"等）
             self._run_dsl_turn_end(sid)
+            # energy_rule 3：回合结束时本技能能耗永久变化（冲撞 -1）
+            from . import energy_rules as _er_te
+            _er_te.on_turn_end(self, sid)
             # 回合末条件 payload（order 27：顺势"没受伤→+2能量" / 刺激愈合"受伤→回10%"）
             self._run_turn_end_cond_payloads(sid)
             # order 52 模式 0：回合末若能量为 0 → 结算 payload（莫比乌斯「回10能量」）

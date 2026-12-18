@@ -64,6 +64,14 @@
      ]
     },
     {
+     "file": "energy_rules.py",
+     "line": 109,
+     "code": "lost_bp = max(0, (actor.max_hp - actor.hp) * 10000 // actor.max_hp)",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
+     ]
+    },
+    {
      "file": "marks.py",
      "line": 100,
      "code": "if prob < 10000 and rng is not None and rng.random() * 10000 >= prob:",
@@ -81,7 +89,7 @@
     },
     {
      "file": "state.py",
-     "line": 169,
+     "line": 173,
      "code": "dmg = int(amount * (abs(bp) - 10000) / 10000)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -89,7 +97,7 @@
     },
     {
      "file": "state.py",
-     "line": 177,
+     "line": 181,
      "code": "over_bp = int((amount - missing) * 10000 / self.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -97,7 +105,7 @@
     },
     {
      "file": "state.py",
-     "line": 169,
+     "line": 173,
      "code": "dmg = int(amount * (abs(bp) - 10000) / 10000)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -105,7 +113,7 @@
     },
     {
      "file": "state.py",
-     "line": 200,
+     "line": 204,
      "code": "healed = self.heal(int(self.max_hp * bp / 10000) * gained)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -113,7 +121,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2269,
+     "line": 2285,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -121,7 +129,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3220,
+     "line": 3241,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -129,7 +137,7 @@
     },
     {
      "file": "turn.py",
-     "line": 1052,
+     "line": 1059,
      "code": "pay = int(actor.max_hp * conv_bp / 10000) * missing",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -137,7 +145,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2288,
+     "line": 2304,
      "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -145,7 +153,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2282,
+     "line": 2298,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -215,8 +223,16 @@
      ]
     },
     {
+     "file": "energy_rules.py",
+     "line": 41,
+     "code": "ER_HPCHANGE = 10",
+     "official": [
+      "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
+     ]
+    },
+    {
      "file": "state.py",
-     "line": 69,
+     "line": 73,
      "code": "max_energy: int = 10",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -240,7 +256,7 @@
     },
     {
      "file": "turn.py",
-     "line": 751,
+     "line": 758,
      "code": "if not freeze or int(getattr(freeze, \"stacks\", 0) or 0) < 10:",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"

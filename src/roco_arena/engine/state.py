@@ -41,6 +41,10 @@ class MoveSlot:
     cond_growth_stacks: int = 0
     # order 83：此技能位置不会改变（主轴/锁芯）
     position_locked: bool = False
+    # energy_rule 永久能耗变化（重击 +1/水炮 -1/跳水 -1/冲撞 -1/岩土暴击 -1…）
+    energy_rule_delta: int = 0
+    # energy_rule 9（气沉丹田）重置基线：上次使用时 actor.counter_successes
+    energy_rule_reset_at: int = 0
 
     def clone(self) -> "MoveSlot":
         return replace(self, slot_buffs=dict(self.slot_buffs))
