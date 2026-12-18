@@ -285,6 +285,23 @@ def main() -> int:
             for sid in skills_banned:
                 if sid not in bucket:
                     bucket.append(sid)
+    # ---- pvp_random_pets.json（命运对决随机精灵池，PVP_RANDOM_PET_LIBRARY_CONF）----
+    rpets_path = SRC / "PVP_RANDOM_PET_LIBRARY_CONF.json"
+    if rpets_path.exists():
+        rpet_rows = json.loads(rpets_path.read_text(encoding="utf-8")).get("RocoDataRows") or {}
+        rpets = {}
+        for k, row in rpet_rows.items():
+            pid = str(row.get("id") or k)
+            rpets[pid] = {"pet_type": row.get("pet_type"),
+                          "level": row.get("level")}
+        write("pvp_random_pets.json", {
+            "schema_version": 1,
+            "source": "当前版本 PVP_RANDOM_PET_LIBRARY_CONF（E0）",
+            "note": "命运对决 2001/9001 的随机精灵池；pet_type/level 原样保留。",
+            "counts": {"rows": len(rpets)},
+            "pets": rpets,
+        })
+
         write("pvp_skill_bans.json", {
             "schema_version": 1,
             "source": "当前版本 PVP_RANK_SKILL_BAN_CONF（E0）",

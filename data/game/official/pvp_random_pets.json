@@ -1,0 +1,714 @@
+{
+ "schema_version": 1,
+ "source": "当前版本 PVP_RANDOM_PET_LIBRARY_CONF（E0）",
+ "note": "命运对决 2001/9001 的随机精灵池；pet_type/level 原样保留。",
+ "counts": {
+  "rows": 176
+ },
+ "pets": {
+  "3001": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3002": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3003": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3008": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3010": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3014": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3017": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3020": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3026": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3029": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3034": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3038": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3040": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3043": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3045": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3049": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3055": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3058": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3060": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3062": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3065": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3070": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3072": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3075": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3078": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3081": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3086": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3090": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3093": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3098": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3103": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3106": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3109": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3112": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3115": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3118": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3119": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3121": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3124": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3127": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3130": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3136": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3139": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3142": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3145": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3148": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3151": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3154": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3165": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3170": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3172": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3175": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3178": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3180": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3183": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3188": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3190": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3193": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3195": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3198": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3200": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3209": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3211": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3215": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3225": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3228": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3234": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3239": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3244": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3250": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3257": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3262": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3264": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3266": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3268": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3276": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3279": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3280": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3281": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3288": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3289": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3290": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3307": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3309": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3315": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3319": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3321": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3330": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3333": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3341": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3344": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3347": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3351": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3357": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3360": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3367": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3373": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3376": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3378": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3382": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3384": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3395": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3398": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3402": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3406": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3410": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3419": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3436": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3438": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3442": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3467": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3475": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3484": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3487": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3490": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3496": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3500": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3506": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3508": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3516": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3529": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3531": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3533": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3534": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3536": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3539": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3545": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3550": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3565": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3568": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3572": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3574": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3582": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3584": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3589": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3591": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3603": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3606": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3610": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3614": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3616": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3618": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3659": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3663": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3675": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3677": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3683": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3697": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3706": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3708": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3710": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3718": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3729": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3736": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3747": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3749": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3752": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3754": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3757": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3759": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3764": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3767": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3771": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3773": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3775": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3797": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3799": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3802": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3805": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3808": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3810": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3812": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3814": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3816": {
+   "pet_type": 2,
+   "level": 60
+  },
+  "3818": {
+   "pet_type": 1,
+   "level": 60
+  },
+  "3820": {
+   "pet_type": 1,
+   "level": 60
+  }
+ }
+}

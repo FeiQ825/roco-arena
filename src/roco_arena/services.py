@@ -250,6 +250,9 @@ class TeamService:
             candidates = [c for c in candidates if pm.can_evolve(data, c[1])]
         # 模式阵容限制（PVP_CONF.rule_list）：rule1 可携带池 / rule3 血脉
         _rules = _mode_rules.parse(_mode_obj)
+        _rand_pool = _mode_rules.random_pet_pool(_mode_obj, data)
+        if _rand_pool:
+            candidates = [c for c in candidates if str(c[1]) in _rand_pool]
         _bans = _mode_rules.pet_skill_bans(_mode_obj, data)
         if _bans:
             filtered = []

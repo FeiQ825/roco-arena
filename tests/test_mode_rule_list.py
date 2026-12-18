@@ -189,3 +189,19 @@ def test_generate_size_defaults_to_mode_team_num(client):
     bad = client.post("/api/teams/generate",
                       json={"seed": 33, "size": 6, "mode": "6001"})
     assert bad.status_code == 400 and "requires 3 members" in bad.text
+
+
+def test_random_modes_use_official_random_pet_library(client):
+    """命运对决 2001 / 9001 只能从 PVP_RANDOM_PET_LIBRARY_CONF 抽精灵。"""
+    from roco_arena.engine import EngineData
+    data = EngineData.load()
+    pool = set(data.pvp_random_pets)
+    assert len(pool) == 176
+    mapping = data.species_petbase_map
+    for mid, size in (("2001", 6), ("9001", 3)):
+        r = client.post("/api/teams/generate",
+                        json={"seed": 77, "size": size, "mode": mid})
+        assert r.status_code == 201, (mid, r.text)
+        for m in r.json()["members"]:
+            pb = str((mapping.get(m["species_id"]) or {}).get("petbase_id") or "")
+            assert pb in pool, (mid, m["name"], pb)

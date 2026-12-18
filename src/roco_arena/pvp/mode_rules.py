@@ -66,6 +66,21 @@ def pet_skill_bans(mode: dict[str, Any] | None, data) -> dict[str, set[str]]:
     return out
 
 
+# 命运对决（2001 命运对决 / 9001 随机 3 只）的随机精灵池：
+# 官方 PVP_RANDOM_PET_LIBRARY_CONF（176 个基础形态，E0 数据）。
+RANDOM_PET_MODES = {"2001", "9001"}
+
+
+def random_pet_pool(mode: dict[str, Any] | None, data) -> set[str] | None:
+    """命运对决模式的随机精灵候选池；其它模式返回 None。"""
+    mode_id = str((mode or {}).get("pvp_mode_id") or ((mode or {}).get("raw") or {}).get("id") or "")
+    if mode_id not in RANDOM_PET_MODES:
+        return None
+    pets = getattr(data, "pvp_random_pets", {}) or {}
+    pool = {str(k) for k in pets}
+    return pool or None
+
+
 def resolve_petbase(member: dict, mapping: dict) -> str:
     """队伍成员 → 官方 PETBASE id（与 services._combatant_from_member 同口径）。"""
     sid = str(member.get("species_id") or "")

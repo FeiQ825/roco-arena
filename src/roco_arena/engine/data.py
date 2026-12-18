@@ -135,6 +135,7 @@ class EngineData:
     player_magics: dict[str, Any]               # 玩家魔法（PLAYER_MAGIC_CONF，含 selectable/target_rule）
     pvp_random_skills: list[str]                # 官方 PVP 随机技能池（order56 噩梦纠缠）
     pvp_skill_bans: dict[str, Any]              # 排位赛 pet×skill 禁用组（PVP_RANK_SKILL_BAN_CONF）
+    pvp_random_pets: dict[str, Any]             # 命运对决随机精灵池（PVP_RANDOM_PET_LIBRARY_CONF）
     gearshift: dict[str, Any]                   # 传动表（order 115，desc 数值 E0）
     qiaobian: dict[str, Any]                    # 巧变池表（order 146，desc 池定义 E0）
 
@@ -270,6 +271,9 @@ class EngineData:
         _psb_path = official / "pvp_skill_bans.json"
         pvp_skill_bans = (json_load(_psb_path).get("bans") or {}
                           if _psb_path.exists() else {})
+        _prp_path = official / "pvp_random_pets.json"
+        pvp_random_pets = (json_load(_prp_path).get("pets") or {}
+                           if _prp_path.exists() else {})
 
         # 系别/克制：官方数据包派生（types.json，E2）+ BATTLE_GLOBAL_CONFIG 倍率（E0）
         chart_doc = json_load(official / "type_chart.json")
@@ -356,6 +360,7 @@ class EngineData:
             player_magics=player_magics,
             pvp_random_skills=pvp_random_skills,
             pvp_skill_bans=pvp_skill_bans,
+            pvp_random_pets=pvp_random_pets,
             gearshift=gearshift,
             qiaobian=qiaobian,
         )
