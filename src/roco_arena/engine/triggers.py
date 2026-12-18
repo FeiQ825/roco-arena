@@ -372,7 +372,7 @@ class FeatureRuntime:
     #   150 —— 选择分支载荷（choices.yaml 选择系统处理）；
     #   100/17/151 —— 需额外展开路径，见各自实现/未解事项。
     _SKILL_CARRIER_ORDERS = {
-        6, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 100, 132, 142, 160,
+        6, 17, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 100, 132, 142, 160,
     }
 
     def _mount_skill_state_carriers(self, side_id: str,
@@ -418,6 +418,37 @@ class FeatureRuntime:
                                      "orders": sorted(orders),
                                      "evidence": "E0 skill_result cm=24"})
 
+    def _expand_skill_preludes(self, side_id: str, cur: CombatantState) -> None:
+        """cm=24 技能状态带 order17 预载 payload（trigger_type=None）：入场一次性展开。
+
+        例：分光 7060280 → 20173640（18 个 order23 系别标记）；蓝移 7190530 →
+        23190533。tt=7 的（水波术 20172340 / 抛石 20172360）由 on_turn_end 展开，
+        不在此处理。同一 buff 每只精灵只展开一次（ability_state.prelude_applied）。
+        """
+        data = self.engine.data
+        state = self.engine.state
+        enemy_side = state.opponent_of(side_id)
+        enemy = state.sides[enemy_side].active
+        done = cur.ability_state.setdefault("prelude_applied", set())
+        for slot in getattr(cur, "move_slots", []) or []:
+            for ref in getattr(slot.move, "effects", None) or []:
+                if int(ref.get("cast_moment") or 0) != 24:
+                    continue
+                bid = str(ref.get("effect_id") or "")
+                b17 = data.buffs.get(bid)
+                if not b17 or not self._prelude_parts(data, b17):
+                    continue
+                if self._base_trigger(data, ref) is not None:
+                    continue     # tt=7 等由 on_turn_end 处理
+                if bid in done:
+                    continue
+                done.add(bid)
+                self.engine.log({"kind": "skill_prelude", "side": side_id,
+                                 "buff_id": bid, "move": slot.move.skill_id,
+                                 "evidence": "E0 order17 技能载体入场展开"})
+                self._expand_prelude(side_id, cur, enemy, b17,
+                                     feature=self.feature_of(cur))
+
     def on_enter(self, side_id: str) -> None:
         """登场时：即时型 ref（目标 buff 所有 base 无 trigger_type）入场即挂，含换人再上场。
 
@@ -432,6 +463,8 @@ class FeatureRuntime:
             _ms.entry_count += 1
         # 技能状态载体（cast_moment=24）：order40/68 需要常驻监听，不能等施放后才挂
         self._mount_skill_state_carriers(side_id, cur)
+        # order17 技能载体：tt=None 的入场 payload（分光/蓝移等）一次性展开
+        self._expand_skill_preludes(side_id, cur)
         # 过充电/离岸流等 order100 mode3 技能载体：入场即按当前聚能/系别次数同步计数
         sync = getattr(self.engine, "_sync_order100_skill_counters", None)
         if callable(sync):
