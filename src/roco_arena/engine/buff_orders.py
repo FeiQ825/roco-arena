@@ -2436,6 +2436,93 @@ def order39_weather_rule(data: EngineData, actor: CombatantState) -> dict | None
     return None
 
 
+def order39_parse_base(data: EngineData, base: dict) -> dict | None:
+    """order 39 单个 base → {element_code, payloads, effect_payloads}。
+
+    与 order39_weather_rule 的差异：payload 同时收 buff 与 effect
+    （救生员 2039006 的 payload 是 effect 1043014，而不是 buff）。
+    """
+    groups = [(bp.get("params") or []) for bp in (base or {}).get("buffbase_param") or []]
+    if len(groups) < 2:
+        return None
+    try:
+        elem = int((groups[0] or [0])[0] or 0)
+    except (TypeError, ValueError, IndexError):
+        elem = 0
+    buff_payloads = [str(v) for v in groups[1]
+                     if isinstance(v, int) and str(v) in data.buffs]
+    effect_payloads = [str(v) for v in groups[1]
+                       if isinstance(v, int) and str(v) in data.effects]
+    if not buff_payloads and not effect_payloads:
+        return None
+    return {"element_code": elem, "payloads": buff_payloads,
+            "effect_payloads": effect_payloads}
+
+
+def order39_condition_holds(data: EngineData, element_code: int, field) -> bool:
+    """order 39 条件码是否成立：雨天（仅水系码 5）或场上同名系别环境。"""
+    weather = getattr(field, "weather", None)
+    envs = set(getattr(field, "environments", None) or set())
+    if int(element_code) == 5 and weather == "rain":
+        return True
+    elem_zh = next((z for z, c in (data.element_zh2code or {}).items()
+                    if int(c) == int(element_code)), None)
+    return elem_zh is not None and elem_zh in envs
+
+
+def order39_base_of_buff(data: EngineData, bdef: dict) -> dict | None:
+    """buff 定义 → 其 order 39 base（没有则 None）。"""
+    for base_id in (bdef or {}).get("buff_base_ids") or []:
+        base = (data.buff_bases or {}).get(str(base_id))
+        if base and int(base.get("buffbase_order") or 0) == ORDER_WEATHER_BUFF:
+            return base
+    return None
+
+
+# ---------------- 场下回合末触发族（order 71）----------------
+# 结构：[payload 列表], [目标码]
+# 目标码（E0 desc 交叉）：
+#   0 = 自己（场下持有者）：自发电 200168「在场下时回合结束时攻击提升10%」→
+#       base 2071002 [20010010, 20010020],[0]（物攻/魔攻 +10%）
+#   4 = 场上的己方精灵：救生员 200373「回合结束时，若场上的己方精灵处于水系环境
+#       且生命低于 50%，自己立即替换该精灵」→ base 2071004 [20390060],[4]
+#       → 20390060 的 base 2039006 是 order 39（水系条件码 5）→ payload effect
+#       1043014（order 43，阈值 5000=50%）→ buff 20480171（order 48，[6] 替换）。
+# 黑魔法生命吸收 2071003 [1005010, 20010706],[0] 同为 0（自己）。
+ORDER_BENCH_TURN_END = 71
+ORDER71_TARGET_SELF = 0
+ORDER71_TARGET_ACTIVE = 4
+
+
+def order71_rule(base: dict) -> dict | None:
+    """order 71 base → {payloads, target}；形状不符返回 None。"""
+    groups = [(bp.get("params") or []) for bp in (base or {}).get("buffbase_param") or []]
+    if not groups:
+        return None
+    payloads = [str(v) for v in groups[0] if isinstance(v, int)]
+    try:
+        target = int((groups[1] or [0])[0] or 0) if len(groups) > 1 else 0
+    except (TypeError, ValueError, IndexError):
+        target = 0
+    return {"payloads": payloads, "target": target}
+
+
+def order48_self_replace(data: EngineData, actor: CombatantState) -> bool:
+    """actor 身上是否有 order 48（BFT_PET_TRANSE）param[0]=6 的替换标记。"""
+    for b in getattr(actor, "active_buffs", []) or []:
+        bdef = data.buffs.get(b.buff_id)
+        if not bdef:
+            continue
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = (data.buff_bases or {}).get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != 48:
+                continue
+            groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+            if groups and (groups[0] or [0])[0] == 6:
+                return True
+    return False
+
+
 # ---------------- 首次行动加成族（order 15）----------------
 # 结构：[系别码列表],[0],[0],[0],[0],[1],[1],[0]
 # 锚点：噼啪！200162「入场后首次行动，所选技能使用次数+1」（desc E0；无能量部分）

@@ -1,18 +1,18 @@
 {
  "summary": {
-  "forms": 1315,
-  "casts": 33347,
+  "forms": 1321,
+  "casts": 33397,
   "cast_marks": {
-   "run_ok": 33277,
+   "run_ok": 33326,
    "run_partial": 2
   },
   "feature_runs": {
-   "unknown": 294,
-   "active": 792,
-   "passive_ok": 27
+   "unknown": 295,
+   "active": 794,
+   "passive_ok": 30
   },
   "verdicts": {
-   "run_ok": 1313,
+   "run_ok": 1319,
    "run_partial": 2
   },
   "error_count": 0
@@ -22,19 +22,19 @@
   "7020360": {
    "name": "抓挠",
    "marks": {
-    "run_ok": 54
+    "run_ok": 55
    }
   },
   "7020640": {
    "name": "休息回复",
    "marks": {
-    "run_ok": 189
+    "run_ok": 190
    }
   },
   "7030440": {
    "name": "棘突",
    "marks": {
-    "run_ok": 67
+    "run_ok": 68
    }
   },
   "7020390": {
@@ -52,7 +52,7 @@
   "7020780": {
    "name": "防御",
    "marks": {
-    "run_ok": 680
+    "run_ok": 681
    }
   },
   "7030220": {
@@ -82,7 +82,7 @@
   "7030230": {
    "name": "盛开",
    "marks": {
-    "run_ok": 71
+    "run_ok": 72
    }
   },
   "7030260": {
@@ -136,7 +136,7 @@
   "7120120": {
    "name": "毒孢子",
    "marks": {
-    "run_ok": 240
+    "run_ok": 241
    }
   },
   "7120230": {
@@ -154,7 +154,7 @@
   "7060230": {
    "name": "透射",
    "marks": {
-    "run_ok": 241
+    "run_ok": 242
    }
   },
   "7060220": {
@@ -244,7 +244,7 @@
   "7050230": {
    "name": "蓄水",
    "marks": {
-    "run_ok": 239
+    "run_ok": 240
    }
   },
   "7060200": {
@@ -262,13 +262,13 @@
   "7090160": {
    "name": "霜降",
    "marks": {
-    "run_ok": 234
+    "run_ok": 235
    }
   },
   "7100150": {
    "name": "升龙咆哮",
    "marks": {
-    "run_ok": 613
+    "run_ok": 614
    }
   },
   "7110250": {
@@ -292,37 +292,37 @@
   "7140140": {
    "name": "化劲",
    "marks": {
-    "run_ok": 259
+    "run_ok": 260
    }
   },
   "7150300": {
    "name": "羽化加速",
    "marks": {
-    "run_ok": 263
+    "run_ok": 264
    }
   },
   "7160200": {
    "name": "甜心续航",
    "marks": {
-    "run_ok": 183
+    "run_ok": 184
    }
   },
   "7170250": {
    "name": "勾魂",
    "marks": {
-    "run_ok": 201
+    "run_ok": 202
    }
   },
   "7180160": {
    "name": "贪婪",
    "marks": {
-    "run_ok": 232
+    "run_ok": 233
    }
   },
   "7070170": {
    "name": "啮合传递",
    "marks": {
-    "run_ok": 167
+    "run_ok": 168
    }
   },
   "7190280": {
@@ -340,13 +340,13 @@
   "7050160": {
    "name": "甩水",
    "marks": {
-    "run_ok": 28
+    "run_ok": 29
    }
   },
   "7050180": {
    "name": "气泡",
    "marks": {
-    "run_ok": 45
+    "run_ok": 46
    }
   },
   "7020630": {
@@ -376,7 +376,7 @@
   "7050260": {
    "name": "泡沫幻影",
    "marks": {
-    "run_ok": 43
+    "run_ok": 44
    }
   },
   "7050390": {
@@ -490,7 +490,7 @@
   "7030330": {
    "name": "蜡质膜",
    "marks": {
-    "run_ok": 169
+    "run_ok": 170
    }
   },
   "7040300": {
@@ -508,7 +508,7 @@
   "7080400": {
    "name": "淤泥表皮",
    "marks": {
-    "run_ok": 118
+    "run_ok": 119
    }
   },
   "7090350": {
@@ -526,7 +526,7 @@
   "7130220": {
    "name": "掩护",
    "marks": {
-    "run_ok": 137
+    "run_ok": 138
    }
   },
   "7140100": {
@@ -718,7 +718,7 @@
   "7030430": {
    "name": "花香",
    "marks": {
-    "run_ok": 235
+    "run_ok": 236
    }
   },
   "7040370": {
@@ -796,7 +796,7 @@
   "7190360": {
    "name": "星云漩涡",
    "marks": {
-    "run_ok": 216
+    "run_ok": 217
    }
   },
   "7060090": {
@@ -814,7 +814,7 @@
   "7050360": {
    "name": "潮涌",
    "marks": {
-    "run_ok": 87
+    "run_ok": 88
    }
   },
   "7110200": {
@@ -934,7 +934,7 @@
   "7030190": {
    "name": "刺藤",
    "marks": {
-    "run_ok": 39
+    "run_ok": 40
    }
   },
   "7030240": {
@@ -964,7 +964,7 @@
   "7020970": {
    "name": "先发制人",
    "marks": {
-    "run_ok": 199
+    "run_ok": 200
    }
   },
   "7030610": {
@@ -1000,7 +1000,7 @@
   "7050200": {
    "name": "水刃",
    "marks": {
-    "run_ok": 83
+    "run_ok": 84
    }
   },
   "7150090": {
@@ -1012,7 +1012,7 @@
   "7020430": {
    "name": "见招拆招",
    "marks": {
-    "run_ok": 63
+    "run_ok": 64
    }
   },
   "7020460": {
@@ -1030,7 +1030,7 @@
   "7020850": {
    "name": "取念",
    "marks": {
-    "run_ok": 205
+    "run_ok": 206
    }
   },
   "7140080": {
@@ -1120,7 +1120,7 @@
   "7020510": {
    "name": "乘胜追击",
    "marks": {
-    "run_ok": 47
+    "run_ok": 48
    }
   },
   "7021080": {
@@ -1468,7 +1468,7 @@
   "7030340": {
    "name": "汲取",
    "marks": {
-    "run_ok": 45
+    "run_ok": 46
    }
   },
   "7120100": {
@@ -1660,7 +1660,7 @@
   "7030560": {
    "name": "养分回流",
    "marks": {
-    "run_ok": 12
+    "run_ok": 13
    }
   },
   "7190410": {
@@ -1810,7 +1810,7 @@
   "7020920": {
    "name": "能量炮",
    "marks": {
-    "run_ok": 51
+    "run_ok": 52
    }
   },
   "7030490": {
@@ -1870,7 +1870,7 @@
   "7030450": {
    "name": "孢子爆散",
    "marks": {
-    "run_ok": 22
+    "run_ok": 23
    }
   },
   "7130150": {
@@ -1912,7 +1912,7 @@
   "7030160": {
    "name": "种子弹",
    "marks": {
-    "run_ok": 14
+    "run_ok": 15
    }
   },
   "7030500": {
@@ -2254,13 +2254,13 @@
   "7040360": {
    "name": "火爪",
    "marks": {
-    "run_ok": 64
+    "run_ok": 65
    }
   },
   "7110310": {
    "name": "磁干扰",
    "marks": {
-    "run_ok": 51
+    "run_ok": 52
    }
   },
   "7021060": {
@@ -2302,7 +2302,7 @@
   "7050350": {
    "name": "水花四溅",
    "marks": {
-    "run_ok": 33
+    "run_ok": 34
    }
   },
   "7050410": {
@@ -2344,7 +2344,7 @@
   "7110010": {
    "name": "导电撞击",
    "marks": {
-    "run_ok": 22
+    "run_ok": 23
    }
   },
   "7110360": {
@@ -2596,7 +2596,7 @@
   "7020870": {
    "name": "落星",
    "marks": {
-    "run_ok": 25
+    "run_ok": 26
    }
   },
   "7140250": {
@@ -2704,7 +2704,7 @@
   "7050480": {
    "name": "叠浪",
    "marks": {
-    "run_ok": 15
+    "run_ok": 16
    }
   },
   "7090320": {
@@ -2734,7 +2734,7 @@
   "7050320": {
    "name": "水弹",
    "marks": {
-    "run_ok": 21
+    "run_ok": 22
    }
   },
   "7120150": {
@@ -2866,7 +2866,7 @@
   "7030410": {
    "name": "飞叶",
    "marks": {
-    "run_ok": 10
+    "run_ok": 11
    }
   },
   "7190450": {
@@ -2926,7 +2926,7 @@
   "7030420": {
    "name": "种皮爆裂",
    "marks": {
-    "run_ok": 12
+    "run_ok": 13
    }
   },
   "7090230": {
@@ -3058,7 +3058,7 @@
   "7110340": {
    "name": "超导加速",
    "marks": {
-    "run_ok": 15
+    "run_ok": 16
    }
   },
   "7110260": {
@@ -3094,7 +3094,7 @@
   "7110380": {
    "name": "感电",
    "marks": {
-    "run_ok": 15
+    "run_ok": 16
    }
   },
   "7110230": {
@@ -3650,10 +3650,10 @@
     "run_ok": 12
    }
   },
-  "7180430": {
-   "name": "杂耍",
+  "7050580": {
+   "name": "跳水",
    "marks": {
-    "run_ok": 1
+    "run_ok": 2
    }
   },
   "7000341": {
@@ -3696,6 +3696,12 @@
    "name": "速冻",
    "marks": {
     "run_ok": 2
+   }
+  },
+  "7030660": {
+   "name": "灯笼果",
+   "marks": {
+    "run_ok": 1
    }
   },
   "7000381": {
@@ -135551,7 +135557,7 @@
   },
   "3620": {
    "feature": 200252,
-   "moves": 319,
+   "moves": 320,
    "casts": {
     "7020780": {
      "mark": "run_ok",
@@ -136513,11 +136519,6 @@
      "unknown": 0,
      "name": "乱打"
     },
-    "7180430": {
-     "mark": "run_ok",
-     "unknown": 0,
-     "name": "杂耍"
-    },
     "7021190": {
      "mark": "run_ok",
      "unknown": 0,
@@ -137147,6 +137148,11 @@
      "mark": "run_ok",
      "unknown": 0,
      "name": "蓝移"
+    },
+    "7050580": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "跳水"
     }
    },
    "feature_run": "active",
@@ -161757,10 +161763,256 @@
    "verdict": "run_ok"
   },
   "3831": {
-   "feature": 200325,
-   "moves": 0,
-   "casts": {},
-   "feature_run": "active",
+   "feature": 200373,
+   "moves": 49,
+   "casts": {
+    "7030160": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "种子弹"
+    },
+    "7050160": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "甩水"
+    },
+    "7020780": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "防御"
+    },
+    "7020360": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "抓挠"
+    },
+    "7030410": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "飞叶"
+    },
+    "7050200": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "水刃"
+    },
+    "7050320": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "水弹"
+    },
+    "7020870": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "落星"
+    },
+    "7050260": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "泡沫幻影"
+    },
+    "7050580": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "跳水"
+    },
+    "7030420": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "种皮爆裂"
+    },
+    "7030560": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "养分回流"
+    },
+    "7030660": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "灯笼果"
+    },
+    "7030440": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "棘突"
+    },
+    "7030230": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "盛开"
+    },
+    "7020850": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "取念"
+    },
+    "7020510": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "乘胜追击"
+    },
+    "7020970": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "先发制人"
+    },
+    "7020920": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "能量炮"
+    },
+    "7020430": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "见招拆招"
+    },
+    "7030340": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "汲取"
+    },
+    "7030450": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "孢子爆散"
+    },
+    "7030190": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "刺藤"
+    },
+    "7030430": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "花香"
+    },
+    "7050360": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "潮涌"
+    },
+    "7050350": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "水花四溅"
+    },
+    "7050480": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "叠浪"
+    },
+    "7050180": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "气泡"
+    },
+    "7110010": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "导电撞击"
+    },
+    "7110380": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "感电"
+    },
+    "7110340": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "超导加速"
+    },
+    "7020640": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "休息回复"
+    },
+    "7030330": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "蜡质膜"
+    },
+    "7040360": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "火爪"
+    },
+    "7050230": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "蓄水"
+    },
+    "7060230": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "透射"
+    },
+    "7080400": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "淤泥表皮"
+    },
+    "7090160": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "霜降"
+    },
+    "7100150": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "升龙咆哮"
+    },
+    "7110310": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "磁干扰"
+    },
+    "7120120": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "毒孢子"
+    },
+    "7130220": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "掩护"
+    },
+    "7140140": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "化劲"
+    },
+    "7150300": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "羽化加速"
+    },
+    "7160200": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "甜心续航"
+    },
+    "7170250": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "勾魂"
+    },
+    "7180160": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "贪婪"
+    },
+    "7070170": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "啮合传递"
+    },
+    "7190360": {
+     "mark": "run_ok",
+     "unknown": 0,
+     "name": "星云漩涡"
+    }
+   },
+   "feature_run": "unknown",
    "verdict": "run_ok"
   },
   "3832": {
@@ -164342,6 +164594,41 @@
    "moves": 0,
    "casts": {},
    "feature_run": "unknown",
+   "verdict": "run_ok"
+  },
+  "3907": {
+   "feature": 200304,
+   "moves": 0,
+   "casts": {},
+   "feature_run": "active",
+   "verdict": "run_ok"
+  },
+  "3908": {
+   "feature": 200304,
+   "moves": 0,
+   "casts": {},
+   "feature_run": "active",
+   "verdict": "run_ok"
+  },
+  "3909": {
+   "feature": 200110,
+   "moves": 0,
+   "casts": {},
+   "feature_run": "passive_ok",
+   "verdict": "run_ok"
+  },
+  "3910": {
+   "feature": 200110,
+   "moves": 0,
+   "casts": {},
+   "feature_run": "passive_ok",
+   "verdict": "run_ok"
+  },
+  "3911": {
+   "feature": 200110,
+   "moves": 0,
+   "casts": {},
+   "feature_run": "passive_ok",
    "verdict": "run_ok"
   },
   "4005": {
@@ -175186,6 +175473,13 @@
   },
   "5075": {
    "feature": 280014,
+   "moves": 0,
+   "casts": {},
+   "feature_run": "active",
+   "verdict": "run_ok"
+  },
+  "5076": {
+   "feature": 280005,
    "moves": 0,
    "casts": {},
    "feature_run": "active",

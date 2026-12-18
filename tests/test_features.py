@@ -21,8 +21,8 @@ def data() -> EngineData:
 
 
 def test_feature_rows_loaded(data):
-    # 当前版特性行：pet 339 + boss 41 + worldboss 199 + hidden 18 = 597
-    assert len(data.features) == 597
+    # 当前版特性行：pet 340 + boss 41 + worldboss 199 + hidden 18 = 598
+    assert len(data.features) == 598
     f = data.features["200076"]
     assert f.name_zh == "氧循环"
     assert f.energy_cost == 0

@@ -4,7 +4,7 @@
  "reachable_petbases": 679,
  "reachable_features": 265,
  "summary": {
-  "features": 597,
+  "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
   "reachable_verified": 145,
@@ -13,10 +13,10 @@
   "reachable_order_only": 17,
   "reachable_narrative": 1,
   "reachable_missing": 0,
-  "unreachable": 332,
+  "unreachable": 333,
   "unreachable_reasons": {
    "hidden_placeholder": 18,
-   "pet_feature_without_pvp_entry": 115,
+   "pet_feature_without_pvp_entry": 116,
    "worldboss_segment": 199
   }
  },
@@ -176,7 +176,8 @@
    "200314",
    "200317",
    "200326",
-   "200327"
+   "200327",
+   "200373"
   ],
   "worldboss_segment": [
    "7800010",
@@ -8996,6 +8997,7 @@
     }
    },
    "family_evidence": {
+    "buff71": "[payload 列表],[目标码]；目标码 0 = 场下持有者自己（自发电 200168「在场下时回合结束时 攻击提升10%」→ base 2071002 [20010010, 20010020],[0]；黑魔法生命吸收 2071003 [1005010, 20010706],[0]）；目标码 4 = 场上的己方精灵",
     "buff17": "光合作用 desc\"自己获得1层光合印记\" → ref=1019001（+1能量 effect）； 青草场地\"获得印记，每回合回1能量\" → ref=1005005（治疗 effect）； 养分重吸收\"回合结束时回复3能量\" → ref=1019003。value_bp=10000 为 100%。",
     "effect4": "effects 1004xxx 驱散"
    },
@@ -9003,16 +9005,16 @@
    "owners": [],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
-   "order_covered": false,
+   "dedicated_handler": true,
+   "tested": true,
+   "order_covered": true,
    "order_entries": [
     4,
     17,
     71
    ],
-   "status": "missing",
-   "semantic": "missing",
+   "status": "covered",
+   "semantic": "verified",
    "unreachable_reason": "pet_feature_without_pvp_entry",
    "effects": [
     {
@@ -9022,7 +9024,7 @@
      "orders": [
       71
      ],
-     "covered": false,
+     "covered": true,
      "covered_by": "buffbase_order"
     },
     {
@@ -9042,7 +9044,7 @@
      "orders": [
       71
      ],
-     "covered": false,
+     "covered": true,
      "covered_by": "buffbase_order"
     },
     {
@@ -18367,6 +18369,54 @@
      "order": 16,
      "covered": true,
      "covered_by": "effect_order"
+    },
+    {
+     "effect_id": "1004117",
+     "kind": "effect",
+     "cast_moment": 11,
+     "order": 4,
+     "covered": true,
+     "covered_by": "effect_order"
+    }
+   ]
+  },
+  "200373": {
+   "name": "救生员",
+   "desc": "回合结束时，若场上的己方精灵处于水系环境且生命低于50%，自己立即替换该精灵。",
+   "numeric_check": {
+    "status": "direct",
+    "detail": {
+     "50%": "direct"
+    }
+   },
+   "family_evidence": {
+    "buff71": "[payload 列表],[目标码]；目标码 0 = 场下持有者自己（自发电 200168「在场下时回合结束时 攻击提升10%」→ base 2071002 [20010010, 20010020],[0]；黑魔法生命吸收 2071003 [1005010, 20010706],[0]）；目标码 4 = 场上的己方精灵",
+    "effect4": "effects 1004xxx 驱散"
+   },
+   "reachable": false,
+   "owners": [],
+   "numeric": true,
+   "mechanical": true,
+   "dedicated_handler": true,
+   "tested": true,
+   "order_covered": true,
+   "order_entries": [
+    4,
+    71
+   ],
+   "status": "covered",
+   "semantic": "verified",
+   "unreachable_reason": "pet_feature_without_pvp_entry",
+   "effects": [
+    {
+     "effect_id": "20710040",
+     "kind": "buff",
+     "cast_moment": 26,
+     "orders": [
+      71
+     ],
+     "covered": true,
+     "covered_by": "buffbase_order"
     },
     {
      "effect_id": "1004117",

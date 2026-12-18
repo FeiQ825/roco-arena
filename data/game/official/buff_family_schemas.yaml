@@ -707,6 +707,21 @@ families:
       [1]；守望星 200210「触发星陨印记时仅消耗一半层数，仍造成满层伤害」
       → star_fall.yaml feature_passives.200210.star_consume_half，引擎按持有者读并只消耗一半；
       已有回归测试 tests/test_star_fall.py::（守望星）
+  '71':
+    name: BFT_SEVENTY_ONE
+    mode: external
+    arity: 2
+    ops: []
+    external_module: buff_orders.order71_rule/order39_parse_base/order48_self_replace
+      + turn._apply_order71_bench
+    evidence: >-
+      [payload 列表],[目标码]；目标码 0 = 场下持有者自己（自发电 200168「在场下时回合结束时
+      攻击提升10%」→ base 2071002 [20010010, 20010020],[0]；黑魔法生命吸收 2071003
+      [1005010, 20010706],[0]）；目标码 4 = 场上的己方精灵（救生员 200373「回合结束时，
+      若场上的己方精灵处于水系环境且生命低于50%，自己立即替换该精灵」→ base 2071004
+      [20390060],[4] → order39 水系条件码 5 → effect 1043014（order43 阈值5000）
+      → buff 20480171（order48 [6] 替换））。回合末由 turn._apply_order71_bench 结算；
+      救生员 200373 owners=[]（形态未进玩家池），回归见 tests/test_order71_lifeguard.py。
   '72':
     name: BFT_O_SIXTEEN
     mode: external

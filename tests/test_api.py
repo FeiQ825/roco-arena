@@ -15,7 +15,7 @@ def test_health(client):
     # SQLite 静态/个体库仍在（队伍与对战用），官方表另外有产物
     assert data["counts"]["species"] >= 461
     assert data["counts"]["moves"] >= 491
-    assert data["counts"]["official_petbase"] == 1315
+    assert data["counts"]["official_petbase"] == 1321
 
 
 def test_legacy_read_endpoints_are_gone(client):
@@ -27,11 +27,11 @@ def test_legacy_read_endpoints_are_gone(client):
 
 def test_dex_meta(client):
     d = client.get("/api/dex/meta").json()
-    assert d["pets_all"] == 1315
+    assert d["pets_all"] == 1321
     assert d["pets_player"] == 629
-    assert d["skills_all"] == 2091
-    assert d["skills_player"] == 608
-    assert d["features_all"] == 597
+    assert d["skills_all"] == 2094
+    assert d["skills_player"] == 609
+    assert d["features_all"] == 598
     assert len(d["elements"]) == 18
     assert {e["name"] for e in d["elements"]} >= {"草", "火", "水", "光", "恶"}
 
@@ -42,7 +42,7 @@ def test_dex_list_scopes_and_filters(client):
     assert all(item["player"] for item in p["items"])
 
     a = client.get("/api/dex", params={"scope": "all", "limit": 5}).json()
-    assert a["total"] == 1315
+    assert a["total"] == 1321
 
     q = client.get("/api/dex", params={"q": "迪莫", "limit": 10}).json()
     assert q["total"] > 0
@@ -70,11 +70,11 @@ def test_dex_detail(client):
 
 def test_skills_endpoints(client):
     p = client.get("/api/skills", params={"limit": 5}).json()
-    assert p["total"] == 608 and len(p["items"]) == 5
+    assert p["total"] == 609 and len(p["items"]) == 5
     assert all(i["player"] for i in p["items"])
 
     a = client.get("/api/skills", params={"scope": "all", "limit": 5}).json()
-    assert a["total"] == 2091
+    assert a["total"] == 2094
 
     s = client.get("/api/skills/7020360").json()
     assert s["name"] == "抓挠"

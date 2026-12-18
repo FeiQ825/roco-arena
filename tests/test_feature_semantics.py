@@ -73,11 +73,11 @@ def test_numeric_checks_all_resolved():
 
 
 def test_full_table_runtime_smoke():
-    """全表 597 特性运行时冒烟：无异常、无未解析事件。"""
+    """全表 598 特性运行时冒烟：无异常、无未解析事件。"""
     doc = json.loads((ROOT / "data" / "game" / "official" / "feature_smoke.json")
                      .read_text(encoding="utf-8"))
     s = doc["summary"]
-    assert s["features"] == 597
+    assert s["features"] == 598
     assert s["exceptions"] == 0, doc.get("exceptions")
     assert s["failed"] == 0, [k for k, v in doc["features"].items()
                               if not v.get("ok")][:20]

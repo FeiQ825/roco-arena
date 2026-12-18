@@ -22,7 +22,7 @@ def data() -> EngineData:
 
 
 def test_petbase_current_version_rows(data):
-    assert len(data.petbase) == 1315, "当前版本 1315 形态"
+    assert len(data.petbase) == 1321, "当前版本 1321 形态"
 
 
 def test_official_balance_adjustment(data):

@@ -3,7 +3,7 @@
  "source": "当前版本 EFFECT_CONF（E0）",
  "note": "当前版无 is_special（aoe 专属）；数值在 effect_param。",
  "counts": {
-  "rows": 1395
+  "rows": 1396
  },
  "effects": {
   "1001001": {
@@ -38753,6 +38753,38 @@
     {
      "params": [
       299901
+     ]
+    }
+   ]
+  },
+  "1043014": {
+   "id": 1043014,
+   "effect_order": 43,
+   "type": 3,
+   "effect_param": [
+    {
+     "params": [
+      5000
+     ]
+    },
+    {
+     "params": [
+      0
+     ]
+    },
+    {
+     "params": [
+      0
+     ]
+    },
+    {
+     "params": [
+      20480171
+     ]
+    },
+    {
+     "params": [
+      1
      ]
     }
    ]

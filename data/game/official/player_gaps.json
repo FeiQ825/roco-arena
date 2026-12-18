@@ -3,8 +3,8 @@
  "evidence": "E0 表结构 + buff_family_schemas.yaml 声明（口径见脚本 docstring）",
  "summary": {
   "pets": 629,
-  "skills": 608,
-  "skills_complete": 608,
+  "skills": 609,
+  "skills_complete": 609,
   "skill_gaps": 0,
   "skill_rate": 1.0,
   "skills_partial": 0,
@@ -15,7 +15,7 @@
   "feature_rate": 1.0,
   "features_partial": 0,
   "features_runtime_partial": 0,
-  "declared_families": 88,
+  "declared_families": 89,
   "partial_families": 0
  },
  "family_ranking": [],

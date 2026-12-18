@@ -1977,6 +1977,92 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                       "incoming": incoming, "hp": cur.hp,
                       "payloads": payloads, "evidence": "E0 order 130"})
 
+    def _apply_order71_bench(self) -> None:
+        """order 71：场下精灵回合末触发（E0 desc 锚定）。
+
+        - 200373 救生员「回合结束时，若场上的己方精灵处于水系环境且生命低于50%，
+          自己立即替换该精灵」：场下持有者的 order71 base 2071004 [20390060],[4]
+          → 20390060 的 order39 水系条件 → effect 1043014（order43 阈值50%）
+          → buff 20480171（order48 [6] 替换）。
+        - 200168 自发电「在场下时回合结束时攻击提升10%」：base 2071002
+          [20010010, 20010020],[0] → 双攻 +10% 挂给场下持有者自己。
+        """
+        from . import buff_orders as _bo71
+        from . import buffs as _bm71
+        from .effects import EffectContext
+        st = self.state
+        for sid in st.side_ids():
+            side = st.sides[sid]
+            active = side.active
+            if active is None or not active.is_alive():
+                continue
+            bench = [c for c in side.team if c is not active and c.is_alive()]
+            if not bench:
+                continue
+            enemy = st.sides[st.opponent_of(sid)].active
+            for holder in bench:
+                for base in _bo71._bases_of(self.data, holder,
+                                            _bo71.ORDER_BENCH_TURN_END):
+                    rule = _bo71.order71_rule(base)
+                    if not rule or not rule["payloads"]:
+                        continue
+                    target = (active if rule["target"] == _bo71.ORDER71_TARGET_ACTIVE
+                              else holder)
+                    ctx = EffectContext(
+                        user=target, target=enemy,
+                        move=self.data.moves.get("7020360"), slot=None,
+                        field=st.field, data=self.data, rng=self.rng,
+                        log=lambda e, _s=sid: self.log({**e, "side": _s}),
+                        state=st, user_side=sid,
+                    )
+                    replaced = False
+                    for pid in rule["payloads"]:
+                        bdef = self.data.buffs.get(pid)
+                        if bdef is None:
+                            continue
+                        cond_base = _bo71.order39_base_of_buff(self.data, bdef)
+                        if cond_base is not None:
+                            # 条件载体（救生员 20390060）：当场按当前战场条件结算
+                            cond = _bo71.order39_parse_base(self.data, cond_base)
+                            if not cond or not _bo71.order39_condition_holds(
+                                    self.data, cond["element_code"], st.field):
+                                continue
+                            for eid in cond["effect_payloads"]:
+                                self.effect_resolver.resolve(
+                                    ctx, [{"effect_id": eid}], moment=None)
+                            for bid in cond["payloads"]:
+                                self.effect_resolver.resolve(
+                                    ctx, [{"effect_id": bid, "level": 1}], moment=None)
+                            if _bo71.order48_self_replace(self.data, target):
+                                replaced = True
+                            continue
+                        # 普通 payload buff（自发电 +10%）：挂给目标 → 属性同步
+                        # target 同时作为 user/target，避免 _targets 按技能
+                        # target_code 把 buff 挂到敌方
+                        self_ctx = EffectContext(
+                            user=target, target=target,
+                            move=self.data.moves.get("7020360"), slot=None,
+                            field=st.field, data=self.data, rng=self.rng,
+                            log=lambda e, _s=sid: self.log({**e, "side": _s}),
+                            state=st, user_side=sid,
+                        )
+                        self.effect_resolver.resolve(
+                            self_ctx, [{"effect_id": pid, "level": 1}], moment=None)
+                        self.log({"kind": "order71_bench_payload", "side": sid,
+                                  "holder": holder.instance_id,
+                                  "target": target.instance_id, "buff_id": pid,
+                                  "evidence": "E0 order 71 desc"})
+                    if replaced and holder.is_alive():
+                        self.log({"kind": "order71_lifeguard_switch", "side": sid,
+                                  "from": active.instance_id,
+                                  "to": holder.instance_id,
+                                  "evidence": "E0 200373 desc 回合末水系环境且生命<50% 自己替换"})
+                        # 卸掉触发用的替换标记与条件载体
+                        _bm71.remove_buff(active, "20480171")
+                        _bm71.remove_buff(active, "20390060")
+                        side.active_index = side.team.index(holder)
+                        self.features.on_enter(sid)
+
     def _apply_weather_buffs(self) -> None:
         """order 39 天气条件增益（得寸进尺：雨天 → 双攻+100%，E0 desc）。
 
@@ -2925,6 +3011,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 if c.ability_state.pop("heal_reverse_bp", None) is not None:
                     self.log({"kind": "heal_reverse_expired", "side": sid,
                               "instance_id": c.instance_id, "evidence": "E0 order 34"})
+        # order 71：场下精灵回合末触发（救生员 200373 / 自发电 200168；E0 desc）
+        self._apply_order71_bench()
         # 脱离（desc_id=1003）：回合末离场换替补
         for sid in st.side_ids():
             self._process_exit(sid)

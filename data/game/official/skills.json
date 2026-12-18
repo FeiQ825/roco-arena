@@ -2,7 +2,7 @@
  "schema_version": 2,
  "source": "当前版本 BinData 解码（OBB schema，E0）",
  "counts": {
-  "rows": 2091
+  "rows": 2094
  },
  "skills": [
   {
@@ -28592,6 +28592,87 @@
     ],
     "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/200007",
     "icon": "Texture2D'/Game/NewRoco/Modules/System/BattleUI/Raw/Atlas/FeatureIcon/200338.200338'",
+    "describe_type": [
+     0
+    ],
+    "target_blood_limit": [
+     0
+    ]
+   }
+  },
+  {
+   "skill_id": "200373",
+   "name_zh": "救生员",
+   "description": "回合结束时，若场上的己方精灵处于水系环境且生命低于50%，自己立即替换该精灵。",
+   "element_code": 1,
+   "element": null,
+   "category": "status",
+   "category_code": 1,
+   "power_params": [
+    0
+   ],
+   "energy_cost": 0,
+   "priority_raw": 1,
+   "accuracy_bp": null,
+   "target_code": 9,
+   "target_count": null,
+   "cooldown_rounds": [
+    0,
+    0
+   ],
+   "damage_rule": null,
+   "Skill_Type": null,
+   "skill_feature": 1,
+   "effects": [
+    {
+     "effect_id": 20710040,
+     "kind": "buff",
+     "cast_moment": 26
+    },
+    {
+     "effect_id": 1004117,
+     "kind": "effect",
+     "cast_moment": 11
+    }
+   ],
+   "priority": -4,
+   "evidence": "E0",
+   "raw": {
+    "id": 200373,
+    "name": "救生员",
+    "desc": "回合结束时，若场上的己方精灵处于水系环境且生命低于50%，自己立即替换该精灵。",
+    "energy_cost": [
+     0
+    ],
+    "dam_para": [
+     0
+    ],
+    "type": 2,
+    "skill_dam_type": 1,
+    "skill_feature": 1,
+    "damage_type": 1,
+    "skill_priority": 1,
+    "target_type": 9,
+    "cd_round": [
+     0,
+     0
+    ],
+    "skill_result": [
+     {
+      "effect_id": 20710040,
+      "cast_moment": 26
+     },
+     {},
+     {},
+     {},
+     {},
+     {
+      "effect_id": 1004117,
+      "cast_moment": 11
+     }
+    ],
+    "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/200001",
+    "icon": "Texture2D'/Game/NewRoco/Modules/System/BattleUI/Raw/Atlas/FeatureIcon/200373.200373'",
     "describe_type": [
      0
     ],
@@ -85687,6 +85768,11 @@
      "effect_id": 20620060,
      "kind": "buff",
      "cast_moment": 11
+    },
+    {
+     "effect_id": 20190360,
+     "kind": "buff",
+     "cast_moment": 6
     }
    ],
    "priority": 0,
@@ -85724,6 +85810,12 @@
      {
       "effect_id": 20620060,
       "cast_moment": 11
+     },
+     {},
+     {},
+     {
+      "effect_id": 20190360,
+      "cast_moment": 6
      }
     ],
     "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/G6_Gra_CCYN_102049_Y",
@@ -85879,6 +85971,76 @@
     ],
     "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/G6_Gra_TMJW_102054",
     "icon": "Texture2D'/Game/NewRoco/Modules/System/BattleUI/Raw/Atlas/SkillIcon/102054.102054'",
+    "describe_type": [
+     5
+    ],
+    "target_blood_limit": [
+     0
+    ]
+   }
+  },
+  {
+   "skill_id": "7030660",
+   "name_zh": "灯笼果",
+   "description": "己方场下能量最少的精灵回复5能量。",
+   "element_code": 3,
+   "element": "草",
+   "category": "status",
+   "category_code": 1,
+   "power_params": [
+    0
+   ],
+   "energy_cost": 1,
+   "priority_raw": 5,
+   "accuracy_bp": null,
+   "target_code": 1,
+   "target_count": null,
+   "cooldown_rounds": [
+    0,
+    0
+   ],
+   "damage_rule": null,
+   "Skill_Type": 2,
+   "skill_feature": 4,
+   "effects": [
+    {
+     "effect_id": 20176200,
+     "kind": "buff",
+     "cast_moment": 11
+    }
+   ],
+   "priority": 0,
+   "evidence": "E0",
+   "raw": {
+    "id": 7030660,
+    "name": "灯笼果",
+    "desc": "己方场下能量最少的精灵回复5能量。",
+    "flavor_text": "“……清肺利咽，化痰利水。”——某位留学归来的炼金学学长的笔记",
+    "energy_cost": [
+     1
+    ],
+    "dam_para": [
+     0
+    ],
+    "type": 1,
+    "Skill_Type": 2,
+    "skill_dam_type": 3,
+    "skill_feature": 4,
+    "damage_type": 1,
+    "skill_priority": 5,
+    "target_type": 1,
+    "cd_round": [
+     0,
+     0
+    ],
+    "skill_result": [
+     {
+      "effect_id": 20176200,
+      "cast_moment": 11
+     }
+    ],
+    "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/G6_Gra_XP_102047",
+    "icon": "Texture2D'/Game/NewRoco/Modules/System/BattleUI/Raw/Atlas/SkillIcon/102047.102047'",
     "describe_type": [
      5
     ],
@@ -93703,6 +93865,65 @@
     "describe_type": [
      5
     ]
+   }
+  },
+  {
+   "skill_id": "7050580",
+   "name_zh": "跳水",
+   "description": "造成魔伤，每次使用其他水系技能后，本技能能耗永久-1。",
+   "element_code": 5,
+   "element": "水",
+   "category": "magic",
+   "category_code": 3,
+   "power_params": [
+    90
+   ],
+   "energy_cost": 4,
+   "priority_raw": 5,
+   "accuracy_bp": null,
+   "target_code": 1,
+   "target_count": null,
+   "cooldown_rounds": [
+    0,
+    0
+   ],
+   "damage_rule": null,
+   "Skill_Type": 1,
+   "skill_feature": 4,
+   "effects": [],
+   "priority": 0,
+   "evidence": "E0",
+   "raw": {
+    "id": 7050580,
+    "name": "跳水",
+    "desc": "造成魔伤，每次使用其他水系技能后，本技能能耗永久-1。",
+    "flavor_text": "海与天的瞬息间。",
+    "energy_rule": 5,
+    "energy_cost": [
+     4,
+     5,
+     0,
+     0,
+     -1,
+     1,
+     1
+    ],
+    "dam_para": [
+     90
+    ],
+    "type": 1,
+    "Skill_Type": 1,
+    "skill_dam_type": 5,
+    "skill_feature": 4,
+    "damage_type": 3,
+    "skill_priority": 5,
+    "target_type": 1,
+    "cd_round": [
+     0,
+     0
+    ],
+    "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/G6_Wat_TS_104040",
+    "icon": "Texture2D'/Game/NewRoco/Modules/System/BattleUI/Raw/Atlas/SkillIcon/104040.104040'"
    }
   },
   {

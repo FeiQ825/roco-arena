@@ -32,8 +32,8 @@ def test_orphan_report_reproducible(tmp_path):
 
     rep = json.loads(out.read_text(encoding="utf-8"))
     assert rep["graph"] == {
-        "skills": 2091, "buffs": 3770, "bases": 3434, "effects": 1395,
-        "pets": 1315, "root_skills": rep["graph"]["root_skills"],
+        "skills": 2094, "buffs": 3774, "bases": 3438, "effects": 1396,
+        "pets": 1321, "root_skills": rep["graph"]["root_skills"],
     }
     assert rep["summary"]["codes"] == 75
     assert rep["summary"]["codes_dead_payload"] == 20
@@ -95,7 +95,7 @@ def test_player_gap_report_reproducible(tmp_path):
     s = rep["summary"]
     assert s["skills_complete"] + s["skill_gaps"] == s["skills"]
     assert s["features_complete"] + s["feature_gaps"] == s["features"]
-    assert s["pets"] == 629 and s["skills"] == 608 and s["features"] == 251
+    assert s["pets"] == 629 and s["skills"] == 609 and s["features"] == 251
     # 每个缺口都必须写清缺什么：未声明族(missing) 或 已声明但未完成(partial)
     for row in rep["skill_gaps"] + rep["feature_gaps"]:
         assert row["missing"] or row.get("partial") or row.get("runtime_partial"), row["id"]

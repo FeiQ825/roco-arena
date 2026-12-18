@@ -2,19 +2,19 @@
  "schema_version": 1,
  "evidence": "引用图可达性（E0 表结构）；desc 来自 SKILL_CONF 官方串表",
  "graph": {
-  "skills": 2091,
-  "buffs": 3770,
-  "bases": 3434,
-  "effects": 1395,
-  "pets": 1315,
-  "root_skills": 991
+  "skills": 2094,
+  "buffs": 3774,
+  "bases": 3438,
+  "effects": 1396,
+  "pets": 1321,
+  "root_skills": 994
  },
  "summary": {
-  "effect_ids": 1395,
+  "effect_ids": 1396,
   "effect_unreferenced": 318,
-  "buff_ids": 3770,
-  "buff_unreferenced": 1417,
-  "base_ids": 3434,
+  "buff_ids": 3774,
+  "buff_unreferenced": 1418,
+  "base_ids": 3438,
   "base_unreferenced": 320,
   "codes": 75,
   "codes_dead_payload": 20
@@ -12977,9 +12977,9 @@
       "base:2017243",
       "base:2017362",
       "base:2017381",
+      "base:2017620",
       "base:2035065",
-      "base:2038024",
-      "base:2052007"
+      "base:2038024"
      ],
      "reachable": true,
      "root_skills": [

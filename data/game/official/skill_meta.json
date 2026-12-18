@@ -415,6 +415,9 @@
   "200340": {
    "skill_feature": 1
   },
+  "200373": {
+   "skill_feature": 1
+  },
   "270001": {
    "skill_feature": 1
   },
@@ -2328,6 +2331,10 @@
    "skill_type": 1,
    "skill_feature": 4
   },
+  "7030660": {
+   "skill_type": 2,
+   "skill_feature": 4
+  },
   "7040150": {
    "skill_type": 1,
    "skill_feature": 4
@@ -2901,6 +2908,10 @@
    "skill_feature": 4
   },
   "7050570": {
+   "skill_type": 1,
+   "skill_feature": 4
+  },
+  "7050580": {
    "skill_type": 1,
    "skill_feature": 4
   },

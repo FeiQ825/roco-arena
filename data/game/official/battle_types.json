@@ -139,7 +139,7 @@
   {
    "type_code": 1,
    "type_name": "战斗",
-   "count": 7131,
+   "count": 7136,
    "samples": [
     {
      "battle_id": "2",
@@ -1056,7 +1056,7 @@
   {
    "type_code": 44,
    "type_name": "极速对决",
-   "count": 3,
+   "count": 5,
    "samples": [
     {
      "battle_id": "340010",
@@ -1070,6 +1070,16 @@
     },
     {
      "battle_id": "341015",
+     "name": "PVP 极速对决随机对决 机器人战斗",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341018",
+     "name": "PVP 极速对决随机对决 机器人战斗",
+     "max_round": 50
+    },
+    {
+     "battle_id": "341019",
      "name": "PVP 极速对决随机对决 机器人战斗",
      "max_round": 50
     }

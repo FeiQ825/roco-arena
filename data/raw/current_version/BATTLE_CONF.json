@@ -58016,6 +58016,121 @@
    "npc_round_scale": 100,
    "npc_round_tip_scale": 100
   },
+  "300912": {
+   "id": 300912,
+   "name": "点点",
+   "type": 1,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 20,
+   "background_music": 9022,
+   "can_catch_or_not": 1,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "use_ball_time": 2,
+   "round_pet_timeout": 570,
+   "npc_battle_list": [
+    {
+     "pos1_1st": [
+      410902
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
+  "300913": {
+   "id": 300913,
+   "name": "珀尔鼬",
+   "type": 1,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 20,
+   "background_music": 9022,
+   "can_catch_or_not": 1,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "use_ball_time": 2,
+   "round_pet_timeout": 570,
+   "npc_battle_list": [
+    {
+     "pos1_1st": [
+      410903
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
+  "300914": {
+   "id": 300914,
+   "name": "风铃鲨",
+   "type": 1,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 20,
+   "background_music": 9022,
+   "can_catch_or_not": 1,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "use_ball_time": 2,
+   "round_pet_timeout": 570,
+   "npc_battle_list": [
+    {
+     "pos1_1st": [
+      410904
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
+  "300915": {
+   "id": 300915,
+   "name": "蓝蝶鲨",
+   "type": 1,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 20,
+   "background_music": 9022,
+   "can_catch_or_not": 1,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "use_ball_time": 2,
+   "round_pet_timeout": 570,
+   "npc_battle_list": [
+    {
+     "pos1_1st": [
+      410905
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
+  "300916": {
+   "id": 300916,
+   "name": "彩蝶鲨",
+   "type": 1,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 20,
+   "background_music": 9022,
+   "can_catch_or_not": 1,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "use_ball_time": 2,
+   "round_pet_timeout": 570,
+   "npc_battle_list": [
+    {
+     "pos1_1st": [
+      410906
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
   "301001": {
    "id": 301001,
    "name": "击败库伦",
@@ -138543,6 +138658,72 @@
      ],
      "pos3_1st": [
       1616
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
+  "341018": {
+   "id": 341018,
+   "name": "PVP 极速对决随机对决 机器人战斗",
+   "type": 44,
+   "opposite_type": 2,
+   "show_availableHP_rule": 1,
+   "role_available_HP": 2,
+   "rival_available_HP": 2,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 50,
+   "background_music": 9022,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "round_pet_timeout": 35,
+   "npc_battle_list": [
+    {
+     "battle_model_1st": 16025,
+     "npc_title_1st": "测试用",
+     "pos1_1st": [
+      1665
+     ],
+     "pos2_1st": [
+      1666
+     ],
+     "pos3_1st": [
+      1667
+     ]
+    }
+   ],
+   "npc_round_scale": 100,
+   "npc_round_tip_scale": 100
+  },
+  "341019": {
+   "id": 341019,
+   "name": "PVP 极速对决随机对决 机器人战斗",
+   "type": 44,
+   "opposite_type": 2,
+   "show_availableHP_rule": 1,
+   "role_available_HP": 2,
+   "rival_available_HP": 2,
+   "challanger_unit_num": 1,
+   "bechallanger_unit_num": 1,
+   "max_round": 50,
+   "background_music": 9022,
+   "can_escape": 1,
+   "can_changepet": 1,
+   "round_pet_timeout": 35,
+   "npc_battle_list": [
+    {
+     "battle_model_1st": 16025,
+     "npc_title_1st": "测试用",
+     "pos1_1st": [
+      1668
+     ],
+     "pos2_1st": [
+      1669
+     ],
+     "pos3_1st": [
+      1670
      ]
     }
    ],

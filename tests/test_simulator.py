@@ -19,7 +19,7 @@ WATER = "7050380"   # 激流（水系攻击技，玩家池）
 def test_meta_counts():
     m = simulator.meta()
     assert len(m["pets"]) == 629
-    assert len(m["moves"]) == 608
+    assert len(m["moves"]) == 609
     assert len(m["features"]) == 251
     assert len(m["natures"]) == 30
     assert len(m["weathers"]) == 5

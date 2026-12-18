@@ -2,21 +2,21 @@
  "schema_version": 1,
  "source": "当前版本核心表 × 引擎实现状态（如实分类，不虚报）",
  "counts": {
-  "pets": 1315,
+  "pets": 1321,
   "verdicts": {
-   "full": 450,
-   "partial": 685,
-   "unknown": 180
+   "full": 451,
+   "partial": 687,
+   "unknown": 183
   },
   "feature_status": {
-   "active": 277,
-   "gated": 684,
-   "unknown": 180,
+   "active": 278,
+   "gated": 686,
+   "unknown": 183,
    "none": 174
   },
   "skill_status": {
-   "ok": 32209,
-   "ok_rule": 1136,
+   "ok": 32257,
+   "ok_rule": 1138,
    "missing_rule_44": 1,
    "missing_rule_43": 1
   },
@@ -60,11 +60,11 @@
    "5": 37,
    "4": 31,
    "2": 172,
-   "1": 148,
+   "1": 149,
    "500": 6,
-   "3": 57,
+   "3": 59,
    "18": 3,
-   "10000": 76,
+   "10000": 75,
    "-2": 9,
    "7001200": 8,
    "9": 3,
@@ -4656,6 +4656,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20171510
     ]
    },
@@ -4682,6 +4683,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20540020
     ]
    },
@@ -4705,6 +4707,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20540020
     ]
    },
@@ -7999,6 +8002,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20320222,
      20320222
     ]
@@ -8025,6 +8029,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20320222,
      20320222
     ]
@@ -8051,6 +8056,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20320222,
      20320222
     ]
@@ -8548,6 +8554,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20171510
     ]
    },
@@ -13052,9 +13059,9 @@
     "payloads": []
    },
    "skills": {
-    "count": 319,
+    "count": 320,
     "statuses": {
-     "ok": 283,
+     "ok": 284,
      "ok_rule": 36
     }
    },
@@ -17080,22 +17087,24 @@
   },
   "3831": {
    "name": "涟漪白发路路",
-   "pet_feature": 200325,
-   "feature_status": "gated",
+   "pet_feature": 200373,
+   "feature_status": "active",
    "feature_detail": {
     "statuses": [
-     "gated_condition",
+     "active_turn_end",
      "unknown_effect"
     ],
-    "condition_code": 10000,
-    "payloads": []
+    "trigger": 7
    },
    "skills": {
-    "count": 0,
-    "statuses": {}
+    "count": 49,
+    "statuses": {
+     "ok": 47,
+     "ok_rule": 2
+    }
    },
    "missing": [],
-   "verdict": "partial"
+   "verdict": "full"
   },
   "3832": {
    "name": "削削猥",
@@ -18186,6 +18195,96 @@
    },
    "missing": [],
    "verdict": "full"
+  },
+  "3907": {
+   "name": "点点",
+   "pet_feature": 200304,
+   "feature_status": "gated",
+   "feature_detail": {
+    "statuses": [
+     "gated_condition",
+     "unknown_effect"
+    ],
+    "condition_code": 3,
+    "payloads": [
+     21020040
+    ]
+   },
+   "skills": {
+    "count": 0,
+    "statuses": {}
+   },
+   "missing": [],
+   "verdict": "partial"
+  },
+  "3908": {
+   "name": "珀尔鼬",
+   "pet_feature": 200304,
+   "feature_status": "gated",
+   "feature_detail": {
+    "statuses": [
+     "gated_condition",
+     "unknown_effect"
+    ],
+    "condition_code": 3,
+    "payloads": [
+     21020040
+    ]
+   },
+   "skills": {
+    "count": 0,
+    "statuses": {}
+   },
+   "missing": [],
+   "verdict": "partial"
+  },
+  "3909": {
+   "name": "风铃鲨",
+   "pet_feature": 200110,
+   "feature_status": "unknown",
+   "feature_detail": {
+    "statuses": [
+     "unknown_effect"
+    ]
+   },
+   "skills": {
+    "count": 0,
+    "statuses": {}
+   },
+   "missing": [],
+   "verdict": "unknown"
+  },
+  "3910": {
+   "name": "蓝蝶鲨",
+   "pet_feature": 200110,
+   "feature_status": "unknown",
+   "feature_detail": {
+    "statuses": [
+     "unknown_effect"
+    ]
+   },
+   "skills": {
+    "count": 0,
+    "statuses": {}
+   },
+   "missing": [],
+   "verdict": "unknown"
+  },
+  "3911": {
+   "name": "彩蝶鲨",
+   "pet_feature": 200110,
+   "feature_status": "unknown",
+   "feature_detail": {
+    "statuses": [
+     "unknown_effect"
+    ]
+   },
+   "skills": {
+    "count": 0,
+    "statuses": {}
+   },
+   "missing": [],
+   "verdict": "unknown"
   },
   "4005": {
    "name": "圣水守护",
@@ -19610,6 +19709,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20171510
     ]
    },
@@ -20745,6 +20845,25 @@
      "unknown_effect"
     ],
     "condition_code": 7001200,
+    "payloads": []
+   },
+   "skills": {
+    "count": 0,
+    "statuses": {}
+   },
+   "missing": [],
+   "verdict": "partial"
+  },
+  "5076": {
+   "name": "神谕鲨",
+   "pet_feature": 280005,
+   "feature_status": "gated",
+   "feature_detail": {
+    "statuses": [
+     "gated_condition",
+     "unknown_effect"
+    ],
+    "condition_code": 1,
     "payloads": []
    },
    "skills": {
@@ -22864,6 +22983,7 @@
     "payloads": [
      20880010,
      20880020,
+     20880030,
      20171510
     ]
    },

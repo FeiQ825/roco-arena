@@ -10444,6 +10444,8 @@
    "id": 360,
    "name": "涟漪白发路路进化链",
    "pvp_mute_group": 273,
+   "evolution_group": 243,
+   "handbook_evolution_group": 243,
    "evolution_chain": [
     {
      "petbase_id": 3831,
@@ -11301,6 +11303,70 @@
      "level": 36,
      "unit_type": [
       4
+     ]
+    }
+   ]
+  },
+  "401": {
+   "id": 401,
+   "name": "点点进化链（泡沫的样子）",
+   "pvp_mute_group": 237,
+   "evolution_group": 151,
+   "handbook_evolution_group": 151,
+   "evolution_chain": [
+    {
+     "petbase_id": 3907,
+     "pet_name": "点点",
+     "stage": 1,
+     "unit_type": [
+      16
+     ]
+    },
+    {
+     "petbase_id": 3908,
+     "pet_name": "珀尔鼬",
+     "stage": 2,
+     "level": 36,
+     "unit_type": [
+      16
+     ]
+    }
+   ]
+  },
+  "402": {
+   "id": 402,
+   "name": "彩蝶鲨进化链（冲浪的样子）",
+   "pvp_mute_group": 46,
+   "evolution_group": 37,
+   "handbook_evolution_group": 37,
+   "evolution_chain": [
+    {
+     "petbase_id": 3909,
+     "pet_name": "风铃鲨",
+     "stage": 1,
+     "unit_type": [
+      5,
+      15
+     ]
+    },
+    {
+     "petbase_id": 3910,
+     "pet_name": "蓝蝶鲨",
+     "stage": 2,
+     "level": 20,
+     "unit_type": [
+      5,
+      15
+     ]
+    },
+    {
+     "petbase_id": 3911,
+     "pet_name": "彩蝶鲨",
+     "stage": 3,
+     "level": 40,
+     "unit_type": [
+      5,
+      15
      ]
     }
    ]

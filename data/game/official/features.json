@@ -22,7 +22,7 @@
   ]
  },
  "counts": {
-  "pet": 339,
+  "pet": 340,
   "boss": 41,
   "hidden": 18,
   "worldboss": 199
@@ -27943,6 +27943,85 @@
     ]
    },
    "feature_id": "200340",
+   "category_official": "pet"
+  },
+  {
+   "name_zh": "救生员",
+   "description": "回合结束时，若场上的己方精灵处于水系环境且生命低于50%，自己立即替换该精灵。",
+   "element_code": 1,
+   "element": null,
+   "category": "status",
+   "category_code": 1,
+   "power_params": [
+    0
+   ],
+   "energy_cost": 0,
+   "priority_raw": 1,
+   "accuracy_bp": null,
+   "target_code": 9,
+   "target_count": null,
+   "cooldown_rounds": [
+    0,
+    0
+   ],
+   "damage_rule": null,
+   "effects": [
+    {
+     "effect_id": 20710040,
+     "kind": "buff",
+     "cast_moment": 26
+    },
+    {
+     "effect_id": 1004117,
+     "kind": "effect",
+     "cast_moment": 11
+    }
+   ],
+   "evidence": "E0",
+   "raw": {
+    "id": 200373,
+    "name": "救生员",
+    "desc": "回合结束时，若场上的己方精灵处于水系环境且生命低于50%，自己立即替换该精灵。",
+    "energy_cost": [
+     0
+    ],
+    "dam_para": [
+     0
+    ],
+    "type": 2,
+    "skill_dam_type": 1,
+    "skill_feature": 1,
+    "damage_type": 1,
+    "skill_priority": 1,
+    "target_type": 9,
+    "cd_round": [
+     0,
+     0
+    ],
+    "skill_result": [
+     {
+      "effect_id": 20710040,
+      "cast_moment": 26
+     },
+     {},
+     {},
+     {},
+     {},
+     {
+      "effect_id": 1004117,
+      "cast_moment": 11
+     }
+    ],
+    "res_id": "/Game/ArtRes/Effects/G6Skill/Jineng/200001",
+    "icon": "Texture2D'/Game/NewRoco/Modules/System/BattleUI/Raw/Atlas/FeatureIcon/200373.200373'",
+    "describe_type": [
+     0
+    ],
+    "target_blood_limit": [
+     0
+    ]
+   },
+   "feature_id": "200373",
    "category_official": "pet"
   },
   {

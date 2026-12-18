@@ -1775,6 +1775,12 @@
    "petbase_id": 3620,
    "machine_skill_id": 7190530,
    "machine_skill_name": "蓝移"
+  },
+  "303": {
+   "id": 303,
+   "petbase_id": 3620,
+   "machine_skill_id": 7050580,
+   "machine_skill_name": "跳水"
   }
  }
 }

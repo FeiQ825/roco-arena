@@ -30,9 +30,9 @@ def test_official_files_exist():
 def test_skills_structure_and_known_rows():
     payload = _json("skills.json")
     skills = {s["skill_id"]: s for s in payload["skills"]}
-    # 当前版本 2091 行（OBB schema 解码，+581 新技能）
-    assert payload["counts"]["rows"] == 2091
-    assert len(skills) == 2091
+    # 当前版本 2094 行（OBB schema 解码；2026-12-18 热更 +3）
+    assert payload["counts"]["rows"] == 2094
+    assert len(skills) == 2094
 
     zhua = skills["7020360"]
     assert zhua["name_zh"] == "抓挠"

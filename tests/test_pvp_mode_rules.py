@@ -70,13 +70,13 @@ def test_same_speed_uses_official_weights(data):
 
 def test_can_switch_false_blocks_switch_actions(data, monkeypatch):
     modes = list(data.battle_modes)
-    fake = {"pvp_mode_id": "9001", "name_zh": "test", "team_num": 1,
+    fake = {"pvp_mode_id": "9999", "name_zh": "test", "team_num": 1,
             "battle": {"max_round": 50, "player_available_hp": 4,
                        "enemy_available_hp": 4, "can_switch": 0,
                        "can_escape": 0, "can_use_item": 0,
                        "is_mark_close": False}}
     monkeypatch.setattr(data, "battle_modes", modes + [fake])
-    st, eng = _battle(data, mode="9001", n=2)
+    st, eng = _battle(data, mode="9999", n=2)
     kinds = {a.kind for a in eng.legal_actions("player")}
     assert "switch" not in kinds
     assert "flee" not in kinds

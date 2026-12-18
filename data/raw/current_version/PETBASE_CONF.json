@@ -1327,6 +1327,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107007,
+   "pet_egg_shining": 150722,
    "egg_group": [
     7
    ],
@@ -1471,6 +1472,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107008,
+   "pet_egg_shining": 150704,
    "egg_group": [
     6
    ],
@@ -2764,6 +2766,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 1,
    "pet_egg": 107012,
+   "pet_egg_shining": 150769,
    "egg_group": [
     6
    ],
@@ -2906,6 +2909,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 1,
    "pet_egg": 107012,
+   "pet_egg_shining": 150769,
    "egg_group": [
     6
    ],
@@ -3037,6 +3041,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 1,
    "pet_egg": 107012,
+   "pet_egg_shining": 150769,
    "egg_group": [
     6
    ],
@@ -3894,6 +3899,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 2,
    "pet_egg": 107015,
+   "pet_egg_shining": 150705,
    "egg_group": [
     8
    ],
@@ -4044,6 +4050,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 2,
    "pet_egg": 107015,
+   "pet_egg_shining": 150705,
    "egg_group": [
     8
    ],
@@ -4190,6 +4197,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 2,
    "pet_egg": 107015,
+   "pet_egg_shining": 150705,
    "egg_group": [
     8
    ],
@@ -5332,6 +5340,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107007,
+   "pet_egg_shining": 150722,
    "egg_group": [
     7
    ],
@@ -5869,6 +5878,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107020,
+   "pet_egg_shining": 150770,
    "egg_group": [
     8,
     10
@@ -6006,6 +6016,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107020,
+   "pet_egg_shining": 150770,
    "egg_group": [
     8,
     10
@@ -8368,6 +8379,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107028,
+   "pet_egg_shining": 150723,
    "egg_group": [
     6,
     2
@@ -8521,6 +8533,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107028,
+   "pet_egg_shining": 150723,
    "egg_group": [
     6,
     2
@@ -8667,6 +8680,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107029,
+   "pet_egg_shining": 150724,
    "egg_group": [
     8,
     7
@@ -9230,6 +9244,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107031,
+   "pet_egg_shining": 150859,
    "egg_group": [
     5,
     3
@@ -9636,6 +9651,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107033,
+   "pet_egg_shining": 150714,
    "egg_group": [
     8,
     7
@@ -9768,6 +9784,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107033,
+   "pet_egg_shining": 150714,
    "egg_group": [
     8,
     7
@@ -9908,6 +9925,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107033,
+   "pet_egg_shining": 150714,
    "egg_group": [
     8,
     7
@@ -10049,6 +10067,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107034,
+   "pet_egg_shining": 150725,
    "egg_group": [
     6
    ],
@@ -10190,6 +10209,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107034,
+   "pet_egg_shining": 150725,
    "egg_group": [
     6
    ],
@@ -10330,6 +10350,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "can_swim": 1,
    "pet_egg": 107034,
+   "pet_egg_shining": 150725,
    "egg_group": [
     6
    ],
@@ -10856,6 +10877,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "Pet_Circadian": 2,
    "pet_egg": 107036,
+   "pet_egg_shining": 150716,
    "egg_group": [
     6,
     7
@@ -10997,6 +11019,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "Pet_Circadian": 2,
    "pet_egg": 107036,
+   "pet_egg_shining": 150716,
    "egg_group": [
     6,
     7
@@ -11135,6 +11158,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Wilderness.img_Fg_Wilderness'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Wilderness.img_Bg_Wilderness'",
    "pet_egg": 107037,
+   "pet_egg_shining": 150860,
    "egg_group": [
     2,
     9
@@ -11275,6 +11299,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Wilderness.img_Fg_Wilderness'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Wilderness.img_Bg_Wilderness'",
    "pet_egg": 107037,
+   "pet_egg_shining": 150860,
    "egg_group": [
     2,
     9
@@ -11414,6 +11439,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Wilderness.img_Bg_Wilderness'",
    "can_swim": 1,
    "pet_egg": 107037,
+   "pet_egg_shining": 150860,
    "egg_group": [
     2,
     9
@@ -11550,6 +11576,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107038,
+   "pet_egg_shining": 150771,
    "egg_group": [
     5,
     9
@@ -11689,6 +11716,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107038,
+   "pet_egg_shining": 150771,
    "egg_group": [
     5,
     9
@@ -11820,6 +11848,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "can_swim": 1,
    "pet_egg": 107038,
+   "pet_egg_shining": 150771,
    "egg_group": [
     5,
     9
@@ -11958,6 +11987,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "can_swim": 1,
    "pet_egg": 107038,
+   "pet_egg_shining": 150771,
    "egg_group": [
     5,
     9
@@ -15177,6 +15207,7 @@
   "3115": {
    "id": 3115,
    "name": "风铃鲨",
+   "form": "本来的样子",
    "move_type": "浮游",
    "pet_evolution_id": [
     47
@@ -15312,6 +15343,7 @@
   "3116": {
    "id": 3116,
    "name": "蓝蝶鲨",
+   "form": "本来的样子",
    "move_type": "浮游",
    "pet_evolution_id": [
     47
@@ -15454,6 +15486,7 @@
   "3117": {
    "id": 3117,
    "name": "彩蝶鲨",
+   "form": "本来的样子",
    "move_type": "浮游",
    "pet_evolution_id": [
     47
@@ -16115,6 +16148,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107048,
+   "pet_egg_shining": 150703,
    "egg_group": [
     7,
     9
@@ -16258,6 +16292,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107048,
+   "pet_egg_shining": 150703,
    "egg_group": [
     7,
     9
@@ -16401,6 +16436,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107048,
+   "pet_egg_shining": 150703,
    "egg_group": [
     7,
     9
@@ -18413,6 +18449,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107054,
+   "pet_egg_shining": 150772,
    "egg_group": [
     4,
     9
@@ -18553,6 +18590,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107054,
+   "pet_egg_shining": 150772,
    "egg_group": [
     4,
     9
@@ -18683,6 +18721,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107054,
+   "pet_egg_shining": 150772,
    "egg_group": [
     4,
     9
@@ -18820,6 +18859,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107055,
+   "pet_egg_shining": 150726,
    "egg_group": [
     9,
     7
@@ -18954,6 +18994,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107055,
+   "pet_egg_shining": 150726,
    "egg_group": [
     9,
     7
@@ -19089,6 +19130,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107055,
+   "pet_egg_shining": 150726,
    "egg_group": [
     9,
     7
@@ -19226,6 +19268,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107056,
+   "pet_egg_shining": 150822,
    "egg_group": [
     8,
     12
@@ -19362,6 +19405,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107056,
+   "pet_egg_shining": 150822,
    "egg_group": [
     8,
     12
@@ -19496,6 +19540,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107056,
+   "pet_egg_shining": 150822,
    "egg_group": [
     8,
     12
@@ -19637,6 +19682,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107057,
+   "pet_egg_shining": 150713,
    "egg_group": [
     12,
     2
@@ -19786,6 +19832,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107057,
+   "pet_egg_shining": 150713,
    "egg_group": [
     12,
     2
@@ -19934,6 +19981,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107057,
+   "pet_egg_shining": 150713,
    "egg_group": [
     12,
     2
@@ -21854,7 +21902,7 @@
    "spe_attack_race": 45,
    "phy_defence_race": 122,
    "spe_defence_race": 80,
-   "speed_race": 100,
+   "speed_race": 90,
    "hp_max_first": 10,
    "phy_attack_first": 10,
    "spe_attack_first": 10,
@@ -23433,6 +23481,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107068,
+   "pet_egg_shining": 150857,
    "egg_group": [
     1
    ],
@@ -23848,6 +23897,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107069,
+   "pet_egg_shining": 150823,
    "egg_group": [
     2,
     4
@@ -23983,6 +24033,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107069,
+   "pet_egg_shining": 150823,
    "egg_group": [
     2,
     4
@@ -24121,6 +24172,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107069,
+   "pet_egg_shining": 150823,
    "egg_group": [
     2,
     4
@@ -24444,6 +24496,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107072,
+   "pet_egg_shining": 150717,
    "egg_group": [
     7
    ],
@@ -24585,6 +24638,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107072,
+   "pet_egg_shining": 150717,
    "egg_group": [
     7
    ],
@@ -25748,6 +25802,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107076,
+   "pet_egg_shining": 150710,
    "egg_group": [
     7,
     10
@@ -25888,6 +25943,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107076,
+   "pet_egg_shining": 150710,
    "egg_group": [
     7,
     10
@@ -26015,6 +26071,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107077,
+   "pet_egg_shining": 150718,
    "egg_group": [
     15,
     9
@@ -26144,6 +26201,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107077,
+   "pet_egg_shining": 150718,
    "egg_group": [
     15,
     9
@@ -26276,6 +26334,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107077,
+   "pet_egg_shining": 150718,
    "egg_group": [
     15,
     9
@@ -26413,6 +26472,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107078,
+   "pet_egg_shining": 150712,
    "egg_group": [
     15
    ],
@@ -26543,6 +26603,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107078,
+   "pet_egg_shining": 150712,
    "egg_group": [
     15
    ],
@@ -26680,6 +26741,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "can_swim": 1,
    "pet_egg": 107078,
+   "pet_egg_shining": 150712,
    "egg_group": [
     15
    ],
@@ -27189,6 +27251,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107080,
+   "pet_egg_shining": 150861,
    "egg_group": [
     5,
     14
@@ -27324,6 +27387,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107080,
+   "pet_egg_shining": 150861,
    "egg_group": [
     5,
     14
@@ -27457,6 +27521,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "can_swim": 1,
    "pet_egg": 107081,
+   "pet_egg_shining": 150862,
    "egg_group": [
     14
    ],
@@ -28625,6 +28690,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107086,
+   "pet_egg_shining": 150727,
    "egg_group": [
     8
    ],
@@ -29521,6 +29587,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107089,
+   "pet_egg_shining": 150728,
    "egg_group": [
     7,
     9
@@ -29657,6 +29724,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107089,
+   "pet_egg_shining": 150728,
    "egg_group": [
     7,
     9
@@ -29774,6 +29842,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107090,
+   "pet_egg_shining": 150814,
    "egg_group": [
     5,
     11
@@ -30692,6 +30761,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107094,
+   "pet_egg_shining": 150701,
    "egg_group": [
     1
    ],
@@ -31283,6 +31353,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107096,
+   "pet_egg_shining": 150773,
    "egg_group": [
     5
    ],
@@ -31423,6 +31494,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107096,
+   "pet_egg_shining": 150773,
    "egg_group": [
     5
    ],
@@ -31563,6 +31635,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107096,
+   "pet_egg_shining": 150773,
    "egg_group": [
     5
    ],
@@ -32700,6 +32773,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107101,
+   "pet_egg_shining": 150715,
    "egg_group": [
     6
    ],
@@ -32836,6 +32910,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107101,
+   "pet_egg_shining": 150715,
    "egg_group": [
     6
    ],
@@ -32966,6 +33041,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107102,
+   "pet_egg_shining": 150774,
    "egg_group": [
     7
    ],
@@ -33093,6 +33169,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107102,
+   "pet_egg_shining": 150774,
    "egg_group": [
     7
    ],
@@ -38107,6 +38184,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107116,
+   "pet_egg_shining": 150702,
    "egg_group": [
     1
    ],
@@ -39132,6 +39210,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107119,
+   "pet_egg_shining": 150706,
    "egg_group": [
     7,
     5
@@ -39263,6 +39342,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107119,
+   "pet_egg_shining": 150706,
    "egg_group": [
     7,
     5
@@ -39394,6 +39474,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "Pet_Circadian": 1,
    "pet_egg": 107120,
+   "pet_egg_shining": 150824,
    "egg_group": [
     2,
     5
@@ -39522,6 +39603,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "Pet_Circadian": 1,
    "pet_egg": 107120,
+   "pet_egg_shining": 150824,
    "egg_group": [
     2,
     5
@@ -39638,6 +39720,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "Pet_Circadian": 1,
    "pet_egg": 107120,
+   "pet_egg_shining": 150824,
    "egg_group": [
     2,
     5
@@ -39985,6 +40068,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -40112,6 +40196,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -40253,6 +40338,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -41898,6 +41984,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107124,
+   "pet_egg_shining": 150825,
    "egg_group": [
     2,
     7
@@ -42030,6 +42117,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107124,
+   "pet_egg_shining": 150825,
    "egg_group": [
     2,
     7
@@ -42154,6 +42242,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107124,
+   "pet_egg_shining": 150825,
    "egg_group": [
     2,
     7
@@ -42279,6 +42368,7 @@
    "Pet_Circadian": 2,
    "can_swim": 1,
    "pet_egg": 107036,
+   "pet_egg_shining": 150716,
    "egg_group": [
     6,
     7
@@ -43423,6 +43513,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107230,
+   "pet_egg_shining": 150776,
    "egg_group": [
     6,
     9
@@ -43549,6 +43640,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107230,
+   "pet_egg_shining": 150776,
    "egg_group": [
     6,
     9
@@ -43672,6 +43764,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107230,
+   "pet_egg_shining": 150776,
    "egg_group": [
     6,
     9
@@ -44013,6 +44106,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107128,
+   "pet_egg_shining": 150729,
    "egg_group": [
     7,
     11
@@ -44145,6 +44239,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107128,
+   "pet_egg_shining": 150729,
    "egg_group": [
     7,
     11
@@ -44792,6 +44887,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107129,
+   "pet_egg_shining": 150826,
    "egg_group": [
     6,
     2
@@ -44926,6 +45022,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107129,
+   "pet_egg_shining": 150826,
    "egg_group": [
     6,
     2
@@ -45059,6 +45156,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107129,
+   "pet_egg_shining": 150826,
    "egg_group": [
     6,
     2
@@ -45834,6 +45932,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107132,
+   "pet_egg_shining": 150863,
    "egg_group": [
     13,
     2
@@ -45968,6 +46067,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107133,
+   "pet_egg_shining": 150709,
    "egg_group": [
     13
    ],
@@ -46104,6 +46204,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107133,
+   "pet_egg_shining": 150709,
    "egg_group": [
     13
    ],
@@ -46241,6 +46342,7 @@
    "Pet_Circadian": 2,
    "can_swim": 1,
    "pet_egg": 107134,
+   "pet_egg_shining": 150777,
    "egg_group": [
     13,
     14
@@ -46376,6 +46478,7 @@
    "Pet_Circadian": 2,
    "can_swim": 1,
    "pet_egg": 107134,
+   "pet_egg_shining": 150777,
    "egg_group": [
     13,
     14
@@ -46508,6 +46611,7 @@
    "Pet_Circadian": 2,
    "can_swim": 1,
    "pet_egg": 107134,
+   "pet_egg_shining": 150777,
    "egg_group": [
     13,
     14
@@ -48524,6 +48628,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107141,
+   "pet_egg_shining": 150864,
    "egg_group": [
     15
    ],
@@ -48654,6 +48759,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107141,
+   "pet_egg_shining": 150864,
    "egg_group": [
     15
    ],
@@ -49257,6 +49363,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "can_swim": 1,
    "pet_egg": 107081,
+   "pet_egg_shining": 150862,
    "egg_group": [
     14
    ],
@@ -51430,6 +51537,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107161,
+   "pet_egg_shining": 150707,
    "egg_group": [
     4,
     8
@@ -51566,6 +51674,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107161,
+   "pet_egg_shining": 150707,
    "egg_group": [
     4,
     8
@@ -53673,6 +53782,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 1,
    "pet_egg": 107170,
+   "pet_egg_shining": 150810,
    "egg_group": [
     6
    ],
@@ -53815,6 +53925,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 1,
    "pet_egg": 107170,
+   "pet_egg_shining": 150810,
    "egg_group": [
     6
    ],
@@ -53947,6 +54058,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 1,
    "pet_egg": 107170,
+   "pet_egg_shining": 150810,
    "egg_group": [
     6
    ],
@@ -54079,6 +54191,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107171,
+   "pet_egg_shining": 150711,
    "egg_group": [
     6,
     2
@@ -56348,6 +56461,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -56487,6 +56601,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -56627,6 +56742,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -57651,6 +57767,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107119,
+   "pet_egg_shining": 150706,
    "egg_group": [
     7,
     5
@@ -57918,6 +58035,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107215,
+   "pet_egg_shining": 150730,
    "egg_group": [
     7,
     9
@@ -58045,6 +58163,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107215,
+   "pet_egg_shining": 150730,
    "egg_group": [
     7,
     9
@@ -58169,6 +58288,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107215,
+   "pet_egg_shining": 150730,
    "egg_group": [
     7,
     9
@@ -58294,6 +58414,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107179,
+   "pet_egg_shining": 150865,
    "egg_group": [
     5,
     3
@@ -58430,6 +58551,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107179,
+   "pet_egg_shining": 150865,
    "egg_group": [
     5,
     3
@@ -59359,6 +59481,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107182,
+   "pet_egg_shining": 150731,
    "egg_group": [
     5
    ],
@@ -60142,6 +60265,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107183,
+   "pet_egg_shining": 150866,
    "egg_group": [
     13,
     3
@@ -60275,6 +60399,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107183,
+   "pet_egg_shining": 150866,
    "egg_group": [
     13,
     3
@@ -63066,6 +63191,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107214,
+   "pet_egg_shining": 150720,
    "egg_group": [
     1
    ],
@@ -63436,6 +63562,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107188,
+   "pet_egg_shining": 150778,
    "egg_group": [
     5
    ],
@@ -63550,6 +63677,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107188,
+   "pet_egg_shining": 150778,
    "egg_group": [
     5
    ],
@@ -64427,6 +64555,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgDecayingForest.img_Share_BgDecayingForest'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_DecayingForest.img_Bg_DecayingForest'",
    "pet_egg": 107242,
+   "pet_egg_shining": 150815,
    "egg_group": [
     4,
     12
@@ -67110,6 +67239,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107195,
+   "pet_egg_shining": 150779,
    "egg_group": [
     6
    ],
@@ -67239,6 +67369,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107195,
+   "pet_egg_shining": 150779,
    "egg_group": [
     6
    ],
@@ -67473,6 +67604,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgMagicAcademy.img_Share_BgMagicAcademy'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MagicAcademy.img_Bg_MagicAcademy'",
    "pet_egg": 107196,
+   "pet_egg_shining": 150827,
    "egg_group": [
     6,
     7
@@ -67605,6 +67737,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgMagicAcademy.img_Share_BgMagicAcademy'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MagicAcademy.img_Bg_MagicAcademy'",
    "pet_egg": 107196,
+   "pet_egg_shining": 150827,
    "egg_group": [
     6,
     7
@@ -67951,6 +68084,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107216,
+   "pet_egg_shining": 150721,
    "egg_group": [
     1
    ],
@@ -68205,6 +68339,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 149243,
+   "pet_egg_shining": 150813,
    "egg_group": [
     1
    ],
@@ -69164,6 +69299,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107197,
+   "pet_egg_shining": 150828,
    "egg_group": [
     13
    ],
@@ -69295,6 +69431,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107197,
+   "pet_egg_shining": 150828,
    "egg_group": [
     13
    ],
@@ -69430,6 +69567,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107198,
+   "pet_egg_shining": 150829,
    "egg_group": [
     13
    ],
@@ -69556,6 +69694,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107198,
+   "pet_egg_shining": 150829,
    "egg_group": [
     13
    ],
@@ -69932,6 +70071,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107243,
+   "pet_egg_shining": 150816,
    "egg_group": [
     2,
     3
@@ -70055,6 +70195,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107243,
+   "pet_egg_shining": 150816,
    "egg_group": [
     2,
     3
@@ -70180,6 +70321,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107213,
+   "pet_egg_shining": 150780,
    "egg_group": [
     3,
     9
@@ -70306,6 +70448,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107213,
+   "pet_egg_shining": 150780,
    "egg_group": [
     3,
     9
@@ -70431,6 +70574,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107213,
+   "pet_egg_shining": 150780,
    "egg_group": [
     3,
     9
@@ -73089,6 +73233,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainForest.img_Fg_MountainForest'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainForest.img_Bg_MountainForest'",
    "pet_egg": 107205,
+   "pet_egg_shining": 150708,
    "egg_group": [
     4
    ],
@@ -73221,6 +73366,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainForest.img_Fg_MountainForest'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainForest.img_Bg_MountainForest'",
    "pet_egg": 107205,
+   "pet_egg_shining": 150708,
    "egg_group": [
     4
    ],
@@ -77370,6 +77516,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107224,
+   "pet_egg_shining": 150732,
    "egg_group": [
     7,
     3
@@ -77494,6 +77641,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107224,
+   "pet_egg_shining": 150732,
    "egg_group": [
     7,
     3
@@ -77786,6 +77934,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107244,
+   "pet_egg_shining": 150817,
    "egg_group": [
     4,
     15
@@ -77911,6 +78060,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107244,
+   "pet_egg_shining": 150817,
    "egg_group": [
     4,
     15
@@ -78916,6 +79066,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "can_swim": 1,
    "pet_egg": 107231,
+   "pet_egg_shining": 150781,
    "egg_group": [
     7
    ],
@@ -79046,6 +79197,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "can_swim": 1,
    "pet_egg": 107231,
+   "pet_egg_shining": 150781,
    "egg_group": [
     7
    ],
@@ -79178,6 +79330,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "can_swim": 1,
    "pet_egg": 107217,
+   "pet_egg_shining": 150733,
    "egg_group": [
     15,
     12
@@ -79301,6 +79454,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "can_swim": 1,
    "pet_egg": 107217,
+   "pet_egg_shining": 150733,
    "egg_group": [
     15,
     12
@@ -79778,6 +79932,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107225,
+   "pet_egg_shining": 150734,
    "egg_group": [
     7
    ],
@@ -79898,6 +80053,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107225,
+   "pet_egg_shining": 150734,
    "egg_group": [
     7
    ],
@@ -81073,6 +81229,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Wilderness.img_Fg_Wilderness'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Wilderness.img_Bg_Wilderness'",
    "pet_egg": 107232,
+   "pet_egg_shining": 150782,
    "egg_group": [
     7
    ],
@@ -81206,6 +81363,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Wilderness.img_Fg_Wilderness'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Wilderness.img_Bg_Wilderness'",
    "pet_egg": 107232,
+   "pet_egg_shining": 150782,
    "egg_group": [
     7
    ],
@@ -82040,6 +82198,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107219,
+   "pet_egg_shining": 150783,
    "egg_group": [
     7,
     8
@@ -82171,6 +82330,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107219,
+   "pet_egg_shining": 150783,
    "egg_group": [
     7,
     8
@@ -82301,6 +82461,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107227,
+   "pet_egg_shining": 150735,
    "egg_group": [
     6,
     15
@@ -82430,6 +82591,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107227,
+   "pet_egg_shining": 150735,
    "egg_group": [
     6,
     15
@@ -82560,6 +82722,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107233,
+   "pet_egg_shining": 150767,
    "egg_group": [
     1
    ],
@@ -83363,6 +83526,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107234,
+   "pet_egg_shining": 150768,
    "egg_group": [
     1
    ],
@@ -84550,6 +84714,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107223,
+   "pet_egg_shining": 150736,
    "egg_group": [
     6,
     15
@@ -84672,6 +84837,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107223,
+   "pet_egg_shining": 150736,
    "egg_group": [
     6,
     15
@@ -84990,6 +85156,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Town.img_Fg_Town'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 150746,
+   "pet_egg_shining": 150904,
    "egg_group": [
     1
    ],
@@ -85389,6 +85556,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107226,
+   "pet_egg_shining": 150737,
    "egg_group": [
     6,
     11
@@ -85519,6 +85687,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107226,
+   "pet_egg_shining": 150737,
    "egg_group": [
     6,
     11
@@ -86249,6 +86418,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107224,
+   "pet_egg_shining": 150732,
    "egg_group": [
     7,
     3
@@ -86378,6 +86548,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -86497,6 +86668,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "can_swim": 1,
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -87377,6 +87549,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107238,
+   "pet_egg_shining": 150830,
    "egg_group": [
     4,
     15
@@ -87506,6 +87679,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107238,
+   "pet_egg_shining": 150830,
    "egg_group": [
     4,
     15
@@ -87921,6 +88095,7 @@
   "3757": {
    "id": 3757,
    "name": "点点",
+   "form": "本来的样子",
    "move_type": "地面",
    "pet_evolution_id": [
     318
@@ -88046,6 +88221,7 @@
   "3758": {
    "id": 3758,
    "name": "珀尔鼬",
+   "form": "本来的样子",
    "move_type": "地面",
    "pet_evolution_id": [
     318
@@ -88269,6 +88445,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107241,
+   "pet_egg_shining": 150784,
    "egg_group": [
     8,
     9
@@ -88392,6 +88569,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "can_swim": 1,
    "pet_egg": 107241,
+   "pet_egg_shining": 150784,
    "egg_group": [
     8,
     9
@@ -88912,6 +89090,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 149247,
+   "pet_egg_shining": 150812,
    "egg_group": [
     1
    ],
@@ -89298,6 +89477,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "pet_egg": 107245,
+   "pet_egg_shining": 150818,
    "egg_group": [
     7,
     10
@@ -89424,6 +89604,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "pet_egg": 107245,
+   "pet_egg_shining": 150818,
    "egg_group": [
     7,
     10
@@ -89541,6 +89722,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -89648,6 +89830,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -89768,6 +89951,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107246,
+   "pet_egg_shining": 150819,
    "egg_group": [
     6,
     9
@@ -89897,6 +90081,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107246,
+   "pet_egg_shining": 150819,
    "egg_group": [
     6,
     9
@@ -90024,6 +90209,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107247,
+   "pet_egg_shining": 150820,
    "egg_group": [
     7,
     12
@@ -90149,6 +90335,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107247,
+   "pet_egg_shining": 150820,
    "egg_group": [
     7,
     12
@@ -90280,6 +90467,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -90409,6 +90597,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -90550,6 +90739,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107029,
+   "pet_egg_shining": 150724,
    "egg_group": [
     8,
     7
@@ -90667,6 +90857,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -90772,6 +90963,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -90877,6 +91069,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -90982,6 +91175,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91087,6 +91281,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91192,6 +91387,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91304,6 +91500,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107249,
+   "pet_egg_shining": 150858,
    "egg_group": [
     13
    ],
@@ -91424,6 +91621,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107249,
+   "pet_egg_shining": 150858,
    "egg_group": [
     13
    ],
@@ -91540,6 +91738,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91645,6 +91844,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91750,6 +91950,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91855,6 +92056,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -91960,6 +92162,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -92066,6 +92269,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -92172,6 +92376,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -93012,6 +93217,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgRock.img_Share_BgRock'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Rock.img_Bg_Rock'",
    "pet_egg": 149254,
+   "pet_egg_shining": 150875,
    "egg_group": [
     1
    ],
@@ -93402,6 +93608,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgRock.img_Share_BgRock'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Rock.img_Bg_Rock'",
    "pet_egg": 149255,
+   "pet_egg_shining": 150876,
    "egg_group": [
     1
    ],
@@ -93724,9 +93931,9 @@
     3806,
     3807
    ],
-   "hp_max_race": 98,
-   "phy_attack_race": 94,
-   "spe_attack_race": 37,
+   "hp_max_race": 103,
+   "phy_attack_race": 101,
+   "spe_attack_race": 42,
    "phy_defence_race": 96,
    "spe_defence_race": 70,
    "speed_race": 76,
@@ -93789,6 +93996,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107251,
+   "pet_egg_shining": 150867,
    "egg_group": [
     13
    ],
@@ -93854,9 +94062,9 @@
    ],
    "degenerate_pet_id": 3805,
    "evolution_need_level": 34,
-   "hp_max_race": 123,
-   "phy_attack_race": 117,
-   "spe_attack_race": 46,
+   "hp_max_race": 129,
+   "phy_attack_race": 126,
+   "spe_attack_race": 53,
    "phy_defence_race": 120,
    "spe_defence_race": 88,
    "speed_race": 95,
@@ -93919,6 +94127,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107251,
+   "pet_egg_shining": 150867,
    "egg_group": [
     13
    ],
@@ -93984,7 +94193,7 @@
    ],
    "degenerate_pet_id": 3805,
    "evolution_need_level": 34,
-   "hp_max_race": 90,
+   "hp_max_race": 105,
    "phy_attack_race": 146,
    "spe_attack_race": 57,
    "phy_defence_race": 120,
@@ -94049,6 +94258,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107251,
+   "pet_egg_shining": 150867,
    "egg_group": [
     13
    ],
@@ -94181,6 +94391,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107252,
+   "pet_egg_shining": 150868,
    "egg_group": [
     6,
     5
@@ -94312,6 +94523,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107252,
+   "pet_egg_shining": 150868,
    "egg_group": [
     6,
     5
@@ -94444,6 +94656,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107253,
+   "pet_egg_shining": 150869,
    "egg_group": [
     7,
     3
@@ -94575,6 +94788,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107253,
+   "pet_egg_shining": 150869,
    "egg_group": [
     7,
     3
@@ -94703,6 +94917,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107254,
+   "pet_egg_shining": 150870,
    "egg_group": [
     13,
     7
@@ -94831,6 +95046,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107254,
+   "pet_egg_shining": 150870,
    "egg_group": [
     13,
     7
@@ -94957,6 +95173,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107255,
+   "pet_egg_shining": 150871,
    "egg_group": [
     6,
     5
@@ -95082,6 +95299,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107255,
+   "pet_egg_shining": 150871,
    "egg_group": [
     6,
     5
@@ -95214,6 +95432,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107256,
+   "pet_egg_shining": 150872,
    "egg_group": [
     4,
     8
@@ -95345,6 +95564,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107256,
+   "pet_egg_shining": 150872,
    "egg_group": [
     4,
     8
@@ -95474,6 +95694,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgDecayingForest.img_Share_BgDecayingForest'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_DecayingForest.img_Bg_DecayingForest'",
    "pet_egg": 107257,
+   "pet_egg_shining": 150873,
    "egg_group": [
     7,
     12
@@ -95603,6 +95824,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgDecayingForest.img_Share_BgDecayingForest'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_DecayingForest.img_Bg_DecayingForest'",
    "pet_egg": 107257,
+   "pet_egg_shining": 150873,
    "egg_group": [
     7,
     12
@@ -95736,6 +95958,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107258,
+   "pet_egg_shining": 150874,
    "egg_group": [
     13
    ],
@@ -95866,6 +96089,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107258,
+   "pet_egg_shining": 150874,
    "egg_group": [
     13
    ],
@@ -95994,6 +96218,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107259,
+   "pet_egg_shining": 150905,
    "egg_group": [
     8,
     9
@@ -96125,6 +96350,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107259,
+   "pet_egg_shining": 150905,
    "egg_group": [
     8,
     9
@@ -96249,6 +96475,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107259,
+   "pet_egg_shining": 150905,
    "egg_group": [
     8,
     9
@@ -96377,6 +96604,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -96498,6 +96726,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -96622,6 +96851,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -96745,6 +96975,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -96870,6 +97101,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -96994,6 +97226,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97041,25 +97274,25 @@
    "ecology_feature": [
     0
    ],
-   "level_skill_conf_id": 3776,
-   "pet_feature": 200325,
+   "level_skill_conf_id": 3831,
+   "pet_feature": 200373,
    "model_conf": 14839,
-   "description": "它们崇拜一切人造的光源，路灯、灯笼、火苗，却对太阳和月亮兴致寥寥，也许是已经在家乡见过太多。每到入夜路灯亮起的时候，一群布灵布灵便会从各处悄悄冒出来，围着灯柱手拉手转圈。",
+   "description": "热衷于观察游泳的洛克们，渐渐开始模仿他们。洛克戴着泳镜，它便捡来洛克遗落的泳镜戴上。洛克抱着泳圈，它便给自己和蛋抱来泳圈套上。白​发路​路在水中扑腾久了，毛发中的芳香气息混进了水池，随着水波与涟漪扩散开来。",
    "pet_scale": 2,
-   "pictorial_book_id": 465,
+   "pictorial_book_id": 497,
    "petfree_sort": 4,
-   "pet_bond_id": 301,
+   "ban_free": 1,
+   "pet_bond_id": 601,
    "pet_reaction": [
-    3002,
+    4001,
     1
    ],
-   "evolution_need_level": 42,
-   "hp_max_race": 83,
-   "phy_attack_race": 109,
-   "spe_attack_race": 34,
-   "phy_defence_race": 115,
-   "spe_defence_race": 91,
-   "speed_race": 125,
+   "hp_max_race": 100,
+   "phy_attack_race": 108,
+   "spe_attack_race": 116,
+   "phy_defence_race": 109,
+   "spe_defence_race": 131,
+   "speed_race": 105,
    "hp_max_first": 10,
    "phy_attack_first": 10,
    "spe_attack_first": 10,
@@ -97069,7 +97302,7 @@
    "critical_dam": 20000,
    "grass_enhance": 2500,
    "water_enhance": 2500,
-   "petpage_ui_percentage": 0.32,
+   "petpage_ui_percentage": 0.39,
    "petpage_capsule_offset": [
     0.0,
     0.0,
@@ -97081,21 +97314,18 @@
    "npc_id": 53879,
    "world_nature": 9,
    "Catch_Threshold_Bonustime": 1,
-   "weight_low": 3300,
-   "weight_high": 6700,
-   "height_low": 65,
-   "height_high": 87,
+   "weight_low": 19000,
+   "weight_high": 25000,
+   "height_low": 94,
+   "height_high": 135,
    "pet_classis_id": 6,
    "break_award_sort": 87,
-   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Ill_BuLing2_001_Res.img_Ill_BuLing2_001_Res'",
-   "JL_shiny_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Ill_BuLing2_101_Res.img_Ill_BuLing2_101_Res'",
-   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Ill_BuLing2_001_Res.img_Ill_BuLing2_001_Res'",
-   "JL_small_shiny_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Ill_BuLing2_101_Res.img_Ill_BuLing2_101_Res'",
-   "JL_photo_res": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/HBPhoto/JL_bulingbuling.JL_bulingbuling'",
-   "res_ui_percentage": 0.7,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Gra_DaiXiaoLu3SP_001_Res.img_Gra_DaiXiaoLu3SP_001_Res'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Gra_DaiXiaoLu3SP_001_Res.img_Gra_DaiXiaoLu3SP_001_Res'",
+   "res_ui_percentage": 1.0,
    "res_offset": [
-    -6.0,
-    -38.0
+    -9.0,
+    -21.0
    ],
    "shadow_horizontal_flip_data": 1,
    "shadow_ui_percentage": [
@@ -97111,32 +97341,34 @@
     -1.0
    ],
    "shadow_opacity": 0.223,
-   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_Town.img_Town'",
-   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_Town_NeverSee.img_Town_NeverSee'",
-   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
-   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
-   "pet_egg": 107248,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgBeach.img_BgBeach'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgBeach_NeverSee.img_BgBeach_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgBeach.img_Share_BgBeach'",
+   "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
+   "pet_egg": 150013,
    "egg_group": [
-    7
+    1
    ],
    "axial_density": "1",
    "radial_density": "1",
    "pet_track_npc_id": [
-    10855
+    10856
    ],
-   "home_npc_id": 710745,
-   "report_res_ui_percentage": 0.75,
+   "home_npc_id": 710800,
+   "report_res_ui_percentage": 0.85,
    "report_res_offset": [
-    35.0,
+    95.0,
     -25.0
    ],
-   "card_res_ui_percentage": 1.063285,
+   "card_res_ui_percentage": 1.495399,
    "card_res_offset": [
     0.0,
     20.0
    ],
-   "audio_config_id": 3776,
+   "audio_config_id": 3831,
    "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
    "share_video_res_offset": [
     0.0,
     20.0
@@ -97238,6 +97470,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97359,6 +97592,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97481,6 +97715,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97602,6 +97837,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97725,6 +97961,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97850,6 +98087,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -97973,6 +98211,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98095,6 +98334,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98216,6 +98456,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98338,6 +98579,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98459,6 +98701,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98584,6 +98827,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98708,6 +98952,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98832,6 +99077,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -98955,6 +99201,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99077,6 +99324,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99198,6 +99446,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99324,6 +99573,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99447,6 +99697,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99570,6 +99821,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99694,6 +99946,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99817,6 +100070,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -99942,6 +100196,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -100066,6 +100321,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -100553,6 +100809,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -100674,6 +100931,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -100796,6 +101054,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -100917,6 +101176,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101042,6 +101302,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101167,6 +101428,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101290,6 +101552,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101412,6 +101675,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101533,6 +101797,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101655,6 +101920,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -101776,6 +102042,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -104277,6 +104544,684 @@
     5.0
    ],
    "share_video_res_ui_percentage": 0.83088,
+   "ai_not_recomment_free": 1
+  },
+  "3907": {
+   "id": 3907,
+   "name": "点点",
+   "form": "泡沫的样子",
+   "move_type": "地面",
+   "pet_evolution_id": [
+    401
+   ],
+   "quality": 2,
+   "stength_stage": 2,
+   "stage": 1,
+   "consume_role_hp": 1,
+   "max_energy": 10,
+   "unit_type": [
+    16
+   ],
+   "ai_group_info_id": 3757,
+   "pet_habitat_group_role_type": 1005,
+   "ecology_feature": [
+    0
+   ],
+   "level_skill_conf_id": 3757,
+   "pet_feature": 200304,
+   "model_conf": 14917,
+   "description": "如果谈到玩水的话，那必须在清澈的水中！点点在毛发中涂满小泡泡，乘着浮力轻松地漂在水上，认真清除水池中的污渍。下水游泳前，一定要注意水质，保护健康哦！",
+   "pet_scale": 2,
+   "pictorial_book_id": 410,
+   "petfree_sort": 4,
+   "pet_bond_id": 602,
+   "pet_reaction": [
+    4003,
+    1
+   ],
+   "pet_takephoto_reaction": [
+    10025,
+    1
+   ],
+   "evolution_pet_id": [
+    3908
+   ],
+   "hp_max_race": 105,
+   "phy_attack_race": 52,
+   "spe_attack_race": 100,
+   "phy_defence_race": 55,
+   "spe_defence_race": 93,
+   "speed_race": 80,
+   "hp_max_first": 10,
+   "phy_attack_first": 10,
+   "spe_attack_first": 10,
+   "phy_defence_first": 10,
+   "spe_defence_first": 10,
+   "speed_first": 10,
+   "critical_dam": 20000,
+   "moe_enhance": 2500,
+   "petpage_ui_percentage": 0.385,
+   "handbook_ui_percentage": 0.6545,
+   "pet_ui_percentage": 1.0,
+   "formation_ui_scale": 1.0,
+   "npc_id": 53955,
+   "world_nature": 9,
+   "Catch_Threshold_Bonustime": 1,
+   "weight_low": 2910,
+   "weight_high": 3890,
+   "height_low": 41,
+   "height_high": 55,
+   "pet_classis_id": 6,
+   "break_award_sort": 87,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Men_DianDian1Ar_001_Res.img_Men_DianDian1Ar_001_Res'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Men_DianDian1Ar_001_Res.img_Men_DianDian1Ar_001_Res'",
+   "res_horizontal_flip_data": 1,
+   "res_ui_percentage": 0.425,
+   "res_offset": [
+    7.0,
+    92.0
+   ],
+   "shadow_horizontal_flip_data": 1,
+   "shadow_ui_percentage": [
+    0.83,
+    0.18
+   ],
+   "shadow_offset": [
+    -4.0,
+    69.0
+   ],
+   "shadow_angle": [
+    48.0,
+    -1.0
+   ],
+   "shadow_opacity": 0.223,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_WilliamCastle.img_WilliamCastle'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_WilliamCastle_NeverSee.img_WilliamCastle_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgWilliamCastle.img_Share_BgWilliamCastle'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_WilliamCastle.img_Bg_WilliamCastle'",
+   "Pet_Circadian": 1,
+   "pet_egg": 107240,
+   "egg_group": [
+    6,
+    7
+   ],
+   "axial_density": "1.15",
+   "radial_density": "1.5",
+   "pet_track_npc_id": [
+    10932
+   ],
+   "home_npc_id": 710867,
+   "report_res_ui_percentage": 0.54,
+   "report_res_offset": [
+    20.0,
+    45.0
+   ],
+   "card_res_ui_percentage": 0.966628,
+   "card_res_offset": [
+    0.0,
+    30.0
+   ],
+   "audio_config_id": 3757,
+   "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
+   "share_video_res_offset": [
+    0.0,
+    30.0
+   ],
+   "share_video_res_ui_percentage": 0.647641,
+   "extra_pet_egg_for_pack": [
+    150038
+   ],
+   "ai_not_recomment_free": 1
+  },
+  "3908": {
+   "id": 3908,
+   "name": "珀尔鼬",
+   "form": "泡沫的样子",
+   "move_type": "地面",
+   "pet_evolution_id": [
+    401
+   ],
+   "quality": 2,
+   "stength_stage": 3,
+   "stage": 2,
+   "consume_role_hp": 1,
+   "max_energy": 10,
+   "unit_type": [
+    16
+   ],
+   "ai_group_info_id": 3758,
+   "pet_habitat_group_role_type": 1005,
+   "ecology_feature": [
+    0
+   ],
+   "level_skill_conf_id": 3758,
+   "pet_feature": 200304,
+   "model_conf": 14918,
+   "description": "肩膀和前臂的毛发中存储着清洁泡泡，在见到水中的污渍时它们释放出来。随着泡泡自动汇聚，脏东西们随之聚在一起，珀尔鼬便将它们一网打尽。良好的水质需要大家一起维护，人人有责！",
+   "pet_scale": 2,
+   "pictorial_book_id": 411,
+   "petfree_sort": 4,
+   "pet_bond_id": 602,
+   "pet_reaction": [
+    4003,
+    1
+   ],
+   "pet_takephoto_reaction": [
+    10025,
+    1
+   ],
+   "degenerate_pet_id": 3907,
+   "evolution_need_level": 36,
+   "hp_max_race": 131,
+   "phy_attack_race": 65,
+   "spe_attack_race": 124,
+   "phy_defence_race": 69,
+   "spe_defence_race": 117,
+   "speed_race": 100,
+   "hp_max_first": 10,
+   "phy_attack_first": 10,
+   "spe_attack_first": 10,
+   "phy_defence_first": 10,
+   "spe_defence_first": 10,
+   "speed_first": 10,
+   "critical_dam": 20000,
+   "moe_enhance": 2500,
+   "petpage_ui_percentage": 0.315,
+   "handbook_ui_percentage": 0.5355,
+   "pet_ui_percentage": 1.0,
+   "formation_ui_scale": 1.0,
+   "npc_id": 53956,
+   "world_nature": 9,
+   "Catch_Threshold_Bonustime": 1,
+   "weight_low": 10300,
+   "weight_high": 17100,
+   "height_low": 71,
+   "height_high": 101,
+   "pet_classis_id": 6,
+   "break_award_sort": 87,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Men_DianDian3Ar_001_Res.img_Men_DianDian3Ar_001_Res'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Men_DianDian3Ar_001_Res.img_Men_DianDian3Ar_001_Res'",
+   "res_horizontal_flip_data": 1,
+   "res_ui_percentage": 0.7,
+   "res_offset": [
+    -11.0,
+    -35.0
+   ],
+   "shadow_horizontal_flip_data": 1,
+   "shadow_ui_percentage": [
+    0.83,
+    0.18
+   ],
+   "shadow_offset": [
+    -4.0,
+    69.0
+   ],
+   "shadow_angle": [
+    48.0,
+    -1.0
+   ],
+   "shadow_opacity": 0.223,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_WilliamCastle.img_WilliamCastle'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_WilliamCastle_NeverSee.img_WilliamCastle_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgWilliamCastle.img_Share_BgWilliamCastle'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_WilliamCastle.img_Bg_WilliamCastle'",
+   "Pet_Circadian": 1,
+   "pet_egg": 107240,
+   "egg_group": [
+    6,
+    7
+   ],
+   "axial_density": "0.9",
+   "radial_density": "0.75",
+   "pet_track_npc_id": [
+    10933
+   ],
+   "home_npc_id": 710868,
+   "report_res_ui_percentage": 0.72,
+   "report_res_offset": [
+    40.0,
+    25.0
+   ],
+   "card_res_ui_percentage": 0.99863,
+   "card_res_offset": [
+    10.0,
+    10.0
+   ],
+   "audio_config_id": 3758,
+   "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
+   "share_video_res_offset": [
+    10.0,
+    10.0
+   ],
+   "share_video_res_ui_percentage": 0.669082,
+   "ai_not_recomment_free": 1
+  },
+  "3909": {
+   "id": 3909,
+   "name": "风铃鲨",
+   "form": "冲浪的样子",
+   "move_type": "浮游",
+   "pet_evolution_id": [
+    402
+   ],
+   "quality": 2,
+   "stength_stage": 1,
+   "stage": 1,
+   "consume_role_hp": 1,
+   "max_energy": 10,
+   "unit_type": [
+    5,
+    15
+   ],
+   "ai_group_info_id": 3115,
+   "pet_habitat_group_role_type": 1005,
+   "ecology_feature": [
+    3,
+    7,
+    2
+   ],
+   "level_skill_conf_id": 3115,
+   "pet_feature": 200110,
+   "model_conf": 14919,
+   "description": "轻飘飘的精灵，可以在浅水区见到它们。身体的薄膜中有一层空腔，能够利用浮力浮在水面上。初学游泳的小洛克们都离不开它，是学习游泳时保障安全的好伙伴。",
+   "pet_scale": 2,
+   "pictorial_book_id": 108,
+   "petfree_sort": 4,
+   "pet_bond_id": 802,
+   "pet_reaction": [
+    2003,
+    1,
+    103
+   ],
+   "pet_takephoto_reaction": [
+    10017,
+    1,
+    103
+   ],
+   "evolution_pet_id": [
+    3910
+   ],
+   "bosspetbase_id_arry": [
+    3910
+   ],
+   "hp_max_race": 54,
+   "phy_attack_race": 59,
+   "spe_attack_race": 59,
+   "phy_defence_race": 63,
+   "spe_defence_race": 63,
+   "speed_race": 75,
+   "hp_max_first": 10,
+   "phy_attack_first": 10,
+   "spe_attack_first": 10,
+   "phy_defence_first": 10,
+   "spe_defence_first": 10,
+   "speed_first": 10,
+   "critical_dam": 20000,
+   "water_enhance": 2500,
+   "wing_enhance": 2500,
+   "petpage_ui_percentage": 0.32842,
+   "handbook_ui_percentage": 0.558314,
+   "pet_ui_percentage": 0.7,
+   "formation_ui_scale": 1.0,
+   "npc_id": 53957,
+   "world_nature": 4,
+   "substitute_character": 2,
+   "Catch_Threshold_Bonustime": 1,
+   "weight_low": 13070,
+   "weight_high": 16800,
+   "height_low": 41,
+   "height_high": 59,
+   "pet_classis_id": 6,
+   "break_award_sort": 49,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Wat_DieSha1Ar_001_Res.img_Wat_DieSha1Ar_001_Res'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Wat_DieSha1Ar_001_Res.img_Wat_DieSha1Ar_001_Res'",
+   "res_horizontal_flip_data": 1,
+   "res_ui_percentage": 0.5,
+   "res_offset": [
+    -30.0,
+    -35.0
+   ],
+   "shadow_horizontal_flip_data": 1,
+   "shadow_ui_percentage": [
+    0.83,
+    0.18
+   ],
+   "shadow_offset": [
+    -30.0,
+    -35.0
+   ],
+   "shadow_angle": [
+    48.0,
+    -1.0
+   ],
+   "shadow_opacity": 0.223,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean.img_BgOcean'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean_NeverSee.img_BgOcean_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
+   "can_swim": 1,
+   "pet_egg": 107046,
+   "egg_group": [
+    13,
+    5
+   ],
+   "axial_density": "1",
+   "radial_density": "1",
+   "pet_track_npc_id": [
+    10934
+   ],
+   "home_npc_id": 710869,
+   "report_res_horizontal_flip_data": 1,
+   "report_res_ui_percentage": 0.55,
+   "report_res_offset": [
+    -75.0,
+    35.0
+   ],
+   "card_res_ui_percentage": 1.032039,
+   "card_res_offset": [
+    20.0,
+    35.0
+   ],
+   "audio_config_id": 3115,
+   "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
+   "share_video_res_offset": [
+    20.0,
+    35.0
+   ],
+   "share_video_res_ui_percentage": 0.691466,
+   "extra_pet_egg_for_pack": [
+    150033
+   ],
+   "ai_not_recomment_free": 1
+  },
+  "3910": {
+   "id": 3910,
+   "name": "蓝蝶鲨",
+   "form": "冲浪的样子",
+   "move_type": "浮游",
+   "pet_evolution_id": [
+    402
+   ],
+   "quality": 2,
+   "stength_stage": 2,
+   "stage": 2,
+   "consume_role_hp": 1,
+   "max_energy": 10,
+   "unit_type": [
+    5,
+    15
+   ],
+   "ai_group_info_id": 3116,
+   "pet_habitat_group_role_type": 1005,
+   "ecology_feature": [
+    3,
+    7,
+    2
+   ],
+   "level_skill_conf_id": 3116,
+   "pet_feature": 200110,
+   "model_conf": 14920,
+   "description": "身体的两侧伸出了双翼，白色的边缘有些粗糙，摩擦力很大，便于学习游泳的小洛克们抓住。常在深水区与潜水区间巡逻，若是见到任何呛水的生物，会尽职尽责地赶赴现场，提供帮助。",
+   "pet_scale": 2,
+   "pictorial_book_id": 109,
+   "petfree_sort": 5,
+   "pet_bond_id": 802,
+   "pet_reaction": [
+    2003,
+    1,
+    103
+   ],
+   "pet_takephoto_reaction": [
+    10017,
+    1,
+    103
+   ],
+   "evolution_pet_id": [
+    3911
+   ],
+   "degenerate_pet_id": 3909,
+   "bosspetbase_id_arry": [
+    3911
+   ],
+   "evolution_need_level": 20,
+   "hp_max_race": 72,
+   "phy_attack_race": 78,
+   "spe_attack_race": 78,
+   "phy_defence_race": 84,
+   "spe_defence_race": 84,
+   "speed_race": 100,
+   "hp_max_first": 10,
+   "phy_attack_first": 10,
+   "spe_attack_first": 10,
+   "phy_defence_first": 10,
+   "spe_defence_first": 10,
+   "speed_first": 10,
+   "critical_dam": 20000,
+   "water_enhance": 2500,
+   "wing_enhance": 2500,
+   "petpage_ui_percentage": 0.319924,
+   "petpage_capsule_offset": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "handbook_ui_percentage": 0.543871,
+   "pet_ui_percentage": 0.6,
+   "formation_ui_scale": 1.0,
+   "npc_id": 53958,
+   "world_nature": 3,
+   "substitute_character": 2,
+   "Catch_Threshold_Bonustime": 1,
+   "weight_low": 34820,
+   "weight_high": 48600,
+   "height_low": 81,
+   "height_high": 116,
+   "pet_classis_id": 6,
+   "break_award_sort": 49,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Wat_DieSha2Ar_001_Res.img_Wat_DieSha2Ar_001_Res'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Wat_DieSha2Ar_001_Res.img_Wat_DieSha2Ar_001_Res'",
+   "res_horizontal_flip_data": 1,
+   "res_ui_percentage": 0.73,
+   "res_offset": [
+    -62.0,
+    -26.0
+   ],
+   "shadow_horizontal_flip_data": 1,
+   "shadow_ui_percentage": [
+    0.83,
+    0.18
+   ],
+   "shadow_offset": [
+    -62.0,
+    -26.0
+   ],
+   "shadow_angle": [
+    48.0,
+    -1.0
+   ],
+   "shadow_opacity": 0.223,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean.img_BgOcean'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean_NeverSee.img_BgOcean_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
+   "can_swim": 1,
+   "pet_egg": 107046,
+   "egg_group": [
+    13,
+    5
+   ],
+   "axial_density": "0.9",
+   "radial_density": "0.75",
+   "pet_track_npc_id": [
+    10935
+   ],
+   "home_npc_id": 710870,
+   "report_res_horizontal_flip_data": 1,
+   "report_res_ui_percentage": 0.63,
+   "report_res_offset": [
+    -5.0,
+    30.0
+   ],
+   "card_res_ui_percentage": 1.016129,
+   "card_res_offset": [
+    -5.0,
+    30.0
+   ],
+   "audio_config_id": 3116,
+   "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
+   "share_video_res_offset": [
+    -5.0,
+    30.0
+   ],
+   "share_video_res_ui_percentage": 0.680807,
+   "ai_not_recomment_free": 1
+  },
+  "3911": {
+   "id": 3911,
+   "name": "彩蝶鲨",
+   "form": "冲浪的样子",
+   "move_type": "浮游",
+   "pet_evolution_id": [
+    402
+   ],
+   "quality": 2,
+   "stength_stage": 3,
+   "stage": 3,
+   "consume_role_hp": 1,
+   "max_energy": 10,
+   "unit_type": [
+    5,
+    15
+   ],
+   "ai_group_info_id": 3117,
+   "pet_habitat_group_role_type": 1005,
+   "ecology_feature": [
+    3,
+    7,
+    2
+   ],
+   "level_skill_conf_id": 3117,
+   "pet_feature": 200110,
+   "model_conf": 14921,
+   "description": "张开的双翼非常轻盈，能够借助水流与风力的推力。它们会在水与天的交界处，如同冲浪一般前行。富有挑战精神的小洛克们，快快站在彩蝶鲨背上学习冲浪，但一定要记得——安全第一！",
+   "pet_scale": 2,
+   "pictorial_book_id": 110,
+   "petfree_sort": 6,
+   "pet_bond_id": 802,
+   "pet_reaction": [
+    2003,
+    1,
+    103
+   ],
+   "pet_takephoto_reaction": [
+    10017,
+    1,
+    103
+   ],
+   "degenerate_pet_id": 3910,
+   "bosspetbase_id_arry": [
+    5076
+   ],
+   "bosspetbase_rule": 2,
+   "bosspetbase_rule_param": [
+    10000003
+   ],
+   "evolution_need_level": 40,
+   "hp_max_race": 90,
+   "phy_attack_race": 98,
+   "spe_attack_race": 98,
+   "phy_defence_race": 105,
+   "spe_defence_race": 105,
+   "speed_race": 125,
+   "hp_max_first": 10,
+   "phy_attack_first": 10,
+   "spe_attack_first": 10,
+   "phy_defence_first": 10,
+   "spe_defence_first": 10,
+   "speed_first": 10,
+   "critical_dam": 20000,
+   "water_enhance": 2500,
+   "wing_enhance": 2500,
+   "petpage_ui_percentage": 0.325554,
+   "petpage_capsule_offset": [
+    0.0,
+    0.0,
+    -4.5
+   ],
+   "handbook_ui_percentage": 0.553442,
+   "pet_ui_percentage": 0.9,
+   "formation_ui_scale": 1.0,
+   "npc_id": 53959,
+   "world_nature": 1,
+   "Catch_Threshold_Bonustime": 1,
+   "weight_low": 80500,
+   "weight_high": 96500,
+   "height_low": 118,
+   "height_high": 168,
+   "pet_classis_id": 6,
+   "break_award_sort": 49,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/img_Wat_DieSha3Ar_001_Res.img_Wat_DieSha3Ar_001_Res'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/img_Wat_DieSha3Ar_001_Res.img_Wat_DieSha3Ar_001_Res'",
+   "res_horizontal_flip_data": 1,
+   "res_ui_percentage": 0.82,
+   "res_offset": [
+    -48.0,
+    -10.0
+   ],
+   "shadow_horizontal_flip_data": 1,
+   "shadow_ui_percentage": [
+    0.83,
+    0.18
+   ],
+   "shadow_offset": [
+    -48.0,
+    -10.0
+   ],
+   "shadow_angle": [
+    48.0,
+    -1.0
+   ],
+   "shadow_opacity": 0.223,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean.img_BgOcean'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean_NeverSee.img_BgOcean_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
+   "can_swim": 1,
+   "pet_egg": 107046,
+   "egg_group": [
+    13,
+    5
+   ],
+   "stun_resistance": 1,
+   "axial_density": "0.9",
+   "radial_density": "0.75",
+   "pet_track_npc_id": [
+    10936
+   ],
+   "home_npc_id": 710871,
+   "report_res_horizontal_flip_data": 1,
+   "report_res_ui_percentage": 0.8,
+   "report_res_offset": [
+    35.0,
+    55.0
+   ],
+   "card_res_ui_percentage": 1.127574,
+   "card_res_offset": [
+    0.0,
+    55.0
+   ],
+   "audio_config_id": 3117,
+   "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
+   "share_video_res_offset": [
+    0.0,
+    55.0
+   ],
+   "share_video_res_ui_percentage": 0.755475,
    "ai_not_recomment_free": 1
   },
   "4005": {
@@ -109628,6 +110573,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107028,
+   "pet_egg_shining": 150723,
    "egg_group": [
     6,
     2
@@ -109997,6 +110943,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107015,
+   "pet_egg_shining": 150705,
    "egg_group": [
     8
    ],
@@ -110233,6 +111180,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MagicAcademy.img_Fg_MagicAcademy'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MagicAcademy.img_Bg_MagicAcademy'",
    "pet_egg": 107196,
+   "pet_egg_shining": 150827,
    "egg_group": [
     6,
     7
@@ -110857,6 +111805,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -110983,6 +111932,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107048,
+   "pet_egg_shining": 150703,
    "egg_group": [
     7,
     9
@@ -111361,6 +112311,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107008,
+   "pet_egg_shining": 150704,
    "egg_group": [
     6
    ],
@@ -111734,6 +112685,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107029,
+   "pet_egg_shining": 150724,
    "egg_group": [
     8,
     7
@@ -112338,6 +113290,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107129,
+   "pet_egg_shining": 150826,
    "egg_group": [
     6,
     2
@@ -112945,6 +113898,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107121,
+   "pet_egg_shining": 150775,
    "egg_group": [
     13,
     2
@@ -115960,6 +116914,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107096,
+   "pet_egg_shining": 150773,
    "egg_group": [
     5
    ],
@@ -116103,6 +117058,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107007,
+   "pet_egg_shining": 150722,
    "egg_group": [
     7
    ],
@@ -116484,6 +117440,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107057,
+   "pet_egg_shining": 150713,
    "egg_group": [
     12,
     2
@@ -116611,6 +117568,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Beach.img_Fg_Beach'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Beach.img_Bg_Beach'",
    "pet_egg": 107072,
+   "pet_egg_shining": 150717,
    "egg_group": [
     7
    ],
@@ -117102,6 +118060,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107197,
+   "pet_egg_shining": 150828,
    "egg_group": [
     13
    ],
@@ -117230,6 +118189,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "can_swim": 1,
    "pet_egg": 107198,
+   "pet_egg_shining": 150829,
    "egg_group": [
     13
    ],
@@ -117526,7 +118486,7 @@
    "spe_attack_race": 45,
    "phy_defence_race": 122,
    "spe_defence_race": 80,
-   "speed_race": 100,
+   "speed_race": 90,
    "hp_max_first": 10,
    "phy_attack_first": 10,
    "spe_attack_first": 10,
@@ -118304,6 +119264,135 @@
     0.0
    ],
    "share_video_res_ui_percentage": 0.974192
+  },
+  "5076": {
+   "id": 5076,
+   "name": "神谕鲨",
+   "move_type": "浮游",
+   "pet_evolution_id": [
+    402
+   ],
+   "quality": 2,
+   "stength_stage": 3,
+   "stage": 4,
+   "consume_role_hp": 1,
+   "max_energy": 10,
+   "unit_type": [
+    5,
+    15
+   ],
+   "ai_group_info_id": 3117,
+   "pet_habitat_group_role_type": 1005,
+   "ecology_feature": [
+    3,
+    7,
+    2
+   ],
+   "level_skill_conf_id": 3117,
+   "pet_feature": 280005,
+   "model_conf": 16013,
+   "description": "暴雨时，它将雨水储藏在身体中；干旱降至，它在半空挥舞翼膜，水分升空化作雾墙，再聚成雨云。“这一路上，跌跌撞撞，有时快乐，有时候感伤，可是它依然坚强，哪怕真的没有尽头，它都愿意继续前行。”",
+   "pet_scale": 2,
+   "pictorial_book_id": 110,
+   "petfree_sort": 6,
+   "ban_free": 1,
+   "pet_bond_id": 802,
+   "pet_reaction": [
+    2003,
+    1,
+    103
+   ],
+   "pet_takephoto_reaction": [
+    10017,
+    1,
+    103
+   ],
+   "hp_max_race": 90,
+   "phy_attack_race": 98,
+   "spe_attack_race": 98,
+   "phy_defence_race": 105,
+   "spe_defence_race": 105,
+   "speed_race": 125,
+   "hp_max_first": 10,
+   "phy_attack_first": 10,
+   "spe_attack_first": 10,
+   "phy_defence_first": 10,
+   "spe_defence_first": 10,
+   "speed_first": 10,
+   "critical_dam": 20000,
+   "water_enhance": 2500,
+   "wing_enhance": 2500,
+   "petpage_ui_percentage": 0.33,
+   "petpage_capsule_offset": [
+    0.0,
+    0.0,
+    -4.5
+   ],
+   "handbook_ui_percentage": 0.581114,
+   "pet_ui_percentage": 0.7,
+   "formation_ui_scale": 1.0,
+   "npc_id": 110075,
+   "world_nature": 4,
+   "Catch_Threshold_Bonustime": 1,
+   "weight_low": 107600,
+   "weight_high": 165500,
+   "height_low": 179,
+   "height_high": 226,
+   "pet_classis_id": 6,
+   "break_award_sort": 49,
+   "JL_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet1024/JL_caidiesha_shouling.JL_caidiesha_shouling'",
+   "JL_small_res": "Texture2D'/Game/NewRoco/Modules/System/Common/Icon/Pet256/JL_caidiesha_shouling.JL_caidiesha_shouling'",
+   "res_horizontal_flip_data": 1,
+   "res_ui_percentage": 0.82,
+   "res_offset": [
+    -48.0,
+    -10.0
+   ],
+   "shadow_horizontal_flip_data": 1,
+   "shadow_ui_percentage": [
+    0.83,
+    0.18
+   ],
+   "shadow_offset": [
+    -48.0,
+    -10.0
+   ],
+   "shadow_angle": [
+    48.0,
+    -1.0
+   ],
+   "shadow_opacity": 0.223,
+   "handbook_standpaint_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean.img_BgOcean'",
+   "handbook_unknown_bg": "Texture2D'/Game/NewRoco/Modules/System/Handbook/Raw/Common/Quiet/Textures/img_BgOcean_NeverSee.img_BgOcean_NeverSee'",
+   "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
+   "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Ocean.img_Fg_Ocean'",
+   "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
+   "can_swim": 1,
+   "pet_egg": 107046,
+   "egg_group": [
+    13,
+    5
+   ],
+   "stun_resistance": 1,
+   "axial_density": "0.9",
+   "radial_density": "0.75",
+   "is_boss": 1,
+   "home_npc_id": 130080,
+   "report_res_horizontal_flip_data": 1,
+   "report_res_ui_percentage": 0.82,
+   "card_res_ui_percentage": 1.315322,
+   "card_res_offset": [
+    0.0,
+    50.0
+   ],
+   "audio_config_id": 3117,
+   "falling_resistance": 100,
+   "available_time": "2026-11-05 04:00:00",
+   "share_video_res_offset": [
+    50.0,
+    55.0
+   ],
+   "share_video_res_ui_percentage": 1.031039
   },
   "5078": {
    "id": 5078,
@@ -123253,6 +124342,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107078,
+   "pet_egg_shining": 150712,
    "egg_group": [
     15
    ],
@@ -123707,6 +124797,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107246,
+   "pet_egg_shining": 150819,
    "egg_group": [
     6,
     9
@@ -123828,6 +124919,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107243,
+   "pet_egg_shining": 150816,
    "egg_group": [
     2,
     3
@@ -123941,6 +125033,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107090,
+   "pet_egg_shining": 150814,
    "egg_group": [
     5,
     11
@@ -124069,6 +125162,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgTown.img_Share_BgTown'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Town.img_Bg_Town'",
    "pet_egg": 107248,
+   "pet_egg_shining": 150821,
    "egg_group": [
     7
    ],
@@ -124190,6 +125284,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgOcean.img_Share_BgOcean'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Ocean.img_Bg_Ocean'",
    "pet_egg": 107245,
+   "pet_egg_shining": 150818,
    "egg_group": [
     7,
     10
@@ -124312,6 +125407,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgSky.img_Share_BgSky'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Sky.img_Bg_Sky'",
    "pet_egg": 107244,
+   "pet_egg_shining": 150817,
    "egg_group": [
     4,
     15
@@ -124436,6 +125532,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgDecayingForest.img_Share_BgDecayingForest'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_DecayingForest.img_Bg_DecayingForest'",
    "pet_egg": 107242,
+   "pet_egg_shining": 150815,
    "egg_group": [
     4,
     12
@@ -124559,6 +125656,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107247,
+   "pet_egg_shining": 150820,
    "egg_group": [
     7,
     12
@@ -125276,6 +126374,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107222,
+   "pet_egg_shining": 150719,
    "egg_group": [
     6
    ],
@@ -129943,6 +131042,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Lawn.img_Fg_Lawn'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "pet_egg": 107033,
+   "pet_egg_shining": 150714,
    "egg_group": [
     8,
     7
@@ -130076,6 +131176,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgLakeshore.img_Share_BgLakeshore'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lakeshore.img_Bg_Lakeshore'",
    "pet_egg": 107020,
+   "pet_egg_shining": 150770,
    "egg_group": [
     8,
     10
@@ -130220,6 +131321,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Lawn.img_Bg_Lawn'",
    "Pet_Circadian": 2,
    "pet_egg": 107015,
+   "pet_egg_shining": 150705,
    "egg_group": [
     8
    ],
@@ -142978,6 +144080,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107048,
+   "pet_egg_shining": 150703,
    "egg_group": [
     7,
     9
@@ -143236,6 +144339,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Snow.img_Fg_Snow'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Snow.img_Bg_Snow'",
    "pet_egg": 107048,
+   "pet_egg_shining": 150703,
    "egg_group": [
     7,
     9
@@ -143356,6 +144460,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_Night.img_Fg_Night'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "pet_egg": 107247,
+   "pet_egg_shining": 150820,
    "egg_group": [
     7,
     12
@@ -143480,6 +144585,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107102,
+   "pet_egg_shining": 150774,
    "egg_group": [
     7
    ],
@@ -143611,6 +144717,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107069,
+   "pet_egg_shining": 150823,
    "egg_group": [
     2,
     4
@@ -143732,6 +144839,7 @@
    "share_uncommon_card_fg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Fg_MountainPollution.img_Fg_MountainPollution'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "pet_egg": 107124,
+   "pet_egg_shining": 150825,
    "egg_group": [
     2,
     7
@@ -143857,6 +144965,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MountainPollution.img_Bg_MountainPollution'",
    "Pet_Circadian": 1,
    "pet_egg": 107120,
+   "pet_egg_shining": 150824,
    "egg_group": [
     2,
     5
@@ -143982,6 +145091,7 @@
    "share_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/PetUIStatic/Textures/img_Share_BgMagicAcademy.img_Share_BgMagicAcademy'",
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_MagicAcademy.img_Bg_MagicAcademy'",
    "pet_egg": 107196,
+   "pet_egg_shining": 150827,
    "egg_group": [
     6,
     7
@@ -144115,6 +145225,7 @@
    "share_uncommon_card_bg": "Texture2D'/Game/NewRoco/Modules/System/PetUI/Raw/Cards/img_Bg_Night.img_Bg_Night'",
    "Pet_Circadian": 1,
    "pet_egg": 107007,
+   "pet_egg_shining": 150722,
    "egg_group": [
     7
    ],

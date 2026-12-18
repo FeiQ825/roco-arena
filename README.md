@@ -34,8 +34,8 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 
 | 口径 | 精灵 | 技能 | 特性 |
 |---|---|---|---|
-| 玩家（普池 + 首领形态） | 629 | 608/608 | 251/251 |
-| 全表 | 1,315 形态 | ok 2010 / partial 81 | ok 597 / partial 0 |
+| 玩家（普池 + 首领形态） | 629 | 609/609 | 251/251 |
+| 全表 | 1,321 形态 | ok 2013 / partial 81 | ok 598 / partial 0 |
 
 数字以 `data/game/official/player_gaps.json` 与 `data/full_coverage.json` 为准。
 81 个 partial 全是 boss/测试/剧情技能，不在玩家池。
@@ -44,7 +44,7 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 
 - **战斗引擎**：回合流水线、先手/应对/同速权重、官方伤害与面板公式、
   Buff 族、天气/状态/印记、50 回合上限。
-- **PVP**：6 个官方模式、`team_num` 强制、换人/逃跑/道具规则、
+- **PVP**：10 个官方模式（含 2026-12-18 新增的 4 个 3v3 模式）、`team_num` 强制、换人/逃跑/道具规则、
   `config0_official` 锁死基准，自定义配置可继承覆盖。
 - **回放与抓包**：多局回放、导出、系列赛；pcap → protobuf → 战斗事件。
 - **本地 Web**：精灵图鉴、技能表、**伤害模拟器**（双方配置 + 天气/场地/状态/能力等级，

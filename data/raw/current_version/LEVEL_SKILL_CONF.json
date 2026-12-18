@@ -102707,6 +102707,171 @@
    "blood_skill_MECHANIC": 7070230,
    "blood_skill_PHANTOM": 7190280
   },
+  "3831": {
+   "id": 3831,
+   "level": [
+    {
+     "level_point": 1,
+     "stage": 1,
+     "param": 7030160
+    },
+    {
+     "level_point": 1,
+     "stage": 1,
+     "param": 7050160
+    },
+    {
+     "level_point": 1,
+     "stage": 1,
+     "param": 7020780
+    },
+    {
+     "level_point": 5,
+     "stage": 1,
+     "param": 7020360
+    },
+    {
+     "level_point": 10,
+     "stage": 1,
+     "param": 7030410
+    },
+    {
+     "level_point": 16,
+     "stage": 1,
+     "param": 7050510
+    },
+    {
+     "level_point": 18,
+     "stage": 1,
+     "param": 7050320
+    },
+    {
+     "level_point": 21,
+     "stage": 1,
+     "param": 7020870
+    },
+    {
+     "level_point": 24,
+     "stage": 1,
+     "param": 7050260
+    },
+    {
+     "level_point": 31,
+     "stage": 1,
+     "param": 7050580
+    },
+    {
+     "level_point": 36,
+     "stage": 1,
+     "param": 7030420
+    },
+    {
+     "level_point": 38,
+     "stage": 1,
+     "param": 7030560
+    },
+    {
+     "level_point": 40,
+     "stage": 1,
+     "param": 7030660
+    },
+    {
+     "level_point": 43,
+     "stage": 1,
+     "param": 7030440
+    },
+    {
+     "level_point": 47,
+     "stage": 1,
+     "param": 7030230
+    }
+   ],
+   "machine_skill_group": [
+    {
+     "machine_skill_id": 7020850,
+     "machine_skill_name": "取念"
+    },
+    {
+     "machine_skill_id": 7020510,
+     "machine_skill_name": "乘胜追击"
+    },
+    {
+     "machine_skill_id": 7020970,
+     "machine_skill_name": "先发制人"
+    },
+    {
+     "machine_skill_id": 7020920,
+     "machine_skill_name": "能量炮"
+    },
+    {
+     "machine_skill_id": 7020430,
+     "machine_skill_name": "见招拆招"
+    },
+    {
+     "machine_skill_id": 7030340,
+     "machine_skill_name": "汲取"
+    },
+    {
+     "machine_skill_id": 7030450,
+     "machine_skill_name": "孢子爆散"
+    },
+    {
+     "machine_skill_id": 7030190,
+     "machine_skill_name": "刺藤"
+    },
+    {
+     "machine_skill_id": 7030430,
+     "machine_skill_name": "花香"
+    },
+    {
+     "machine_skill_id": 7050360,
+     "machine_skill_name": "潮涌"
+    },
+    {
+     "machine_skill_id": 7050350,
+     "machine_skill_name": "水花四溅"
+    },
+    {
+     "machine_skill_id": 7050480,
+     "machine_skill_name": "叠浪"
+    },
+    {
+     "machine_skill_id": 7050180,
+     "machine_skill_name": "气泡"
+    },
+    {
+     "machine_skill_id": 7110010,
+     "machine_skill_name": "导电撞击"
+    },
+    {
+     "machine_skill_id": 7110380,
+     "machine_skill_name": "感电"
+    },
+    {
+     "machine_skill_id": 7110340,
+     "machine_skill_name": "超导加速"
+    }
+   ],
+   "blood_skill_level_point": 15,
+   "blood_skill_COMMON": 7020640,
+   "blood_skill_GRASS": 7030330,
+   "blood_skill_FIRE": 7040360,
+   "blood_skill_WATER": 7050230,
+   "blood_skill_LIGHT": 7060230,
+   "blood_skill_STONE": 7080400,
+   "blood_skill_ICE": 7090160,
+   "blood_skill_DRAGON": 7100150,
+   "blood_skill_ELECTRIC": 7110310,
+   "blood_skill_TOXIC": 7120120,
+   "blood_skill_INSECT": 7130220,
+   "blood_skill_FIGHT": 7140140,
+   "blood_skill_WING": 7150300,
+   "blood_skill_MOE": 7160200,
+   "blood_skill_GHOST": 7170250,
+   "blood_skill_DEMON": 7180160,
+   "blood_skill_MECHANIC": 7070170,
+   "blood_skill_PHANTOM": 7190360
+  },
   "3870": {
    "id": 3870,
    "level": [

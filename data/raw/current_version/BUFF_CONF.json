@@ -27239,6 +27239,29 @@
     }
    ]
   },
+  "20176200": {
+   "id": 20176200,
+   "buff_base_ids": [
+    2017620
+   ],
+   "buff_list_priority": 3,
+   "buff_groupsigns": [
+    0
+   ],
+   "buff_repeataddpolicy": 1,
+   "type": 3,
+   "add_max": 1,
+   "icon": "PaperSprite'/Game/NewRoco/Modules/System/Common/Icon/BuffIcon/Frames/800019_png.800019_png'",
+   "buff_group_reduce": [
+    {
+     "reduce_type": 2,
+     "reduce_param": [
+      1,
+      99
+     ]
+    }
+   ]
+  },
   "20176320": {
    "id": 20176320,
    "buff_base_ids": [
@@ -39936,6 +39959,30 @@
    ],
    "is_clean_when_rest": 2
   },
+  "20390060": {
+   "id": 20390060,
+   "buff_base_ids": [
+    2039006
+   ],
+   "buff_list_priority": 3,
+   "buff_groupsigns": [
+    0
+   ],
+   "buff_repeataddpolicy": 1,
+   "type": 3,
+   "add_max": 1,
+   "icon": "PaperSprite'/Game/NewRoco/Modules/System/Common/Icon/BuffIcon/Frames/800019_png.800019_png'",
+   "buff_group_reduce": [
+    {
+     "reduce_type": 2,
+     "reduce_param": [
+      1,
+      99
+     ]
+    }
+   ],
+   "is_clean_when_rest": 1
+  },
   "20400010": {
    "id": 20400010,
    "buff_base_ids": [
@@ -45693,6 +45740,30 @@
    "buff_group_reduce": [
     {
      "reduce_type": 3,
+     "reduce_param": [
+      1,
+      1
+     ]
+    }
+   ],
+   "is_clean_when_rest": 1
+  },
+  "20480171": {
+   "id": 20480171,
+   "buff_base_ids": [
+    2048017
+   ],
+   "buff_list_priority": 3,
+   "buff_groupsigns": [
+    0
+   ],
+   "buff_repeataddpolicy": 1,
+   "type": 3,
+   "add_max": 1,
+   "icon": "PaperSprite'/Game/NewRoco/Modules/System/Common/Icon/BuffIcon/Frames/800019_png.800019_png'",
+   "buff_group_reduce": [
+    {
+     "reduce_type": 7,
      "reduce_param": [
       1,
       1
@@ -58558,6 +58629,30 @@
     }
    ],
    "is_clean_when_rest": 2
+  },
+  "20710040": {
+   "id": 20710040,
+   "buff_base_ids": [
+    2071004
+   ],
+   "buff_list_priority": 3,
+   "buff_groupsigns": [
+    3
+   ],
+   "buff_repeataddpolicy": 1,
+   "name": "救生员",
+   "type": 3,
+   "add_max": 1,
+   "icon": "PaperSprite'/Game/NewRoco/Modules/System/Common/Icon/BuffIcon/Frames/800019_png.800019_png'",
+   "buff_group_reduce": [
+    {
+     "reduce_type": 13,
+     "reduce_param": [
+      999,
+      0
+     ]
+    }
+   ]
   },
   "20720010": {
    "id": 20720010,

@@ -2436,6 +2436,13 @@
    },
    "unresolved": []
   },
+  "200373": {
+   "name": "救生员",
+   "marks": {
+    "ok": 1
+   },
+   "unresolved": []
+  },
   "270001": {
    "name": "暴食",
    "marks": {
@@ -7687,6 +7694,13 @@
    },
    "unresolved": []
   },
+  "7030660": {
+   "name": "灯笼果",
+   "marks": {
+    "ok": 1
+   },
+   "unresolved": []
+  },
   "7040150": {
    "name": "火焰冲锋",
    "marks": {
@@ -8410,6 +8424,13 @@
   },
   "7050570": {
    "name": "间歇泉",
+   "marks": {
+    "ok": 1
+   },
+   "unresolved": []
+  },
+  "7050580": {
+   "name": "跳水",
    "marks": {
     "ok": 1
    },
@@ -17765,6 +17786,13 @@
    },
    "unresolved": []
   },
+  "200373": {
+   "name": "救生员",
+   "marks": {
+    "ok": 1
+   },
+   "unresolved": []
+  },
   "280001": {
    "name": "浪潮",
    "marks": {
@@ -19770,18 +19798,18 @@
   }
  },
  "summary": {
-  "skills": 2091,
+  "skills": 2094,
   "skill_marks": {
-   "ok": 2010,
+   "ok": 2013,
    "partial": 81
   },
-  "features": 597,
+  "features": 598,
   "feature_marks": {
-   "ok": 597
+   "ok": 598
   },
-  "player_skills": 608,
+  "player_skills": 609,
   "player_skill_marks": {
-   "ok": 608
+   "ok": 609
   },
   "player_extra_skills": 220,
   "player_extra_ids": [
