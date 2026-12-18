@@ -219,8 +219,25 @@ class FeatureRuntime:
             # 1004117（order4）等仍需专门运行时不在此执行。
             # order70：契约的形状 200137（effect 1070001，入场时按咕噜球施加
             # 20011551/52/53，E2 协议样本 battle_1128_module 组6 命中 20011551）。
-            return (int(eff.get("effect_order") or 0) in (1, 18, 70)
-                    and int(ref.get("cast_moment") or 0) in (0, 11, 12))
+            # order19：地脉馈赠 280007 的 1019010「立即回复10能量」。
+            # order66：盲拧 200170 的 1066001「回合开始打乱技能 + 4号位能耗-4」。
+            # order77：图书守卫者 200244 / 构装契约者 200245（魔力值=1 条件 payload）。
+            _order = int(eff.get("effect_order") or 0)
+            _cm = int(ref.get("cast_moment") or 0)
+            if _order in (1, 18, 19, 66, 70, 77):
+                return _cm in (0, 11, 12)
+            if _order == 16:
+                # 随机点数族（游戏的本质 200338/200340=1330003/1330008）：
+                # groups[0][0] 是「抽取次数」=1 才是入场随机 buff（对自身）。
+                # 1016019（抓到你了，抽取次数 2、目标是敌方）已有专门入场块，
+                # 不能在此重复解析，否则会对自身再挂一层冻结。
+                try:
+                    _times = int((eff.get("effect_param") or [{}])[0]
+                                 .get("params", [None])[0] or 0)
+                except (TypeError, ValueError, IndexError):
+                    _times = 0
+                return _times == 1 and _cm in (0, 11, 12)
+            return False
         buff = data.buffs.get(eid)
         if not buff:
             return False

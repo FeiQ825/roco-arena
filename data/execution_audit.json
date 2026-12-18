@@ -7,8 +7,8 @@
    "run_partial": 1
   },
   "feature_runs": {
-   "unknown": 287,
-   "active": 802,
+   "unknown": 281,
+   "active": 808,
    "passive_ok": 30
   },
   "verdicts": {
@@ -2032,7 +2032,7 @@
   "7080310": {
    "name": "陨石",
    "marks": {
-    "run_ok": 54
+    "run_ok": 56
    }
   },
   "7060190": {
@@ -3687,12 +3687,6 @@
   },
   "7050441": {
    "name": "应对！水1",
-   "marks": {
-    "run_ok": 2
-   }
-  },
-  "7001080": {
-   "name": "速冻",
    "marks": {
     "run_ok": 2
    }
@@ -133129,7 +133123,7 @@
      "name": "冥想"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3611": {
@@ -133352,7 +133346,7 @@
      "name": "冥想"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3612": {
@@ -133630,7 +133624,7 @@
      "name": "念力膨胀"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3613": {
@@ -133903,7 +133897,7 @@
      "name": "冥想"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3614": {
@@ -160668,10 +160662,10 @@
      "unknown": 0,
      "name": "水环"
     },
-    "7001080": {
+    "7080310": {
      "mark": "run_ok",
      "unknown": 0,
-     "name": "速冻"
+     "name": "陨石"
     },
     "7120080": {
      "mark": "run_ok",
@@ -160779,7 +160773,7 @@
      "name": "超维投射"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3821": {
@@ -160921,10 +160915,10 @@
      "unknown": 0,
      "name": "水环"
     },
-    "7001080": {
+    "7080310": {
      "mark": "run_ok",
      "unknown": 0,
-     "name": "速冻"
+     "name": "陨石"
     },
     "7120080": {
      "mark": "run_ok",
@@ -161032,7 +161026,7 @@
      "name": "超维投射"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3822": {
