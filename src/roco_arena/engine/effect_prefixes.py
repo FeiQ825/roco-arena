@@ -436,7 +436,12 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
                          "evidence": "E0 desc 赋予x层"})
                 return True
 
-    # ---- 1064xxx 携带技能系别计数族（param[0]=系别码；E0 溶解扩散/冻土）----
+    # ---- 1064xxx 携带技能系别计数族（param[0]=系别码；E0 溶解扩散/冻土/偏振）----
+    # 结构：[系别码],[0],[0],[0],[payload buff 列表],[299901]
+    # 携带该系别技能（count > 0）时把 groups[4] 的 payload 以 1 层挂给持有者：
+    #   偏振 200074（1064012..30 → 20111160.. 20111340，order11 -40% 减伤）
+    #   完全偏振 280010（1064031..49 → 20980010.. 20980180，order98 系别标记）
+    # 旧实现只记 count，payload 永远不挂 → 200074 的 -40% 一直是空转。
     if eid.startswith("1064"):
         code = int(g(0, 0, 0) or 0)
         state = getattr(ctx, "state", None)
@@ -448,8 +453,21 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
                     if ctx.data.element_zh2code.get(slot.move.element) == code:
                         cnt += 1
             ctx.user.ability_state["carried_element_count"] = cnt
+            payloads = [str(v) for v in (groups[4] if len(groups) > 4 else [])
+                        if isinstance(v, int) and str(v) in ctx.data.buffs]
+            applied: list[str] = []
+            if cnt > 0 and payloads:
+                for pid in dict.fromkeys(payloads):
+                    bdef = ctx.data.buffs[pid]
+                    base = ctx.data.buff_bases.get(
+                        str((bdef.get("buff_base_ids") or [None])[0]))
+                    inst = bufmod.apply_buff(ctx.user, bdef, base, stacks=1,
+                                             source_uid=ctx.user.instance_id)
+                    if inst is not None:
+                        applied.append(pid)
             ctx.log({"kind": "carried_element_count", "target": ctx.user.instance_id,
                      "element_code": code, "count": cnt, "effect_id": eid,
+                     "payloads": applied,
                      "evidence": "E0 desc 每携带1个X系技能"})
             return True
 
