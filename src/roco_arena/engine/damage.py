@@ -498,6 +498,9 @@ class DamageModel:
         # 技能强化族（order 64 op=1）：威力平加（漫反射"威力+35"，E0 desc）
         from . import buff_orders as _bo
         power += _bo.skill_power_add(self.data, ctx.attacker, move)
+        # 投毒 7120310：敌方已≥2次中毒且目标带中毒 → 本技能威力 +25（E0 desc）
+        power += _bo.poison_skill_power_add(self.data, ctx.attacker,
+                                            ctx.defender, move)
         # 迸发族（order 93 类型1）：本次技能威力平加（电弧"威力+40"，E0 desc）
         power += _bo.burst_power_add(self.data, ctx.attacker, move)
         # order 52 模式1：甜蜜陷阱「自己每有1能量，本次技能威力+10」（E0 desc）

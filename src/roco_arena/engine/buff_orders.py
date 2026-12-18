@@ -1609,6 +1609,36 @@ def order68_notify(data: EngineData, state, watched_id: str,
     return fired
 
 
+# ---------------- 投毒 7120310：中毒目标条件威力（E0 desc）----------------
+# desc：造成物伤，使敌方获得至少2次中毒后，每次使用本技能攻击中毒目标时威力+25。
+# 数据链：7120310 cast_moment=24 → 23120311(order68 监视 20070010 中毒)
+#   → payload 23120312（add_max=2 计数）；满 2 层 + 目标带中毒 → 本技能威力 +25。
+POISON_SKILL_ID = "7120310"
+POISON_COUNTER_BUFF = "23120312"
+POISON_BUFF = "20070010"
+
+
+def poison_skill_power_add(data: EngineData, actor: CombatantState,
+                           target: CombatantState | None, move) -> int:
+    """投毒 7120310：23120312 满 2 层且目标中毒 → 威力 +25。"""
+    if move is None or str(getattr(move, "skill_id", "")) != POISON_SKILL_ID:
+        return 0
+    if target is None:
+        return 0
+    stacks = 0
+    for b in getattr(actor, "active_buffs", []) or []:
+        if str(getattr(b, "buff_id", "")) == POISON_COUNTER_BUFF:
+            stacks = int(getattr(b, "stacks", 0) or 0)
+            break
+    if stacks < 2:
+        return 0
+    poisoned = any(str(getattr(b, "buff_id", "")) == POISON_BUFF
+                   for b in (getattr(target, "active_buffs", []) or []))
+    if not poisoned:
+        poisoned = int((getattr(target, "statuses", {}) or {}).get("poison", 0) or 0) > 0
+    return 25 if poisoned else 0
+
+
 # ---------------- 入场欠账族（order 100）----------------
 # 结构（E0 参数 + desc 逐条锚定）：
 #   [系别码 or 0 or 系别码列表], [0], [0], [模式], [payload 效果], [-1], [变体], [额外], [-1]

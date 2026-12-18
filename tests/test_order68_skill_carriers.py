@@ -130,7 +130,7 @@ def test_charge_counter_unlocks_huolong_free_after_two(data):
 
 
 def test_poison_counter_tracks_two_applications(data):
-    """投毒：敌方 2 次获得中毒 → 23120312 计数到 2（技能威力部分仍待 cond[1,0]）。"""
+    """投毒：敌方 2 次获得中毒 → 23120312 计数到 2（威力+25 见 test_poison_7120310）。"""
     a = _pet(data, "a", ("7120310", "7000378", "7140140"), elements=["毒"])
     b = _pet(data, "b", ("7140140",), elements=["水"])
     st, eng = _battle(data, a, b)
