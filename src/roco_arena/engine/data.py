@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import threading
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any
 
@@ -142,6 +143,25 @@ class EngineData:
 
     @classmethod
     def load(cls, data_dir: Path | None = None) -> "EngineData":
+        """返回 EngineData 快照；官方表内容变化时按文件签名自动重建缓存。
+
+        每次新建完整引擎数据需 ~130ms（62 个 JSON/YAML 解析+MoveDef 构建）；
+        Web 每请求都会调用 load，这里缓存只读快照，并返回顶层容器浅拷贝
+        （保证测试塞临时 petbase/move/status 不污染缓存，见 _clone_engine_data）。
+        """
+        data_dir = data_dir or (ROOT / "data" / "game")
+        sig = _snapshot_signature(data_dir)
+        with _SNAPSHOT_LOCK:
+            cached = _SNAPSHOT_CACHE.get(sig)
+            if cached is not None:
+                return _clone_engine_data(cached)
+            built = cls._build_snapshot(data_dir)
+            _SNAPSHOT_CACHE.clear()
+            _SNAPSHOT_CACHE[sig] = built
+            return _clone_engine_data(built)
+
+    @classmethod
+    def _build_snapshot(cls, data_dir: Path | None = None) -> "EngineData":
         data_dir = data_dir or (ROOT / "data" / "game")
         official = data_dir / "official"
 
@@ -403,6 +423,51 @@ class EngineData:
             if m.get("name_zh") == "闪耀大赛":
                 return m
         return self.battle_modes[0] if self.battle_modes else {}
+
+
+_SNAPSHOT_CACHE: dict[Any, EngineData] = {}
+_SNAPSHOT_LOCK = threading.Lock()
+
+
+def _snapshot_signature(data_dir: Path) -> Any:
+    """官方表与规则文件的 (路径/大小/mtime) 签名，文件变化时自动失效缓存。"""
+    official = data_dir / "official"
+    paths: list[Path] = [
+        ROOT / "configs" / "pvp_rules.yaml",
+        ROOT / "configs" / "battle_rules.yaml",
+    ]
+    if data_dir.exists():
+        paths.extend(p for p in data_dir.iterdir() if p.is_file())
+    if official.exists():
+        paths.extend(p for p in official.iterdir() if p.is_file())
+    items = []
+    for p in sorted(set(paths), key=str):
+        try:
+            st = p.stat()
+        except OSError:
+            continue
+        items.append((str(p), st.st_size, st.st_mtime_ns))
+    return (str(data_dir.resolve()), tuple(items))
+
+
+def _clone_engine_data(src: EngineData) -> EngineData:
+    """返回顶层容器浅拷贝：允许增删顶层键，嵌套官方数据行只读共享。
+
+    测试会往 `data.petbase` / `data.moves` / `data.statuses` 等顶层容器塞临时
+    条目；官方行本身在运行时不改写（已做 AST 检查），因此无需深拷贝全部
+    2 千技能 / 3 千 Buff 的嵌套结构。
+    """
+    kwargs: dict[str, Any] = {}
+    for f in fields(src):
+        v = getattr(src, f.name)
+        if isinstance(v, dict):
+            v = v.copy()
+        elif isinstance(v, list):
+            v = list(v)
+        elif isinstance(v, set):
+            v = set(v)
+        kwargs[f.name] = v
+    return type(src)(**kwargs)
 
 
 _DESC_GAIN_LAYERS = None
