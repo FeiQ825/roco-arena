@@ -36,11 +36,21 @@ FEATURE_RANGES = [("pet", 200000, 200999), ("boss", 280000, 280999),
                   ("worldboss", 7800000, 7899999), ("hidden", 299000, 299999)]
 COUNTER_TAGS = {"1015": "status", "1016": "attack", "1017": "defense"}
 _INVISIBLE_DESC_CHARS = str.maketrans("", "", "\u200b\u200c\u200d\ufeff")
+_TARGET_WORDS = (
+    "自己", "自身", "敌方", "对方", "双方", "己方", "我方",
+    "场下", "全队", "队伍", "对手",
+)
 
 
 def desc_key(text: str | None) -> str:
     """比较描述是否仅差零宽字符/空白（客户端文本常见格式化噪声）。"""
     return "".join((text or "").translate(_INVISIBLE_DESC_CHARS).split())
+
+
+def desc_target_key(text: str | None) -> tuple[tuple[str, int], ...]:
+    """描述中的目标词计数；用于判断文本改动是否改变施法对象语义。"""
+    clean = (text or "").translate(_INVISIBLE_DESC_CHARS)
+    return tuple((w, clean.count(w)) for w in _TARGET_WORDS if clean.count(w))
 
 
 def load(name: str) -> dict:
@@ -89,7 +99,10 @@ def main() -> int:
         cur_s = sk.get(k)
         if not cur_s:
             continue
-        if desc_key(cur_s.get("desc")) != desc_key(s.get("desc")):
+        same_desc = desc_key(cur_s.get("desc")) == desc_key(s.get("desc"))
+        _cur_tgt = desc_target_key(cur_s.get("desc"))
+        same_targets = bool(_cur_tgt) and _cur_tgt == desc_target_key(s.get("desc"))
+        if not (same_desc or same_targets):
             continue
         a_refs = s.get("skill_result") or []
         c_refs = cur_s.get("skill_result") or []
