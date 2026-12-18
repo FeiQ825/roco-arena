@@ -386,6 +386,43 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                      "evidence": "E0 desc 每驱散1层（无源 buff 时为空转）"})
         return True
 
+    # ---- order 50：驱散双方印记存入标记 / 转移指定 buff / 偷取印记池 ----
+    if order == 50 and len(groups) >= 5:
+        # 印记池分支：groups[3] 是 28 个印记 id 的完整池子，groups[4] = 层数
+        # （1050010 拟寄生 / 200256 特殊清洁场景：偷 1 层；1050009 应对！翅刃：
+        #  count=90=全部——普通翅刃 7130290 走 1004137 驱散，应对变体 7130291
+        #  「改为偷取印记」走本分支）。E0 desc 对位。
+        pool = [str(v) for v in groups[3]
+                if isinstance(v, int) and str(v) in ctx.data.buffs]
+        count = int((groups[4] or [0])[0] or 0)
+        if len(pool) > 8 and count != 99:
+            enemy_pet = ctx.target
+            cap = 99 if count >= 90 else max(0, count)
+            moved = 0
+            for b in list(enemy_pet.active_buffs):
+                if moved >= cap:
+                    break
+                if b.buff_id not in pool:
+                    continue
+                n = min(int(b.stacks or 0), cap - moved)
+                if n <= 0:
+                    continue
+                b.stacks = int(b.stacks or 0) - n
+                if b.stacks <= 0:
+                    bufmod.remove_buff(enemy_pet, b.buff_id)
+                bdef = ctx.data.buffs.get(b.buff_id)
+                base_row = ctx.data.buff_bases.get(
+                    str((bdef.get("buff_base_ids") or [None])[0])) if bdef else None
+                if bdef and base_row is not None:
+                    bufmod.apply_buff(ctx.user, bdef, base_row, stacks=n,
+                                      source_uid=ctx.user.instance_id)
+                moved += n
+            ctx.log({"kind": "marks_stolen", "effect_id": eid,
+                     "from": enemy_pet.instance_id, "to": ctx.user.instance_id,
+                     "layers": moved, "count": count,
+                     "evidence": "E0 desc 偷取敌方印记"})
+            return True
+
     # ---- order 50：驱散双方印记存入标记 / 转移指定 buff ----
     if order == 50 and len(groups) >= 4:
         marker = next((str(v) for v in groups[3]
