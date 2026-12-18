@@ -179,3 +179,33 @@ def test_create_team_rejects_nonlegal_form(client):
     r = client.post("/api/teams", json=payload)
     assert r.status_code == 400, r.text
     assert "legal" in r.text
+
+
+def test_battle_modes_endpoint_lists_official_modes(client):
+    """/api/battle-modes：官方 PVP_CONF 全部 10 个模式（含 2026-12-18 新增 4 个 3v3）。"""
+    r = client.get("/api/battle-modes")
+    assert r.status_code == 200
+    modes = r.json()["modes"]
+    assert len(modes) == 10
+    by_id = {m["pvp_mode_id"]: m for m in modes}
+    assert {"7001", "8001", "9001", "10001"} <= set(by_id)
+    assert by_id["1001"]["team_num"] == 6 and by_id["1001"]["available_hp"] == 4
+    for mid in ("7001", "8001", "9001", "10001"):
+        assert by_id[mid]["team_num"] == 3
+        assert by_id[mid]["available_hp"] == 2
+    assert by_id["7001"]["desc"]
+
+
+def test_new_3v3_mode_battle_via_api(client):
+    """新 3v3 模式（7001 极速对决）可正常开打并出结果。"""
+    ta = client.post("/api/teams/generate", json={"seed": 31, "size": 3}).json()
+    tb = client.post("/api/teams/generate", json={"seed": 32, "size": 3}).json()
+    r = client.post("/api/battles", json={
+        "team_a": ta["team_id"], "team_b": tb["team_id"],
+        "seed": 3, "mode": "7001",
+        "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["mode"] == "7001"
+    assert body["winner"] in ("player", "opponent", None)

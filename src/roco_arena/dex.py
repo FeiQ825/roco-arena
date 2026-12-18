@@ -146,6 +146,22 @@ def _summary(pid: str, row: dict, data: EngineData, *, with_panel: bool = True) 
     return item
 
 
+def battle_modes() -> list[dict[str, Any]]:
+    """官方 PVP_CONF 模式列表（10 个：6v6 + 3v3），供 Web 对局页按数据渲染。"""
+    out: list[dict[str, Any]] = []
+    for m in engine().battle_modes:
+        b = m.get("battle") or {}
+        out.append({
+            "pvp_mode_id": str(m.get("pvp_mode_id")),
+            "name_zh": m.get("name_zh") or "",
+            "team_num": int(m.get("team_num") or 6),
+            "available_hp": b.get("player_available_hp") or 4,
+            "max_round": b.get("max_round") or 50,
+            "desc": clean_text((m.get("raw") or {}).get("des")),
+        })
+    return out
+
+
 def meta() -> dict[str, Any]:
     data = engine()
     all_ids = list(data.petbase)

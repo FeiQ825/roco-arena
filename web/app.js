@@ -22,7 +22,7 @@ const state = {
   q: "",
   dex: { scope: "player", element: null, items: [], total: 0 },
   skills: { scope: "player", element: "", category: "", items: [], total: 0 },
-  battle: { teams: [], result: null, events: [] },
+  battle: { teams: [], result: null, events: [], modes: [] },
   configs: [],
 };
 
@@ -280,6 +280,19 @@ async function openSkill(id) {
 
 function renderBattle() {
   const b = state.battle;
+  if (!b.modes.length) {
+    api("/api/battle-modes").then((r) => {
+      b.modes = r.modes || [];
+      const sel = $("#b-mode");
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = b.modes.map((m) => `<option value="${esc(m.pvp_mode_id)}">` +
+          `${esc(m.name_zh || m.pvp_mode_id)} · ${m.team_num}v${m.team_num} · ` +
+          `#${esc(m.pvp_mode_id)}（${m.available_hp || 4} 格）</option>`).join("");
+        if (cur) sel.value = cur;
+      }
+    }).catch(() => {});
+  }
   const teams = b.teams.map((t) => `
     <div class="move-row"><span>${esc(t.name)}</span>
       <span class="el">${esc(t.team_id)}</span>
@@ -295,8 +308,13 @@ function renderBattle() {
           style="width:90px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px"></label>
         <label class="row">模式
           <select id="b-mode" style="height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px">
-            <option value="1001">闪耀大赛 · 6v6</option>
-            <option value="6001">极速对决 · 3v3</option>
+            ${(state.battle.modes.length
+              ? state.battle.modes
+              : [{ pvp_mode_id: "1001", name_zh: "闪耀大赛", team_num: 6 },
+                 { pvp_mode_id: "6001", name_zh: "极速对决", team_num: 3 }])
+              .map((m) => `<option value="${esc(m.pvp_mode_id)}">` +
+                `${esc(m.name_zh || m.pvp_mode_id)} · ${m.team_num}v${m.team_num} · ` +
+                `#${esc(m.pvp_mode_id)}（${m.available_hp || 4} 格）</option>`).join("")}
           </select></label>
         <button class="btn primary" id="b-run">开始一场对战</button>
         <span class="count" id="b-status"></span>
@@ -319,7 +337,8 @@ function renderBattle() {
 async function runBattle() {
   const seed = Number($("#b-seed").value || 0);
   const mode = $("#b-mode").value;
-  const size = mode === "6001" ? 3 : 6;
+  const sel = state.battle.modes.find((m) => String(m.pvp_mode_id) === mode);
+  const size = (sel && sel.team_num) || (mode === "6001" ? 3 : 6);
   const btn = $("#b-run");
   btn.disabled = true;
   $("#b-status").textContent = "生成队伍…";

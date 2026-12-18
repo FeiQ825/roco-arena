@@ -287,6 +287,12 @@ def battle_events_stream(battle_id: str, conn: sqlite3.Connection = Depends(get_
 # ---- 图鉴（官方 PETBASE 口径）----
 # 旧 Web 读 NRC species（461）；这里以官方表为准：玩家口径 629 / 全表 1315。
 
+@app.get("/api/battle-modes")
+def battle_modes():
+    from . import dex
+    return {"modes": dex.battle_modes()}
+
+
 @app.get("/api/dex/meta")
 def dex_meta():
     from . import dex
