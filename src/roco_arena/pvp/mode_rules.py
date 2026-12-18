@@ -91,6 +91,35 @@ def pet_skill_bans(mode: dict[str, Any] | None, data) -> dict[str, set[str]]:
 # 官方 PVP_RANDOM_PET_LIBRARY_CONF（176 个基础形态，E0 数据）。
 RANDOM_PET_MODES = {"2001", "9001"}
 
+# 排位 5001 `pvp_rank_is_open_limit_fantastic=1`：官方客户端
+# `BattleUtils.IsBanFantasticSkillInRankPvp` / `PetUtils.IsAnyPetInfoEquippedFantasticSkill`
+# 只检查 PBT_NIGHTMARE(23) / PBT_FANTASTIC(24) 血脉精灵；若其装备技能中带
+# `PetNewSkillSrc.PNSS_PET_BLOOD`（血脉技能），匹配入口直接拒绝
+# （`Error_Code_2631` / BATTLE_GLOBAL_CONFIG.pvp_rank_character19）。
+FANTASTIC_BLOODLINES = {23, 24}
+
+
+def rank_blocks_fantastic_skill(mode: dict[str, Any] | None) -> bool:
+    raw = (mode or {}).get("raw") or {}
+    try:
+        return int(raw.get("pvp_rank_is_open_limit_fantastic") or 0) == 1
+    except (TypeError, ValueError):
+        return False
+
+
+def fantastic_skill_ids(blood_id: int | str | None, petbase_id: str,
+                        move_ids: list[str], data) -> set[str]:
+    """23/24 血脉精灵的装备技能中，属于其血脉技能集合的 skill_id。"""
+    try:
+        blood = int(blood_id or 0)
+    except (TypeError, ValueError):
+        return set()
+    if blood not in FANTASTIC_BLOODLINES:
+        return set()
+    blood_map = (getattr(data, "pet_blood_skills", {}) or {}).get(str(petbase_id)) or {}
+    blood_skills = {str(v) for v in blood_map.values() if v}
+    return {str(x) for x in move_ids if str(x) in blood_skills}
+
 
 def random_pet_pool(mode: dict[str, Any] | None, data) -> set[str] | None:
     """命运对决模式的随机精灵候选池；其它模式返回 None。"""

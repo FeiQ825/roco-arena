@@ -118,6 +118,7 @@ class EngineData:
     mark_layer: dict[str, Any]                  # 通用印记层（marks.yaml 官方印记表）
     pet_elements: dict[str, list[str]]          # 形态系别（官方 main/sub_type E0）
     pet_skill_pools: dict[str, list[str]]       # 精灵可学技能池（PetSkillIndex E0；order 155 用）
+    pet_blood_skills: dict[str, dict[str, str]] # petbase → {血脉id 1..18: 血脉技能id}
     species_petbase_map: dict[str, dict[str, Any]]  # NRC species id → 官方 PETBASE id / 特性 id
     feature_modifiers: dict[str, Any]           # 常驻监听特性修饰层（desc 锚定 E0）
     damage_reduction: dict[str, Any]            # 减伤乘区表（desc 数值 E0/E3）
@@ -211,8 +212,11 @@ class EngineData:
         # 引擎运行时不直接读 data/raw/aoe/。
         psp_path = official / "pet_skill_pools.json"
         pet_skill_pools: dict[str, list[str]] = {}
+        pet_blood_skills: dict[str, dict[str, str]] = {}
         if psp_path.exists():
-            pet_skill_pools = json_load(psp_path).get("pools") or {}
+            _psp = json_load(psp_path)
+            pet_skill_pools = _psp.get("pools") or {}
+            pet_blood_skills = _psp.get("blood_skills") or {}
 
         # 常驻监听特性修饰层
         feature_modifiers = yaml_load(official / "feature_modifiers.yaml") or {}
@@ -343,6 +347,7 @@ class EngineData:
             mark_layer=mark_layer,
             pet_elements=pet_elements,
             pet_skill_pools=pet_skill_pools,
+            pet_blood_skills=pet_blood_skills,
             species_petbase_map=species_petbase_map,
             feature_modifiers=feature_modifiers,
             damage_reduction=damage_reduction,

@@ -633,6 +633,22 @@ class BattleService:
                             raise ValidationError(
                                 f"排位赛禁用技能：{c.name}（{c.species_id}）不能携带 "
                                 f"{ms.move.name_zh}（{ms.move.skill_id}）")
+        # 排位 5001 奇异技能限制（PVP_CONF.pvp_rank_is_open_limit_fantastic=1）：
+        # 23/24 血脉精灵若装备了自身血脉技能（客户端 PNSS_PET_BLOOD），禁止匹配。
+        if _mode_rules.rank_blocks_fantastic_skill(mode):
+            for side in sides.values():
+                for c in side.team:
+                    _hits = _mode_rules.fantastic_skill_ids(
+                        c.blood_id, str(c.species_id),
+                        [ms.move.skill_id for ms in c.move_slots], data)
+                    if not _hits:
+                        continue
+                    _hit = next(ms.move for ms in c.move_slots
+                                if ms.move.skill_id in _hits)
+                    raise ValidationError(
+                        "队伍中有精灵携带奇异技能，将无法进行匹配："
+                        f"{c.name}（{c.species_id}）携带 "
+                        f"{_hit.name_zh}（{_hit.skill_id}）")
         battle.sides = sides
         battle.field = FieldState()
 

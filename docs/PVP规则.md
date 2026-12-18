@@ -44,6 +44,9 @@
 命运对决 **2001 / 9001** 的随机精灵从官方 `PVP_RANDOM_PET_LIBRARY_CONF`（176 池）抽取。
 排位模式 **5001** 开启 `pvp_rank_is_open_limit_pet_skill=1`：`PVP_RANK_SKILL_BAN_CONF`
 （如 水蓝蓝/波波拉/水灵 禁带 润泽 `7050220`；火羽/烈钻鸟/长尾火鸟 禁带 幽灵爆发 `7170170`）。
+同一模式还开启 `pvp_rank_is_open_limit_fantastic=1`：血脉 23（污染）/ 24（奇异）的精灵
+若在 4 个装备技能中携带自身血脉技能（客户端 `PNSS_PET_BLOOD`），匹配入口直接拒绝，
+官方提示「队伍中有精灵携带奇异技能，将无法进行匹配」（`Error_Code_2631`）。
 
 ## 2. 引擎已实现（玩家口径）
 
@@ -69,7 +72,8 @@
   rule3 血脉；至少 `rule_num` 只同时满足全部 rule_list 限制）与 3001/4001 官方
   描述系别限制（水/虫）、排位 5001 的 pet×skill 禁用；`TeamService.generate`
   先保证 `rule_num` 个匹配位，再填剩余位；`BattleService.start` 按**单队**再次
-  校验（不合并双方计数），不满足返回 400。
+  校验（不合并双方计数），不满足返回 400。排位 5001 另按官方
+  `IsBanFantasticSkillInRankPvp` 拦截 23/24 血脉精灵携带血脉技能（`PNSS_PET_BLOOD`）。
 - 防御类技能连续使用限制：`config0_official.turn.defense_no_repeat=true`；
   `legal_actions` 过滤 + `_execute_action` 拦截（事件 `defense_blocked`），
   换人/普通行动后解除（`last_turn_category`）。
