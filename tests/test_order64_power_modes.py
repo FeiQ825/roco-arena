@@ -89,3 +89,17 @@ def test_order64_mode3_power_multiplier_is_per_stack(data):
     assert bo.skill_power_add(data, a, move) == 0
     bm.apply_buff(a, bdef, base, stacks=1)       # 第二层累计 → ×4
     assert bo.skill_power_multiplier(data, a, move) == pytest.approx(4.0)
+
+
+def test_immovable_200099_only_buffs_skills_without_extra_effects(data):
+    """不移 200099：无额外效果攻击技 +30%；带 effects 的技能被 2064070 抵消。"""
+    a = make_pet(data, SPECIES, "a", ["7040200", "7020360"], hp=5000,
+                 energy=10, ability_id="200099")
+    b = make_pet(data, SPECIES, "b", [PLAIN], hp=5000, energy=10)
+    make_battle(data, a, b)
+    assert bm.get_buff(a, "20640700") is not None
+    assert bm.get_buff(a, "20640710") is not None
+    # 吹火无 effects（无额外效果）→ +30%
+    assert bo.skill_power_pct_bp(data, a, data.moves["7040200"]) == 3000
+    # 抓挠带 effect 1019001（额外效果）→ +30% -30% = 0
+    assert bo.skill_power_pct_bp(data, a, data.moves["7020360"]) == 0

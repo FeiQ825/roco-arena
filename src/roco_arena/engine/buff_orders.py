@@ -186,9 +186,21 @@ def _scope_matches(data: EngineData, grp: list, move,
         return move.skill_id in {str(x) for x in ids}
     if scope in (_STRENGTH_SCOPE_ELEMENT, 4):
         # scope=4 也是系别条件（大雪球 [4],[9] 冰 / 大火球 [4],[4] 火），
-        # 与 scope=8 的区别在触发时机，不在匹配维度。
-        code = data.element_zh2code.get(move.element or "")
-        return code is not None and int(target or 0) == int(code)
+        # 与 scope=8 的区别在触发时机，不在匹配维度；target 可能是列表。
+        vals = target if isinstance(target, list) else [target]
+        codes = []
+        for v in vals:
+            try:
+                if v is not None:
+                    codes.append(int(v))
+            except (TypeError, ValueError):
+                continue
+        # scope8 target=1 是目前唯一非系别码的特殊筛选：不移 200099 用它抵消
+        # 「有额外效果」攻击技能的全技能 +30%（2064071）；命中条件是技能带 effects。
+        if scope == _STRENGTH_SCOPE_ELEMENT and 1 in codes:
+            return bool(getattr(move, "effects", None))
+        elem = data.element_zh2code.get(move.element or "")
+        return elem is not None and int(elem) in codes
     if scope == 6:
         # 按技能能耗匹配（三鼓作气 [6],[2,3]：使用能耗 3 的技能后）
         try:
