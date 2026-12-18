@@ -301,7 +301,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         return not feat.get("unlock_all_while_charging")
 
     def _total_segments(self, actor: CombatantState, enemy: CombatantState,
-                        move, slot=None) -> int:
+                        move, slot=None, is_first: bool | None = None) -> int:
         """连击段数（desc_id=3005，E0）：基础段数 + 连击数，含固定/动态修正。
 
         - 无差别过滤/强制过滤：全场连击数固定为 N（覆盖）
@@ -317,9 +317,11 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         if enemy_mod.get("combo_fix_enemy"):
             return int(enemy_mod["combo_fix_enemy"])  # 只固定对手（我方）
 
-        base = self._combo_segments(move)
         # 连击数来源两路：运行时计数器（乘风连击）+ order 45 buff（咔咔冲刺 payload）
         from . import buff_orders as _bo45
+        _variant59 = _bo45.order59_variant(self.data, move, is_first)
+        _base_move = self.data.moves.get(_variant59) if _variant59 else move
+        base = self._combo_segments(_base_move)
         extra = (int(getattr(actor, "combo_count", 0) or 0)
                  + _bo45.combo_count_delta(self.data, actor, move)
                  + int(actor.ability_state.pop("combo_bonus_once", 0) or 0))
@@ -1251,8 +1253,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self.features.order23_skill_triggers(side_id, move, phase="pre_action")
 
         # 连击段数（desc_id=3005 连击数 + 1032xxx 基础段数）
-        segments = max(segments, self._total_segments(actor, enemy, move,
-                                                      slot=slot))
+        segments = max(segments, self._total_segments(
+            actor, enemy, move, slot=slot, is_first=is_first))
         # order23 行动前施加的连击 buff（嫁祸 21080150）属于本次行动，需在
         # 行动末消费；一并并入本次快照。
         _skill_buff_ids |= self._combo_buff_ids(actor)

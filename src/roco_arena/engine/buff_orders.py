@@ -1808,6 +1808,46 @@ def order40_team_combo_bonus(data: EngineData, state, move) -> int:
     return total
 
 
+# ---------------- 条件连击变体（effect order 59 / 1059xxx）----------------
+# 结构：[条件码 0=先手 / -1=后手],[变体技能 id]
+# 锚点（E0 desc）：
+#   疾风刺 7150090「若先于敌方攻击，改为3连击」→ 1059003 [[0],[7150091]]
+#   反击拳 7140100「若后手攻击，改为3连击」     → 1059004 [[-1],[7140101]]
+ORDER_CONDITIONAL_VARIANT = 59
+
+
+def order59_is_handled(data: EngineData, effect_id: str) -> bool:
+    """该 1059xxx 是否为已实现的先手/后手连击变体。"""
+    eff = data.effects.get(str(effect_id))
+    if not eff or int(eff.get("effect_order") or 0) != ORDER_CONDITIONAL_VARIANT:
+        return False
+    groups = [p.get("params") or [] for p in (eff.get("effect_param") or [])]
+    if len(groups) < 2:
+        return False
+    try:
+        cond = int((groups[0] or [0])[0] or 0)
+        variant = str((groups[1] or [""])[0] or "")
+    except (TypeError, ValueError, IndexError):
+        return False
+    return cond in (0, -1) and variant in data.moves
+
+
+def order59_variant(data: EngineData, move, is_first: bool | None) -> str | None:
+    """本次行动满足先手/后手条件时，返回应替换连击数的变体技能 id。"""
+    if is_first is None:
+        return None
+    for ref in getattr(move, "effects", None) or []:
+        eid = str(ref.get("effect_id") or "")
+        if not order59_is_handled(data, eid):
+            continue
+        groups = [p.get("params") or []
+                  for p in (data.effects[eid].get("effect_param") or [])]
+        cond = int((groups[0] or [0])[0] or 0)
+        if (cond == 0 and is_first) or (cond == -1 and not is_first):
+            return str((groups[1] or [""])[0] or "") or None
+    return None
+
+
 def watched_payloads(data: EngineData, actor: CombatantState,
                      target: CombatantState) -> list[str]:
     """目标身上持有监视 buff 时，返回要施加的 payload。"""

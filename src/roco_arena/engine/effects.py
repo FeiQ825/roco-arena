@@ -395,6 +395,14 @@ class EffectResolver:
                     if (int(cm) == 6
                             and _bo_imm.order40_team_combo_handled(ctx.data, str(eid))):
                         continue
+                    # order32 1032xxx 连击数标记由 _combo_segments 静态读取；
+                    # order59 1059xxx 先手/后手变体由 _total_segments 消费。
+                    _eff6b = ctx.data.effects.get(str(eid)) or {}
+                    if int(cm) == 6 and (
+                            (str(eid).startswith("1032")
+                             and int(_eff6b.get("effect_order") or 0) == 32)
+                            or _bo_imm.order59_is_handled(ctx.data, str(eid))):
+                        continue
                     ctx.log({"kind": "effect_deferred", "effect_id": str(eid),
                              "cast_moment": int(cm),
                              "note": "条件/选择/特殊时点，当前框架未建"})
