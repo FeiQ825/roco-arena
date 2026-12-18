@@ -1597,6 +1597,136 @@ def burst_payload_effects(data: EngineData, actor: CombatantState,
 ORDER_WATCHED = (63,)
 
 
+def _order63_direct_bases(data: EngineData, move) -> list[dict]:
+    """技能反射出的 order63 buff base（带条件判定，不先挂载成状态）。"""
+    out: list[dict] = []
+    for ref in getattr(move, "effects", None) or []:
+        bdef = data.buffs.get(str(ref.get("effect_id") or ""))
+        if not bdef:
+            continue
+        for bid in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(bid))
+            if base and int(base.get("buffbase_order") or 0) in ORDER_WATCHED:
+                out.append(base)
+    return out
+
+
+def order63_skill_handled(data: EngineData, buff_id: str) -> bool:
+    """直接技能行 order63 是否已由组合/星陨专用路径消费（用于抑制 deferred）。"""
+    bdef = data.buffs.get(str(buff_id))
+    if not bdef:
+        return False
+    for bid in bdef.get("buff_base_ids") or []:
+        base = data.buff_bases.get(str(bid))
+        if not base or int(base.get("buffbase_order") or 0) not in ORDER_WATCHED:
+            continue
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 5:
+            continue
+        for pid in groups[4]:
+            pdef = data.buffs.get(str(pid))
+            if not pdef:
+                continue
+            for pbase_id in pdef.get("buff_base_ids") or []:
+                pbase = data.buff_bases.get(str(pbase_id))
+                if not pbase:
+                    continue
+                if int(pbase.get("buffbase_order") or 0) in (45, 94):
+                    return True
+    return False
+
+
+def _order45_payload_value(data: EngineData, buff_id: str) -> int:
+    """order45 payload（连击 buff）的加值；非 order45 返回 0。"""
+    bdef = data.buffs.get(str(buff_id))
+    if not bdef:
+        return 0
+    val = 0
+    for bid in bdef.get("buff_base_ids") or []:
+        base = data.buff_bases.get(str(bid))
+        if not base or int(base.get("buffbase_order") or 0) != 45:
+            continue
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if groups:
+            try:
+                val += int((groups[0] or [0])[0] or 0)
+            except (TypeError, ValueError, IndexError):
+                pass
+    return val
+
+
+def _order63_condition_met(data: EngineData, actor: CombatantState,
+                           enemy: CombatantState, groups: list) -> int:
+    """order63 条件：watch 列表命中敌方目标 buff → 返回总层数。
+
+    若 watch 为空，按耍赖 2063023 的形态 ``group[1]=2`` 判「自己有减益」。
+    未识别形态返回 0，不猜。
+    """
+    watch = [str(v) for v in (groups[3] if len(groups) > 3 else [])
+             if str(v) in data.buffs]
+    if watch:
+        return sum(int(getattr(b, "stacks", 1) or 1)
+                   for b in getattr(enemy, "active_buffs", []) or []
+                   if b.buff_id in watch)
+    try:
+        mode = int((groups[1] or [0])[0] or 0) if len(groups) > 1 else 0
+    except (TypeError, ValueError, IndexError):
+        mode = 0
+    if mode == 2:
+        return 1 if any(str(getattr(b, "polarity", "")) == "negative"
+                        for b in getattr(actor, "active_buffs", []) or []) else 0
+    return 0
+
+
+def order63_combo_bonus(data: EngineData, actor: CombatantState,
+                        enemy: CombatantState, move) -> int:
+    """技能自带 order63 条件满足时给本次技能加连击数（E0 desc）。
+
+    锚点：过敏原 7120280（敌方中毒→连击+2）、耍赖 7160390（自己有减益→+1）。
+    """
+    total = 0
+    for base in _order63_direct_bases(data, move):
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 5:
+            continue
+        payloads = [str(v) for v in groups[4] if str(v) in data.buffs]
+        bonus = sum(_order45_payload_value(data, pid) for pid in payloads)
+        if bonus <= 0:
+            continue
+        if _order63_condition_met(data, actor, enemy, groups) > 0:
+            total += bonus
+    return total
+
+
+def order63_skill_payloads(data: EngineData, actor: CombatantState,
+                           enemy: CombatantState, move) -> list[tuple[str, int]]:
+    """技能自带 order63 的状态型 payload（E0 心灵洞悉：层数=敌方印记层数）。
+
+    组合型 payload（order45）由 order63_combo_bonus 在伤害前消费，这里跳过；
+    星陨类 order94 payload 按目标 watch 总层数施加，其余 buff 默认 1 层。
+    """
+    out: list[tuple[str, int]] = []
+    for base in _order63_direct_bases(data, move):
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 5:
+            continue
+        payloads = [str(v) for v in groups[4] if str(v) in data.buffs]
+        if not payloads:
+            continue
+        if any(_order45_payload_value(data, pid) > 0 for pid in payloads):
+            continue
+        count = _order63_condition_met(data, actor, enemy, groups)
+        if count <= 0:
+            continue
+        for pid in payloads:
+            bdef = data.buffs[pid]
+            is_star = any(
+                int((data.buff_bases.get(str(x)) or {}).get("buffbase_order") or 0) == 94
+                for x in bdef.get("buff_base_ids") or [])
+            out.append((pid, count if is_star else 1))
+    return out
+
+
 def watched_payloads(data: EngineData, actor: CombatantState,
                      target: CombatantState) -> list[str]:
     """目标身上持有监视 buff 时，返回要施加的 payload。"""

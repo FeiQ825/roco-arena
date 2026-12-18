@@ -272,21 +272,40 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
     # ---- 1004xxx op=1 极性驱散族（param[1]: 1=增益 / 2=减益，E0 大厨消毒法）----
     if eid.startswith("1004") and p0 == 1:
         polarity_want = str(g(1, 0, 0) or "")
-        limit = int(g(2, 0, 99) or 99)
+        # 参数语义（E0 desc + 同族对照）：
+        #   [2]=最多驱散「几种」增益（0/缺失=不限）
+        #   [3]=最多驱散「几层」增益（0/缺失=不限）
+        # 消毒法 1004052 [1],[1],[0],[5]「驱散5层增益」；
+        # 飞羽   1004054 [1],[1],[1],[0]「驱散1种增益」；
+        # 大厨/晒太阳 [1],[1],[99],[99]「驱散所有增益」。
+        max_types = int(g(2, 0, 99) or 0)
+        max_layers = int(g(3, 0, 99) or 0)
+        if max_types <= 0:
+            max_types = 999
+        if max_layers <= 0:
+            max_layers = 999
         target = ctx.target if etype == 2 else ctx.user
         # 官方 effect 参数 1/2 直接对位 BUFF_TYPE：1=增益 / 2=减益
         want_polarity = {"1": "positive", "2": "negative"}.get(polarity_want)
         if want_polarity:
             removed = 0
+            types_left, layers_left = max_types, max_layers
             for b in list(target.active_buffs):
+                if types_left <= 0 or layers_left <= 0:
+                    break
                 bdef = ctx.data.buffs.get(b.buff_id)
                 if not bdef or str(bdef.get("polarity") or "") != want_polarity:
                     continue
-                n = b.stacks if limit >= 99 else min(b.stacks, limit)
+                before = int(getattr(b, "stacks", 0) or 0)
+                if before <= 0:
+                    continue
+                n = before if layers_left >= 999 else min(before, layers_left)
                 b.stacks -= n
                 removed += n
                 if b.stacks <= 0:
                     bufmod.remove_buff(target, b.buff_id)
+                types_left -= 1
+                layers_left -= n
                 ctx.log({"kind": "buff_dispelled", "target": target.instance_id,
                          "buff_id": b.buff_id, "stacks": n, "effect_id": eid,
                          "polarity": "增益" if want_polarity == "positive" else "减益",
@@ -296,6 +315,7 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
                 target.ability_state["dispelled_own_debuff"] = True
             if removed == 0:
                 ctx.log({"kind": "dispel_noop", "effect_id": eid,
+                         "target": target.instance_id,
                          "polarity": want_polarity})
         else:
             ctx.log({"kind": "effect_unresolved", "effect_id": eid,

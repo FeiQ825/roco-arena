@@ -340,6 +340,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         data91 = _bo91.order91_combo_bonus(self.data, actor, enemy, move)
         if data91:
             extra += data91
+        # order63 技能自带条件（过敏原：敌方中毒 +2 / 耍赖：自身减益 +1）
+        data63 = _bo45.order63_combo_bonus(self.data, actor, enemy, move)
+        if data63:
+            extra += data63
         # order 108 属性码 3：身上实际挂载的连击 buff（嫁祸 21080150 ×6）
         extra += _bo45.order108_combo_add(self.data, actor)
         pb = actor_mod.get("combo_per_buff")
@@ -1421,6 +1425,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self.effect_resolver.resolve(ectx, list(move.effects), moment=11)
         # cast_moment=9 的 order48 返场 buff（远程访问 7110370）立即结算
         self._process_returns()
+        # order142 自身 payload 需在 order64 消费前落地（赤子之心/示弱）
+        self._apply_self_payload_family(side_id)
         # order 64 op3 附加 payload（奉献随机收益：中毒/吸血）
         self._apply_order64_payloads(ectx, side_id, enemy_side_id, move,
                                      damage_result=last_result)
@@ -3550,20 +3556,20 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         move 用于技能行自带的 117/107 规则（不依赖先挂 buff）。
         """
         from . import buff_orders as bo
-        from . import buffs as bufmod
         actor = self.state.sides[side_id].active
 
-        def apply_to(tgt, pid: str, reason: str) -> None:
+        def apply_to(tgt, pid: str, reason: str, stacks: int = 1) -> None:
             bdef = self.data.buffs.get(pid)
             if bdef:
                 from . import buffs as _bm
                 base_row = self.data.buff_bases.get(
                     str((bdef.get("buff_base_ids") or [None])[0]))
-                _bm.apply_buff(tgt, bdef, base_row, stacks=1,
+                _bm.apply_buff(tgt, bdef, base_row, stacks=stacks,
                                source_uid=actor.instance_id)
                 self.log({"kind": "payload_applied", "side": side_id,
                           "target": tgt.instance_id, "buff_id": pid,
-                          "name": bdef.get("name"), "reason": reason})
+                          "name": bdef.get("name"), "stacks": stacks,
+                          "reason": reason})
             elif pid in self.data.effects:
                 from .effects import EffectContext
                 ctx = EffectContext(
@@ -3577,36 +3583,15 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 self.log({"kind": "payload_effect", "side": side_id,
                           "effect_id": pid, "reason": reason})
 
-        def apply(ids: list[str], reason: str) -> None:
-            for pid in ids:
-                bdef = self.data.buffs.get(pid)
-                if bdef:
-                    base_row = self.data.buff_bases.get(
-                        str((bdef.get("buff_base_ids") or [None])[0]))
-                    bufmod.apply_buff(actor, bdef, base_row, stacks=1,
-                                      source_uid=actor.instance_id)
-                    self.log({"kind": "payload_applied", "side": side_id,
-                              "target": actor.instance_id, "buff_id": pid,
-                              "name": bdef.get("name"), "reason": reason})
-                elif pid in self.data.effects:
-                    from .effects import EffectContext
-                    enemy = self.state.sides[enemy_side_id].active
-                    ctx = EffectContext(
-                        user=actor, target=enemy, move=self.data.moves.get("7020360"),
-                        slot=None, field=self.state.field, data=self.data,
-                        rng=self.rng,
-                        log=lambda e, _s=side_id: self.log({**e, "side": _s}),
-                        state=self.state, user_side=side_id,
-                    )
-                    self.effect_resolver.resolve(ctx, [{"effect_id": pid}], moment=None)
-                    self.log({"kind": "payload_effect", "side": side_id,
-                              "effect_id": pid, "reason": reason})
-
-        apply(bo.self_payloads(self.data, actor), "142_self")
         # 监视 buff 触发族（order 63/68）：目标有监视 buff 时施加 payload
         for pid in bo.watched_payloads(self.data, actor,
                                        self.state.sides[enemy_side_id].active):
             apply_to(self.state.sides[enemy_side_id].active, pid, "63/68_watched")
+        # 技能自带 order63（心灵洞悉：星陨层数 = 敌方印记总层数）
+        enemy_now = self.state.sides[enemy_side_id].active
+        for pid, stacks in bo.order63_skill_payloads(
+                self.data, actor, enemy_now, move):
+            apply_to(enemy_now, pid, "63_skill_watched", stacks=stacks)
         # 印记施加（order 49 param[1]=1）与萌化（order 102 param[0]=1）：给敌方
         enemy = self.state.sides[enemy_side_id].active
         for pid in bo.order49_mark_payloads(self.data, actor):
@@ -3614,10 +3599,41 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         for pid in bo.order102_moe_payloads(self.data, actor):
             apply_to(enemy, pid, "102_moe")
         if slot is not None:
-            apply(bo.slot_position_payloads(self.data, actor, slot.slot_index + 1, slot.move),
-                  "117_slot_position")
+            for pid in bo.slot_position_payloads(self.data, actor,
+                                                 slot.slot_index + 1, slot.move):
+                apply_to(actor, pid, "117_slot_position")
         if (self._turn_meta.get(enemy_side_id) or {}).get("switched"):
-            apply(bo.enemy_switched_payloads(self.data, actor, move), "107_enemy_switched")
+            for pid in bo.enemy_switched_payloads(self.data, actor, move):
+                apply_to(actor, pid, "107_enemy_switched")
+
+    def _apply_self_payload_family(self, side_id: str) -> None:
+        """order142：技能使用时把 payload 施加给自己（需早于 order64 消费）。"""
+        from . import buff_orders as bo
+        from . import buffs as bufmod
+        actor = self.state.sides[side_id].active
+        enemy = self.state.sides[self.state.opponent_of(side_id)].active
+        for pid in bo.self_payloads(self.data, actor):
+            bdef = self.data.buffs.get(pid)
+            if bdef:
+                base_row = self.data.buff_bases.get(
+                    str((bdef.get("buff_base_ids") or [None])[0]))
+                bufmod.apply_buff(actor, bdef, base_row, stacks=1,
+                                  source_uid=actor.instance_id)
+                self.log({"kind": "payload_applied", "side": side_id,
+                          "target": actor.instance_id, "buff_id": pid,
+                          "name": bdef.get("name"), "reason": "142_self"})
+            elif pid in self.data.effects:
+                from .effects import EffectContext
+                ctx = EffectContext(
+                    user=actor, target=enemy, move=self.data.moves.get("7020360"),
+                    slot=None, field=self.state.field, data=self.data,
+                    rng=self.rng,
+                    log=lambda e, _s=side_id: self.log({**e, "side": _s}),
+                    state=self.state, user_side=side_id,
+                )
+                self.effect_resolver.resolve(ctx, [{"effect_id": pid}], moment=None)
+                self.log({"kind": "payload_effect", "side": side_id,
+                          "effect_id": pid, "reason": "142_self"})
 
     def _gather_official(self, actor: CombatantState) -> int:
         """聚能：读官方技能 7000010 的 effect 1019005（+5 能量，E0）。"""

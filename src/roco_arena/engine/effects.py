@@ -326,6 +326,28 @@ class EffectResolver:
             # 蓄势待发/回血回能…），desc 明确是使用技能的直接结果，不是登场触发。
             _cm = int(cm) if cm is not None else None
             _hit = _cm == moment or (moment == 11 and _cm == 12)
+            # cast_moment=6 的大部分是条件监听；但以下直接结果在命中时无条件结算：
+            # - 1004xxx op1 驱散（飞羽 1004054「驱散敌方1种增益」）
+            # - 1051xxx 迅捷标记（翼击/龙卷风/风墙/飞羽/惊鸿一瞥）
+            # - order94 星陨类直接印记（超维投射/星轨裂变/超新星馈赠）
+            # - target_code=9 的 order142 自施加载体（示弱/赤子之心）
+            if (not _hit and moment == 11 and _cm == 6):
+                _eff6 = ctx.data.effects.get(str(eid))
+                _buf6 = ctx.data.buffs.get(str(eid))
+                if _eff6 and int(_eff6.get("effect_order") or 0) == 4 \
+                        and int(_eff6.get("type") or 0) == 2:
+                    _hit = True
+                elif str(eid).startswith("1051"):
+                    _hit = True
+                elif _buf6:
+                    _ord6 = {
+                        int((ctx.data.buff_bases.get(str(x)) or {}
+                             ).get("buffbase_order") or 0)
+                        for x in (_buf6.get("buff_base_ids") or [])
+                    }
+                    _tt6 = int(getattr(ctx.move, "target_code", 0) or 0)
+                    if 94 in _ord6 or (142 in _ord6 and _tt6 == 9):
+                        _hit = True
             # cast_moment=9 特殊时点：两类已锚定 buff 在技能结算时直接施加：
             # - order48 mode=5「返场」（远程访问 7110370，DESC_NOTE 1024 E0）
             # - order102「萌化」（退化 7020770 → 21020040，E0 desc 敌方获得1层萌化）
@@ -359,6 +381,11 @@ class EffectResolver:
                     # 不应当作未建的特殊时点 effect_deferred。
                     if (int(cm) == 24
                             and _bo_imm.order79_fixed_effect(ctx.data, str(eid))):
+                        continue
+                    # 技能行 order63 已由 order63_combo_bonus / order63_skill_payloads
+                    # 在伤害前或命中后直接消费（过敏原/耍赖/心灵洞悉）。
+                    if (int(cm) == 6
+                            and _bo_imm.order63_skill_handled(ctx.data, str(eid))):
                         continue
                     ctx.log({"kind": "effect_deferred", "effect_id": str(eid),
                              "cast_moment": int(cm),
@@ -470,6 +497,14 @@ class EffectResolver:
                 ctx.data, buff_def,
                 getattr(getattr(ctx, "move", None), "desc", "") or "")
         stacks = max(1, int(_lv or 1))
+        # 超新星馈赠 7190310（E0 desc）：每使用 1 次，赋予层数永久 +1；
+        # 直接引用在技能命中时施加，slot.use_count 已在行动入口 +1。
+        if bid in ("20940010", "20940011"):
+            _mid = str(getattr(getattr(ctx, "move", None), "skill_id", "") or "")
+            if _mid in ("7001150", "7190310", "7880045"):
+                _slot = getattr(ctx, "slot", None)
+                if _slot is not None:
+                    stacks += max(0, int(getattr(_slot, "use_count", 1) or 1) - 1)
         success_rate = ref.get("success_rate", ref.get("success_rate_bp", 10000))
         if success_rate < 10000 and ctx.rng is not None:
             if ctx.rng.random() * 10000 >= success_rate:
