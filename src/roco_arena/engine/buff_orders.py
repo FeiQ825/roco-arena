@@ -295,6 +295,25 @@ def skill_payloads(data: EngineData, actor: CombatantState,
     return out
 
 
+# ---------------- order 8：无视敌方系别抵抗 ----------------
+# 锚点（E0 desc）：
+#   应对！虫击 7130151「应对状态：威力2倍，无视敌方系别抵抗」→ effect 1008001
+#   草虫冲击 7130350「敌方本回合更换精灵：威力+90 且无视抵抗」→ order64 payload 1008001
+def ignore_resistance_for_move(data: EngineData, actor: CombatantState,
+                               move) -> bool:
+    """本次技能是否带/持有 order8 无视抵抗效果（伤害计算前扫描）。"""
+    for ref in getattr(move, "effects", None) or []:
+        eff = data.effects.get(str(ref.get("effect_id") or ""))
+        if eff and int(eff.get("effect_order") or 0) == 8:
+            return True
+    for ids, _target_type, _trigger, _source in skill_payloads(data, actor, move):
+        for pid in ids:
+            eff = data.effects.get(str(pid))
+            if eff and int(eff.get("effect_order") or 0) == 8:
+                return True
+    return False
+
+
 # ---------------- BFT_IMMUNE（order 3，72 行）----------------
 # 结构：[免疫类型], [参数]
 #   type=6：免疫指定 buff（首领免疫 desc"免疫吹飞，中毒，寄生，灼烧，冻结"

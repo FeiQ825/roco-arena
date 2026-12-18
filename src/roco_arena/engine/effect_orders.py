@@ -55,6 +55,13 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                      "evidence": "E0 7800380 desc 让对方离开战场"})
         return True
 
+    # ---- order 8：无视敌方系别抵抗（伤害前由 turn 扫描生效）----
+    if order == 8 and etype == 3:
+        ctx.log({"kind": "ignore_resistance_effect", "effect_id": eid,
+                 "target": getattr(ctx.user, "instance_id", None),
+                 "evidence": "E0 desc 无视敌方系别抵抗（伤害前应用）"})
+        return True
+
     # ---- order 41 战斗内进化（进化之力 7010070 / effect 1041001）----
     # 1041001.effect_param[0]/[1] 是 223 对 (当前形态, 进化目标)：
     # 3136→3137、3137→3138、3002→3033、3005→5001（远古血脉）等。

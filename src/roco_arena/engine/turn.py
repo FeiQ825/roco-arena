@@ -1206,6 +1206,11 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self.features.order23_skill_triggers(
             side_id, move, phase="pre_attack")
 
+        # order 8：无视敌方系别抵抗（应对！虫击 / 草虫冲击换人条件）
+        from . import buff_orders as _bo_ir
+        _ignore_resist = _bo_ir.ignore_resistance_for_move(
+            self.data, actor, move)
+
         damage = 0
         last_result = None
         _freeze_double = False
@@ -1221,6 +1226,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                     state=self.state,
                     actual_cost=cost,
                     uses_before=uses_before,
+                    ignore_resistance=_ignore_resist,
                 )
                 self.rules["_runtime_weather"] = self.state.field.weather
                 result = self.damage_model.compute(ctx)
@@ -1263,6 +1269,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 "kind": "damage_dealt", "side": side_id, "target": enemy.instance_id,
                 "amount": damage, "power": last_result.power, "type_mult": last_result.type_mult,
                 "weather_mult": last_result.weather_mult,
+                "ignore_resistance": bool(_ignore_resist),
                 "unsupported_rule": last_result.unsupported_rule,
                 "segments": segments,
             })

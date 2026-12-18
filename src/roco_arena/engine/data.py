@@ -58,7 +58,8 @@ class TypeChart:
     # 官方 BATTLE_GLOBAL_CONFIG 倍率常量（E0）
     multipliers: dict[str, float] = field(default_factory=dict)
 
-    def multiplier(self, attacker_zh: str | None, defender_zh: list[str]) -> float:
+    def multiplier(self, attacker_zh: str | None, defender_zh: list[str],
+                   *, ignore_resistance: bool = False) -> float:
         """官方多系叠加：按克制/抵抗“数量”取倍率常量，不是逐项相乘。
 
         BATTLE_GLOBAL_CONFIG（E0）：
@@ -76,6 +77,9 @@ class TypeChart:
                   if self.single.get(d, {}).get(attacker_zh, 1.0) > 1.0)
         downs = sum(1 for d in defs
                     if self.single.get(d, {}).get(attacker_zh, 1.0) < 1.0)
+        if ignore_resistance:
+            # order 8：无视敌方系别抵抗，但保留克制档
+            downs = 0
         m = self.multipliers or {}
         up = {0: 1.0, 1: m.get("double_restraint", 2.0),
               2: m.get("triple_restraint", 3.0)}.get(ups, m.get("triple_restraint", 3.0))

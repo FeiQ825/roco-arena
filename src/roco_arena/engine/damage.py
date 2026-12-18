@@ -42,6 +42,7 @@ class DamageContext:
     uses_before: int | None = None     # 本次行动前的已用次数（rule 4/13「使用后」）
     dry_run: bool = False              # 估算路径：禁止任何状态副作用
     freeze_double: bool = False        # 输出：应对成功冻结翻倍（turn 统一结算）
+    ignore_resistance: bool = False    # order 8：本次攻击无视敌方系别抵抗
 
 
 @dataclass
@@ -636,7 +637,9 @@ class DamageModel:
             if fp_def.get("def_per_enemy_star"):
                 dfn = dfn * (1.0 + fp_def["def_per_enemy_star"] * star_att)
 
-        type_mult = self.data.type_chart.multiplier(move.element, ctx.defender.elements)
+        type_mult = self.data.type_chart.multiplier(
+            move.element, ctx.defender.elements,
+            ignore_resistance=bool(getattr(ctx, "ignore_resistance", False)))
         weather_mult = self._weather_power_mult(move)
         # 本系加成只由 PETBASE.*_enhance 承担（E2 实测 1.248）；配置里的 stab/stab_value
         # 若被设成非 1.0 会与强化叠乘（1.25×1.25），因此这里只取显式 stab 且限制 ≤1.0 以外
