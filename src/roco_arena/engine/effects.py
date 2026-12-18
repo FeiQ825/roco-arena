@@ -499,6 +499,10 @@ class EffectResolver:
                 if (("自己" in _desc or "自身" in _desc)
                         and not ("敌方" in _desc or "对手" in _desc)):
                     targets = [ctx.user]
+            elif (("自己" in _desc or "自身" in _desc)
+                    and not ("敌方" in _desc or "对手" in _desc)):
+                # 非属性 Buff（脱离/蓄力计数/萌化/技能状态等）同样按描述挂自己。
+                targets = [ctx.user]
         # 官方 skill_result 无 result_target_type：焚身 7040650 desc 明示
         # 「自己下回合获得眩晕」→ 20060040 必须挂施法者而非攻击目标。
         _mdesc = getattr(getattr(ctx, "move", None), "desc", "") or ""
