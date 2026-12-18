@@ -398,6 +398,9 @@ class EffectResolver:
                     if (int(cm) == 6
                             and _bo_imm.order40_team_combo_handled(ctx.data, str(eid))):
                         continue
+                    # 充分燃烧 1053028 的灼烧翻倍由 1001006 统一执行，避免重复翻倍。
+                    if int(cm) == 6 and str(eid) == "1053028":
+                        continue
                     # order32 1032xxx 连击数标记由 _combo_segments 静态读取；
                     # order59 1059xxx 先手/后手变体由 _total_segments 消费。
                     _eff6b = ctx.data.effects.get(str(eid)) or {}

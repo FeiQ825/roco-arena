@@ -493,6 +493,47 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
 
     # ---- 1001xxx 血量操作族（op=1 固定；sub 2=设为% / 3=消耗当前% / 1=消耗全部）----
     if eid.startswith("1001") and p0 == 1:
+        if eid == "1001006":
+            # 充分燃烧 7040280（E0 desc）：「使敌方身上的灼烧翻倍，并触发1次灼烧伤害」。
+            # 1001006 与 HP 设置型 1001xxx 共享前缀，但结构 g4=20070020（灼烧 buff）
+            # 表明它是状态伤害触发；旧通用分支把 g2=200 当成 2% 生命设置，直接把
+            # 敌方压到 2% 生命。现按官方灼烧 buff base order7 的 2%/层计算。
+            target = ctx.target
+            burn_buffs = [b for b in target.active_buffs
+                          if ctx.data.status_of_buff(b.buff_id) == "burn"]
+            total_before = sum(int(getattr(b, "stacks", 0) or 0)
+                               for b in burn_buffs)
+            if total_before > 0:
+                first = burn_buffs[0]
+                bdef = ctx.data.buffs.get(first.buff_id)
+                base = (ctx.data.buff_bases.get(
+                    str((bdef.get("buff_base_ids") or [None])[0]))
+                    if bdef else None)
+                if bdef and base:
+                    bufmod.apply_buff(target, bdef, base, stacks=total_before,
+                                      source_uid=ctx.user.instance_id)
+                    target.statuses["burn"] = (
+                        int(target.statuses.get("burn", 0) or 0) + total_before)
+                total_after = total_before * 2
+                # 灼烧 base order7 参数[2]=每层万分比（200=2%）
+                frac = 0.02
+                for x in (bdef.get("buff_base_ids") or []) if bdef else []:
+                    xrow = ctx.data.buff_bases.get(str(x)) or {}
+                    if int(xrow.get("buffbase_order") or 0) != 7:
+                        continue
+                    xgroups = [(p.get("params") or [])
+                               for p in xrow.get("buffbase_param") or []]
+                    if len(xgroups) > 2 and xgroups[2]:
+                        frac = int(xgroups[2][0] or 200) / 10000.0
+                    break
+                dmg = int(target.max_hp * frac * total_after)
+                actual = target.take_damage(dmg)
+                ctx.log({"kind": "burn_triggered", "target": target.instance_id,
+                         "stacks_before": total_before,
+                         "stacks_after": total_after, "damage": actual,
+                         "effect_id": eid,
+                         "evidence": "E0 充分燃烧 desc 灼烧翻倍并触发1次灼烧伤害"})
+            return True
         sub = int(g(1, 0, 0) or 0)
         val = int(g(2, 0, 0) or 0)
         # 1001 族是「生命操作」：默认对自己（消耗/设置/失去生命），
