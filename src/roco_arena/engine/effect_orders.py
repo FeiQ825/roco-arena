@@ -701,4 +701,37 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
         _bo87.cross_pet_gearshift(ctx.data, _side.team, log=ctx.log)
         return True
 
+    # ---- order 33 ET_USEALL：释放技能子集（疾风连袭 7150320 / 荟萃 7020750）----
+    # 效果本体只是把「待额外释放的技能槽」排进 ctx.force_casts，由 turn._execute_action
+    # 在主体效果/行动末结算完后统一执行（见 _run_force_casts）。
+    if order == 33 and etype == 1:
+        from . import energy_rules as _er33
+        eng = getattr(ctx, "engine", None)
+        targets = []
+        if eng is not None:
+            targets = _er33.useall_targets(eng, ctx.user, ctx.move,
+                                           getattr(ctx, "slot", None))
+        pending = getattr(ctx, "force_casts", None)
+        if pending is None:
+            pending = []
+            try:
+                ctx.force_casts = pending
+            except Exception:
+                pending = None
+        entry = {
+            "effect_id": eid,
+            "skill_id": getattr(ctx.move, "skill_id", None),
+            "slot_indices": [int(getattr(ms, "slot_index", 0) or 0)
+                             for ms in targets],
+            "skill_ids": [getattr(ms.move, "skill_id", None) for ms in targets],
+        }
+        if pending is not None:
+            pending.append(entry)
+        ctx.log({"kind": "force_cast_prepared", "effect_id": eid,
+                 "skill_id": getattr(ctx.move, "skill_id", None),
+                 "targets": entry["skill_ids"], "count": len(targets),
+                 "engine": eng is not None,
+                 "evidence": "E0 order33 desc 释放技能子集"})
+        return True
+
     return False

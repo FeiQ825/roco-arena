@@ -1429,6 +1429,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             state=self.state, user_side=side_id,
             # 追加伤害/后续 effect 可复用本次攻击的结算结果与模型
             damage_result=last_result, damage_model=self.damage_model,
+            engine=self,
         )
         self.effect_resolver.resolve(ectx, list(move.plugin_effects or []))
         # 技能使用时：cast_moment=11（主体）
@@ -1609,6 +1610,12 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         winner = self._after_action_faint(side_id, enemy_side_id)
         if winner:
             return winner
+        # order 33 ET_USEALL：主体效果结算完后释放技能子集（疾风连袭 7150320）
+        if ectx.force_casts:
+            _fc_win = self._run_force_casts(side_id, enemy_side_id, is_first,
+                                            ectx.force_casts)
+            if _fc_win:
+                return _fc_win
         # order 15 持续型额外释放（双刃 200134 / 轻盈 20150010）：
         # 「技能可以释放2次」= 同一技能再完整结算一次（不再耗能、不重复 use_count）
         if not extra_release and enemy.is_alive():
@@ -1620,6 +1627,52 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 return self._execute_action(
                     side_id, action, enemy_side_id, enemy_action, is_first,
                     extra_release=True)
+        return None
+
+    def _run_force_casts(self, side_id: str, enemy_side_id: str,
+                         is_first: bool,
+                         requests: list[dict]) -> str | None:
+        """order 33 ET_USEALL：把候选技能作为额外释放再结算一次。
+
+        官方锚点（E0 desc）：
+          疾风连袭 7150320「释放自己释放过的迅捷技能，其能耗之和的二分之一
+          加至本技能能耗，每次使用后能耗+1」。
+        口径：
+          * 候选与能耗合计由 `energy_rules.useall_targets` 统一给出；
+          * 额外释放不再次扣能量（已计入源技能能耗），不再进入蓄力；
+          * 不计入 order15 的「再释放一次」，但真实计入 use_count / 使用史；
+          * 额外释放期间保留源技能的 `_turn_meta`（合拍/基因编辑/应对标记）。
+        """
+        st = self.state
+        saved_meta = dict(self._turn_meta.get(side_id) or {})
+        try:
+            for req in requests:
+                for slot_index in req.get("slot_indices") or []:
+                    cur = st.sides[side_id].active
+                    foe = st.sides[enemy_side_id].active
+                    if (st.finished or cur is None or not cur.is_alive()
+                            or foe is None or not foe.is_alive()):
+                        break
+                    slot = next((s for s in (cur.move_slots or [])
+                                 if int(getattr(s, "slot_index", -1)) == int(slot_index)),
+                                None)
+                    if slot is None:
+                        continue
+                    self.log({"kind": "force_cast_release", "side": side_id,
+                              "source_skill": req.get("skill_id"),
+                              "skill_id": slot.move.skill_id,
+                              "name_zh": slot.move.name_zh,
+                              "slot": int(slot_index),
+                              "effect_id": req.get("effect_id"),
+                              "evidence": "E0 order33 释放技能子集"})
+                    out = self._execute_action(
+                        side_id, Action("move", move_slot=int(slot_index)),
+                        enemy_side_id, Action("wait"), is_first,
+                        force_release=True, extra_release=True)
+                    if out:
+                        return out
+        finally:
+            self._turn_meta[side_id] = saved_meta
         return None
 
     def _order15_extra_release(self, actor: CombatantState, move) -> bool:

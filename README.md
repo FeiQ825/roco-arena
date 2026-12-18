@@ -35,10 +35,10 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 | 口径 | 精灵 | 技能 | 特性 |
 |---|---|---|---|
 | 玩家（普池 + 首领形态） | 629 | 609/609 | 251/251 |
-| 全表 | 1,321 形态 | ok 2015 / partial 79 | ok 598 / partial 0 |
+| 全表 | 1,321 形态 | ok 2016 / partial 78 | ok 598 / partial 0 |
 
 数字以 `data/game/official/player_gaps.json` 与 `data/full_coverage.json` 为准。
-79 个 partial 全是 boss/测试/剧情技能，不在玩家池。
+78 个 partial 全是 boss/测试/剧情技能，不在玩家池。
 
 ## 能做什么
 
@@ -59,7 +59,7 @@ uv run --python 3.12 python scripts/bootstrap.py --test
 .venv/bin/python -m roco_arena team generate --seed 7 --size 6
 .venv/bin/python -m roco_arena bench --battles 10
 .venv/bin/python data_import/audit_all.py --check
-.venv/bin/python -m pytest -q                    # 944 passed, 1 skipped
+.venv/bin/python -m pytest -q                    # 948 passed, 1 skipped
 ```
 
 ## 文档

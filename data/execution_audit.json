@@ -3,8 +3,7 @@
   "forms": 1321,
   "casts": 33397,
   "cast_marks": {
-   "run_ok": 33327,
-   "run_partial": 1
+   "run_ok": 33328
   },
   "feature_runs": {
    "unknown": 281,
@@ -12,8 +11,7 @@
    "passive_ok": 30
   },
   "verdicts": {
-   "run_ok": 1320,
-   "run_partial": 1
+   "run_ok": 1321
   },
   "error_count": 0
  },
@@ -3910,7 +3908,7 @@
   "7150320": {
    "name": "疾风连袭",
    "marks": {
-    "run_partial": 1
+    "run_ok": 1
    }
   },
   "7700015": {
@@ -178533,8 +178531,8 @@
      "name": "飞羽"
     },
     "7150320": {
-     "mark": "run_partial",
-     "unknown": 1,
+     "mark": "run_ok",
+     "unknown": 0,
      "name": "疾风连袭"
     },
     "7150310": {
@@ -178634,7 +178632,7 @@
     }
    },
    "feature_run": "unknown",
-   "verdict": "run_partial"
+   "verdict": "run_ok"
   },
   "9814": {
    "feature": 200000,

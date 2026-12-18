@@ -11106,18 +11106,9 @@
   "7150320": {
    "name": "疾风连袭",
    "marks": {
-    "partial": 1
+    "ok": 1
    },
-   "unresolved": [
-    {
-     "kind": "effect_unresolved",
-     "type": 1,
-     "param0": 0,
-     "prefix": "1033",
-     "effect_id": "1033003",
-     "rule": null
-    }
-   ]
+   "unresolved": []
   },
   "7150330": {
    "name": "S3测试用",
@@ -19705,12 +19696,6 @@
     "7000398 荒芜·噬"
    ]
   },
-  "('effect_unresolved', '1033', 1, 0)": {
-   "count": 1,
-   "examples": [
-    "7150320 疾风连袭"
-   ]
-  },
   "('effect_unresolved', '1035', 1, 2)": {
    "count": 1,
    "examples": [
@@ -19775,8 +19760,8 @@
  "summary": {
   "skills": 2094,
   "skill_marks": {
-   "ok": 2015,
-   "partial": 79
+   "ok": 2016,
+   "partial": 78
   },
   "features": 598,
   "feature_marks": {
@@ -20012,7 +19997,7 @@
   "player_extra_marks": {
    "ok": 220
   },
-  "nonplayer_partial": 79,
+  "nonplayer_partial": 78,
   "nonplayer_partial_ids": [
    "200021",
    "200045",
@@ -20034,7 +20019,6 @@
    "7000353",
    "7000354",
    "7000398",
-   "7150320",
    "7180371",
    "7800551",
    "7800552",

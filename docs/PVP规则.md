@@ -42,6 +42,9 @@
 - 状态：中毒/灼烧/寄生/冻结（含斩杀线）/引电/萌化等；回合末 tick。
 - 天气 5 种 + 改天气/延长/重置；印记 528 行官方 type=4 + 换人搬运；
   正/负印记各 1（`max_positive/max_negative`，新替旧），`is_mark_close` 关闭印记。
+- 技能子集释放（order33 / ER_USEALL）：疾风连袭 `7150320` 释放自己释放过的迅捷技能，
+  能耗 = 其能耗之和的二分之一 + 每次使用后 +1；`_run_force_casts` 按栏位顺序免费额外释放，
+  保留主技能回合元数据。
 - 玩家魔法：队伍级 `magic_skill`/`magic_uses`，每场限次；官方玩家池 3 个（BAG_ITEM_CONF.is_release：光合治愈/愿力强化/进化之力）；
   愿力强化 2 次/冷却 3 回合；进化之力目标限首领血脉（19）且在 1041001 可进化表内；
   API `magic_skill` + `GET /api/player-magics`。未发布/剧情魔法在引擎层也拒绝。
@@ -67,11 +70,11 @@
 | 50 回合判定 | 剩余魔力（`available_hp`）→ 全队剩余 HP 之和 → 平局；事件 `turn_limit_judgement` | 规则来自用户口径；`BATTLE_CONF` 仍无字段 |
 | `damage_percent_limit` | 语义与协议样本冲突，未接 | 只接了 `skill_damage_max` |
 | 首领化/生成池 | 自动队只选 459 个有 NRC 映射的合法形态 | 约 100 个首领形态需变身流程 |
-| 全表 79 个 partial | 全部为非玩家段（boss/测试/剧情） | 不影响玩家 PVP；见 `full_coverage.summary` |
+| 全表 78 个 partial | 全部为非玩家段（boss/测试/剧情） | 不影响玩家 PVP；见 `full_coverage.summary` |
 
 ## 4. 覆盖率口径
 
 - **玩家**：`legal_petbase=1`（563）+ 首领形态（136）= 629 形态；609/609 技能、251/251 特性。
-- **全表**：2094 技能；2015 ok、79 partial；79 个均不在玩家池。
+- **全表**：2094 技能；2016 ok、78 partial；78 个均不在玩家池。
 - `ok` 只表示引擎跑该行没有未解析事件，不证明语义与 desc 完全一致；
   语义回归见 `tests/test_damage_rule_semantics.py`、`tests/test_effect_layer_audit.py` 等。

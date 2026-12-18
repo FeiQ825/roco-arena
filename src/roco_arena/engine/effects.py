@@ -11,7 +11,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from . import buffs as bufmod
@@ -38,6 +38,9 @@ class EffectContext:
     # order23 触发式 payload 的显式目标（target/source 与施法者不同的情况）：
     # 例如碰瓷「敌方失去2能量」：ctx.user 仍是施法者，payload_target 指向敌方。
     payload_target: CombatantState | None = None
+    # order33 ET_USEALL（疾风连袭/荟萃）：需要 engine 计算候选技能与额外释放
+    engine: Any = None
+    force_casts: list[dict[str, Any]] = field(default_factory=list)
 
 
 PLUGIN_HANDLERS: dict[str, Callable[[EffectContext, dict], None]] = {}
