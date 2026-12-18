@@ -3504,6 +3504,48 @@ def order106_payloads(data: EngineData, move) -> list[str]:
     return out
 
 
+# ---------------- 跨精灵技能传递（order 87，过山车 7070290 / 1087001）----------------
+# 结构：无参数；官方 desc（E0）「使己方队伍中的所有精灵携带的技能跨精灵向下移动
+# 1 个位置」。按队伍顺序把每只精灵的技能槽拍平为 24 位，向下 1 位、末尾回卷
+# （方向/环绕沿用传动 order115 的 E3 口径）。
+ORDER_CROSS_PET_GEARSHIFT = 87
+
+
+def cross_pet_gearshift(data: EngineData, team: list, log=None) -> int:
+    """order 87：全队携带技能跨精灵向下移动 1 位（同 _swap_skill_identity 字段）。"""
+    flat = [(c, s) for c in team
+            for s in (getattr(c, "move_slots", []) or [])
+            if getattr(s, "move", None) is not None]
+    n = len(flat)
+    if n < 2:
+        return 0
+    fields = ("move", "use_count", "entry_count", "counter_successes",
+              "ko_count", "original_move", "energy_rule_delta",
+              "energy_rule_reset_at")
+    snap = [{f: getattr(s, f) for f in fields} for _, s in flat]
+    for i, (_, s) in enumerate(flat):
+        src = snap[(i - 1) % n]
+        for f in fields:
+            setattr(s, f, src[f])
+    # order 106：位置变化触发 payload（与传动实现同一口径）
+    for c, s in flat:
+        payloads = order106_payloads(data, s.move)
+        feat: list[str] = []
+        for base in _bases_of(data, c, ORDER_POSITION_CHANGE):
+            for p in base.get("buffbase_param") or []:
+                for v in p.get("params") or []:
+                    if isinstance(v, int) and str(v) in data.buffs:
+                        feat.append(str(v))
+        for pid in payloads + feat:
+            s.slot_buffs[pid] = int(s.slot_buffs.get(pid, 0)) + 1
+    if log:
+        log({"kind": "cross_pet_gearshift",
+             "order": [(c.instance_id, s.slot_index, s.move.skill_id)
+                       for c, s in flat],
+             "evidence": "E0 7070290 desc 跨精灵向下移动1位；方向/环绕同 order115 E3"})
+    return n
+
+
 # ---------------- 复制增益族（order 84）----------------
 # 结构：[4],[-1],[0],[0],[1],[0],[0]
 # 锚点：衡量 200221「入场时复制敌方的增益；在场时若敌方获得增益自己也会获得」（desc E0）

@@ -67,11 +67,11 @@
 | 50 回合判定 | 剩余魔力（`available_hp`）→ 全队剩余 HP 之和 → 平局；事件 `turn_limit_judgement` | 规则来自用户口径；`BATTLE_CONF` 仍无字段 |
 | `damage_percent_limit` | 语义与协议样本冲突，未接 | 只接了 `skill_damage_max` |
 | 首领化/生成池 | 自动队只选 459 个有 NRC 映射的合法形态 | 约 100 个首领形态需变身流程 |
-| 全表 81 个 partial | 全部为非玩家段（boss/测试/剧情） | 不影响玩家 PVP；见 `full_coverage.summary` |
+| 全表 79 个 partial | 全部为非玩家段（boss/测试/剧情） | 不影响玩家 PVP；见 `full_coverage.summary` |
 
 ## 4. 覆盖率口径
 
 - **玩家**：`legal_petbase=1`（563）+ 首领形态（136）= 629 形态；609/609 技能、251/251 特性。
-- **全表**：2094 技能；2013 ok、81 partial；81 个均不在玩家池。
+- **全表**：2094 技能；2015 ok、79 partial；79 个均不在玩家池。
 - `ok` 只表示引擎跑该行没有未解析事件，不证明语义与 desc 完全一致；
   语义回归见 `tests/test_damage_rule_semantics.py`、`tests/test_effect_layer_audit.py` 等。

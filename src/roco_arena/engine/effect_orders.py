@@ -673,4 +673,13 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                          "evidence": "E0 order43 [阈值],[高于载荷],[目标码],[低于载荷],[目标码]"})
             return True
 
+    # ---- order 87：跨精灵技能传递（过山车 7070290 / 7900140；E0 desc）----
+    if (order == 87 and etype == 3
+            and getattr(ctx, "state", None) is not None
+            and getattr(ctx, "user_side", None)):
+        from . import buff_orders as _bo87
+        _side = ctx.state.sides[ctx.user_side]
+        _bo87.cross_pet_gearshift(ctx.data, _side.team, log=ctx.log)
+        return True
+
     return False

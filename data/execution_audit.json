@@ -3,8 +3,8 @@
   "forms": 1321,
   "casts": 33397,
   "cast_marks": {
-   "run_ok": 33326,
-   "run_partial": 2
+   "run_ok": 33327,
+   "run_partial": 1
   },
   "feature_runs": {
    "unknown": 287,
@@ -12,8 +12,8 @@
    "passive_ok": 30
   },
   "verdicts": {
-   "run_ok": 1319,
-   "run_partial": 2
+   "run_ok": 1320,
+   "run_partial": 1
   },
   "error_count": 0
  },
@@ -3262,8 +3262,7 @@
   "7070080": {
    "name": "能量守恒",
    "marks": {
-    "run_ok": 23,
-    "run_partial": 1
+    "run_ok": 24
    }
   },
   "7070030": {
@@ -4040,8 +4039,8 @@
     "run_ok": 1
    }
   },
-  "7700018": {
-   "name": "愿力冲击",
+  "7100330": {
+   "name": "废弃",
    "marks": {
     "run_ok": 1
    }
@@ -179137,8 +179136,8 @@
      "name": "联动装置"
     },
     "7070080": {
-     "mark": "run_partial",
-     "unknown": 1,
+     "mark": "run_ok",
+     "unknown": 0,
      "name": "能量守恒"
     },
     "7070010": {
@@ -179201,14 +179200,14 @@
      "unknown": 0,
      "name": "微型斥候"
     },
-    "7700018": {
+    "7100330": {
      "mark": "run_ok",
      "unknown": 0,
-     "name": "愿力冲击"
+     "name": "废弃"
     }
    },
    "feature_run": "unknown",
-   "verdict": "run_partial"
+   "verdict": "run_ok"
   },
   "9818": {
    "feature": 200000,

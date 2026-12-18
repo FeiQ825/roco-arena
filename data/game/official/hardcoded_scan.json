@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3573,
+     "line": 3615,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"

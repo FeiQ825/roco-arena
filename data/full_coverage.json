@@ -8838,18 +8838,9 @@
   "7070290": {
    "name": "过山车",
    "marks": {
-    "partial": 1
+    "ok": 1
    },
-   "unresolved": [
-    {
-     "kind": "effect_unresolved",
-     "type": 3,
-     "param0": null,
-     "prefix": "1087",
-     "effect_id": "1087001",
-     "rule": null
-    }
-   ]
+   "unresolved": []
   },
   "7070300": {
    "name": "绞轮",
@@ -14949,18 +14940,9 @@
   "7900140": {
    "name": "effect87",
    "marks": {
-    "partial": 1
+    "ok": 1
    },
-   "unresolved": [
-    {
-     "kind": "effect_unresolved",
-     "type": 3,
-     "param0": null,
-     "prefix": "1087",
-     "effect_id": "1087001",
-     "rule": null
-    }
-   ]
+   "unresolved": []
   },
   "7900150": {
    "name": "effect88",
@@ -19633,13 +19615,6 @@
     "298034 贪吃"
    ]
   },
-  "('effect_unresolved', '1087', 3, None)": {
-   "count": 2,
-   "examples": [
-    "7070290 过山车",
-    "7900140 effect87"
-   ]
-  },
   "('effect_unresolved', '1034', 1, 1)": {
    "count": 1,
    "examples": [
@@ -19800,8 +19775,8 @@
  "summary": {
   "skills": 2094,
   "skill_marks": {
-   "ok": 2013,
-   "partial": 81
+   "ok": 2015,
+   "partial": 79
   },
   "features": 598,
   "feature_marks": {
@@ -20037,7 +20012,7 @@
   "player_extra_marks": {
    "ok": 220
   },
-  "nonplayer_partial": 81,
+  "nonplayer_partial": 79,
   "nonplayer_partial_ids": [
    "200021",
    "200045",
@@ -20059,7 +20034,6 @@
    "7000353",
    "7000354",
    "7000398",
-   "7070290",
    "7150320",
    "7180371",
    "7800551",
@@ -20115,7 +20089,6 @@
    "7880072",
    "7880075",
    "7900130",
-   "7900140",
    "7990060",
    "7990090",
    "7990100",
