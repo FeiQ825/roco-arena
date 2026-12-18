@@ -329,6 +329,8 @@ class SwitchMixin:
                              fire_hooks=False)
         # 离场 payload（普1 回血 / 加大功率能量，desc E0）
         payload = (self._turn_meta.get(side_id) or {}).get("exit_payload") or {}
+        if payload.get("inherit_positive"):
+            self._inherit_positive_buffs(side_id, cur, incoming)
         if payload.get("next_in_heal_pct"):
             healed = incoming.heal(int(incoming.max_hp * payload["next_in_heal_pct"]))
             self.log({"kind": "heal", "target": incoming.instance_id,
@@ -337,6 +339,29 @@ class SwitchMixin:
             gained = incoming.gain_energy(int(payload["next_in_energy"]))
             self.log({"kind": "energy_gained", "target": incoming.instance_id,
                       "amount": gained, "source": "next_in"})
+
+    def _inherit_positive_buffs(self, side_id: str, old, incoming) -> None:
+        """击鼓传花 7160270（E0 desc）：下个入场精灵继承自己的正向增益。"""
+        if old is None or incoming is None or old is incoming:
+            return
+        copied = 0
+        for b in list(old.active_buffs):
+            if str(getattr(b, "polarity", "")) != "positive":
+                continue
+            bdef = self.data.buffs.get(b.buff_id)
+            if not bdef:
+                continue
+            base_row = self.data.buff_bases.get(
+                str((bdef.get("buff_base_ids") or [None])[0]))
+            bufmod.apply_buff(incoming, bdef, base_row,
+                              stacks=int(getattr(b, "stacks", 1) or 1),
+                              source_uid=old.instance_id)
+            copied += 1
+        if copied:
+            self.log({"kind": "inherit_buffs_on_switch", "side": side_id,
+                      "from": old.instance_id, "to": incoming.instance_id,
+                      "count": copied,
+                      "evidence": "E0 击鼓传花 7160270"})
 
     def _process_returns(self) -> None:
         """返场（DESC_NOTE_CONF 1024，E0）：精灵离场，并立即入场。
