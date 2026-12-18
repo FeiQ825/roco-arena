@@ -214,7 +214,10 @@ class TeamService:
             # 落到默认模式校验。
             _mode_obj = None
         else:
-            _mode_obj = _mode_rules.find_mode(data, _mode_key)
+            try:
+                _mode_obj = _mode_rules.find_mode(data, _mode_key)
+            except ValueError as exc:
+                raise ValidationError(str(exc)) from exc
             if _mode_obj is None:
                 raise ValidationError(f"unknown battle mode: {mode}")
         if size is None:
@@ -721,9 +724,13 @@ class BattleService:
         key = str(mode_key or "").strip()
         if not key or key in self.DEFAULT_MODE_KEYS:
             return data.default_mode()
-        for m in data.battle_modes:
-            if str(m.get("pvp_mode_id")) == key or m.get("name_zh") == key:
-                return m
+        from .pvp import mode_rules
+        try:
+            mode = mode_rules.find_mode(data, key)
+        except ValueError as exc:
+            raise ValidationError(str(exc)) from exc
+        if mode is not None:
+            return mode
         raise ValidationError(f"unknown battle mode: {mode_key}")
 
     # PVP 平衡口径（协议 Enter 36 个面板值均为 HP effort=100、其余=50）

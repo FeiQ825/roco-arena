@@ -91,6 +91,16 @@ def pet_skill_bans(mode: dict[str, Any] | None, data) -> dict[str, set[str]]:
 # 官方 PVP_RANDOM_PET_LIBRARY_CONF（176 个基础形态，E0 数据）。
 RANDOM_PET_MODES = {"2001", "9001"}
 
+
+class AmbiguousModeError(ValueError):
+    """模式中文名对应多个 PVP_CONF 行（如极速对决 6001/7001/8001）。"""
+
+    def __init__(self, key: str, ids: list[str]):
+        self.key = key
+        self.ids = ids
+        super().__init__(
+            f"ambiguous battle mode name: {key} -> {', '.join(ids)}; use pvp_mode_id")
+
 # 排位 5001 `pvp_rank_is_open_limit_fantastic=1`：官方客户端
 # `BattleUtils.IsBanFantasticSkillInRankPvp` / `PetUtils.IsAnyPetInfoEquippedFantasticSkill`
 # 只检查 PBT_NIGHTMARE(23) / PBT_FANTASTIC(24) 血脉精灵；若其装备技能中带
@@ -204,10 +214,21 @@ def validate(mode: dict[str, Any] | None, members: list[dict],
 
 
 def find_mode(data, key: str | None) -> dict[str, Any] | None:
-    """按 pvp_mode_id / name_zh 查找 mode（找不到返回 None，不抛错）。"""
+    """按 pvp_mode_id 优先、其次唯一 name_zh 查找模式。
+
+    中文名存在重复（闪耀大赛 1001/5001、命运对决 2001/9001、极速对决 6001/7001/8001），
+    重名时抛出 AmbiguousModeError，避免静默选中第一条而换错规则。
+    """
     if not key:
         return None
+    key = str(key)
     for m in getattr(data, "battle_modes", None) or []:
-        if str(m.get("pvp_mode_id")) == str(key) or m.get("name_zh") == key:
+        if str(m.get("pvp_mode_id")) == key:
             return m
+    by_name = [m for m in (getattr(data, "battle_modes", None) or [])
+               if m.get("name_zh") == key]
+    if len(by_name) > 1:
+        raise AmbiguousModeError(key, [str(m.get("pvp_mode_id")) for m in by_name])
+    if by_name:
+        return by_name[0]
     return None

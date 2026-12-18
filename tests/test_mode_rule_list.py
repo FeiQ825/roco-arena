@@ -275,6 +275,24 @@ def test_generate_rejects_unknown_mode(client):
     assert "unknown battle mode" in r.text
 
 
+def test_ambiguous_mode_name_is_rejected(client):
+    """中文名重名（极速对决 6001/7001/8001）时必须用 pvp_mode_id，不能静默取首条。"""
+    ta = client.post("/api/teams/generate", json={"seed": 11, "size": 3}).json()
+    tb = client.post("/api/teams/generate", json={"seed": 12, "size": 3}).json()
+    r = client.post("/api/battles", json={
+        "team_a": ta["team_id"], "team_b": tb["team_id"], "seed": 2,
+        "mode": "极速对决", "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 400, r.text
+    assert "ambiguous battle mode" in r.text
+    assert "6001" in r.text and "7001" in r.text and "8001" in r.text
+
+    g = client.post("/api/teams/generate",
+                    json={"seed": 7, "mode": "极速对决"})
+    assert g.status_code == 400, g.text
+    assert "ambiguous battle mode" in g.text
+
+
 def test_random_modes_use_official_random_pet_library(client):
     """命运对决 2001 / 9001 只能从 PVP_RANDOM_PET_LIBRARY_CONF 抽精灵。"""
     from roco_arena.engine import EngineData
