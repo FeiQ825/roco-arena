@@ -178,3 +178,14 @@ def test_all_ten_pvp_modes_generate_and_start(client):
             "agent_player": "random", "agent_opponent": "random",
         })
         assert r.status_code == 201, (mid, r.text)
+
+
+def test_generate_size_defaults_to_mode_team_num(client):
+    """不传 size 时按模式人数生成；显式传错人数直接 400。"""
+    for mid, want in (("1001", 6), ("6001", 3), ("7001", 3), ("10001", 3)):
+        r = client.post("/api/teams/generate", json={"seed": 33, "mode": mid})
+        assert r.status_code == 201, (mid, r.text)
+        assert len(r.json()["members"]) == want
+    bad = client.post("/api/teams/generate",
+                      json={"seed": 33, "size": 6, "mode": "6001"})
+    assert bad.status_code == 400 and "requires 3 members" in bad.text

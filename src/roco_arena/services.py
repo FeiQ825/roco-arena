@@ -191,7 +191,7 @@ class TeamService:
             chosen.append(mid)
         return chosen[:4]
 
-    def generate(self, seed: int, size: int = 6, name: str | None = None,
+    def generate(self, seed: int, size: int | None = None, name: str | None = None,
                  magic_skill: str | None = None,
                  config_id: str | None = None,
                  mode: str | None = None) -> dict:
@@ -203,10 +203,22 @@ class TeamService:
         - 技能：PetSkillIndex.move_pool_ids，且能在官方 SKILL_CONF 找到；
         - 特性：该形态 PETBASE.pet_feature（默认合法特性）。
         """
-        if not 1 <= size <= 6:
-            raise ValidationError("team size must be 1..6")
         rng = random.Random(seed)
         data = self._engine_data()
+        from .pvp import mode_rules as _mode_rules
+        _mode_obj = _mode_rules.find_mode(data, mode)
+        if size is None:
+            # 未显式指定 size 时跟随模式 team_num（3v3/6v6），避免生成一个
+            # 走不到开战的队伍（旧 API 默认 6 人，6001 等模式会 400）。
+            size = int((_mode_obj or {}).get("team_num") or 6)
+        size = int(size)
+        if not 1 <= size <= 6:
+            raise ValidationError("team size must be 1..6")
+        _mode_team = int((_mode_obj or {}).get("team_num") or 0)
+        if _mode_team and size != _mode_team:
+            _mode_name = (_mode_obj or {}).get("name_zh") or (_mode_obj or {}).get("pvp_mode_id")
+            raise ValidationError(
+                f"{_mode_name} requires {_mode_team} members, got {size}")
         from .pvp.config import DEFAULT_CONFIG_ID, load_config
         pvp_config = load_config(config_id or DEFAULT_CONFIG_ID)
         chosen_magic = self._validate_magic(magic_skill, pvp_config=pvp_config)
@@ -237,8 +249,6 @@ class TeamService:
             # 进化之力只能对 1041001 可进化形态使用；自动队直接只从中抽
             candidates = [c for c in candidates if pm.can_evolve(data, c[1])]
         # 模式阵容限制（PVP_CONF.rule_list）：rule1 可携带池 / rule3 血脉
-        from .pvp import mode_rules as _mode_rules
-        _mode_obj = _mode_rules.find_mode(data, mode)
         _rules = _mode_rules.parse(_mode_obj)
         _bans = _mode_rules.pet_skill_bans(_mode_obj, data)
         if _bans:

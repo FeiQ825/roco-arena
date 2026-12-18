@@ -64,7 +64,7 @@ class TeamIn(BaseModel):
 
 class GenerateIn(BaseModel):
     seed: int = 1
-    size: int = 6
+    size: int | None = None       # None：按 mode.team_num（缺省 6）自动决定
     name: str | None = None
     magic_skill: str | None = None
     config_id: str | None = None
