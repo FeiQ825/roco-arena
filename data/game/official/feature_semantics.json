@@ -6,12 +6,12 @@
  "summary": {
   "features": 598,
   "reachable": 265,
-  "reachable_covered": 264,
-  "reachable_verified": 184,
+  "reachable_covered": 265,
+  "reachable_verified": 185,
   "reachable_family_verified": 17,
   "reachable_numeric_verified": 63,
   "reachable_order_only": 0,
-  "reachable_narrative": 1,
+  "reachable_narrative": 0,
   "reachable_missing": 0,
   "unreachable": 333,
   "unreachable_reasons": {
@@ -16755,16 +16755,16 @@
     "3741"
    ],
    "numeric": false,
-   "mechanical": false,
+   "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     92
    ],
-   "status": "narrative",
-   "semantic": "narrative",
+   "status": "covered",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
