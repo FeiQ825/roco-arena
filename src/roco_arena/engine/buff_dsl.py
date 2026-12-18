@@ -84,6 +84,13 @@ class BuffDsl:
         """
         done = 0
         for buff in list(getattr(owner, "active_buffs", [])):
+            # 冥暗诅咒 7170370：20173820（trigger_type=60）表示「下回合末」，
+            # 持续 2 回合：挂载当回合 remaining_turns=2 时不触发，下一回合末
+            # 递减到 1 后执行 ref 20173830（+3 能量），再下一回合到期移除。
+            if (buff.buff_id == "20173820"
+                    and getattr(buff, "remaining_turns", None) is not None
+                    and int(buff.remaining_turns) > 1):
+                continue
             for order, base in self._by_buff.get(buff.buff_id) or []:
                 sch = self.schemas.get(str(order))
                 if not sch or sch.get("mode") != MODE_INSTANT:

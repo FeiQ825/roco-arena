@@ -986,6 +986,21 @@ class FeatureRuntime:
         enemy = state.sides[state.opponent_of(side_id)].active
 
         # ② 持有 buff 的 tt=7 base → param[0] 效果引用
+        one_time_done: list[str] = []
+
+        def mark_one_time(buff) -> None:
+            bd = data.buffs.get(buff.buff_id) or {}
+            for red in bd.get("buff_group_reduce") or []:
+                rp = red.get("reduce_param") or []
+                try:
+                    if int(red.get("reduce_type") or 0) != 13 or not rp:
+                        continue
+                    if int(rp[0] or 0) != 999:
+                        one_time_done.append(buff.buff_id)
+                        return
+                except (TypeError, ValueError):
+                    continue
+
         for b in cur.active_buffs:
             bdef = data.buffs.get(b.buff_id)
             if not bdef:
@@ -1026,6 +1041,7 @@ class FeatureRuntime:
                         for _ in range(times):
                             self.resolver.resolve(ctx, [{"effect_id": er}],
                                                   moment=None)
+                        mark_one_time(b)
                     continue
                 # 280/281 个 tt=7 base 有多组参数：逐组找 effect 引用（旧实现只读第 0 组）
                 refs = []
@@ -1038,6 +1054,14 @@ class FeatureRuntime:
                         self.engine.log({"kind": "buff_turn_end_effect", "side": side_id,
                                          "buff_id": b.buff_id, "effect_id": str(er)})
                         self.resolver.resolve(ctx, [{"effect_id": er}])
+                        mark_one_time(b)
+
+        for bid in dict.fromkeys(one_time_done):
+            if bufmod.get_buff(cur, bid) is not None:
+                bufmod.remove_buff(cur, bid)
+                self.engine.log({"kind": "buff_one_time_consumed",
+                                 "side": side_id, "buff_id": bid,
+                                 "evidence": "E0 buff_group_reduce 13 一次性载体"})
 
         feature = self.feature_of(cur)
         if not feature:
