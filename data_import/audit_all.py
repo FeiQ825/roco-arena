@@ -37,6 +37,8 @@ def _p(rel: str) -> Path:
 
 
 STEPS: list[Step] = [
+    Step("精灵技能池/血脉", "data_import/import_pet_skill_pools.py",
+         (OFFICIAL / "pet_skill_pools.json",)),
     Step("desc→表（传动/巧变）", "data_import/extract_desc_tables.py",
          (OFFICIAL / "gearshift.yaml", OFFICIAL / "qiaobian.yaml")),
     Step("玩家魔法/随机技能", "data_import/import_player_magic.py",
