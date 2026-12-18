@@ -429,8 +429,9 @@ def energy_cost_add(data: EngineData, actor: CombatantState, move) -> int:
             if mode == 2:
                 # mode=2 是「设为固定值」，由 energy_cost_override 处理，不当加算
                 continue
+            # 同一 base 在 buff_base_ids 里重复 = 层数（思维之盾 20320271
+            # = 2032027×5 → 全技能能耗 -5；安眠/留学生同族），不能 break 只算一层。
             add += grp[3] * max(1, b.stacks)
-            break
     return add
 
 

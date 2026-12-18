@@ -7,10 +7,10 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 162,
+  "reachable_verified": 165,
   "reachable_family_verified": 18,
-  "reachable_numeric_verified": 71,
-  "reachable_order_only": 13,
+  "reachable_numeric_verified": 70,
+  "reachable_order_only": 11,
   "reachable_narrative": 1,
   "reachable_missing": 0,
   "unreachable": 333,
@@ -27,14 +27,12 @@
   "200137",
   "200165",
   "200220",
-  "200247",
   "200272",
   "200287",
   "200290",
   "280010",
   "280017",
-  "280035",
-  "280039"
+  "280035"
  ],
  "unreachable_ids": {
   "hidden_placeholder": [
@@ -13290,14 +13288,14 @@
    "numeric": false,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     67
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -13342,14 +13340,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     67
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -21048,14 +21046,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     35
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
