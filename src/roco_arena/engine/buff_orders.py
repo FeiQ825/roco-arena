@@ -3685,8 +3685,12 @@ def order40_watch_rules(data: EngineData, owner: CombatantState) -> list[dict]:
             continue
         if per <= 0:
             continue
-        watch = [str(v) for v in groups[0] if isinstance(v, int)]
-        payloads = _payload_of(base)
+        watch = [str(v) for v in groups[0] if isinstance(v, int) and v]
+        # payload 只取第 3 组；_payload_of 会把 watch 列表也扫进来，
+        # 曾导致 200243 的 35 个覆盖 buff 被当成 payload 清空。
+        payloads = [str(v) for v in groups[2]
+                    if isinstance(v, int)
+                    and (str(v) in data.buffs or str(v) in data.effects)]
         if watch and payloads:
             out.append({"watch": watch, "per": per, "target": target,
                         "payloads": payloads, "base_id": str(base.get("id"))})
@@ -3765,8 +3769,8 @@ def target_buff_power_bp(data: EngineData, actor: CombatantState,
         groups = [(p.get("params") or []) for p in base.get("buffbase_param") or []]
         if len(groups) < 11:
             continue
-        watch = [str(v) for v in groups[3] if isinstance(v, int)]
-        if not watch or target is None:
+        watch = [str(v) for v in groups[3] if isinstance(v, int) and v]
+        if target is None:
             continue
         try:
             per = int((groups[10] or [0])[0] or 0)
@@ -3774,9 +3778,23 @@ def target_buff_power_bp(data: EngineData, actor: CombatantState,
             per = 0
         if per <= 0:
             continue
-        stacks = sum(int(getattr(b, "stacks", 1) or 1)
-                     for b in getattr(target, "active_buffs", []) or []
-                     if b.buff_id in watch)
+        if watch:
+            stacks = sum(int(getattr(b, "stacks", 1) or 1)
+                         for b in getattr(target, "active_buffs", []) or []
+                         if b.buff_id in watch)
+        else:
+            # 变形活画 200243：2063008 第 3 组为空，组 4=2 / 组 7=1 / 组 9=2
+            # 表示「敌方全部正向增益层数」；空 watch 的其它形态不猜。
+            shape_ok = (len(groups) > 9
+                        and int((groups[4] or [0])[0] or 0) == 2
+                        and int((groups[7] or [0])[0] or 0) == 1
+                        and int((groups[9] or [0])[0] or 0) == 2)
+            if not shape_ok:
+                continue
+            stacks = sum(int(getattr(b, "stacks", 1) or 1)
+                         for b in getattr(target, "active_buffs", []) or []
+                         if str((data.buffs.get(str(b.buff_id)) or {})
+                                .get("polarity") or "") == "positive")
         bp += stacks * per
     return bp
 

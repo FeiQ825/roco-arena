@@ -121,7 +121,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2430,
+     "line": 2431,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -129,7 +129,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3386,
+     "line": 3437,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -137,7 +137,7 @@
     },
     {
      "file": "turn.py",
-     "line": 1064,
+     "line": 1065,
      "code": "pay = int(actor.max_hp * conv_bp / 10000) * missing",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -145,7 +145,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2449,
+     "line": 2450,
      "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -153,7 +153,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2443,
+     "line": 2444,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"

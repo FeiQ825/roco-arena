@@ -900,6 +900,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         enemy_side = self.state.sides[enemy_side_id]
         actor = side.active
         enemy = enemy_side.active
+        self._refresh_dynamic_ability_buffs()
 
         if action.kind == "magic":
             return self._execute_magic(side_id, enemy_side_id, action)
@@ -2688,9 +2689,55 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                           "evidence": "E0 截拳 desc"})
         return Action("wait")
 
+    # ---------------- 行动时动态属性（变形活画 200243） ----------------
+    def _refresh_dynamic_ability_buffs(self) -> None:
+        """变形活画 200243：敌方每有 1 层正向增益 → 自己 20011595（速度+5）。
+
+        数据链：order40 2040101（target=2 敌方正向增益）→ 20011596 标记 →
+        order40 2040099（target=4）→ 20011595。这里按 E0 desc 直接同步最终
+        速度 buff 层数，威力部分由 order63 2063008 在伤害前动态计数。
+        """
+        from . import buffs as _bm_dyn
+        from .effects import apply_stat_attrs, stat_attrs_of
+        for sid in self.state.side_ids():
+            cur = self.state.sides[sid].active
+            if cur is None or not cur.is_alive():
+                continue
+            if str(self._fid(self.data, cur) or "") != "200243":
+                continue
+            enemy = self.state.sides[self.state.opponent_of(sid)].active
+            n = sum(int(getattr(b, "stacks", 1) or 1)
+                    for b in getattr(enemy, "active_buffs", []) or []
+                    if str((self.data.buffs.get(str(b.buff_id)) or {})
+                           .get("polarity") or "") == "positive")
+            inst = _bm_dyn.get_buff(cur, "20011595")
+            have = int(getattr(inst, "stacks", 0) or 0) if inst else 0
+            if have == n:
+                continue
+            bdef = self.data.buffs.get("20011595")
+            if not bdef:
+                continue
+            delta = n - have
+            base = self.data.buff_bases.get(
+                str((bdef.get("buff_base_ids") or [None])[0]))
+            if delta > 0:
+                _bm_dyn.apply_buff(cur, bdef, base, stacks=delta,
+                                   source_uid=cur.instance_id)
+            elif n <= 0:
+                _bm_dyn.remove_buff(cur, "20011595")
+            else:
+                inst.stacks = n
+            apply_stat_attrs(cur, stat_attrs_of(self.data, bdef),
+                             stacks=abs(delta), sign=1 if delta > 0 else -1)
+            self.log({"kind": "dynamic_ability_buff", "side": sid,
+                      "target": cur.instance_id, "buff_id": "20011595",
+                      "stacks": n, "enemy_positive_layers": n,
+                      "evidence": "E0 变形活画 200243 desc"})
+
     # ---------------- 脱离（desc_id=1003，leave.yaml E0 锚定） ----------------
     def _determine_order(self, side_a: str, action_a: Action,
                          side_b: str, action_b: Action):
+        self._refresh_dynamic_ability_buffs()
         pa = self.state.sides[side_a].active
         pb = self.state.sides[side_b].active
         pri_a = self._priority(side_a, action_a, pa, pb)
@@ -2812,6 +2859,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                           "evidence": "E0 order158 参数位 + desc"})
             # order 40：目标=敌方（宇宙之眼）/ 目标=2（海象冰屋：自己赋予的冻结层数）
             enemy = st.sides[st.opponent_of(sid)].active
+            # 变形活画 200243 的 order40 链在行动时由 _refresh_dynamic_ability_buffs
+            # 动态同步速度；破坏攻击顺序的 turn-end 刷新跳过，避免覆盖临时层数。
+            if str(self._fid(self.data, cur) or "") == "200243":
+                continue
             for rule in _bo.order40_watch_rules(self.data, cur):
                 if rule.get("target") == 2:
                     total = int(cur.ability_state.get("freeze_given", 0) or 0) \
