@@ -267,6 +267,14 @@ def test_generate_size_defaults_to_mode_team_num(client):
     assert bad.status_code == 400 and "requires 3 members" in bad.text
 
 
+def test_generate_rejects_unknown_mode(client):
+    """拼错 mode 时不能静默按默认模式生成队伍，否则开战才 400。"""
+    r = client.post("/api/teams/generate",
+                    json={"seed": 1, "size": 3, "mode": "9999"})
+    assert r.status_code == 400, r.text
+    assert "unknown battle mode" in r.text
+
+
 def test_random_modes_use_official_random_pet_library(client):
     """命运对决 2001 / 9001 只能从 PVP_RANDOM_PET_LIBRARY_CONF 抽精灵。"""
     from roco_arena.engine import EngineData

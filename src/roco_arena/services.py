@@ -14,6 +14,7 @@ from .engine.state import BattleState, CombatantState, FieldState, SideState
 
 NATURES = [n.name_zh for n in load_natures()[0].values()]
 STAT_KEYS = ("hp", "atk", "def", "spatk", "spdef", "speed")
+_DEFAULT_MODE_KEYS = ("pvp_ranked", "ranked", "default")
 
 
 class ValidationError(ValueError):
@@ -206,7 +207,16 @@ class TeamService:
         rng = random.Random(seed)
         data = self._engine_data()
         from .pvp import mode_rules as _mode_rules
-        _mode_obj = _mode_rules.find_mode(data, mode)
+        _mode_key = str(mode or "").strip()
+        if not _mode_key or _mode_key in _DEFAULT_MODE_KEYS:
+            # 未指定/默认别名：保持“通用生成”语义（不套具体模式 team_num/限制），
+            # 这样测试与调用方仍可生成任意 1..6 人队；真正开战再由 BattleService
+            # 落到默认模式校验。
+            _mode_obj = None
+        else:
+            _mode_obj = _mode_rules.find_mode(data, _mode_key)
+            if _mode_obj is None:
+                raise ValidationError(f"unknown battle mode: {mode}")
         if size is None:
             # 未显式指定 size 时跟随模式 team_num（3v3/6v6），避免生成一个
             # 走不到开战的队伍（旧 API 默认 6 人，6001 等模式会 400）。
@@ -700,7 +710,7 @@ class BattleService:
 
     # ---- helpers ----
     # 缺省模式别名：API/CLI 不传 mode 或传 ranked/pvp_ranked 时走默认模式（闪耀大赛）
-    DEFAULT_MODE_KEYS = ("pvp_ranked", "ranked", "default")
+    DEFAULT_MODE_KEYS = _DEFAULT_MODE_KEYS
 
     def _resolve_mode(self, mode_key: str) -> dict:
         """按 pvp_mode_id / name_zh 取模式；缺省别名走默认模式，拼错直接报错。
