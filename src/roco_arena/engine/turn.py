@@ -332,6 +332,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         data91 = _bo91.order91_combo_bonus(self.data, actor, enemy, move)
         if data91:
             extra += data91
+        # order 108 属性码 3：身上实际挂载的连击 buff（嫁祸 21080150 ×6）
+        extra += _bo45.order108_combo_add(self.data, actor)
         pb = actor_mod.get("combo_per_buff")
         if pb and not data91:
             b = next((x for x in actor.active_buffs
@@ -1154,6 +1156,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                       if ci < len(ch_row.get("fork_text") or []) else None,
                       "kind_of": choice_meta.get("kind")})
 
+        # order 23「技能使用时」payload（trigger_type=12，p8=0）：嫁祸的
+        # 连击 buff、生命戏法的代价/威力需要在段数与伤害前生效。
+        self.features.order23_skill_triggers(side_id, move, phase="pre_action")
+
         # 连击段数（desc_id=3005 连击数 + 1032xxx 基础段数）
         segments = max(segments, self._total_segments(actor, enemy, move))
 
@@ -1495,6 +1501,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 self.log({"kind": "order93_focus_decay", "side": side_id,
                           "target": actor.instance_id, "stacks": _left14,
                           "evidence": "E0 280014 desc 每次行动后-20%"})
+        # 本回合使用的连击 buff 已参与段数计算，按 BRT_SKILL 消耗 1 层
+        self._consume_skill_combo_buffs(actor)
         # 生命格 / 强制换人
         winner = self._after_action_faint(side_id, enemy_side_id)
         if winner:
@@ -1598,6 +1606,33 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             bufmod.apply_buff(actor, mark_bdef, mark_bbase, stacks=int(gain),
                               source_uid=enemy.instance_id)
             self.log({"kind": "star_fall_gain", "side": side_id, "stacks": int(gain)})
+
+    def _consume_skill_combo_buffs(self, actor: CombatantState) -> None:
+        """BRT_SKILL（reduce_type=12）连击 buff：行动后消耗 1 层。"""
+        from . import buffs as _bufmod
+        for b in list(getattr(actor, "active_buffs", []) or []):
+            bdef = self.data.buffs.get(b.buff_id)
+            if not bdef:
+                continue
+            if not any(int(r.get("reduce_type") or 0) == 12
+                       for r in (bdef.get("buff_group_reduce") or [])):
+                continue
+            has_combo = False
+            for bid in bdef.get("buff_base_ids") or []:
+                base = self.data.buff_bases.get(str(bid))
+                if not base or int(base.get("buffbase_order") or 0) != 108:
+                    continue
+                groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+                if groups and groups[0] and int(groups[0][0] or 0) == 3:
+                    has_combo = True
+                    break
+            if not has_combo:
+                continue
+            used = int(b.stacks or 0)
+            _bufmod.remove_buff(actor, b.buff_id)
+            self.log({"kind": "combo_buff_consumed", "target": actor.instance_id,
+                      "buff_id": b.buff_id, "stacks": used,
+                      "evidence": "E0 order108 属性码3 + BRT_SKILL(12)"})
 
     def _after_action_faint(self, actor_side: str, enemy_side: str) -> str | None:
         for sid in (enemy_side, actor_side):

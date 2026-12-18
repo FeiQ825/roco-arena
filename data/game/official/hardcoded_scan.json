@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3208,
+     "line": 3228,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -121,7 +121,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2288,
+     "line": 2323,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -129,7 +129,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3244,
+     "line": 3279,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -137,7 +137,7 @@
     },
     {
      "file": "turn.py",
-     "line": 1059,
+     "line": 1061,
      "code": "pay = int(actor.max_hp * conv_bp / 10000) * missing",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -145,7 +145,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2307,
+     "line": 2342,
      "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -153,7 +153,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2301,
+     "line": 2336,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -184,7 +184,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 929,
+     "line": 935,
      "code": "ORDER_RELAY = 10",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -192,7 +192,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 1736,
+     "line": 1742,
      "code": "if len(groups) < 10:",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -200,7 +200,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 1813,
+     "line": 1819,
      "code": "\"per_energy_power\": 10 if ENERGY_SCALE_POWER in payloads else 0}",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -208,7 +208,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 1842,
+     "line": 1848,
      "code": "return energy * 10      # desc E0：每有1能量，本次技能威力+10",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -216,7 +216,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2774,
+     "line": 2794,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -256,7 +256,7 @@
     },
     {
      "file": "turn.py",
-     "line": 758,
+     "line": 760,
      "code": "if not freeze or int(getattr(freeze, \"stacks\", 0) or 0) < 10:",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -350,7 +350,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 2267,
+     "line": 2273,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"
@@ -358,7 +358,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2272,
+     "line": 2278,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"
@@ -373,7 +373,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 820,
+     "line": 826,
      "code": "ORDER_MULTIPLE_NUM = 45",
      "official": [
       "ATTR_GLOBAL_CONFIG:phy_dam_level_mag / spe_dam_level_mag"

@@ -169,8 +169,11 @@ def test_jiahuo_applies_combo_buff_once(data):
     b = _pet(data, "b", speed=10)
     st, eng = _battle(data, a, b)
     eng.step(Action("move", move_slot=0), Action("gather"))
-    combo = bufmod.get_buff(a, "21080150")
-    assert combo is not None and combo.stacks == 6
+    used = [e for e in st.events if e["kind"] == "move_used"][0]
+    assert used["segments"] == 7            # 1 基础段 + 6 层嫁祸连击
+    assert bufmod.get_buff(a, "21080150") is None
+    consumed = [e for e in st.events if e["kind"] == "combo_buff_consumed"]
+    assert consumed and consumed[0]["stacks"] == 6
     assert len([e for e in st.events if e["kind"] == "order23_payload_triggered"
                 and e.get("feature_id") == "200143"]) == 1
 

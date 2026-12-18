@@ -674,7 +674,13 @@ def order23_payload_rules(data: EngineData, actor: CombatantState, move,
             continue
         p8 = int((groups[8] or [0])[0] or 0) if len(groups) > 8 else 0
         p9 = int((groups[9] or [0])[0] or 0) if len(groups) > 9 else 0
-        if p8 == 3:
+        trigger_type = int(base.get("trigger_type") or 0)
+        if trigger_type == 12 and p8 == 0:
+            # 「技能使用时」入口（嫁祸/生命戏法/过载）：在连击段数计算前结算，
+            # 这样施加的连击/属性/生命代价能影响本次技能。
+            if phase != "pre_action":
+                continue
+        elif p8 == 3:
             if phase != "pre_attack":
                 continue
         else:
@@ -2571,6 +2577,20 @@ def order108_power_add(data: EngineData, actor: CombatantState) -> tuple[int, in
         else:
             flat += val * n
     return flat, bp
+
+
+def order108_combo_add(data: EngineData, actor: CombatantState) -> int:
+    """属性码 3 的连击数修正（嫁祸 21080150 / 自由飘 21080151 等）。
+
+    mode=1 为平加；层数 × 数值。BRT_SKILL（reduce_type=12）由回合层在
+    本次行动后消耗 1 层，避免跨回合无限累计。
+    """
+    total = 0
+    for attr, mode, val, n in _order108_entries(data, actor):
+        if attr != COMBO_ATTR_CODE or mode != 1:
+            continue
+        total += val * n
+    return total
 
 
 # ---------------- 天气条件增益族（order 39）----------------
