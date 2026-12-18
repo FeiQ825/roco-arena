@@ -1441,19 +1441,24 @@ ORDER_BURST = 93
 _BURST_POWER, _BURST_COST = 1, 2
 
 
-def _burst_rows(data: EngineData, actor: CombatantState, move):
+def _burst_groups(data: EngineData, actor: CombatantState, move):
     for base in _bases_of(data, actor, ORDER_BURST):
         grp = [(bp.get("params") or [None])[0]
                for bp in base.get("buffbase_param") or []]
         if len(grp) < 6:
             continue
-        elem, skill_id, kind, val = grp[0], grp[3], grp[4], grp[5]
+        elem, skill_id = grp[0], grp[3]
         if elem not in (0, None):
             if data.element_zh2code.get(move.element or "") != elem:
                 continue
         if skill_id not in (0, None) and str(skill_id) != move.skill_id:
             continue
-        yield kind, val
+        yield grp
+
+
+def _burst_rows(data: EngineData, actor: CombatantState, move):
+    for grp in _burst_groups(data, actor, move):
+        yield grp[4], grp[5]
 
 
 def burst_power_add(data: EngineData, actor: CombatantState, move) -> int:
@@ -1513,6 +1518,31 @@ def burst_use_count_add(data: EngineData, actor: CombatantState, move) -> int:
         if kind == 4 and isinstance(val, int) and val:
             total += _burst_payload_use_count(data, val)
     return total
+
+
+def burst_payload_buffs(data: EngineData, actor: CombatantState,
+                        move) -> list[tuple[str, int]]:
+    """order 93 类型 4：迸发施加的非使用次数 buff payload。
+
+    E0 锚点：超负荷 200278/288177「攻击技能获得迸发：敌方获得全技能能耗+1」
+    → 2093014(base 2093014 kind4 payload 20320240,[target=3])。
+    """
+    if burst_left(actor) <= 0:
+        return []
+    out: list[tuple[str, int]] = []
+    for grp in _burst_groups(data, actor, move):
+        if grp[4] != 4 or not isinstance(grp[5], int) or not grp[5]:
+            continue
+        pid = str(grp[5])
+        if pid not in data.buffs:
+            continue
+        if _burst_payload_use_count(data, grp[5]):
+            continue                    # 使用次数+1 由 burst_use_count_add 处理
+        target_code = grp[8] if len(grp) > 8 and isinstance(grp[8], int) else 0
+        if target_code == 3 and not move.is_attack():
+            continue                    # 超负荷仅攻击技能
+        out.append((pid, target_code))
+    return out
 
 
 # ---------------- 监视 buff 触发族（order 63 静态判定）----------------

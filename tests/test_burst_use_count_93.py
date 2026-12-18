@@ -60,3 +60,25 @@ def test_burst_use_count_with_continuous_load_extends_twice(data):
     eng.step(Action("move", move_slot=0), Action("gather"))
     assert a.move_slots[0].use_count == 4
     assert a.ability_state.get("burst_left") == 0
+
+
+def test_overload_200278_burst_gives_enemy_cost_up_only_once(data):
+    """超负荷 200278：攻击技能迸发使敌方全技能能耗+1（order93 kind4 payload）。"""
+    import roco_arena.engine.buffs as bm
+    a = make_pet(data, SPECIES_NO_FEATURE, "a", ["7130100"], hp=5000,
+                 energy=10, ability_id="200278")
+    b = make_pet(data, SPECIES_NO_FEATURE, "b", [PLAIN], hp=50000, energy=10)
+    st, eng = make_battle(data, a, b)
+    assert a.ability_state.get("burst_left") == 1
+    assert eng._energy_cost(b, data.moves[PLAIN], b.move_slots[0]) == 0
+
+    eng.step(Action("move", move_slot=0), Action("gather"))
+    inst = bm.get_buff(b, "20320240")
+    assert inst is not None and inst.stacks == 1
+    assert eng._energy_cost(b, data.moves[PLAIN], b.move_slots[0]) == 1
+    assert any(e.get("kind") == "order93_burst_payload"
+               and e.get("buff_id") == "20320240" for e in st.events)
+
+    # 迸发已消耗，第二次使用不再叠加
+    eng.step(Action("move", move_slot=0), Action("gather"))
+    assert bm.get_buff(b, "20320240").stacks == 1

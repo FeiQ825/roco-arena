@@ -854,6 +854,28 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                       "target": scope,
                       "evidence": "E0 desc_id=3019 选择分支"})
 
+    def _apply_burst_payloads(self, side_id: str, enemy_side_id: str,
+                              actor: CombatantState, enemy: CombatantState,
+                              move) -> None:
+        """order 93 kind=4 迸发 payload buff（超负荷：敌方全技能能耗+1）。"""
+        from . import buff_orders as _bo
+        for pid, target_code in _bo.burst_payload_buffs(
+                self.data, actor, move):
+            target = enemy if target_code == 3 else actor
+            if target is None or not target.is_alive():
+                continue
+            bdef = self.data.buffs.get(pid)
+            if not bdef:
+                continue
+            base = self.data.buff_bases.get(
+                str((bdef.get("buff_base_ids") or [None])[0]))
+            bufmod.apply_buff(target, bdef, base, stacks=1,
+                              source_uid=actor.instance_id)
+            self.log({"kind": "order93_burst_payload", "side": side_id,
+                      "skill": move.skill_id, "target": target.instance_id,
+                      "buff_id": pid, "target_code": target_code,
+                      "evidence": "E0 order93 kind4 payload"})
+
     def _apply_order64_payloads(self, ctx, side_id: str,
                                 enemy_side_id: str, move,
                                 damage_result=None) -> None:
@@ -1381,6 +1403,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # order 64 op3 附加 payload（奉献随机收益：中毒/吸血）
         self._apply_order64_payloads(ectx, side_id, enemy_side_id, move,
                                      damage_result=last_result)
+        # order 93 kind=4 迸发 payload（超负荷：敌方全技能能耗+1）
+        self._apply_burst_payloads(side_id, enemy_side_id, actor, enemy, move)
         # 电子音乐 200303：雷鸣天气 + 电系技能 → 敌方获得引电
         if (damage > 0
                 and str(self._fid(self.data, actor) or "") == "200303"
