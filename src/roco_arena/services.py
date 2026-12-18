@@ -95,6 +95,28 @@ def _move_from_db(conn, move_id: str, data, pool: list[str] | None = None):
     )
 
 
+def blood_skill_allowed(data, petbase_id: str, bloodline: int, skill_id: str) -> bool:
+    """普通 1..18 系血脉只能携带对应系的 blood_skill_*。
+
+    LEVEL_SKILL_CONF 的 18 个 blood_skill_COMMON/GRASS/... 字段是「按当前血脉
+    可学习」的血脉技能；`PetUtils.GetSkillBloodData(blood_id, LevelSkillConf)`
+    每次只返回当前血脉对应那一条，`GetHelpPetEquipSkills` 也只自动加入这一条。
+    19..24 特殊血脉（首领/巨兽/污染/奇异等）不走该映射，保持原口径。
+    """
+    try:
+        blood = int(bloodline or 0)
+    except (TypeError, ValueError):
+        return True
+    if not 1 <= blood <= 18:
+        return True
+    bmap = (getattr(data, "pet_blood_skills", {}) or {}).get(str(petbase_id)) or {}
+    blood_ids = {str(v) for v in bmap.values() if v}
+    sid = str(skill_id)
+    if sid not in blood_ids:
+        return True
+    return sid == str(bmap.get(str(blood)) or "")
+
+
 class TeamService:
     def __init__(self, conn: sqlite3.Connection, data=None):
         self.conn = conn
@@ -321,6 +343,9 @@ class TeamService:
             raise ValidationError(f"only {len(chosen)} legal evolution chains available")
         members = []
         for sid, pb, sp, usable in chosen:
+            bloodline = rng.choice(_blood_pool)
+            usable = [u for u in usable
+                      if blood_skill_allowed(data, pb, bloodline, u[0])]
             damaging = [u for u in usable
                         if (u[2].power_params and (u[2].power_params[0] or 0) > 0)]
             picked: list[tuple] = []
@@ -360,7 +385,7 @@ class TeamService:
                            "special_attack": rng.randint(0, 50),
                            "special_defense": rng.randint(0, 50),
                            "speed": rng.randint(0, 50)},
-                "bloodline_id": rng.choice(_blood_pool),
+                "bloodline_id": bloodline,
                 "ability_id": str(row.get("pet_feature") or "") or None,
                 "moves": [u[1] for u in picked[:4]],
                 "weight_kg": weight, "height_m": height,
@@ -443,6 +468,11 @@ class TeamService:
             if int(pb_row.get("legal_petbase") or 0) != 1:
                 raise ValidationError(
                     f"{sp['name_zh']}: not a legal PVP form (petbase={pb_id})")
+            try:
+                bloodline = int(m.get("bloodline_id") or m.get("blood_id") or 0)
+            except (TypeError, ValueError):
+                raise ValidationError(
+                    f"{sp['name_zh']}: invalid bloodline {m.get('bloodline_id')}") from None
             chain = evo.get(pb_id) or sp["evolution_chain_id"] or sp["id"]
             if chain in chains:
                 raise ValidationError(f"duplicate evolution chain: {chain}")
@@ -474,6 +504,11 @@ class TeamService:
                     if str(resolved.skill_id) not in learnable:
                         raise ValidationError(
                             f"{sp['name_zh']} cannot learn {mid} (official pool)")
+                    if not blood_skill_allowed(engine_data, pb_id, bloodline,
+                                               resolved.skill_id):
+                        raise ValidationError(
+                            f"{sp['name_zh']}: 血脉技能 {resolved.skill_id} 与血脉 "
+                            f"{bloodline} 不匹配")
                 elif str(mid) not in learnable:
                     raise ValidationError(
                         f"{sp['name_zh']} cannot learn {mid} (official pool)")
