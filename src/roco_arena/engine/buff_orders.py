@@ -147,7 +147,6 @@ def _strength_rows(data: EngineData, actor: CombatantState) -> list[tuple[list[A
                 ps = bp.get("params") or []
                 grp.append(ps[0] if len(ps) == 1 else list(ps))
             out.append((grp, max(1, b.stacks)))
-            break
     return out
 
 

@@ -90,3 +90,24 @@ def test_qiming_turns_bug_skill_into_chirp_and_boosts_power(data):
     eng.step(Action("move", move_slot=0), Action("gather"))
     dmg = [e for e in st.events if e["kind"] == "damage_dealt"][-1]
     assert dmg["power"] == pytest.approx(35.0)   # 15 + 齐鸣 20
+
+
+def test_huandie_200287_multi_base_power_and_qiaobian(data):
+    """换碟 200287：同一 buff 的多个 order64 base 都要生效（威力+20 与巧变）。"""
+    a = CombatantState(
+        instance_id="a", species_id="3730", name="音碟吼", level=60,
+        elements=["机械"], ability_id="200287",
+        base_stats=StatBlock(hp=1000, atk=100, defense=100,
+                             spatk=100, spdef=100, speed=200),
+        hp=1000, max_hp=1000, energy=10, max_energy=10,
+        move_slots=[MoveSlot(data.moves["7070130"], 0),
+                    MoveSlot(data.moves["7070330"], 1)],
+    )
+    b = _pet(data, "b", "none", "7020360")
+    st, eng = _battle(data, a, b)
+    assert bo.skill_power_add(data, a, data.moves["7070130"]) == 20
+    assert bo.skill_power_add(data, a, data.moves["7070330"]) == 20
+    eng.step(Action("move", move_slot=0), Action("gather"))
+    q = [e for e in st.events if e["kind"] == "qiaobian"]
+    assert q and q[0]["from"] == "7070130" and q[0]["pool_id"] == 18
+    assert a.move_slots[0].move.element == "机械"
