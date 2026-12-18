@@ -75,8 +75,13 @@ class BuffDsl:
 
     def run_instant(self, owner: CombatantState, enemy: CombatantState,
                     log: Callable[[dict], None],
-                    effect_exec: Callable[[str], None] | None = None) -> int:
-        """即时族（order 17 等）：持有者身上每个匹配 buff 执行一次。"""
+                    effect_exec: Callable[..., None] | None = None,
+                    state=None, side_id: str | None = None) -> int:
+        """即时族（order 17 等）：持有者身上每个匹配 buff 执行一次。
+
+        state/side_id 供目标选择器（order17 第 3 组=100：己方场下能量最少的精灵）
+        读取队伍；缺省时该选择器无目标（记 dsl_selector_no_target）。
+        """
         done = 0
         for buff in list(getattr(owner, "active_buffs", [])):
             for order, base in self._by_buff.get(buff.buff_id) or []:
@@ -88,7 +93,8 @@ class BuffDsl:
                 for op in sch.get("ops") or []:
                     if op.get("op") == "apply_ref":
                         done += self._op_apply_ref(op, base, buff, owner, enemy,
-                                                   log, effect_exec)
+                                                   log, effect_exec,
+                                                   state=state, side_id=side_id)
         return done
 
     def _sources(self, owner: CombatantState) -> list:
@@ -242,15 +248,30 @@ class BuffDsl:
     # ---------- 原子操作 ----------
 
     def _op_apply_ref(self, op: dict, base: dict, buff, owner, enemy,
-                      log, effect_exec) -> int:
+                      log, effect_exec, state=None, side_id: str | None = None) -> int:
         grp = [(p.get("params") or []) for p in (base.get("buffbase_param") or [])]
         payloads = [int(v) for v in (grp[0] if grp else []) if isinstance(v, int)]
         value_bp = _val(grp, op.get("value_bp", 1))
         # order 17 第 3 组是目标/模式码（desc 交叉，E0）：
         #   0 = 自己；1 = 自己（储备金 20176330×5 → 物攻 +50%，按载体层数）；
-        #   2 = 敌方（毒蘑菇 200158 / 吸积盘 200189 / 蚀刻 200187 / 幸福铃音 200339）
+        #   2 = 敌方（毒蘑菇 200158 / 吸积盘 200189 / 蚀刻 200187 / 幸福铃音 200339）；
+        #   100 = 己方场下能量最少的精灵（灯笼果 7030660，E0 desc）
         target_code = _val(grp, 2) or 0
-        target = enemy if target_code == 2 else owner
+        if target_code == 100:
+            target = None
+            if state is not None and side_id is not None:
+                side = state.sides[side_id]
+                bench = [c for c in side.team
+                         if c is not side.active and c.is_alive()]
+                if bench:
+                    target = min(bench, key=lambda c: int(c.energy or 0))
+            if target is None:
+                log({"kind": "dsl_selector_no_target", "buff_id": buff.buff_id,
+                     "selector": 100,
+                     "evidence": "E0 灯笼果 desc 己方场下能量最少的精灵"})
+                return 0
+        else:
+            target = enemy if target_code == 2 else owner
         mult = (max(1, int(getattr(buff, "stacks", 1) or 1))
                 if op.get("scale_by_stacks") else 1)
         if not payloads:
@@ -284,7 +305,16 @@ class BuffDsl:
             if ref_s in self.data.effects:
                 # order17 的 effect payload 由 FeatureRuntime.on_turn_end 统一执行；
                 # DSL 只负责同一族的 buff payload，否则每回合双结算（光合治愈 15%→30%）。
+                # 例外：目标选择器 100（灯笼果 7030660，载体 trigger_type=None，
+                # FeatureRuntime 不会处理）→ 由这里按选择器目标执行 effect。
                 if int(base.get("buffbase_order") or 0) == 17:
+                    if target_code == 100 and effect_exec:
+                        effect_exec(ref_s, target)
+                        log({"kind": "dsl_ref_effect", "order": 17,
+                             "buff_id": buff.buff_id, "effect_id": ref_s,
+                             "target": target.instance_id,
+                             "evidence": "E0 灯笼果 desc 场下能量最少+5"})
+                        applied += 1
                     continue
                 if effect_exec:
                     effect_exec(ref_s)

@@ -3394,10 +3394,12 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             return
         enemy = self.state.sides[self.state.opponent_of(side_id)].active
 
-        def run_effect(eid: str, _sid=side_id, _cur=cur, _enemy=enemy) -> None:
+        def run_effect(eid: str, target=None, _sid=side_id, _cur=cur,
+                       _enemy=enemy) -> None:
             from .effects import EffectContext
             ctx = EffectContext(
-                user=_cur, target=_enemy, move=self.data.moves.get("7020360"),
+                user=target if target is not None else _cur,
+                target=_enemy, move=self.data.moves.get("7020360"),
                 slot=None, field=self.state.field, data=self.data, rng=self.rng,
                 log=lambda e, _s=_sid: self.log({**e, "side": _s}),
                 state=self.state, user_side=_sid,
@@ -3406,7 +3408,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
         self.buff_dsl.run_instant(
             cur, enemy, lambda e, _s=side_id: self.log({**e, "side": _s}),
-            effect_exec=run_effect)
+            effect_exec=run_effect, state=self.state, side_id=side_id)
 
     def _buff_end_turn(self, side_id: str) -> None:
         cur = self.state.sides[side_id].active

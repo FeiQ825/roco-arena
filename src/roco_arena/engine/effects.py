@@ -363,6 +363,16 @@ class EffectResolver:
 
         rt = ref.get("result_target_type", ref.get("target"))
         targets = self._targets(ctx, rt)
+        # order 17 目标选择器 100（灯笼果 7030660「己方场下能量最少的精灵回复5能量」）：
+        # 载体挂施法者自身，具体目标在 DSL 结算时按选择器选（不是技能 target_type）。
+        for _x in buff_def.get("buff_base_ids") or []:
+            _b = ctx.data.buff_bases.get(str(_x)) or {}
+            if int(_b.get("buffbase_order") or 0) != 17:
+                continue
+            _g = [(p.get("params") or []) for p in _b.get("buffbase_param") or []]
+            if len(_g) > 2 and _g[2] and _g[2][0] == 100:
+                targets = [ctx.user]
+                break
         # order 73（事件时点监听）挂在**自己**身上：desc 都是"本技能/自己离场时"，
         # 而技能默认目标可能是敌方（感电 7110380 是攻击技，会挂到对面）
         if any((ctx.data.buff_bases.get(str(x)) or {}).get("buffbase_order") == 73

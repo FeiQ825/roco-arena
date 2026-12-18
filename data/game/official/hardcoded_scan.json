@@ -9,7 +9,7 @@
    "hits": [
     {
      "file": "buff_dsl.py",
-     "line": 259,
+     "line": 280,
      "code": "if isinstance(value_bp, int) and 0 < value_bp < 10000:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -17,7 +17,7 @@
     },
     {
      "file": "buff_dsl.py",
-     "line": 263,
+     "line": 284,
      "code": "elif self.rng.random() * 10000 >= value_bp:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
