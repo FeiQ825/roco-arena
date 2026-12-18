@@ -37,6 +37,16 @@ def _p(rel: str) -> Path:
 
 
 STEPS: list[Step] = [
+    Step("核心官方表规范化", "data_import/import_current_core.py",
+         (OFFICIAL / "skills.json",
+          OFFICIAL / "features.json",
+          OFFICIAL / "effects.json",
+          OFFICIAL / "buffs.json",
+          OFFICIAL / "buff_bases.json",
+          OFFICIAL / "skill_meta.json",
+          OFFICIAL / "battle_modes.json",
+          OFFICIAL / "pvp_random_pets.json",
+          OFFICIAL / "pvp_skill_bans.json")),
     Step("精灵技能池/血脉", "data_import/import_pet_skill_pools.py",
          (OFFICIAL / "pet_skill_pools.json",)),
     Step("desc→表（传动/巧变）", "data_import/extract_desc_tables.py",
