@@ -9,7 +9,7 @@
 | 性格 | 正向 +20%，负向 −10% | `NATURE_CONF` positive 1000+200/星、negative 1000（E0） |
 | 队伍 | 标准 6 只；极速对决 3 只 | `PVP_CONF.team_num`（E0） |
 | 同链限制 | 每条进化链 1 只 | 官方规则 + `PET_EVOLUTION_CONF`（E0/E2） |
-| 生命格 | 标准 4/4；6001=3/3 | `BATTLE_CONF.role/rival_available_HP`（E0） |
+| 生命格 | 标准 4/4；6001=3/3；7001/8001/9001/10001=2/2 | `BATTLE_CONF.role/rival_available_HP`（E0） |
 | 回合上限 | 50 | `BATTLE_CONF.max_round`（E0） |
 | 换人 | 换人占本回合指令（不再出招）；对手照常行动；迅捷入场自动释放 | 客户端 `BattleManager` 指令互斥 + desc_id=1005（E0） |
 | 行动顺序 | 先手度 > 应对成功 > 速度；完全同值走权重 | 官方文本 + `battle_Random_speed=[3,2]`（E0） |

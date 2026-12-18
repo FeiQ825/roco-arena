@@ -336,7 +336,10 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
         src_ids = [str(x) for x in groups[1] if str(x) in ctx.data.buffs]
         payloads = [str(v) for v in groups[2] if isinstance(v, int)]
         converted = 0
-        for sid in src_ids:
+        for sid in dict.fromkeys(src_ids):
+            # 同一 id 在源列表里重复 = 「每 N 层转化一次」（蚀刻 1042005
+            # [20070010, 20070010] → 敌方每 2 层中毒转 1 层中毒印记，E0 desc）
+            ratio = max(1, src_ids.count(sid))
             holder = None
             inst = bufmod.get_buff(ctx.user, sid)
             if inst is not None:
@@ -346,8 +349,14 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                 holder = ctx.target if inst is not None else None
             if holder is None or inst is None:
                 continue
-            layers = int(inst.stacks or 0)
-            bufmod.remove_buff(holder, sid)
+            have = int(inst.stacks or 0)
+            layers = have // ratio
+            if layers <= 0:
+                continue
+            if layers * ratio >= have:
+                bufmod.remove_buff(holder, sid)
+            else:
+                inst.stacks = have - layers * ratio
             for pid in payloads:
                 bdef = ctx.data.buffs.get(pid)
                 if not bdef:

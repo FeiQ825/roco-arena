@@ -2081,10 +2081,11 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             rule = _bo39.order39_weather_rule(self.data, cur)
             if not rule:
                 continue
-            # 「雨天，或处于其他水系环境中」：环境按系别中文名匹配（水/火/…）
+            # 条件码：5=雨天/水系环境，16=霞光梦境，其余=同名系别环境
             elem_zh = next((z for z, c in (self.data.element_zh2code or {}).items()
                             if c == int(rule.get("element_code") or 0)), None)
-            active = rain or (elem_zh is not None and elem_zh in envs)
+            active = _bo39.order39_condition_holds(
+                self.data, int(rule.get("element_code") or 0), self.state.field)
             for pid in rule["payloads"]:
                 inst = _bm39.get_buff(cur, pid)
                 bdef = self.data.buffs.get(pid)

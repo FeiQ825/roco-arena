@@ -2460,13 +2460,22 @@ def order39_parse_base(data: EngineData, base: dict) -> dict | None:
 
 
 def order39_condition_holds(data: EngineData, element_code: int, field) -> bool:
-    """order 39 条件码是否成立：雨天（仅水系码 5）或场上同名系别环境。"""
+    """order 39 条件码是否成立。
+
+    - 5 = 雨天（weather=rain）或水系环境（水）；
+    - 16 = 霞光梦境（weather=aurora_dream，E0 desc：200339 幸福铃音
+      「天气为霞光梦境时」——order39 参数位用 16，不是 WEATHER_CONF.id 18）；
+    - 其余按同名系别环境（如 3 = 草系环境，秋收 200317）。
+    """
     weather = getattr(field, "weather", None)
     envs = set(getattr(field, "environments", None) or set())
-    if int(element_code) == 5 and weather == "rain":
+    code = int(element_code or 0)
+    if code == 5 and weather == "rain":
         return True
+    if code == 16:
+        return weather == "aurora_dream"
     elem_zh = next((z for z, c in (data.element_zh2code or {}).items()
-                    if int(c) == int(element_code)), None)
+                    if int(c) == code), None)
     return elem_zh is not None and elem_zh in envs
 
 

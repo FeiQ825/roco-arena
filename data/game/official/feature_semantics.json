@@ -7,9 +7,9 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 145,
+  "reachable_verified": 149,
   "reachable_family_verified": 19,
-  "reachable_numeric_verified": 83,
+  "reachable_numeric_verified": 79,
   "reachable_order_only": 17,
   "reachable_narrative": 1,
   "reachable_missing": 0,
@@ -8444,15 +8444,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     17
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -10093,15 +10093,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     17
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -10196,15 +10196,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     17
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -16994,7 +16994,7 @@
    "owners": [],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
+   "dedicated_handler": true,
    "tested": false,
    "order_covered": true,
    "order_entries": [
@@ -17002,7 +17002,7 @@
     39
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": "pet_feature_without_pvp_entry",
    "effects": [
     {
@@ -18301,15 +18301,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     39
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {

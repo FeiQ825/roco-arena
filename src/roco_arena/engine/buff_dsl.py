@@ -244,15 +244,17 @@ class BuffDsl:
     def _op_apply_ref(self, op: dict, base: dict, buff, owner, enemy,
                       log, effect_exec) -> int:
         grp = [(p.get("params") or []) for p in (base.get("buffbase_param") or [])]
-        ref = _val(grp, op.get("ref", 0))
+        payloads = [int(v) for v in (grp[0] if grp else []) if isinstance(v, int)]
         value_bp = _val(grp, op.get("value_bp", 1))
-        stacks = _val(grp, op.get("stacks", 2)) or 1
-        # order 17：载体层数即触发次数（储备金 20176330×5 → 物攻 +50%）
-        if op.get("scale_by_stacks"):
-            stacks = int(stacks) * max(1, int(getattr(buff, "stacks", 1) or 1))
-        if ref is None:
+        # order 17 第 3 组是目标/模式码（desc 交叉，E0）：
+        #   0 = 自己；1 = 自己（储备金 20176330×5 → 物攻 +50%，按载体层数）；
+        #   2 = 敌方（毒蘑菇 200158 / 吸积盘 200189 / 蚀刻 200187 / 幸福铃音 200339）
+        target_code = _val(grp, 2) or 0
+        target = enemy if target_code == 2 else owner
+        mult = (max(1, int(getattr(buff, "stacks", 1) or 1))
+                if op.get("scale_by_stacks") else 1)
+        if not payloads:
             return 0
-        ref_s = str(ref)
         # 概率位（10000 = 100%）：有 rng 就真掷，没 rng（纯审计）按必中并记录
         if isinstance(value_bp, int) and 0 < value_bp < 10000:
             if self.rng is None:
@@ -262,16 +264,36 @@ class BuffDsl:
                 log({"kind": "dsl_probability_miss", "buff_id": buff.buff_id,
                      "value_bp": value_bp})
                 return 0
-        bdef = self.data.buffs.get(ref_s)
-        if bdef:
-            from . import buffs as bufmod
-            base_row = self.data.buff_bases.get(
-                str((bdef.get("buff_base_ids") or [None])[0]))
-            bufmod.apply_buff(owner, bdef, base_row, stacks=int(stacks),
-                              source_uid=owner.instance_id)
-            log({"kind": "dsl_ref_applied", "order": base.get("buffbase_order"),
-                 "buff_id": buff.buff_id, "ref": ref_s,
-                 "ref_name": bdef.get("name"), "stacks": int(stacks)})
+        from . import buffs as bufmod
+        applied = 0
+        for ref in payloads:
+            ref_s = str(ref)
+            bdef = self.data.buffs.get(ref_s)
+            if bdef:
+                # 重复出现的 payload id = 层数（自发电 -10%×3 / 星陨×2 / 寄生×3）
+                base_row = self.data.buff_bases.get(
+                    str((bdef.get("buff_base_ids") or [None])[0]))
+                bufmod.apply_buff(target, bdef, base_row,
+                                  stacks=int(mult), source_uid=owner.instance_id)
+                log({"kind": "dsl_ref_applied", "order": base.get("buffbase_order"),
+                     "buff_id": buff.buff_id, "ref": ref_s,
+                     "ref_name": bdef.get("name"), "stacks": int(mult),
+                     "target": target.instance_id})
+                applied += 1
+                continue
+            if ref_s in self.data.effects:
+                # order17 的 effect payload 由 FeatureRuntime.on_turn_end 统一执行；
+                # DSL 只负责同一族的 buff payload，否则每回合双结算（光合治愈 15%→30%）。
+                if int(base.get("buffbase_order") or 0) == 17:
+                    continue
+                if effect_exec:
+                    effect_exec(ref_s)
+                log({"kind": "dsl_ref_effect", "order": base.get("buffbase_order"),
+                     "buff_id": buff.buff_id, "effect_id": ref_s})
+                applied += 1
+                continue
+            log({"kind": "dsl_ref_missing", "buff_id": buff.buff_id, "ref": ref_s})
+        if applied:
             # order17 载体是一次性计数器：buff_group_reduce 13 且 param[0]!=999
             # 表示结算后消耗（储备金 20176330 [1,99]）；999 = 常驻（GM被动等）
             carrier = self.data.buffs.get(str(buff.buff_id)) or {}
@@ -284,19 +306,7 @@ class BuffDsl:
                          "buff_id": buff.buff_id,
                          "evidence": "E0 buff_group_reduce 13 一次性载体"})
                     break
-            return 1
-        if ref_s in self.data.effects:
-            # order17 的 effect payload 由 FeatureRuntime.on_turn_end 统一执行；
-            # DSL 只负责同一族的 buff payload，否则每回合双结算（光合治愈 15%→30%）。
-            if int(base.get("buffbase_order") or 0) == 17:
-                return 0
-            if effect_exec:
-                effect_exec(ref_s)
-            log({"kind": "dsl_ref_effect", "order": base.get("buffbase_order"),
-                 "buff_id": buff.buff_id, "effect_id": ref_s})
-            return 1
-        log({"kind": "dsl_ref_missing", "buff_id": buff.buff_id, "ref": ref_s})
-        return 0
+        return applied
 
     def _op_after_skill(self, op: dict, base: dict, buff, owner, enemy,
                         move, log, type_mult: float | None = None,

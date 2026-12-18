@@ -103,7 +103,13 @@ class FeatureRuntime:
     ORDER_PRELUDE = 17
 
     def _prelude_parts(self, data: EngineData, buff_def: dict):
-        """返回 (payload_ids, mode) 或 None；mode=1 表示按载体层数展开。"""
+        """返回 (payload_ids, mode) 或 None。
+
+        groups[2][0] 是目标/模式码（与 desc 交叉，E0）：
+          0 = 自己（默认）；1 = 自己且按载体层数展开（储备金 200330）；
+          2 = 敌方（毒蘑菇 200158 / 吸积盘 200189 / 蚀刻 200187 /
+              幸福铃音 200339 / 扫拖一体 200255 的 desc 均写「敌方…」）。
+        """
         for base_id in buff_def.get("buff_base_ids") or []:
             base = data.buff_bases.get(str(base_id))
             if not base or int(base.get("buffbase_order") or 0) != self.ORDER_PRELUDE:
@@ -121,6 +127,22 @@ class FeatureRuntime:
             return payloads, mode
         return None
 
+    @staticmethod
+    def _enemy_target_move(data: EngineData):
+        """order17 目标码=2 时让 resolver._targets 选 ctx.target 的 move。
+
+        _targets 用「move.target_code == 9 → 自己，否则 ctx.target」分派；
+        feature 行 target_code=9，直接传给 buff 结算会被判成自己。
+        """
+        for mid in ("7020360",):
+            m = data.moves.get(mid)
+            if m is not None and getattr(m, "target_code", None) != 9:
+                return m
+        for m in data.moves.values():
+            if getattr(m, "target_code", None) not in (None, 9):
+                return m
+        return data.moves.get("7020360")
+
     def _expand_prelude(self, side_id: str, cur: CombatantState,
                         enemy: CombatantState, bdef: dict, stacks: int = 1,
                         feature=None) -> bool:
@@ -132,6 +154,8 @@ class FeatureRuntime:
         times = max(1, int(stacks)) if mode == 1 else 1
         ctx = self._ctx(cur, enemy, feature or self.feature_of(cur),
                         side_id=side_id)
+        if mode == 2:
+            ctx.move = self._enemy_target_move(data)
         applied, resolved = [], []
         for pid in payloads:
             key = str(pid)
@@ -817,6 +841,8 @@ class FeatureRuntime:
                              if mode == 1 else 1)
                     ctx = self._ctx(cur, enemy, self.feature_of(cur),
                                     side_id=side_id)
+                    if mode == 2:
+                        ctx.move = self._enemy_target_move(data)
                     for er in dict.fromkeys(
                             str(v) for v in payloads if str(v) in data.effects):
                         self.engine.log({"kind": "buff_turn_end_effect",

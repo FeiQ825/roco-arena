@@ -9,7 +9,7 @@
    "hits": [
     {
      "file": "buff_dsl.py",
-     "line": 257,
+     "line": 259,
      "code": "if isinstance(value_bp, int) and 0 < value_bp < 10000:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -17,7 +17,7 @@
     },
     {
      "file": "buff_dsl.py",
-     "line": 261,
+     "line": 263,
      "code": "elif self.rng.random() * 10000 >= value_bp:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3037,
+     "line": 3046,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -33,7 +33,7 @@
     },
     {
      "file": "effect_orders.py",
-     "line": 590,
+     "line": 599,
      "code": "\"hp_bp\": ctx.user.hp * 10000 // max(1, ctx.user.max_hp),",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -113,7 +113,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2268,
+     "line": 2269,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -121,7 +121,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3219,
+     "line": 3220,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -137,7 +137,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2287,
+     "line": 2288,
      "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -145,7 +145,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2281,
+     "line": 2282,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -208,7 +208,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2603,
+     "line": 2612,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"

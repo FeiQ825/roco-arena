@@ -85,13 +85,15 @@ def apply_buff(target, buff_def: dict[str, Any], buff_base: dict[str, Any] | Non
             # 999 = 全局免疫标记（如毒系免中毒）
             pass  # 具体系别判断需要 target elements，由调用方处理
 
-    # 印记上限：正/负各 max_positive/max_negative；同类的旧印记被新印记替换
+    # 印记上限：正/负各 max_positive/max_negative；同类的旧印记被新印记替换。
+    # 同一个印记再次施加走下方「叠加层数」分支（星陨印记「2层」等），不能
+    # 先被自己替换掉而丢掉层数。
     if is_mark:
         cls = mark_classes.get(bid)
         if cls:
             cap = int(target.ability_state.get(f"max_{cls}_marks", 99))
             same = [b for b in target.active_buffs
-                    if mark_classes.get(b.buff_id) == cls]
+                    if mark_classes.get(b.buff_id) == cls and b.buff_id != bid]
             if len(same) >= cap:
                 old = same[0]
                 target.active_buffs.remove(old)
