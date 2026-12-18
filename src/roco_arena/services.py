@@ -182,6 +182,12 @@ class TeamService:
         _rules = _mode_rules.parse(_mode_obj)
         if _rules["pool"]:
             candidates = [c for c in candidates if str(c[1]) in _rules["pool"]]
+        if _rules.get("elements"):
+            _need_elems = set(_rules["elements"])
+            candidates = [
+                c for c in candidates
+                if _need_elems & set((data.pet_elements or {}).get(str(c[1])) or [])
+            ]
         _blood_pool = (sorted(_rules["bloodlines"]) if _rules["bloodlines"]
                        else list(range(1, 19)))
         rng.shuffle(candidates)
@@ -425,7 +431,8 @@ class BattleService:
         from .pvp import mode_rules as _mode_rules
         _viol = _mode_rules.validate(
             mode, list(team_a["members"]) + list(team_b["members"]),
-            getattr(data, "species_petbase_map", {}) or {})
+            getattr(data, "species_petbase_map", {}) or {},
+            pet_elements=getattr(data, "pet_elements", {}) or {})
         if _viol:
             raise ValidationError(_viol)
         available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4

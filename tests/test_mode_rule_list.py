@@ -35,8 +35,10 @@ def test_mode_rules_parsed():
     assert r8001["bloodlines"] is None and len(r8001["pool"]) == 13
     r10001 = mr.parse(_mode("10001"))
     assert r10001["bloodlines"] == {23, 24}
-    assert mr.parse(_mode("9001")) == {"pool": None, "bloodlines": None}
-    assert mr.parse(_mode("1001")) == {"pool": None, "bloodlines": None}
+    assert mr.parse(_mode("9001")) == {"pool": None, "bloodlines": None, "elements": None}
+    assert mr.parse(_mode("1001")) == {"pool": None, "bloodlines": None, "elements": None}
+    assert mr.parse(_mode("3001"))["elements"] == {"水"}
+    assert mr.parse(_mode("4001"))["elements"] == {"虫"}
 
 
 def test_generation_satisfies_mode_rules(client):
@@ -79,3 +81,28 @@ def test_battle_rejects_team_outside_mode_rules(client):
     })
     assert r.status_code == 400, r.text
     assert "极速对决" in r.text
+
+
+def test_water_and_bug_modes_generate_and_validate_elements(client):
+    """3001 激流对决只出水系；4001 虫虫对决只出虫系；错系别队伍被 400 拦截。"""
+    mapping = json.loads((ROOT / "data" / "game" / "official" / "species_petbase_map.json")
+                         .read_text(encoding="utf-8"))["mapping"]
+    elements = json.loads((ROOT / "data" / "game" / "official" / "pet_elements.json")
+                          .read_text(encoding="utf-8"))["elements"]
+    for mid, want in (("3001", "水"), ("4001", "虫")):
+        r = client.post("/api/teams/generate", json={"seed": 77, "size": 6, "mode": mid})
+        assert r.status_code == 201, (mid, r.text)
+        members = r.json()["members"]
+        assert len(members) == 6
+        for m in members:
+            pb = str((mapping.get(m["species_id"]) or {}).get("petbase_id") or m["species_id"])
+            assert want in (elements.get(pb) or []), (mid, m["name"], pb)
+    # 普通队伍打 3001 → 400
+    ta = client.post("/api/teams/generate", json={"seed": 11, "size": 6}).json()
+    tb = client.post("/api/teams/generate", json={"seed": 12, "size": 6}).json()
+    r = client.post("/api/battles", json={
+        "team_a": ta["team_id"], "team_b": tb["team_id"], "seed": 2,
+        "mode": "3001", "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 400, r.text
+    assert "激流对决" in r.text

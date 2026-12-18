@@ -11,6 +11,8 @@
   8001  极速对决「至少携带一只魔力猫，水灵，火神」→ rule1 13 池
   10001 奇异对决「每只精灵必须为奇异血脉或者污染血脉」→ rule3 [23, 24]
   9001  命运对决「使用 3 只随机精灵」→ 无 rule_list（不限制）
+  3001  激流对决「使用水系精灵进行对战！」→ 全队须带水系（PVP_CONF.des，E0）
+  4001  虫虫对决「使用虫系精灵进行对战！」→ 全队须带虫系（PVP_CONF.des，E0）
 """
 
 from __future__ import annotations
@@ -18,9 +20,17 @@ from __future__ import annotations
 from typing import Any
 
 
+# 模式系别限制（PVP_CONF.des，官方文本 E0；3001/4001 无 rule_list，靠描述约束）
+MODE_ELEMENTS: dict[str, set[str]] = {
+    "3001": {"水"},   # 激流对决：使用水系精灵进行对战
+    "4001": {"虫"},   # 虫虫对决：使用虫系精灵进行对战
+}
+
+
 def parse(mode: dict[str, Any] | None) -> dict[str, Any]:
-    """mode（battle_modes.json 行）→ {"pool": set|None, "bloodlines": set|None}。"""
+    """mode（battle_modes.json 行）→ {"pool", "bloodlines", "elements"}。"""
     raw = (mode or {}).get("raw") or {}
+    mode_id = str((mode or {}).get("pvp_mode_id") or raw.get("id") or "")
     pool: set[str] | None = None
     bloodlines: set[int] | None = None
     for r in raw.get("rule_list") or []:
@@ -31,7 +41,8 @@ def parse(mode: dict[str, Any] | None) -> dict[str, Any]:
             pool = {str(x) for x in para}
         elif r.get("rule") == 3:
             bloodlines = set(para)
-    return {"pool": pool, "bloodlines": bloodlines}
+    elements = set(MODE_ELEMENTS.get(mode_id) or []) or None
+    return {"pool": pool, "bloodlines": bloodlines, "elements": elements}
 
 
 def resolve_petbase(member: dict, mapping: dict) -> str:
@@ -50,11 +61,12 @@ def blood_of(member: dict) -> int:
 
 
 def validate(mode: dict[str, Any] | None, members: list[dict],
-             mapping: dict) -> str | None:
+             mapping: dict, pet_elements: dict | None = None) -> str | None:
     """返回第一条违规描述；None = 通过。"""
     rules = parse(mode)
     pool, bloodlines = rules["pool"], rules["bloodlines"]
-    if not pool and not bloodlines:
+    elements = rules.get("elements")
+    if not pool and not bloodlines and not elements:
         return None
     name = (mode or {}).get("name_zh") or (mode or {}).get("pvp_mode_id")
     for m in members:
@@ -65,6 +77,11 @@ def validate(mode: dict[str, Any] | None, members: list[dict],
         if bloodlines is not None and blood_of(m) not in bloodlines:
             return (f"{name}: 精灵 {label}（{pb}）血脉 {blood_of(m) or '未设置'} "
                     f"不满足模式要求 {sorted(bloodlines)}")
+        if elements:
+            have = set((pet_elements or {}).get(pb) or [])
+            if not (have & elements):
+                return (f"{name}: 精灵 {label}（{pb}）系别 {sorted(have) or '未知'} "
+                        f"不满足模式要求 {sorted(elements)}")
     return None
 
 
