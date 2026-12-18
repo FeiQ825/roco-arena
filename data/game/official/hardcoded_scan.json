@@ -41,7 +41,7 @@
     },
     {
      "file": "effects.py",
-     "line": 399,
+     "line": 468,
      "code": "success_rate = ref.get(\"success_rate\", ref.get(\"success_rate_bp\", 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -49,7 +49,7 @@
     },
     {
      "file": "effects.py",
-     "line": 400,
+     "line": 469,
      "code": "if success_rate < 10000 and ctx.rng is not None:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -57,7 +57,7 @@
     },
     {
      "file": "effects.py",
-     "line": 401,
+     "line": 470,
      "code": "if ctx.rng.random() * 10000 >= success_rate:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -129,7 +129,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3710,
+     "line": 3732,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -161,7 +161,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3644,
+     "line": 3666,
      "code": "total_bp = (total_hp * 10000 // max(1, int(cur.max_hp)))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"

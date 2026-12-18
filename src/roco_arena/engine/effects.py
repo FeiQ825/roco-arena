@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -207,6 +208,66 @@ def stat_attrs_of(data: EngineData, buff_def: dict) -> list[dict]:
     return out
 
 
+_STAT_DESC_TERMS = {
+    "atk": ("物攻", "双攻"),
+    "spatk": ("魔攻", "双攻"),
+    "defense": ("物防", "双防", "防御"),
+    "spdef": ("魔防", "双防"),
+    "speed": ("速度",),
+}
+_STAT_DESC_RE = re.compile(
+    r"(?P<phrase>(?:物攻|魔攻|双攻|物防|魔防|双防|防御|速度)"
+    r"(?:和(?:物攻|魔攻|双攻|物防|魔防|双防|防御|速度))?)"
+    r"\s*(?:(?P<verb>增加|降低|提升|减少))?\s*"
+    r"(?P<sign>[+-]?)\s*(?P<num>\d+)(?P<pct>%)?"
+)
+
+
+def _infer_stat_buff_stacks(data: EngineData, buff_def: dict,
+                            desc: str) -> int | None:
+    """官方当前版 skill_result 缺 buff_group_level 时，用 E0 desc 回推层数。
+
+    锚点：分光 7060280「魔攻+20%」→ 20010020（10%/层）=2；
+    矿物置换 +120%=12；画龙点睛 双攻+80%/速度+30=8/3。
+    """
+    attrs = stat_attrs_of(data, buff_def)
+    # 重复/多行 order1 本身已编码总层数（如 20010898 4×(物攻+10%)=+40%），
+    # 此时不能再按 desc 把 stacks 放大；只对单行属性 buff 回推。
+    if (len(attrs) != 1 or int(attrs[0].get("repeat") or 1) != 1
+            or not desc):
+        return None
+    text = re.sub(r"<[^>]+>", "", str(desc))
+    matches: list[tuple[str, bool, int, bool]] = []
+    for m in _STAT_DESC_RE.finditer(text):
+        phrase = m.group("phrase") or ""
+        verb = m.group("verb") or ""
+        neg = (m.group("sign") == "-") or verb in ("降低", "减少")
+        matches.append((phrase, neg, int(m.group("num") or 0),
+                        bool(m.group("pct"))))
+    levels: list[int] = []
+    for attr in attrs:
+        keys = _STAT_DESC_TERMS.get(str(attr.get("stat") or ""), ())
+        want_neg = int(attr.get("sign") or 1) < 0
+        per = int(attr.get("per_level_bp") or 0)
+        flat = attr.get("flat_value")
+        for phrase, neg, num, pct in matches:
+            if not any(k in phrase for k in keys) or neg != want_neg:
+                continue
+            if pct:
+                bp = num * 100
+                if per > 0 and bp and bp % per == 0:
+                    lv = bp // per
+                    if lv >= 1:
+                        levels.append(lv)
+                        break
+            elif flat:
+                lv = round(num / abs(float(flat)))
+                if lv >= 1:
+                    levels.append(lv)
+                    break
+    return max(levels) if levels else None
+
+
 def apply_stat_attrs(target: CombatantState, attrs: list[dict], *,
                      stacks: int = 1, sign: int = 1) -> None:
     """按 stat_attrs_of 结果施加属性（平加点 / 百分比，sign=-1 撤销）。"""
@@ -394,8 +455,16 @@ class EffectResolver:
         bid = str(buff_def["id"])
         name = buff_def.get("name", "")
         # 引用键名兼容：skills.json/features.json 归一化为 level/success_rate_bp，
-        # 官方原字段为 buff_group_level/success_rate（同义，万分比）
-        stacks = max(1, int(ref.get("buff_group_level") or ref.get("level") or 1))
+        # 官方原字段为 buff_group_level/success_rate（同义，万分比）。
+        # 当前版部分 skill_result 已移除 buff_group_level；此时用 E0 desc 回推层数。
+        _lv = ref.get("buff_group_level") or ref.get("level")
+        if _lv is None and ref.get("cast_moment") is not None:
+            # 只对技能/特性行的直接引用回推；order37 等内部 payload 以重复 buff
+            # 列表编码次数（且 ref 无 cast_moment），不能再按 desc 放大 stacks。
+            _lv = _infer_stat_buff_stacks(
+                ctx.data, buff_def,
+                getattr(getattr(ctx, "move", None), "desc", "") or "")
+        stacks = max(1, int(_lv or 1))
         success_rate = ref.get("success_rate", ref.get("success_rate_bp", 10000))
         if success_rate < 10000 and ctx.rng is not None:
             if ctx.rng.random() * 10000 >= success_rate:

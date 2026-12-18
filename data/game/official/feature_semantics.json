@@ -5660,7 +5660,7 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
+   "dedicated_handler": true,
    "tested": true,
    "order_covered": true,
    "order_entries": [

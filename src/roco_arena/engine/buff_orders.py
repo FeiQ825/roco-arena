@@ -4225,9 +4225,13 @@ def order40_watch_rules(data: EngineData, owner: CombatantState) -> list[dict]:
                 scope = "guardian"
             else:
                 scope = "self"
+        try:
+            mode = int((groups[5] or [0])[0] or 0) if len(groups) > 5 else 0
+        except (TypeError, ValueError, IndexError):
+            mode = 0
         out.append({"watch": watch, "per": per, "target": target,
                     "scope": scope, "payloads": payloads,
-                    "base_id": str(base.get("id"))})
+                    "mode": mode, "base_id": str(base.get("id"))})
     return out
 
 

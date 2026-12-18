@@ -3113,7 +3113,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             # （海象冰屋 [20010100,20010100] → 每层冻结 +20%）
             from collections import Counter as _Counter
             owned = cur.ability_state.setdefault("order40_owned", set())
+            owned_stacks = cur.ability_state.setdefault(
+                "order40_owned_stacks", {})
             base_key = str(rule.get("base_id") or rule.get("target"))
+            additive = int(rule.get("mode") or 0) == 1
             for pid, times in _Counter(buff_payloads).items():
                 own_key = f"{base_key}:{pid}"
                 want_stacks = want * times
@@ -3121,15 +3124,34 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                     # 该规则从未授予过此 buff：不能清掉由 order68 等其它
                     # 路径施加的同名 payload（灵扰 20642070 等）。
                     continue
-                had_buff = bufmod.get_buff(cur, pid) is not None
-                self._set_owned_stacks(cur, pid, want_stacks,
-                                       "order40_watch")
+                _inst = bufmod.get_buff(cur, pid)
+                had_buff = _inst is not None
+                if additive:
+                    # mode=1：本规则只维护自己贡献的层数，保留技能直接施加的基数。
+                    # 分光 7060280：直接 20010020×2（+20%）+ 每系别额外×1。
+                    prev_owned = int(owned_stacks.get(own_key, 0) or 0)
+                    cur_stacks = int(getattr(_inst, "stacks", 0) or 0) if _inst else 0
+                    base_stacks = max(0, cur_stacks - prev_owned)
+                    total_want = base_stacks + want_stacks
+                    self._set_owned_stacks(cur, pid, total_want,
+                                           "order40_watch_add")
+                    if want_stacks > 0:
+                        owned.add(own_key)
+                        owned_stacks[own_key] = want_stacks
+                        if not had_buff:
+                            self._run_gain_prelude_effects(sid, cur, pid)
+                    else:
+                        owned.discard(own_key)
+                        owned_stacks.pop(own_key, None)
+                    continue
+                self._set_owned_stacks(cur, pid, want_stacks, "order40_watch")
                 if want_stacks > 0:
                     owned.add(own_key)
                     if not had_buff:
                         self._run_gain_prelude_effects(sid, cur, pid)
                 else:
                     owned.discard(own_key)
+                    owned_stacks.pop(own_key, None)
             self.log({"kind": "order40_watch", "side": sid,
                       "instance_id": cur.instance_id,
                       "target": rule.get("target"),
