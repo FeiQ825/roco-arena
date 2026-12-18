@@ -205,3 +205,31 @@ def test_random_modes_use_official_random_pet_library(client):
         for m in r.json()["members"]:
             pb = str((mapping.get(m["species_id"]) or {}).get("petbase_id") or "")
             assert pb in pool, (mid, m["name"], pb)
+
+
+def test_random_mode_rejects_manual_team_outside_pet_pool(client):
+    """命运对决 9001 手动队伍若含随机池外的精灵 → 开战 400。"""
+    from roco_arena.engine import EngineData
+    data = EngineData.load()
+    mapping = data.species_petbase_map
+    gen = client.post("/api/teams/generate",
+                      json={"seed": 77, "size": 3, "mode": "9001"}).json()
+    members = []
+    for m in gen["members"]:
+        pb = str((mapping.get(m["species_id"]) or {}).get("petbase_id") or "")
+        moves = list(data.pet_skill_pools.get(pb) or [])[:4]
+        members.append({"species_id": m["species_id"], "moves": moves})
+    # NO.001 迪莫(3004) 不在 pvp_random_pets 池内
+    members[0] = {"species_id": "NO.001",
+                  "moves": list(data.pet_skill_pools["3004"])[:4]}
+    bad = client.post("/api/teams", json={"name": "随机池外", "members": members})
+    assert bad.status_code == 201, bad.text
+    ok = client.post("/api/teams/generate",
+                     json={"seed": 78, "size": 3, "mode": "9001"}).json()
+    r = client.post("/api/battles", json={
+        "team_a": bad.json()["team_id"], "team_b": ok["team_id"],
+        "seed": 2, "mode": "9001",
+        "agent_player": "random", "agent_opponent": "random",
+    })
+    assert r.status_code == 400, r.text
+    assert "随机精灵池" in r.text

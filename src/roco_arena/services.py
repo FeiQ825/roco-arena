@@ -544,7 +544,8 @@ class BattleService:
         _viol = _mode_rules.validate(
             mode, list(team_a["members"]) + list(team_b["members"]),
             getattr(data, "species_petbase_map", {}) or {},
-            pet_elements=getattr(data, "pet_elements", {}) or {})
+            pet_elements=getattr(data, "pet_elements", {}) or {},
+            data=data)
         if _viol:
             raise ValidationError(_viol)
         available_hp = (mode.get("battle") or {}).get("player_available_hp") or 4

@@ -97,12 +97,14 @@ def blood_of(member: dict) -> int:
 
 
 def validate(mode: dict[str, Any] | None, members: list[dict],
-             mapping: dict, pet_elements: dict | None = None) -> str | None:
+             mapping: dict, pet_elements: dict | None = None,
+             data=None) -> str | None:
     """返回第一条违规描述；None = 通过。"""
     rules = parse(mode)
     pool, bloodlines = rules["pool"], rules["bloodlines"]
     elements = rules.get("elements")
-    if not pool and not bloodlines and not elements:
+    random_pets = random_pet_pool(mode, data) if data is not None else None
+    if not pool and not bloodlines and not elements and not random_pets:
         return None
     name = (mode or {}).get("name_zh") or (mode or {}).get("pvp_mode_id")
     for m in members:
@@ -118,6 +120,9 @@ def validate(mode: dict[str, Any] | None, members: list[dict],
             if not (have & elements):
                 return (f"{name}: 精灵 {label}（{pb}）系别 {sorted(have) or '未知'} "
                         f"不满足模式要求 {sorted(elements)}")
+        if random_pets is not None and pb not in random_pets:
+            return (f"{name}: 精灵 {label}（{pb}）不在随机精灵池内"
+                    f"（PVP_RANDOM_PET_LIBRARY_CONF）")
     return None
 
 
