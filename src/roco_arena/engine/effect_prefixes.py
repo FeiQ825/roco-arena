@@ -375,17 +375,74 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
                      "evidence": "E0 desc 为场下每个精灵回复能量"})
             return True
         amount = int(p0)
-        receiver = ctx.payload_target or ctx.user
         if amount > 0:
+            receiver = ctx.payload_target or ctx.user
             gained = receiver.gain_energy(amount)
             ctx.log({"kind": "energy_gained", "target": receiver.instance_id,
                      "amount": gained, "effect_id": eid,
                      "evidence": "E0 desc 回复能量"})
         elif amount < 0:
+            # 1019xxx 负值是「敌方失去能量」；旧实现默认 receiver=user，
+            # 导致恶作剧/魔镜/小型打劫/冥暗诅咒全部反扣自己。
+            state = getattr(ctx, "state", None)
+            if eid == "1019011":
+                # 小型打劫「敌方队伍中所有精灵失去1能量」：同一技能里
+                # 出现两次相同引用，按同一 ctx 去重，只结算一次全队。
+                if getattr(ctx, "_team_energy_1019011", False):
+                    return True
+                setattr(ctx, "_team_energy_1019011", True)
+                if state is not None and ctx.user_side is not None:
+                    team = None
+                    if ctx.payload_target is not None:
+                        for sid in state.side_ids():
+                            if ctx.payload_target in state.sides[sid].team:
+                                team = state.sides[sid].team
+                                break
+                    if team is None:
+                        team = state.sides[state.opponent_of(ctx.user_side)].team
+                    total = 0
+                    for pet in team:
+                        if pet.is_alive():
+                            lost = pet.lose_energy(-amount)
+                            total += lost
+                            ctx.log({"kind": "energy_lost",
+                                     "target": pet.instance_id,
+                                     "amount": lost, "effect_id": eid,
+                                     "evidence": "E0 小型打劫 敌方全队失去能量"})
+                    if total == 0:
+                        ctx.log({"kind": "energy_lost_noop", "effect_id": eid,
+                                 "amount": -amount})
+                    return True
+                receiver = ctx.payload_target or ctx.target
+            elif eid == "1019018":
+                # 幽1「双方失去8能量；应对防御：自身不失去能量」
+                if getattr(ctx, "_done_energy_1019018", False):
+                    return True
+                setattr(ctx, "_done_energy_1019018", True)
+                receivers = [ctx.target]
+                if not getattr(ctx.move, "is_counter_variant", False):
+                    receivers.insert(0, ctx.user)
+                seen_ids: set[str] = set()
+                for receiver in receivers:
+                    if receiver is None:
+                        continue
+                    if receiver.instance_id in seen_ids:
+                        continue
+                    seen_ids.add(receiver.instance_id)
+                    lost = receiver.lose_energy(-amount)
+                    ctx.log({"kind": "energy_lost",
+                             "target": receiver.instance_id,
+                             "amount": lost, "effect_id": eid,
+                             "evidence": "E0 幽1 双方失去能量"})
+                return True
+            else:
+                receiver = ctx.payload_target or ctx.target or ctx.user
+            if receiver is None:
+                return True
             lost = receiver.lose_energy(-amount)
             ctx.log({"kind": "energy_lost", "target": receiver.instance_id,
                      "amount": lost, "effect_id": eid,
-                     "evidence": "E0 desc 失去能量"})
+                     "evidence": "E0 desc 敌方失去能量"})
         return True
 
     # ---- 1005xxx 治疗族（param[1] 万分比）----
