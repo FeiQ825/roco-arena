@@ -159,3 +159,22 @@ def test_ranked_generation_avoids_banned_pet_skill(client):
             "agent_player": "random", "agent_opponent": "random",
         })
         assert r.status_code == 201, (seed, r.text)
+
+
+def test_all_ten_pvp_modes_generate_and_start(client):
+    """10 个官方模式全链路：按 team_num 生成 → 对战校验 → 开战 201。"""
+    sizes = {"1001": 6, "2001": 6, "3001": 6, "4001": 6, "5001": 6,
+             "6001": 3, "7001": 3, "8001": 3, "9001": 3, "10001": 3}
+    for mid, size in sizes.items():
+        ta = client.post("/api/teams/generate",
+                         json={"seed": 31, "size": size, "mode": mid})
+        tb = client.post("/api/teams/generate",
+                         json={"seed": 32, "size": size, "mode": mid})
+        assert ta.status_code == 201, (mid, ta.text)
+        assert tb.status_code == 201, (mid, tb.text)
+        r = client.post("/api/battles", json={
+            "team_a": ta.json()["team_id"], "team_b": tb.json()["team_id"],
+            "seed": 5, "mode": mid,
+            "agent_player": "random", "agent_opponent": "random",
+        })
+        assert r.status_code == 201, (mid, r.text)
