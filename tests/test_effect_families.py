@@ -323,3 +323,14 @@ def test_damage_reduction_multiplicative(data):
     assert abs(one / base - 0.5) < 0.05
     # 乘算：(1-0.5)×(1-0.4)=0.30；加算会是 0.10
     assert abs(two / base - 0.30) < 0.05, f"0.5+0.4 应乘算为0.30，实际 {two/base:.3f}"
+
+
+def test_combo_delta_counts_duplicate_order45_bases(data):
+    """游戏的本质点数8（翼）23033923：两个 2045005 base = 连击数+2。"""
+    from roco_arena.engine import buff_orders as bo
+    from roco_arena.engine import buffs as bm
+
+    p = _pet(data, "p-1", "3001", PLAIN)
+    bdef = data.buffs["23033923"]
+    bm.apply_buff(p, bdef, data.buff_bases["2045005"], stacks=1)
+    assert bo.combo_count_delta(data, p) == 2

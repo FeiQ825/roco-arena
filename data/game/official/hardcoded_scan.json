@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3534,
+     "line": 3532,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -184,7 +184,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 1049,
+     "line": 1047,
      "code": "ORDER_RELAY = 10",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -192,7 +192,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 914,
+     "line": 912,
      "code": "10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17,",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -200,7 +200,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 913,
+     "line": 911,
      "code": "2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 8, 8: 9, 9: 10,",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -208,7 +208,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2020,
+     "line": 2018,
      "code": "if len(groups) < 10:",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -216,7 +216,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2097,
+     "line": 2095,
      "code": "\"per_energy_power\": 10 if ENERGY_SCALE_POWER in payloads else 0}",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -224,7 +224,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2126,
+     "line": 2124,
      "code": "return energy * 10      # desc E0：每有1能量，本次技能威力+10",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -232,7 +232,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3096,
+     "line": 3094,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -366,7 +366,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 2575,
+     "line": 2573,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"
@@ -374,7 +374,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2580,
+     "line": 2578,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"

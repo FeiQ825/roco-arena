@@ -864,7 +864,6 @@ def combo_count_delta(data: EngineData, actor: CombatantState, move=None) -> int
             if move is not None and tgt not in (0, None) and str(tgt) != move.skill_id:
                 continue
             delta += grp[0]
-            break
     return delta
 
 
@@ -897,7 +896,6 @@ def power_bonus(data: EngineData, actor: CombatantState) -> tuple[float, int]:
                 pct += grp[5] / 10000.0 * stacks
             elif grp[4] == 2:
                 flat += grp[5] * stacks
-            break
     return pct, flat
 
 
