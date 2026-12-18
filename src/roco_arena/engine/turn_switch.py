@@ -335,6 +335,60 @@ class SwitchMixin:
             self.log({"kind": "energy_gained", "target": incoming.instance_id,
                       "amount": gained, "source": "next_in"})
 
+    def _process_returns(self) -> None:
+        """返场（DESC_NOTE_CONF 1024，E0）：精灵离场，并立即入场。
+
+        触发标记 = BUFFBASE order 48 param[0]=5（如安可 20171660 → 20480098、
+        远程访问 7110370 → 20480096、检测工具返场 20480140）。
+        「本回合入场的精灵免疫此效果」→ entered_turn == 当前回合时立即消耗标记不执行。
+        """
+        from . import buff_orders as _bo48
+        st = self.state
+        for sid in list(st.side_ids()):
+            side = st.sides[sid]
+            cur = side.active
+            if cur is None or not cur.is_alive():
+                continue
+            if not _bo48.order48_return(self.data, cur):
+                continue
+            _bo48.consume_order48(self.data, cur, _bo48.TRANSE_RETURN)
+            entered = cur.ability_state.get("entered_turn")
+            if entered is not None and int(entered) == int(st.turn):
+                self.log({"kind": "return_immune", "side": sid,
+                          "target": cur.instance_id,
+                          "reason": "entered_this_turn",
+                          "evidence": "E0 DESC_NOTE 1024「本回合入场的精灵免疫此效果」"})
+                continue
+            if int(getattr(cur, "charge_stack", 0) or 0) > 0:
+                self.log({"kind": "return_immune_charging", "side": sid,
+                          "target": cur.instance_id,
+                          "charge_stack": cur.charge_stack,
+                          "evidence": "E0 蓄力期间免疫离场效果"})
+                continue
+            # 离场：仅结算离场者自身的离场时点（order73 离场 / self_on_exit）
+            leave = self.data.leave or {}
+            fid = self._fid(self.data, cur) or ""
+            eff = ((leave.get("on_exit_hooks") or {}).get("self_on_exit")
+                   or {}).get(fid) or {}
+            if eff.get("self_energy"):
+                gained = cur.gain_energy(int(eff["self_energy"]))
+                self.log({"kind": "energy_gained", "target": cur.instance_id,
+                          "amount": gained, "source": "return_exit_hook",
+                          "feature": eff.get("name")})
+            self._apply_event_triggers(cur, 0, side_id=sid)
+            cur.reset_stages()
+            cur.charge_stack = 0
+            cur.charging_move = None
+            cur.charge_hit_power = None
+            # 立即入场：重跑入场钩子（on_enter 同时刷新 entered_turn）
+            self.features.on_enter(sid)
+            markmod.switch_in_marks(
+                self.data, cur, st.sides[st.opponent_of(sid)].active,
+                lambda e, _s=sid: self.log({**e, "side": _s}))
+            self.log({"kind": "return_event", "side": sid,
+                      "target": cur.instance_id,
+                      "evidence": "E0 DESC_NOTE 1024 返场：离场并立即入场"})
+
     def _fire_exit_hooks(self, side_id: str, exiting, incoming) -> None:
         """离场 hook（desc_id=3009，leave.yaml E0 锚定）。"""
         leave = self.data.leave or {}

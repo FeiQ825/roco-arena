@@ -2998,20 +2998,61 @@ def order71_rule(base: dict) -> dict | None:
     return {"payloads": payloads, "target": target}
 
 
+# order 48（BFT_PET_TRANSE）param[0] 模式（E0 表对照）：
+#   3 = 脱离（正常离场）；1 = 紧急脱离；5 = 返场；6 = 立即替换（救生员/星地善良）
+# 返场 = DESC_NOTE_CONF 1024（E0）「精灵离场，并立即入场。本回合入场的精灵免疫此效果。」
+ORDER_PET_TRANSE = 48
+TRANSE_RETURN = 5
+TRANSE_REPLACE = 6
+
+
+def _order48_mode_of_buff(data: EngineData, buff_id: str) -> set[int]:
+    bdef = data.buffs.get(str(buff_id)) or {}
+    out: set[int] = set()
+    for base_id in bdef.get("buff_base_ids") or []:
+        base = (data.buff_bases or {}).get(str(base_id))
+        if not base or int(base.get("buffbase_order") or 0) != ORDER_PET_TRANSE:
+            continue
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if groups and groups[0]:
+            try:
+                out.add(int(groups[0][0] or 0))
+            except (TypeError, ValueError):
+                continue
+    return out
+
+
+def is_return_buff(data: EngineData, buff_id: str) -> bool:
+    """该 buff 是否 order48 mode=5 的返场标记（远程访问 7110370 等 cm=9 引用）。"""
+    return TRANSE_RETURN in _order48_mode_of_buff(data, buff_id)
+
+
+def order48_buff_ids(data: EngineData, actor: CombatantState, mode: int) -> list[str]:
+    """持有者身上 order48 param[0]=mode 的 buff id 列表（按携带顺序）。"""
+    out: list[str] = []
+    for b in getattr(actor, "active_buffs", []) or []:
+        if mode in _order48_mode_of_buff(data, b.buff_id):
+            out.append(str(b.buff_id))
+    return out
+
+
+def order48_return(data: EngineData, actor: CombatantState) -> bool:
+    """actor 身上是否有 order 48 param[0]=5 的返场标记。"""
+    return bool(order48_buff_ids(data, actor, TRANSE_RETURN))
+
+
 def order48_self_replace(data: EngineData, actor: CombatantState) -> bool:
     """actor 身上是否有 order 48（BFT_PET_TRANSE）param[0]=6 的替换标记。"""
-    for b in getattr(actor, "active_buffs", []) or []:
-        bdef = data.buffs.get(b.buff_id)
-        if not bdef:
-            continue
-        for base_id in bdef.get("buff_base_ids") or []:
-            base = (data.buff_bases or {}).get(str(base_id))
-            if not base or int(base.get("buffbase_order") or 0) != 48:
-                continue
-            groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
-            if groups and (groups[0] or [0])[0] == 6:
-                return True
-    return False
+    return bool(order48_buff_ids(data, actor, TRANSE_REPLACE))
+
+
+def consume_order48(data: EngineData, actor: CombatantState, mode: int) -> int:
+    """消耗 order48 mode 标记（移除对应 buff），返回移除数量。"""
+    from . import buffs as _bm48
+    ids = order48_buff_ids(data, actor, mode)
+    for bid in ids:
+        _bm48.remove_buff(actor, bid)
+    return len(ids)
 
 
 # ---------------- 首次行动加成族（order 15）----------------

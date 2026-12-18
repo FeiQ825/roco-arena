@@ -1351,6 +1351,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self.effect_resolver.resolve(ectx, list(move.plugin_effects or []))
         # 技能使用时：cast_moment=11（主体）
         self.effect_resolver.resolve(ectx, list(move.effects), moment=11)
+        # cast_moment=9 的 order48 返场 buff（远程访问 7110370）立即结算
+        self._process_returns()
         # order 64 op3 附加 payload（奉献随机收益：中毒/吸血）
         self._apply_order64_payloads(ectx, side_id, enemy_side_id, move,
                                      damage_result=last_result)
@@ -3207,6 +3209,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # 特性回合末触发（cast_moment=10 / trigger_type=7）
         for sid in st.side_ids():
             self.features.on_turn_end(sid)
+        # 返场（order48 mode=5）：回合末 payload 施加后在回合末结算
+        self._process_returns()
         # order167 等级在 on_turn_end 展开后再刷新一次阈值（恶龙 -10 后跨过 80 级）
         self._refresh_level_features()
 

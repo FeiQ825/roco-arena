@@ -398,6 +398,8 @@ class FeatureRuntime:
         """
         state = self.engine.state
         cur = state.sides[side_id].active
+        # 本回合入场记录：DESC_NOTE 1024「返场」对「本回合入场的精灵」免疫
+        cur.ability_state["entered_turn"] = int(state.turn)
         # 入场次数（rule 32 落雷「每次入场，威力永久+40」）：每次真正登场 +1
         for _ms in getattr(cur, "move_slots", []) or []:
             _ms.entry_count += 1
