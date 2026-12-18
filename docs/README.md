@@ -20,6 +20,8 @@
 | 8 | [交接.md](交接.md) | 接手流程、纪律、常见坑 |
 | 9 | [术语.md](术语.md) | 一个概念一个 id |
 | 10 | [未解事项.md](未解事项.md) | 只列仍未解决且有证据边界的事项 |
+| 11 | [架构与扩展.md](架构与扩展.md) | 模块边界、数据驱动扩展点、迁移状态 |
+| 12 | [特性语义核对.md](特性语义核对.md) | 特性 desc ↔ 官方参数 ↔ 引擎实现台账（自动生成） |
 
 ## 自动生成（勿手改）
 
@@ -27,6 +29,7 @@
 - [机制缺口明细.md](机制缺口明细.md)：`python data_import/audit_player_gaps.py`
 - [覆盖率审计.md](覆盖率审计.md)：`python data_import/audit_coverage.py`
 - [孤儿数据报告.md](孤儿数据报告.md)：`python data_import/audit_orphans.py`
+- [特性语义核对.md](特性语义核对.md)：`python data_import/audit_feature_semantics.py`
 
 ## 口径
 
