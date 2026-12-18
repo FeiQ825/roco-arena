@@ -338,6 +338,22 @@ class TeamService:
             if need and not any(int(m.get("bloodline_id") or 0) in need
                                 for m in members):
                 members[0]["bloodline_id"] = need[0]
+            # 模式血脉限制可能让显式指定的魔法无合法目标（如 10001 只允许
+            # 23/24，而进化之力 7010070 需要 19/可进化形态）→ 生成即报错，
+            # 避免产出一个开局必 400 的队伍。
+            from .engine import player_magic as pm
+            def _magic_target_ok(m: dict) -> bool:
+                mapped = mapping.get(str(m.get("species_id"))) or {}
+                pb = str(mapped.get("petbase_id") or m.get("species_id"))
+                return pm.rule_ok(
+                    data, chosen_magic,
+                    blood_id=int(m.get("bloodline_id") or 0),
+                    elements=(data.pet_elements or {}).get(pb) or [],
+                    species_id=pb)
+            if not any(_magic_target_ok(m) for m in members):
+                raise ValidationError(
+                    f"magic {chosen_magic} 在当前模式的阵容中没有满足目标限制的精灵"
+                    f"（{pm.requirement_text(data, chosen_magic)}）")
         elif magics:
             from .engine import player_magic as pm
             mapping = getattr(data, "species_petbase_map", {}) or {}

@@ -223,3 +223,18 @@ def test_generated_team_roundtrips_through_manual_create(client):
     created = r.json()
     assert [m["species_id"] for m in created["members"]] == \
            [m["species_id"] for m in team["members"]]
+
+
+def test_generate_rejects_magic_without_valid_target_under_mode_bloodlines(client):
+    """10001 只允许 23/24 血脉，显式选择需 19 血脉的 7010070 应 400。"""
+    r = client.post("/api/teams/generate", json={
+        "seed": 1, "size": 3, "mode": "10001", "magic_skill": "7010070",
+    })
+    assert r.status_code == 400, r.text
+    assert "7010070" in r.text
+    # 普通模式仍可自动把首位设为 19 血脉并正常开战
+    ta = client.post("/api/teams/generate", json={
+        "seed": 1, "size": 6, "magic_skill": "7010070",
+    })
+    assert ta.status_code == 201, ta.text
+    assert any(int(m.get("bloodline_id") or 0) == 19 for m in ta.json()["members"])
