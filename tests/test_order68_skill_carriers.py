@@ -138,3 +138,33 @@ def test_poison_counter_tracks_two_applications(data):
     assert bm.get_buff(a, "23120312").stacks == 1
     eng.step(Action("move", move_slot=1), Action("move", move_slot=0))
     assert bm.get_buff(a, "23120312").stacks == 2
+
+
+def test_feature_poison_fang_applies_debuffs_to_enemy(data):
+    """毒牙 200185（特性 order68 mode=2）：敌方获得中毒 → 物攻/速度 -40%。"""
+    a = _pet(data, "a", ("7000378", "7140140"), elements=["毒"])
+    a.species_id = "3151"                  # 多多，pet_feature=200185
+    a.ability_id = "200185"
+    b = _pet(data, "b", ("7140140",), elements=["水"])
+    st, eng = _battle(data, a, b)
+    assert bm.get_buff(a, "20680120") is not None
+    eng.step(Action("move", move_slot=0), Action("move", move_slot=0))
+    assert bm.get_buff(b, "20070010") is not None
+    atk_down = bm.get_buff(b, "20010030")
+    spd_down = bm.get_buff(b, "20010091")
+    assert atk_down is not None and atk_down.stacks == 4
+    assert spd_down is not None and spd_down.stacks == 4
+    assert bm.get_buff(a, "20010030") is None   # 不能把减益挂给自己
+
+
+def test_feature_hide_and_seek_freeze_cost_up(data):
+    """捉迷藏 200116：使敌方获得冻结时，敌方额外获得全技能能耗+1。"""
+    a = _pet(data, "a", ("7090110", "7140140"), elements=["冰"])
+    a.species_id = "3123"                  # 雪影娃娃，pet_feature=200116
+    a.ability_id = "200116"
+    b = _pet(data, "b", ("7140140",), elements=["水"])
+    st, eng = _battle(data, a, b)
+    assert bm.get_buff(a, "20680130") is not None
+    eng.step(Action("move", move_slot=0), Action("move", move_slot=0))
+    assert bm.get_buff(b, "20580010") is not None
+    assert bm.get_buff(b, "20320240") is not None

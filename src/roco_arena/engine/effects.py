@@ -643,14 +643,15 @@ class EffectResolver:
                         ctx.user.ability_state["freeze_given"] = (
                             int(ctx.user.ability_state.get("freeze_given", 0))
                             + _given)
-                # 抓到你了 280012（E0 desc）：自己使敌方获得冻结时，
+                # 捉迷藏 200116 / 抓到你了 280012（E0 desc）：使敌方获得冻结时，
                 # 目标额外获得全技能能耗 +1（20320240）
                 _fid68 = str(getattr(ctx.user, "ability_id", None) or "")
                 if not _fid68:
                     _row68 = (ctx.data.petbase or {}).get(
                         str(getattr(ctx.user, "species_id", ""))) or {}
                     _fid68 = str(_row68.get("pet_feature") or "")
-                if _fid68 == "280012" and bid == "20580010" and target is not ctx.user:
+                if (_fid68 in ("200116", "280012")
+                        and bid == "20580010" and target is not ctx.user):
                     _pdef68 = ctx.data.buffs.get("20320240")
                     if _pdef68 is not None:
                         _pbase68 = ctx.data.buff_bases.get(str(

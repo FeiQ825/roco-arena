@@ -1506,14 +1506,18 @@ def order68_watch_ids(data: EngineData) -> set[str]:
     return out
 
 
-def order68_move_rules(data: EngineData, owner: CombatantState) -> list[dict]:
-    """持有者身上由真实技能携带的 order68 规则（仅 mode 0/1 自目标 payload）。"""
-    carriers = order68_move_carriers(data)
+def order68_rules(data: EngineData, owner: CombatantState) -> list[dict]:
+    """持有者身上可事件触发的 order68 规则。
+
+    - 真实技能 carrier：mode 0/1 → payload 给自己（冷冻/恋恋不舍等）
+    - 特性 carrier：仅 mode=2 且概率位=100 → payload 给事件目标（毒牙 200185）
+      （洄游/游弋/傲慢/威慑/抓到你了/捉迷藏由各自专项逻辑处理，避免双结算）
+    """
+    move_carriers = order68_move_carriers(data)
     out: list[dict] = []
     for b in getattr(owner, "active_buffs", []) or []:
-        if str(b.buff_id) not in carriers:
-            continue
-        bdef = data.buffs.get(str(b.buff_id)) or {}
+        bid = str(b.buff_id)
+        bdef = data.buffs.get(bid) or {}
         for base_id in bdef.get("buff_base_ids") or []:
             base = data.buff_bases.get(str(base_id))
             if not base or int(base.get("buffbase_order") or 0) != ORDER_MOVE_TRIGGER:
@@ -1528,13 +1532,22 @@ def order68_move_rules(data: EngineData, owner: CombatantState) -> list[dict]:
                 continue
             try:
                 mode = int((groups[5] or [0])[0] or 0) if len(groups) > 5 else 0
+                prob = int((groups[6] or [100])[0] or 100) if len(groups) > 6 else 100
             except (TypeError, ValueError, IndexError):
-                mode = 0
-            if mode not in (0, 1):
-                continue
+                mode, prob = 0, 100
+            if bid in move_carriers:
+                if mode not in (0, 1, 2):
+                    continue
+            else:
+                if mode != 2 or prob != 100:
+                    continue
             out.append({"watch": watch, "payloads": payloads, "mode": mode,
-                        "owner_buff": str(b.buff_id)})
+                        "prob": prob, "owner_buff": bid})
     return out
+
+
+# 兼容旧调用名（测试/外部可能引用）
+order68_move_rules = order68_rules
 
 
 def _safe_active(state, sid: str) -> CombatantState | None:
@@ -1565,7 +1578,7 @@ def order68_notify(data: EngineData, state, watched_id: str,
         owner = _safe_active(state, sid)
         if owner is None or not owner.is_alive():
             continue
-        for rule in order68_move_rules(data, owner):
+        for rule in order68_rules(data, owner):
             if wid not in rule["watch"]:
                 continue
             if set(rule["watch"]) & CHARGE_WATCH_IDS:
@@ -1575,6 +1588,7 @@ def order68_notify(data: EngineData, state, watched_id: str,
                 enemy = _safe_active(state, state.opponent_of(sid))
                 if event_target is not enemy:
                     continue
+            recipient = event_target if rule["mode"] == 2 else owner
             applied = []
             for pid in rule["payloads"]:
                 bdef = data.buffs.get(pid)
@@ -1582,7 +1596,7 @@ def order68_notify(data: EngineData, state, watched_id: str,
                     continue
                 base = data.buff_bases.get(
                     str((bdef.get("buff_base_ids") or [None])[0]))
-                inst = _bm.apply_buff(owner, bdef, base, stacks=1,
+                inst = _bm.apply_buff(recipient, bdef, base, stacks=1,
                                       source_uid=owner.instance_id)
                 if inst is not None:
                     applied.append(pid)
@@ -1591,8 +1605,10 @@ def order68_notify(data: EngineData, state, watched_id: str,
                 log({"kind": "order68_trigger", "side": sid,
                      "owner": owner.instance_id, "watched_id": wid,
                      "event_target": event_target.instance_id,
+                     "recipient": recipient.instance_id,
+                     "mode": rule["mode"],
                      "payloads": applied, "owner_buff": rule["owner_buff"],
-                     "evidence": "E0 order68 技能 carrier"})
+                     "evidence": "E0 order68 事件 carrier"})
     return fired
 
 
