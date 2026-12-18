@@ -1195,6 +1195,11 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 if cps and cps[0]:
                     segments = max(segments, int(cps[0][0] or 1))
 
+        # order 23 攻击前 payload（params[8]=3，例：月牙雪糕 200205 先按敌方
+        # 冻结层数挂星陨印记，再结算本次攻击）。
+        self.features.order23_skill_triggers(
+            side_id, move, phase="pre_attack")
+
         damage = 0
         last_result = None
         _freeze_double = False
@@ -1318,13 +1323,6 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # order 64 op3 附加 payload（奉献随机收益：中毒/吸血）
         self._apply_order64_payloads(ectx, side_id, enemy_side_id, move,
                                      damage_result=last_result)
-        # 与星星同行 200217：攻击命中后，敌方所有印记转为同层数星陨印记
-        if damage > 0 and str(self._fid(self.data, actor) or "") == "200217":
-            self.effect_resolver.resolve(
-                ectx, [{"effect_id": "1042010"}], moment=None)
-            self.log({"kind": "order23_mark_to_star", "side": side_id,
-                      "target": enemy.instance_id,
-                      "evidence": "E0 200217 desc 印记→星陨"})
         # 电子音乐 200303：雷鸣天气 + 电系技能 → 敌方获得引电
         if (damage > 0
                 and str(self._fid(self.data, actor) or "") == "200303"
@@ -1406,6 +1404,11 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
         # 特性被动（BUFFBASE.trigger_type=12 / cast_moment=11，含系别过滤）
         self.features.after_skill_use(side_id, move)
+
+        # order 23 触发式 payload（params[6]/[7]：碰瓷/灵魂灼伤/燃烧效率/
+        # 与星星同行/嫁祸等；p8=2 的攻击技能要求本次确实造成伤害）
+        self.features.order23_skill_triggers(
+            side_id, move, phase="after_skill", damage_dealt=damage)
 
         # 行动后连击数累积（咔咔冲刺/乘风连击，E0 desc）
         self._after_action_fight_hooks(side_id, move, is_first)

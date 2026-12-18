@@ -7,9 +7,9 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 154,
+  "reachable_verified": 161,
   "reachable_family_verified": 18,
-  "reachable_numeric_verified": 78,
+  "reachable_numeric_verified": 71,
   "reachable_order_only": 14,
   "reachable_narrative": 1,
   "reachable_missing": 0,
@@ -4642,14 +4642,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     23
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -7629,14 +7629,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     23
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -8023,7 +8023,7 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
@@ -8031,7 +8031,7 @@
     35
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -8239,14 +8239,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     23
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -8288,15 +8288,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     18
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -10976,8 +10976,8 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
@@ -10985,7 +10985,7 @@
     40
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -19337,15 +19337,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     18
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {

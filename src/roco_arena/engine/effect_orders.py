@@ -336,22 +336,34 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
         src_ids = [str(x) for x in groups[1] if str(x) in ctx.data.buffs]
         payloads = [str(v) for v in groups[2] if isinstance(v, int)]
         converted = 0
+        # 先快照源层数，再统一转化：与星星同行 200217 的源池里同时包含
+        # 20070011… 和目标 20940010，若边转边扫会把刚生成的星陨再翻倍（3→6）。
+        initial: dict[str, tuple[object, int]] = {}
         for sid in dict.fromkeys(src_ids):
+            holder = None
+            inst = None
+            if ctx.payload_target is not None:
+                # order23 触发式转化：如与星星同行 200217 只转化敌方印记
+                inst = bufmod.get_buff(ctx.payload_target, sid)
+                holder = ctx.payload_target if inst is not None else None
+            else:
+                inst = bufmod.get_buff(ctx.user, sid)
+                if inst is not None:
+                    holder = ctx.user
+                else:
+                    inst = bufmod.get_buff(ctx.target, sid)
+                    holder = ctx.target if inst is not None else None
+            if holder is not None and inst is not None:
+                initial[sid] = (holder, int(inst.stacks or 0))
+        for sid, (holder, have) in initial.items():
             # 同一 id 在源列表里重复 = 「每 N 层转化一次」（蚀刻 1042005
             # [20070010, 20070010] → 敌方每 2 层中毒转 1 层中毒印记，E0 desc）
             ratio = max(1, src_ids.count(sid))
-            holder = None
-            inst = bufmod.get_buff(ctx.user, sid)
-            if inst is not None:
-                holder = ctx.user
-            else:
-                inst = bufmod.get_buff(ctx.target, sid)
-                holder = ctx.target if inst is not None else None
-            if holder is None or inst is None:
-                continue
-            have = int(inst.stacks or 0)
             layers = have // ratio
             if layers <= 0:
+                continue
+            inst = bufmod.get_buff(holder, sid)
+            if inst is None:
                 continue
             if layers * ratio >= have:
                 bufmod.remove_buff(holder, sid)

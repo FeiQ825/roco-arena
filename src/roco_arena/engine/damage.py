@@ -501,12 +501,8 @@ class DamageModel:
         power += _bo.burst_power_add(self.data, ctx.attacker, move)
         # order 52 模式1：甜蜜陷阱「自己每有1能量，本次技能威力+10」（E0 desc）
         power += _bo.energy_scale_move_power(self.data, ctx.attacker, move)
-        # 威力增减族（order 23）：类型1=万分比 / 类型2=平加（"威力+70"/"伤害+100%"）
-        _pb_pct, _pb_flat = _bo.power_bonus(self.data, ctx.attacker)
-        if _pb_pct:
-            power = power * (1.0 + _pb_pct)
-        if _pb_flat:
-            power = power + _pb_flat
+        # order 23 的威力层统一由下方 order23_power_bonus 处理（带系别/类别过滤
+        # 与 reduce_type=7 消耗）。旧 power_bonus 不滤条件且会重复叠算，已移除调用。
         # order 117 位次威力（钢铁洪流「1号位威力+90」/机械1「10*X」）
         _slot117 = getattr(ctx, "slot", None)
         if _slot117 is not None:

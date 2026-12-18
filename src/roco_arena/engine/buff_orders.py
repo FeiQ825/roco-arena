@@ -520,45 +520,196 @@ def rewrite_candidates(data: EngineData, rule: dict, actor: CombatantState,
     return []
 
 
-# ---------------- BFT_INC_DAM_BY_SKILL（order 23，143 行）----------------
-# 参数：params[0]=系别过滤（0=任意，3草/4火/5水/11电/14武…）
-#       params[4]=模式（1=万分比，2=威力平加）；params[5]=数值（可负）
-#       params[10]=1 → 一次性（"下一次攻击时"，命中后消耗一层）
+# ---------------- BFT_INC_DAM_BY_SKILL（order 23）----------------
+# 参数（E0 表结构 + desc 对位）：
+#   params[0] = 系别过滤列表（空/0=任意；-1=本系）
+#   params[1] = 技能类别过滤列表（1=状态 2=物攻 3=魔攻 4=防御）
+#   params[4]=模式（1=万分比，2=威力平加）；params[5]=数值（可负）
+#   params[6]/params[7] = 触发式 payload（buff 或 effect；重复项=层数）
+#   params[8] = p6 目标/时点码（0/1=自己，2=敌方/命中后，3=攻击前）
+#   params[9] = p7 目标码（0=自己，非0=敌方）
+#   params[10]=1 → 仅攻击技能触发
 # 锚点（E0 desc）：
 #   伺机而动 [0,0,0,0,2,70,…,1]   "下一次攻击时，技能威力+70"     → 平加 70，一次性
 #   攻击印记 [0,0,0,0,1,1000,…]   "技能威力+10%"                → 万分比 1000/层
 #   鳞脊     [5,0,0,0,1,2000]     "水系技能伤害+20%"             → 系别过滤 5=水
-#   锻炼完毕 [14,0,0,0,1,10000]   "武系技能伤害+100%"            → 14=武
+#   碰瓷     [18,…,p7=1019012,p9=2] "恶系技能后敌方失去2能量"
+#   灵魂灼伤 [9,…,p6=灼烧×4,p8=2]  "冰系技能使敌方获得4层灼烧"
+#   与星星同行 [2..20,…,p6=1042010,p8=2,p10=1] "攻击时敌方印记→星陨"
+#   月牙雪糕 [2..20,…,p6=1053025,p8=3,p10=1] "攻击前按冻结层数给星陨"
 ORDER_INC_DAM_BY_SKILL = 23
+_CATEGORY_CODE = {"status": 1, "physical": 2, "magic": 3, "defense": 4}
+
+
+def _feature_effect_refs(data: EngineData, actor: CombatantState) -> list[dict]:
+    """角色特性的静态 skill_result 引用（未实例化的被动规则来源）。"""
+    fid = getattr(actor, "ability_id", None)
+    if not fid:
+        row = data.petbase.get(str(getattr(actor, "species_id", ""))) or {}
+        fid = row.get("pet_feature")
+    feat = data.features.get(str(fid)) if fid else None
+    return list(getattr(feat, "effects", None) or []) if feat else []
+
+
+def _order23_groups(base: dict) -> list[list]:
+    return [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+
+
+def _order23_sources(data: EngineData, actor: CombatantState):
+    """产出 (buff_id, buff_def, base, stacks, active)；active=True 才能被消耗。"""
+    seen: set[tuple[str, str]] = set()
+    for b in getattr(actor, "active_buffs", []):
+        bid = str(b.buff_id)
+        bdef = data.buffs.get(bid)
+        if not bdef:
+            continue
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != ORDER_INC_DAM_BY_SKILL:
+                continue
+            key = (bid, str(base_id))
+            if key in seen:
+                continue
+            seen.add(key)
+            yield bid, bdef, base, max(1, int(getattr(b, "stacks", 1) or 1)), True
+    for ref in _feature_effect_refs(data, actor):
+        bid = str(ref.get("effect_id") or "")
+        bdef = data.buffs.get(bid)
+        if not bdef:
+            continue
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != ORDER_INC_DAM_BY_SKILL:
+                continue
+            key = (bid, str(base_id))
+            if key in seen:
+                continue
+            seen.add(key)
+            yield bid, bdef, base, 1, False
+
+
+def _order23_elements_match(data: EngineData, actor: CombatantState,
+                            move, spec) -> bool:
+    vals = [int(x) for x in (spec or []) if isinstance(x, int)]
+    if not vals or 0 in vals:
+        return True
+    code = data.element_zh2code.get(getattr(move, "element", None) or "")
+    if code is None:
+        return False
+    if code in vals:
+        return True
+    if -1 in vals:
+        own = {data.element_zh2code.get(e)
+               for e in (getattr(actor, "elements", None) or [])}
+        return code in own
+    return False
+
+
+def _order23_categories_match(move, spec) -> bool:
+    vals = [int(x) for x in (spec or []) if isinstance(x, int) and x]
+    if not vals:
+        return True
+    return _CATEGORY_CODE.get(getattr(move, "category", None) or "") in vals
+
+
+def _order23_payload_ids(data: EngineData, vals) -> list[str]:
+    return [str(v) for v in (vals or [])
+            if isinstance(v, int) and (str(v) in data.buffs or str(v) in data.effects)]
 
 
 def order23_power_bonus(data: EngineData, actor: CombatantState,
                         move) -> tuple[int, float, list[str]]:
-    """返回 (威力平加, 百分比乘区, 需消耗的 buff id 列表)。"""
+    """返回 (威力平加, 百分比乘区, 需消耗的 buff id 列表)。
+
+    消耗只认 buff_group_reduce.reduce_type=7（BRT_TRIGGER，E0 伺机而动/
+    蓄电/热身等「下一次…」）。params[10]=1 在持久威力 buff（如 20230440
+    「技能威力+10」）上也出现，不能当一次性标记，否则会误删永久增益。
+    """
     flat, mult, consume = 0, 1.0, []
-    move_elem = data.element_zh2code.get(getattr(move, "element", None) or "")
-    for b in getattr(actor, "active_buffs", []):
-        bdef = data.buffs.get(b.buff_id)
-        if not bdef:
+    for bid, bdef, base, stacks, active in _order23_sources(data, actor):
+        groups = _order23_groups(base)
+        if len(groups) < 6:
             continue
-        params = _base_params(data, bdef, ORDER_INC_DAM_BY_SKILL)
-        if not params:
+        if not _order23_elements_match(data, actor, move, groups[0]):
             continue
-        elem = params[0] if len(params) > 0 else 0
-        if isinstance(elem, int) and elem and move_elem != elem:
+        if not _order23_categories_match(move, groups[1]):
             continue
-        mode = params[4] if len(params) > 4 else 0
-        val = params[5] if len(params) > 5 else 0
-        stacks = max(1, getattr(b, "stacks", 1) or 1)
-        if not isinstance(val, int):
+        mode = int((groups[4] or [0])[0] or 0)
+        val = int((groups[5] or [0])[0] or 0)
+        if val == 0:
             continue
         if mode == 2:
             flat += val * stacks
         elif mode == 1:
             mult *= 1.0 + (val * stacks) / 10000.0
-        if len(params) > 10 and params[10] == 1:
-            consume.append(b.buff_id)
+        if active and any(int(r.get("reduce_type") or 0) == 7
+                          for r in (bdef.get("buff_group_reduce") or [])):
+            consume.append(bid)
     return flat, mult, consume
+
+
+def order23_payload_rules(data: EngineData, actor: CombatantState, move,
+                          feature=None, *, phase: str = "after_skill",
+                          damage_dealt: int = 0) -> list[dict]:
+    """返回本次技能命中时触发的 order 23 payload 规则。
+
+    phase: pre_attack（params[8]=3，如月牙雪糕）/ after_skill。
+    """
+    out: list[dict] = []
+    for bid, bdef, base, _stacks, _active in _order23_sources(data, actor):
+        groups = _order23_groups(base)
+        if len(groups) < 8:
+            continue
+        p6 = _order23_payload_ids(data, groups[6] if len(groups) > 6 else [])
+        p7 = _order23_payload_ids(data, groups[7] if len(groups) > 7 else [])
+        payloads = p6 or p7
+        if not payloads:
+            continue
+        if not _order23_elements_match(data, actor, move, groups[0]):
+            continue
+        if not _order23_categories_match(move, groups[1]):
+            continue
+        attack_only = len(groups) > 10 and int((groups[10] or [0])[0] or 0) == 1
+        if attack_only and not getattr(move, "is_attack", lambda: False)():
+            continue
+        p8 = int((groups[8] or [0])[0] or 0) if len(groups) > 8 else 0
+        p9 = int((groups[9] or [0])[0] or 0) if len(groups) > 9 else 0
+        if p8 == 3:
+            if phase != "pre_attack":
+                continue
+        else:
+            if phase != "after_skill":
+                continue
+            # p8=2：命中/造成伤害后（攻击技能 0 伤害时跳过；状态技仍可触发）
+            if p8 == 2 and getattr(move, "is_attack", lambda: False)() and damage_dealt <= 0:
+                continue
+        if p6:
+            target = "enemy" if p8 in (2, 3) else "self"
+        else:
+            target = "enemy" if p9 != 0 else "self"
+        out.append({
+            "buff_id": bid,
+            "base_id": str(base.get("id") or ""),
+            "payloads": payloads,
+            "target": target,
+            "phase": phase,
+            "desc": getattr(feature, "desc", "") if feature is not None else "",
+        })
+    return out
+
+
+def order23_payload_stacks(payloads: list[str], desc: str = "") -> dict[str, int]:
+    """payload 重复项=层数；描述明确写「N层」且仅一种 buff 时以 desc 兜底。"""
+    counts: dict[str, int] = {}
+    for pid in payloads:
+        counts[pid] = counts.get(pid, 0) + 1
+    if len(counts) == 1 and desc:
+        import re
+        nums = [int(x) for x in re.findall(r"(\d+)\s*层", desc)]
+        if nums:
+            pid = next(iter(counts))
+            counts[pid] = max(counts[pid], max(nums))
+    return counts
 
 
 # ---------------- BFT_SKILL_ACTUAL_REDUSE_COST（order 53，64 行）----------------

@@ -213,9 +213,11 @@ class FeatureRuntime:
         eid = str(ref.get("effect_id") or "")
         eff = (getattr(data, "effects", None) or {}).get(eid)
         if eff is not None:
-            # 只放开 order1 生命操作（疏松 200005 / 铃兰晚钟 200223 直接用 effect）；
+            # 放开 order1 生命操作（疏松 200005 / 铃兰晚钟 200223 直接用 effect）
+            # 与 order18 偷取能量（200155 小偷小摸 / 280015 大捞一笔「入场时偷取
+            # 敌方 N 能量」→ 1018xxx）；
             # 1004117（order4）等仍需专门运行时不在此执行。
-            return (int(eff.get("effect_order") or 0) == 1
+            return (int(eff.get("effect_order") or 0) in (1, 18)
                     and int(ref.get("cast_moment") or 0) in (0, 11, 12))
         buff = data.buffs.get(eid)
         if not buff:
@@ -782,10 +784,11 @@ class FeatureRuntime:
                 continue
             self._fire(side_id, ref, user, enemy, feature,
                        hook="after_skill_use")
-            # order 35（技能后 payload 族）由 BuffDsl.run_after_skill 统一结算
-            # （含「造成克制伤害后」门槛与 payload 列表）；这里再扫一遍参数会把
-            # 1019002 等 payload 执行两次（实测能量 +4 而非 +2）。
-            if base.get("buffbase_order") != 35:
+            # order 35（技能后 payload 族）由 BuffDsl.run_after_skill 统一结算；
+            # order 23 的 p6/p7 payload 由 order23_skill_triggers 统一结算
+            # （含目标码 p8/p9 与攻击前/后时点）。这里再扫参数会双结算：
+            # 曾把嫁祸 1043005 执行两次（连击 buff 6→12）。
+            if base.get("buffbase_order") not in (35, 23):
                 # buff 参数中的效果引用 → 结构化数值结算（如氧循环回复 10%）
                 for er in self._base_effect_refs(data, ref):
                     ctx = self._ctx(user, enemy, feature, side_id=side_id)
@@ -796,6 +799,65 @@ class FeatureRuntime:
         if fired_any:
             self._fire_impl(side_id, user, enemy, feature,
                             "on_skill_use", {"element_zh": move.element})
+
+    def order23_skill_triggers(self, side_id: str, move, *,
+                               phase: str = "after_skill",
+                               damage_dealt: int = 0) -> None:
+        """order 23 触发式 payload（params[6]/[7]，E0 参数 + desc 锚定）。
+
+        与 order23_power_bonus 分离：这里处理「使用技能后/攻击前」施加 buff
+        或执行 effect（碰瓷/灵魂灼伤/燃烧效率/月牙雪糕/与星星同行/嫁祸等）。
+        来源同时覆盖场上 buff 与特性静态引用（trigger_type=None 的载体在入场
+        时已挂载，trigger_type=12 的载体由 after_skill_use 刚挂载）。
+        """
+        from dataclasses import replace as _dc_replace
+        from . import buff_orders as _bo23
+
+        state = self.engine.state
+        actor = state.sides[side_id].active
+        if actor is None or not actor.is_alive():
+            return
+        enemy = state.sides[state.opponent_of(side_id)].active
+        if enemy is None:
+            return
+        feature = self.feature_of(actor)
+        rules = _bo23.order23_payload_rules(
+            self.engine.data, actor, move, feature,
+            phase=phase, damage_dealt=damage_dealt)
+        for rule in rules:
+            target = enemy if rule["target"] == "enemy" else actor
+            desc = rule.get("desc") or ""
+            self.engine.log({
+                "kind": "order23_payload_triggered", "side": side_id,
+                "feature_id": getattr(feature, "skill_id", None),
+                "buff_id": rule["buff_id"], "base_id": rule["base_id"],
+                "phase": phase, "move_id": getattr(move, "skill_id", None),
+                "target": target.instance_id, "payloads": rule["payloads"],
+                "evidence": "E0 order23 params[6]/[7] + desc",
+            })
+            # buff payload：同 id 重复项聚合为层数（灵魂灼伤 4 层 / 燃烧效率 2 层）
+            buff_counts = _bo23.order23_payload_stacks(
+                [pid for pid in rule["payloads"]
+                 if pid in self.engine.data.buffs], desc)
+            for pid, stacks in buff_counts.items():
+                ctx = self._ctx(actor, enemy, feature or move, side_id=side_id)
+                ctx.payload_target = target
+                if target is not actor:
+                    # _targets 默认在 move.target_code==9 时判成自己；
+                    # 用非 9 的临时技能让 result_target_type=2 落到目标
+                    ctx.move = _dc_replace(move, target_code=1)
+                self.resolver.resolve(
+                    ctx,
+                    [{"effect_id": pid, "buff_group_level": stacks,
+                      "result_target_type": 1 if target is actor else 2}],
+                    moment=None)
+            # effect payload：保留施法者/敌方上下文，payload_target 显式标记目标
+            for pid in rule["payloads"]:
+                if pid not in self.engine.data.effects:
+                    continue
+                ctx = self._ctx(actor, enemy, feature or move, side_id=side_id)
+                ctx.payload_target = target
+                self.resolver.resolve(ctx, [{"effect_id": pid}], moment=None)
 
     def on_turn_end(self, side_id: str) -> None:
         """回合末（cast_moment=10 / BUFFBASE.trigger_type=7）。

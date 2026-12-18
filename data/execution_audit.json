@@ -7,8 +7,8 @@
    "run_partial": 2
   },
   "feature_runs": {
-   "unknown": 295,
-   "active": 794,
+   "unknown": 290,
+   "active": 799,
    "passive_ok": 30
   },
   "verdicts": {
@@ -18865,7 +18865,7 @@
      "name": "超维投射"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3065": {
@@ -154442,7 +154442,7 @@
    "feature": 200155,
    "moves": 0,
    "casts": {},
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3778": {
@@ -168063,7 +168063,7 @@
      "name": "撞鬼"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "5020": {
@@ -175804,7 +175804,7 @@
    "feature": 200155,
    "moves": 0,
    "casts": {},
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "8007": {
@@ -176235,7 +176235,7 @@
    "feature": 280015,
    "moves": 0,
    "casts": {},
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "8110": {

@@ -214,7 +214,15 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
             ctx.log({"kind": "source_stack_zero", "effect_id": eid,
                      "src_ids": src_ids[:4]})
             return True
-        dst_target = ctx.target if etype == 2 else ctx.user
+        if ctx.payload_target is not None:
+            # order23 显式 payload 目标优先（月牙雪糕 200205：敌方冻结→敌方星陨）
+            dst_target = ctx.payload_target
+        else:
+            # 第三组为官方目标/范围码：0 / 299901 = 自己；1/2/3 = 敌方
+            # （霜天 1053003 g2=1、腐化 1053020 g2=3、焚毁 1053031 g2=0）
+            scope_code = int(g(2, 0, 0) or 0)
+            dst_target = (ctx.target if scope_code in (1, 2, 3)
+                          else ctx.user)
         applied = 0
         for _ in range(src_stacks):
             for did in dst_ids:
@@ -344,14 +352,15 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
                      "evidence": "E0 desc 为场下每个精灵回复能量"})
             return True
         amount = int(p0)
+        receiver = ctx.payload_target or ctx.user
         if amount > 0:
-            gained = ctx.user.gain_energy(amount)
-            ctx.log({"kind": "energy_gained", "target": ctx.user.instance_id,
+            gained = receiver.gain_energy(amount)
+            ctx.log({"kind": "energy_gained", "target": receiver.instance_id,
                      "amount": gained, "effect_id": eid,
                      "evidence": "E0 desc 回复能量"})
         elif amount < 0:
-            lost = ctx.user.lose_energy(-amount)
-            ctx.log({"kind": "energy_lost", "target": ctx.user.instance_id,
+            lost = receiver.lose_energy(-amount)
+            ctx.log({"kind": "energy_lost", "target": receiver.instance_id,
                      "amount": lost, "effect_id": eid,
                      "evidence": "E0 desc 失去能量"})
         return True

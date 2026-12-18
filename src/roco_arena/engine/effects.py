@@ -34,6 +34,9 @@ class EffectContext:
     # 攻击上下文（追加伤害类 effect 用）：本次结算的 DamageResult / DamageModel
     damage_result: Any = None
     damage_model: Any = None
+    # order23 触发式 payload 的显式目标（target/source 与施法者不同的情况）：
+    # 例如碰瓷「敌方失去2能量」：ctx.user 仍是施法者，payload_target 指向敌方。
+    payload_target: CombatantState | None = None
 
 
 PLUGIN_HANDLERS: dict[str, Callable[[EffectContext, dict], None]] = {}
