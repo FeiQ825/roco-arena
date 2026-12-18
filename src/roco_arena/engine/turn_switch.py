@@ -164,6 +164,88 @@ class SwitchMixin:
                 self.log({"kind": "inherit_buffs_on_switch", "side": side_id,
                           "from": old.instance_id, "to": incoming.instance_id,
                           "count": copied, "evidence": "E0 孤傲 200231"})
+        # 200142 瞳中倒影（E0 desc）：「自己或其他精灵离场时，自己与更换入场的
+        # 精灵交换血量百分比」——自己是离场者或在场的另一方
+        self._apply_eye_reflection(side_id, old, incoming)
+        # 200126 洁癖（E0 desc）：「离场后，自己的增益和减益会被更换入场的精灵继承」
+        self._inherit_own_buffs(side_id, old, incoming)
+        # 200304 迎宾（E0 desc）：「自己或其他精灵离场时，更换入场的精灵获得萌化」
+        self._apply_welcome_gesture(side_id, old, incoming)
+
+    def _apply_eye_reflection(self, side_id: str, old, incoming) -> None:
+        """200142 瞳中倒影：离场时自己与入场者交换血量百分比。"""
+        if old is None or incoming is None or old is incoming:
+            return
+        holder = None
+        if self._fid(self.data, old) == "200142":
+            holder = old
+        else:
+            opp_active = self.state.sides[
+                self.state.opponent_of(side_id)].active
+            if opp_active is not None and self._fid(self.data, opp_active) == "200142":
+                holder = opp_active
+        if holder is None or holder is incoming:
+            return
+        r1 = holder.hp / max(1, holder.max_hp)
+        r2 = incoming.hp / max(1, incoming.max_hp)
+        holder.hp = max(1, min(holder.max_hp, int(holder.max_hp * r2)))
+        incoming.hp = max(1, min(incoming.max_hp, int(incoming.max_hp * r1)))
+        self.log({"kind": "hp_ratio_swapped", "side": side_id,
+                  "a": holder.instance_id, "b": incoming.instance_id,
+                  "a_hp": holder.hp, "b_hp": incoming.hp,
+                  "evidence": "E0 200142 瞳中倒影 desc 离场换血%"})
+
+    def _inherit_own_buffs(self, side_id: str, old, incoming) -> None:
+        """200126 洁癖：离场后，自己的增益/减益被更换入场的精灵继承。"""
+        from . import buffs as _bm_126
+        if old is None or incoming is None or old is incoming:
+            return
+        if self._fid(self.data, old) != "200126":
+            return
+        copied = 0
+        for b in list(old.active_buffs):
+            if b.polarity not in ("positive", "negative"):
+                continue
+            bdef = self.data.buffs.get(b.buff_id)
+            if not bdef:
+                continue
+            base_row = self.data.buff_bases.get(
+                str((bdef.get("buff_base_ids") or [None])[0]))
+            _bm_126.apply_buff(incoming, bdef, base_row, stacks=int(b.stacks),
+                               source_uid=old.instance_id)
+            copied += 1
+        if copied:
+            self.log({"kind": "inherit_buffs_on_switch", "side": side_id,
+                      "from": old.instance_id, "to": incoming.instance_id,
+                      "count": copied, "evidence": "E0 洁癖 200126"})
+
+    def _apply_welcome_gesture(self, side_id: str, old, incoming) -> None:
+        """200304 迎宾：自己或其他精灵离场时，更换入场的精灵获得萌化 21020040。"""
+        if old is None or incoming is None or old is incoming:
+            return
+        holder = None
+        if self._fid(self.data, old) == "200304":
+            holder = old
+        else:
+            opp_active = self.state.sides[
+                self.state.opponent_of(side_id)].active
+            if opp_active is not None and self._fid(self.data, opp_active) == "200304":
+                holder = opp_active
+        if holder is None:
+            return
+        from .effects import EffectContext
+        ctx = EffectContext(
+            user=holder, target=incoming,
+            move=self.data.moves.get("7020360"), slot=None,
+            field=self.state.field, data=self.data, rng=self.rng,
+            log=lambda e, _s=side_id: self.log({**e, "side": _s}),
+            state=self.state, user_side=side_id,
+        )
+        self.effect_resolver.resolve(ctx, [{"effect_id": "21020040"}], moment=None)
+        self.log({"kind": "welcome_gesture", "side": side_id,
+                  "holder": holder.instance_id, "incoming": incoming.instance_id,
+                  "buff_id": "21020040",
+                  "evidence": "E0 200304 迎宾 desc 离场时入场者获得萌化"})
 
     # ---------------- 先手 ----------------
 

@@ -7,10 +7,10 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 150,
-  "reachable_family_verified": 19,
+  "reachable_verified": 154,
+  "reachable_family_verified": 18,
   "reachable_numeric_verified": 78,
-  "reachable_order_only": 17,
+  "reachable_order_only": 14,
   "reachable_narrative": 1,
   "reachable_missing": 0,
   "unreachable": 333,
@@ -24,16 +24,13 @@
  "reachable_order_only": [
   "200092",
   "200105",
-  "200126",
   "200137",
-  "200142",
   "200165",
   "200220",
   "200247",
   "200272",
   "200287",
   "200290",
-  "200304",
   "200333",
   "280010",
   "280017",
@@ -4271,14 +4268,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     10
    ],
    "status": "covered",
-   "semantic": "family_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -6699,15 +6696,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     10
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -7578,15 +7575,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     10
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -16252,15 +16249,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     10
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {

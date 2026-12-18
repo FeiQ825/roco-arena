@@ -793,6 +793,17 @@ def relay_payload(data: EngineData, actor: CombatantState) -> list[str]:
             payload = ((params[1].get("params") if len(params) > 1 else []) or [])
             for pid in payload:
                 ps = str(pid)
+                if ps in data.effects:
+                    eff = data.effects.get(ps) or {}
+                    # order 44 交换血量/增减益：需「自己 ↔ 入场者」语义，
+                    # 由 turn_switch 的 200142 瞳中倒影专门分支处理，不走
+                    # 「入场者 ↔ 敌方」的通用 relay
+                    if int(eff.get("effect_order") or 0) == 44:
+                        continue
+                # 200304 迎宾的萌化由 turn_switch._apply_welcome_gesture 专门结算
+                # （任意离场都触发 + 走 resolver 的萌化上限/退化逻辑）
+                if ps == "21020040":
+                    continue
                 if ps in data.buffs or ps in data.effects:
                     out.append(ps)
             break
