@@ -1940,20 +1940,29 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
         池定义来自官方 desc（E0：`巧变：火系攻击技能` 等）；能耗-1 为规则口径（E3）。
         """
-        spec = (self.data.qiaobian or {}).get(getattr(slot.move, "skill_id", ""))
+        from . import buff_orders as bo
+        sid_now = getattr(slot.move, "skill_id", "")
+        spec = (self.data.qiaobian or {}).get(sid_now)
+        energy_delta = -1
         if not spec:
-            return
+            actor = self.state.sides[side_id].active
+            spec = bo.qiaobian_order146_spec(self.data, actor, slot.move)                 if actor is not None else None
+            if not spec:
+                return
+            energy_delta = int(spec.get("energy_delta") or -1)
         pool = [sid for sid in (spec.get("pool") or [])
-                if sid in self.data.moves and sid != slot.move.skill_id]
+                if sid in self.data.moves and sid != sid_now]
         if not pool:
             return
         chosen = self.data.moves[self.rng.choice(pool)]
-        chosen = replace(chosen, energy_cost=max(0, int(chosen.energy_cost) - 1))
+        chosen = replace(chosen, energy_cost=max(0, int(chosen.energy_cost) + energy_delta))
         self.log({"kind": "qiaobian", "side": side_id,
-                  "from": slot.move.skill_id, "to": chosen.skill_id,
+                  "from": sid_now, "to": chosen.skill_id,
                   "name_zh": chosen.name_zh, "pool_size": len(pool),
                   "clause": spec.get("clause"),
-                  "evidence": "E0 desc 巧变池；能耗-1 E3"})
+                  "pool_id": spec.get("pool_id"),
+                  "buff_id": spec.get("buff_id"),
+                  "evidence": "E0 desc 巧变池 / order146；能耗-1 E3"})
         slot.move = chosen
         slot.energy_rule_delta = 0
         slot.energy_rule_reset_at = 0
@@ -3405,21 +3414,30 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                           "target": cur.instance_id, "buff_id": bid,
                           "blood_id": cur.blood_id, "evidence": "E0 order 89"})
             for bid, side_code in bo.aura_buff_ids(self.data, cur):
-                target_side = sid if side_code == 1 else st.opponent_of(sid)
-                tgt = st.sides[target_side].active
-                if not tgt or not tgt.is_alive():
-                    continue
-                if any(x.buff_id == bid for x in tgt.active_buffs):
-                    continue
-                bdef = self.data.buffs.get(bid)
-                if not bdef:
-                    continue
-                base = self.data.buff_bases.get(
-                    str((bdef.get("buff_base_ids") or [None])[0]))
-                bufmod.apply_buff(tgt, bdef, base, stacks=1, source_uid=cur.instance_id)
-                self.log({"kind": "aura_applied", "side": target_side,
-                          "source": cur.instance_id, "buff_id": bid,
-                          "name": bdef.get("name"), "evidence": "E0 order 92"})
+                # side_code：1=己方，2=敌方，3=双方（魔术帽/无差别过滤/强制过滤），
+                # 4=除自己外（非玩家测试行，按敌方处理）。
+                if side_code == 1:
+                    target_sides = [sid]
+                elif side_code == 3:
+                    target_sides = [sid, st.opponent_of(sid)]
+                else:
+                    target_sides = [st.opponent_of(sid)]
+                for target_side in target_sides:
+                    tgt = st.sides[target_side].active
+                    if not tgt or not tgt.is_alive():
+                        continue
+                    if any(x.buff_id == bid for x in tgt.active_buffs):
+                        continue
+                    bdef = self.data.buffs.get(bid)
+                    if not bdef:
+                        continue
+                    base = self.data.buff_bases.get(
+                        str((bdef.get("buff_base_ids") or [None])[0]))
+                    bufmod.apply_buff(tgt, bdef, base, stacks=1,
+                                      source_uid=cur.instance_id)
+                    self.log({"kind": "aura_applied", "side": target_side,
+                              "source": cur.instance_id, "buff_id": bid,
+                              "name": bdef.get("name"), "evidence": "E0 order 92"})
 
     def _apply_skill_rewrite(self, side_id: str) -> None:
         """技能替换（order 132，E0 desc "每回合随机变成…"）。"""

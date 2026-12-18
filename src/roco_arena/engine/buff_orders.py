@@ -902,6 +902,93 @@ def power_bonus(data: EngineData, actor: CombatantState) -> tuple[float, int]:
     return pct, flat
 
 
+# ---------------- 巧变 buff（order 146）----------------
+# 结构：[pool_id],[kind_code],[0],[3,20],[能耗变化 -1]
+# 锚点（E0）：
+#   魔术帽 200272：“场上双方携带的技能获得巧变：同系别技能”
+#     → order92 光环 → order64 2064114x.. → order146 21460020..190（元素池 2..19）
+#   寒潮 7090440 / 同频 7021220 / 守护咒 7100320 等直接携带 order146 buff。
+# kind_code：0=任意 1=攻击 2=状态 3=防御（由 qiaobian.yaml desc 对位）。
+ORDER_QIAOBIAN = 146
+_QIAOBIAN_ELEMENT_POOL = {
+    2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 8, 8: 9, 9: 10,
+    10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17,
+    17: 18, 18: 19, 19: 20,
+}
+
+
+def _qiaobian_kind_ok(move, kind_code: int) -> bool:
+    if kind_code == 1:
+        return bool(getattr(move, "is_attack", lambda: False)())
+    if kind_code == 2:
+        return getattr(move, "category", None) == "status"
+    if kind_code == 3:
+        return getattr(move, "category", None) == "defense"
+    return True
+
+
+def _qiaobian_special_pools(data: EngineData) -> dict[int, list[str]]:
+    out: dict[int, list[str]] = {}
+    for spec in (data.qiaobian or {}).values():
+        pid = int(spec.get("pool_id") or 0)
+        if pid and pid not in _QIAOBIAN_ELEMENT_POOL:
+            out.setdefault(pid, list(spec.get("pool") or []))
+    return out
+
+
+def qiaobian_order146_spec(data: EngineData, actor: CombatantState,
+                           move) -> dict | None:
+    """从持有者 order146 buff 推导巧变池；无匹配返回 None。"""
+    special = _qiaobian_special_pools(data)
+    for b in getattr(actor, "active_buffs", []) or []:
+        bdef = data.buffs.get(b.buff_id)
+        if not bdef:
+            continue
+        for base_id in bdef.get("buff_base_ids") or []:
+            base = data.buff_bases.get(str(base_id))
+            if not base or int(base.get("buffbase_order") or 0) != ORDER_QIAOBIAN:
+                continue
+            groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+            if not groups:
+                continue
+            try:
+                pool_id = int((groups[0] or [0])[0] or 0)
+                kind = int((groups[1] or [0])[0] or 0) if len(groups) > 1 else 0
+                delta = int((groups[4] or [-1])[0] or 0) if len(groups) > 4 else -1
+            except (TypeError, ValueError, IndexError):
+                continue
+            if not pool_id:
+                continue
+            if pool_id in _QIAOBIAN_ELEMENT_POOL:
+                code = _QIAOBIAN_ELEMENT_POOL[pool_id]
+                element = next((z for z, c in data.element_zh2code.items() if c == code), None)
+                if not element or getattr(move, "element", None) != element:
+                    continue
+                if not _qiaobian_kind_ok(move, kind):
+                    continue
+                pool = [sid for sid, mv in data.moves.items()
+                        if sid != getattr(move, "skill_id", None)
+                        and getattr(mv, "element", None) == element
+                        and _qiaobian_kind_ok(mv, kind)]
+                if pool:
+                    return {"pool": sorted(pool), "clause": f"{element}系巧变",
+                            "pool_id": pool_id, "kind_code": kind,
+                            "energy_delta": delta, "buff_id": b.buff_id}
+            else:
+                ids = special.get(pool_id) or []
+                if not ids or getattr(move, "skill_id", None) not in set(ids):
+                    continue
+                pool = [sid for sid in ids
+                        if sid != getattr(move, "skill_id", None)
+                        and sid in data.moves
+                        and _qiaobian_kind_ok(data.moves[sid], kind)]
+                if pool:
+                    return {"pool": sorted(pool), "clause": f"pool{pool_id}",
+                            "pool_id": pool_id, "kind_code": kind,
+                            "energy_delta": delta, "buff_id": b.buff_id}
+    return None
+
+
 # ---------------- 在场光环族（order 92）----------------
 # 结构：[buff id], [作用方 1=己方 / 2=敌方]
 # 锚点（E0 desc）：冰封 2092002 [20320241],[2]「在场时，敌方全技能能耗+1」
