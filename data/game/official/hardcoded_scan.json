@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3861,
+     "line": 3894,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -41,7 +41,7 @@
     },
     {
      "file": "effects.py",
-     "line": 468,
+     "line": 473,
      "code": "success_rate = ref.get(\"success_rate\", ref.get(\"success_rate_bp\", 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -49,7 +49,7 @@
     },
     {
      "file": "effects.py",
-     "line": 469,
+     "line": 474,
      "code": "if success_rate < 10000 and ctx.rng is not None:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -57,7 +57,7 @@
     },
     {
      "file": "effects.py",
-     "line": 470,
+     "line": 475,
      "code": "if ctx.rng.random() * 10000 >= success_rate:",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -121,7 +121,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2559,
+     "line": 2563,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -129,7 +129,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3732,
+     "line": 3736,
      "code": "hp_bp = cur.hp / cur.max_hp * 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -137,7 +137,7 @@
     },
     {
      "file": "turn.py",
-     "line": 1126,
+     "line": 1130,
      "code": "pay = int(actor.max_hp * conv_bp / 10000) * missing",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -145,7 +145,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2578,
+     "line": 2582,
      "code": "c.hp = max(1, int(c.max_hp * hp_bp / 10000))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -153,7 +153,7 @@
     },
     {
      "file": "turn.py",
-     "line": 2572,
+     "line": 2576,
      "code": "hp_bp = 10000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -161,7 +161,7 @@
     },
     {
      "file": "turn.py",
-     "line": 3666,
+     "line": 3670,
      "code": "total_bp = (total_hp * 10000 // max(1, int(cur.max_hp)))",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -240,7 +240,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3360,
+     "line": 3393,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -280,7 +280,7 @@
     },
     {
      "file": "turn.py",
-     "line": 770,
+     "line": 774,
      "code": "if not freeze or int(getattr(freeze, \"stacks\", 0) or 0) < 10:",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -374,7 +374,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 2784,
+     "line": 2817,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"
@@ -382,7 +382,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2789,
+     "line": 2822,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"

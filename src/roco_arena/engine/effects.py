@@ -355,6 +355,11 @@ class EffectResolver:
                         if _b_var:
                             self._apply_official_buff(ctx, _b_var, ref)
                             continue
+                    # order79 固定能耗已在 turn._energy_cost 静态消费（岩脉崩毁），
+                    # 不应当作未建的特殊时点 effect_deferred。
+                    if (int(cm) == 24
+                            and _bo_imm.order79_fixed_effect(ctx.data, str(eid))):
+                        continue
                     ctx.log({"kind": "effect_deferred", "effect_id": str(eid),
                              "cast_moment": int(cm),
                              "note": "条件/选择/特殊时点，当前框架未建"})

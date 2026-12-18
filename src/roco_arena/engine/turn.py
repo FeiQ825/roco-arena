@@ -423,12 +423,16 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         → delta 整体取反，基础值不受影响。
         """
         base = int(move.energy_cost or 0)
+        from . import buff_orders as _bo
+        # order 79 技能效果 [[3],[0]]：本技能能耗固定为基础值（岩脉崩毁 7080340）
+        _fixed = _bo.order79_fixed_cost(self.data, move)
+        if _fixed is not None:
+            return max(0, int(_fixed))
         # 基因编辑 200318：基础能耗 = 上回合双方使用技能能耗之和
         if str(self._fid(self.data, actor) or "") == "200318":
             _ge = int(actor.ability_state.get("gene_edit_cost", -1))
             if _ge >= 0:
                 base = _ge
-        from . import buff_orders as _bo
         # order 32 mode=2：技能能耗设为固定值（节流术「本回合不扣能耗」→ 0）
         _override = _bo.energy_cost_override(self.data, actor, move)
         if _override is not None:

@@ -2557,8 +2557,11 @@ def heal_on_enemy_status_buffs(data: EngineData, actor: CombatantState) -> set[s
 
 
 # ---------------- 能耗增减反转族（order 79）----------------
-# 结构：[0]
-# 锚点：对流 200113「自己的能耗增加变为能耗降低；能耗降低变为能耗增加」（desc E0）
+# 锚点：
+# - 对流 200113「自己的能耗增加变为能耗降低；能耗降低变为增加」（desc E0，
+#   持有者 buff base order79）。
+# - 岩脉崩毁 7080340「本技能能耗固定为4」（desc E0，技能 effect 1079002：
+#   effect_order=79、type=3、params=[[3],[0]]）。
 ORDER_COST_INVERT = 79
 
 
@@ -2566,6 +2569,36 @@ def order79_invert(data: EngineData, actor: CombatantState) -> bool:
     for _ in _bases_of(data, actor, ORDER_COST_INVERT):
         return True
     return False
+
+
+def order79_fixed_effect(data: EngineData, effect_id: str) -> bool:
+    """该 effect 是否为 order79 type3 ``[[3],[0]]`` 的固定能耗规则。"""
+    eff = data.effects.get(str(effect_id))
+    if not eff or int(eff.get("effect_order") or 0) != ORDER_COST_INVERT:
+        return False
+    if int(eff.get("type") or 0) != 3:
+        return False
+    groups = [p.get("params") or [] for p in (eff.get("effect_param") or [])]
+    if len(groups) < 2:
+        return False
+    try:
+        mode = int((groups[0] or [0])[0] or 0)
+        flag = int((groups[1] or [0])[0] or 0)
+    except (TypeError, ValueError, IndexError):
+        return False
+    return mode == 3 and flag == 0
+
+
+def order79_fixed_cost(data: EngineData, move) -> int | None:
+    """order 79 skill effect mode=[3],[0]：本技能能耗固定为基础值。
+
+    E0 锚点：岩脉崩毁 7080340 desc「本技能能耗固定为4」，基础能耗即 4；
+    effect 1079002 的 ``[[3],[0]]`` 表示该技能忽略所有能耗增减修正。
+    """
+    for ref in getattr(move, "effects", None) or []:
+        if order79_fixed_effect(data, str(ref.get("effect_id") or "")):
+            return int(getattr(move, "energy_cost", 0) or 0)
+    return None
 
 
 # ---------------- 能耗变化效果翻倍族（order 141）----------------
