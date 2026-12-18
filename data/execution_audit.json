@@ -7,8 +7,8 @@
    "run_partial": 2
   },
   "feature_runs": {
-   "unknown": 290,
-   "active": 799,
+   "unknown": 287,
+   "active": 802,
    "passive_ok": 30
   },
   "verdicts": {
@@ -88284,7 +88284,7 @@
      "name": "冥想"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3399": {
@@ -88547,7 +88547,7 @@
      "name": "冥想"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3400": {
@@ -88810,7 +88810,7 @@
      "name": "冥想"
     }
    },
-   "feature_run": "unknown",
+   "feature_run": "active",
    "verdict": "run_ok"
   },
   "3401": {

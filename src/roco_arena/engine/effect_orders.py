@@ -311,13 +311,27 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                  "evidence": "E0 desc 魔力值为1时获得"})
         return True
 
-    # ---- order 70：契约的形状（按咕噜球档位，缺输入时默认 1 档，E3）----
+    # ---- order 70：契约的形状（按咕噜球档位，缺输入时默认 1 档，E2/E3）----
+    # 1070001 参数第 0/1/3 组 = 一/二/三档（20011551/52/53 分别是 5/10/15 条
+    # order1 五维+5% 的 1/2/3 倍层）；第 2/4 组是 0 占位，不能按前 3 组顺序取。
+    # E2 协议样本 data/protocol/battle_1128_module.json 组6：20013700 →
+    # 1070001 → buff_change 20011551（默认档=第 0 组）。
+    # 第 5..16 组（12 个特殊咕噜球的双 buff 对）与第 17..24 组（1016017）缺
+    # 球 id → 组号映射样本，暂不猜（E4）。
     if order == 70 and etype == 3:
-        tiers = []
-        for grp in groups[:3]:
+        tiers: list[str] = []
+        for idx in (0, 1, 3):
+            grp = groups[idx] if len(groups) > idx else []
             for v in grp:
                 if isinstance(v, int) and str(v) in ctx.data.buffs:
                     tiers.append(str(v))
+        if not tiers:
+            for grp in groups:
+                for v in grp:
+                    if isinstance(v, int) and str(v) in ctx.data.buffs:
+                        tiers.append(str(v))
+                if tiers:
+                    break
         tier = int(ctx.user.ability_state.get("ball_tier") or 1)
         tier = max(1, min(tier, len(tiers) or 1))
         pid = tiers[tier - 1] if tiers else None
@@ -329,7 +343,7 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                               source_uid=ctx.user.instance_id)
         ctx.log({"kind": "ball_tier_payload", "effect_id": eid,
                  "tier": tier, "payload": pid,
-                 "evidence": "E3：咕噜球档位缺失时默认 1 档"})
+                 "evidence": "E2 样本默认档=20011551；2/3 档按 E0 组位 1/3（E3）"})
         return True
 
     # ================= 扩展族（2026-11-28 玩家池缺口清零）=================

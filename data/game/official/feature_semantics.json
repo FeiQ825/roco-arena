@@ -7,10 +7,10 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 180,
+  "reachable_verified": 181,
   "reachable_family_verified": 17,
   "reachable_numeric_verified": 64,
-  "reachable_order_only": 3,
+  "reachable_order_only": 2,
   "reachable_narrative": 1,
   "reachable_missing": 0,
   "unreachable": 333,
@@ -22,7 +22,6 @@
  },
  "reachable_missing": [],
  "reachable_order_only": [
-  "200137",
   "200290",
   "280010"
  ],
@@ -7293,15 +7292,15 @@
    ],
    "numeric": false,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     70
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {

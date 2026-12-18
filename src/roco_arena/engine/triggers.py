@@ -217,7 +217,9 @@ class FeatureRuntime:
             # 与 order18 偷取能量（200155 小偷小摸 / 280015 大捞一笔「入场时偷取
             # 敌方 N 能量」→ 1018xxx）；
             # 1004117（order4）等仍需专门运行时不在此执行。
-            return (int(eff.get("effect_order") or 0) in (1, 18)
+            # order70：契约的形状 200137（effect 1070001，入场时按咕噜球施加
+            # 20011551/52/53，E2 协议样本 battle_1128_module 组6 命中 20011551）。
+            return (int(eff.get("effect_order") or 0) in (1, 18, 70)
                     and int(ref.get("cast_moment") or 0) in (0, 11, 12))
         buff = data.buffs.get(eid)
         if not buff:
