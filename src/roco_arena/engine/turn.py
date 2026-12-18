@@ -301,7 +301,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         return not feat.get("unlock_all_while_charging")
 
     def _total_segments(self, actor: CombatantState, enemy: CombatantState,
-                        move) -> int:
+                        move, slot=None) -> int:
         """连击段数（desc_id=3005，E0）：基础段数 + 连击数，含固定/动态修正。
 
         - 无差别过滤/强制过滤：全场连击数固定为 N（覆盖）
@@ -325,7 +325,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                  + int(actor.ability_state.pop("combo_bonus_once", 0) or 0))
         # order 64 op=3：奉献「连击数+1」（7130120 → 20640020，E2 抓包 6 段）
         from . import buff_orders as _bo64
-        combo_add, combo_cap = _bo64.skill_combo_bonus(self.data, actor, move)
+        combo_add, combo_cap = _bo64.skill_combo_bonus(
+            self.data, actor, move, slot=slot)
         extra += combo_add
         # 奉献计数（20640090）：每次虫系技能 +1 层，虫群/虫群过境受它影响，
         # 总段数上限 6（2064002 param[5]，E2 抓包：24 层仍 6 段）。
@@ -456,7 +457,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         delta -= int(getattr(actor, "ability_state", {}).get("exit_cost_down", 0))
         from . import buff_orders as _bo
         # 技能强化族（order 64 op=2）：技能能耗变化（能量守恒"-1"，E0 desc）
-        delta += _bo.skill_cost_add(self.data, actor, move)
+        delta += _bo.skill_cost_add(self.data, actor, move, slot=slot)
         # 能耗变化族（order 32 param[3]：聒噪"+2"/冰系友善"-1"，E0 desc）
         delta += _bo.energy_cost_add(self.data, actor, move)
         # 迸发族（order 93 类型2）：本次技能能耗变化（生物电/超导"能耗-2"）
@@ -867,7 +868,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         """
         from . import buff_orders as _bo
         for ids, target_type, trigger, source_buff in _bo.skill_payloads(
-                self.data, ctx.user, move):
+                self.data, ctx.user, move, slot=getattr(ctx, "slot", None)):
             if trigger == _bo.ORDER64_TRIGGER_NEXT_ATTACK and not move.is_attack():
                 continue
             target = (self.state.sides[enemy_side_id].active
@@ -1197,7 +1198,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self.features.order23_skill_triggers(side_id, move, phase="pre_action")
 
         # 连击段数（desc_id=3005 连击数 + 1032xxx 基础段数）
-        segments = max(segments, self._total_segments(actor, enemy, move))
+        segments = max(segments, self._total_segments(actor, enemy, move,
+                                                      slot=slot))
         # order23 行动前施加的连击 buff（嫁祸 21080150）属于本次行动，需在
         # 行动末消费；一并并入本次快照。
         _skill_buff_ids |= self._combo_buff_ids(actor)
@@ -1248,7 +1250,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # order 8：无视敌方系别抵抗（应对！虫击 / 草虫冲击换人条件）
         from . import buff_orders as _bo_ir
         _ignore_resist = _bo_ir.ignore_resistance_for_move(
-            self.data, actor, move)
+            self.data, actor, move, slot=slot)
 
         damage = 0
         last_result = None
@@ -2044,12 +2046,19 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             moved = False
             moved_idx: list[int] = []
             gear_total = 0
-            for i in range(n - 1, -1, -1):
-                amount = (gear.get(slots[i].move.skill_id) or {}).get("amount")
-                if not amount:
+            # 先按原始槽位快照待移动技能：倒序遍历时若发生末尾环绕，
+            # 被移到低位的技能不能被循环再次处理（否则传动1会移动两次）。
+            pending: list[tuple[object, int]] = []
+            for slot in reversed(slots):
+                amount = (gear.get(slot.move.skill_id) or {}).get("amount")
+                if amount:
+                    pending.append((slot, int(amount)))
+                    gear_total += int(amount)
+            for slot, amount in pending:
+                i = next((k for k, s in enumerate(slots) if s is slot), None)
+                if i is None:
                     continue
-                gear_total += int(amount)
-                j = (i + int(amount)) % n
+                j = (i + amount) % n
                 if i != j:
                     self._swap_skill_identity(slots[i], slots[j])
                     moved = True

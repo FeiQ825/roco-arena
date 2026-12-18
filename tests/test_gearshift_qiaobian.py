@@ -106,3 +106,13 @@ def test_gearshift_applied_at_turn_start(data):
     eng.step(Action(kind="move", move_slot=0), Action(kind="move", move_slot=0))
     assert [s.move.skill_id for s in p.move_slots][1] == "7070010"
     assert [e for e in st.events if e["kind"] == "gearshift"]
+
+
+def test_gearshift_wrap_moves_skill_only_once(data):
+    """末尾环绕（4 号位传动1）只移动一次到 1 号位，不能在低位再次被循环处理。"""
+    p = _pet(data, "p", ["7020360", "7020360", "7020360", "7070170"])
+    f = _pet(data, "f", ["7020360"] * 4)
+    st, eng = _engine(data, p, f)
+    eng._apply_gearshift()
+    assert [s.move.skill_id for s in p.move_slots][0] == "7070170"
+    assert [s.move.skill_id for s in p.move_slots].count("7070170") == 1

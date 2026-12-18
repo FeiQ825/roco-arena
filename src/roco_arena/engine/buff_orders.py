@@ -117,6 +117,7 @@ def explain_damage_change(data: EngineData, defender: CombatantState) -> list[di
 #   嫉妒 [4,0,3,0,1084001,6] "蓄力状态下可以使用任一技能"      → op=3 附加效果
 ORDER_STRENGTHEN = 64
 _STRENGTH_SCOPE_SKILL, _STRENGTH_SCOPE_ELEMENT, _STRENGTH_SCOPE_ALL = 7, 8, 2
+_STRENGTH_SCOPE_POSITION = 1
 _STRENGTH_OP_POWER, _STRENGTH_OP_COST = 1, 2
 
 # order64 第 6 组「触发码」（E0 表对照）：
@@ -150,13 +151,36 @@ def _strength_rows(data: EngineData, actor: CombatantState) -> list[tuple[list[A
     return out
 
 
-def _scope_matches(data: EngineData, grp: list, move) -> bool:
-    """作用范围匹配：7=指定技能 id 列表 / 8=系别码 / 2=全体。"""
+def _skill_position(actor: CombatantState | None, move, slot=None) -> int | None:
+    """本次技能所在 1-based 位置（1 号位=1）。优先用真实 slot，测试缺省时按技能查。"""
+    if slot is not None:
+        idx = getattr(slot, "slot_index", None)
+        if idx is not None:
+            return int(idx) + 1
+    if actor is None:
+        return None
+    mid = getattr(move, "skill_id", None)
+    for s in getattr(actor, "move_slots", []) or []:
+        sm = getattr(s, "move", None)
+        if sm is move or (mid is not None and getattr(sm, "skill_id", None) == mid):
+            return int(getattr(s, "slot_index", 0) or 0) + 1
+    return None
+
+
+def _scope_matches(data: EngineData, grp: list, move,
+                   actor: CombatantState | None = None, slot=None) -> bool:
+    """作用范围匹配：1=位置 / 7=指定技能 id 列表 / 8=系别码 / 2=全体。"""
     if len(grp) < 2:
         return False
     scope, target = grp[0], grp[1]
     if scope == _STRENGTH_SCOPE_ALL:
         return True
+    if scope == _STRENGTH_SCOPE_POSITION:
+        pos = _skill_position(actor, move, slot)
+        if pos is None:
+            return False
+        vals = target if isinstance(target, list) else [target]
+        return any(isinstance(v, int) and v and pos == abs(int(v)) for v in vals)
     if scope == _STRENGTH_SCOPE_SKILL:
         ids = target if isinstance(target, list) else [target]
         return move.skill_id in {str(x) for x in ids}
@@ -175,13 +199,14 @@ def _scope_matches(data: EngineData, grp: list, move) -> bool:
     return False
 
 
-def skill_power_add(data: EngineData, actor: CombatantState, move) -> int:
+def skill_power_add(data: EngineData, actor: CombatantState, move,
+                    slot=None) -> int:
     """order 64 op=1：技能威力平加（"威力+35"）。"""
     add = 0
     for grp, stacks in _strength_rows(data, actor):
         if len(grp) < 5 or grp[2] != _STRENGTH_OP_POWER:
             continue
-        if not _scope_matches(data, grp, move):
+        if not _scope_matches(data, grp, move, actor=actor, slot=slot):
             continue
         val = grp[4]
         if isinstance(val, int) and val > 0:
@@ -189,13 +214,18 @@ def skill_power_add(data: EngineData, actor: CombatantState, move) -> int:
     return add
 
 
-def skill_cost_add(data: EngineData, actor: CombatantState, move) -> int:
+def skill_cost_add(data: EngineData, actor: CombatantState, move,
+                   slot=None) -> int:
     """order 64 op=2：技能能耗变化（"+1" / "-1"）。"""
     add = 0
     for grp, stacks in _strength_rows(data, actor):
         if len(grp) < 5 or grp[2] != _STRENGTH_OP_COST:
             continue
-        if not _scope_matches(data, grp, move):
+        # 第 4 组=1 为常规能耗增减；=4 是「基础能耗改写上回合双方之和」
+        # 公式行（基因编辑 2064187..90 / 2064096），不能当加算重复计入。
+        if grp[3] not in (1, None):
+            continue
+        if not _scope_matches(data, grp, move, actor=actor, slot=slot):
             continue
         val = grp[4]
         if isinstance(val, int):
@@ -204,7 +234,7 @@ def skill_cost_add(data: EngineData, actor: CombatantState, move) -> int:
 
 
 def skill_combo_bonus(data: EngineData, actor: CombatantState,
-                      move) -> tuple[int, int | None]:
+                      move, slot=None) -> tuple[int, int | None]:
     """order 64 op=3：指定技能的连击数加成，返回 (加值, 总段数上限)。
 
     锚点（E0 desc + E2 抓包）：
@@ -224,7 +254,7 @@ def skill_combo_bonus(data: EngineData, actor: CombatantState,
         payload = grp[4] if len(grp) > 4 else 0
         if payload not in (0, None, [], ()):
             continue
-        if not _scope_matches(data, grp, move):
+        if not _scope_matches(data, grp, move, actor=actor, slot=slot):
             continue
         add += stacks
         if isinstance(grp[5], int) and grp[5] > 0:
@@ -248,7 +278,7 @@ def devotion_stacks(actor: CombatantState) -> int:
 
 
 def skill_payloads(data: EngineData, actor: CombatantState,
-                   move) -> list[tuple[list[int], int, int, str | None]]:
+                   move, slot=None) -> list[tuple[list[int], int, int, str | None]]:
     """order 64 op=3 的附加 payload：返回 [(id 列表, 目标类型, 触发码, 来源 buff)]。
 
     锚点（E0 表 + E2 抓包）：
@@ -286,7 +316,7 @@ def skill_payloads(data: EngineData, actor: CombatantState,
                 continue
             if not ids:
                 continue
-            if not _scope_matches(data, grp, move):
+            if not _scope_matches(data, grp, move, actor=actor, slot=slot):
                 continue
             target_type = grp[6] if len(grp) > 6 and isinstance(grp[6], int) else 0
             trigger = grp[5] if len(grp) > 5 and isinstance(grp[5], int) else 0
@@ -299,13 +329,13 @@ def skill_payloads(data: EngineData, actor: CombatantState,
 #   应对！虫击 7130151「应对状态：威力2倍，无视敌方系别抵抗」→ effect 1008001
 #   草虫冲击 7130350「敌方本回合更换精灵：威力+90 且无视抵抗」→ order64 payload 1008001
 def ignore_resistance_for_move(data: EngineData, actor: CombatantState,
-                               move) -> bool:
+                               move, slot=None) -> bool:
     """本次技能是否带/持有 order8 无视抵抗效果（伤害计算前扫描）。"""
     for ref in getattr(move, "effects", None) or []:
         eff = data.effects.get(str(ref.get("effect_id") or ""))
         if eff and int(eff.get("effect_order") or 0) == 8:
             return True
-    for ids, _target_type, _trigger, _source in skill_payloads(data, actor, move):
+    for ids, _target_type, _trigger, _source in skill_payloads(data, actor, move, slot=slot):
         for pid in ids:
             eff = data.effects.get(str(pid))
             if eff and int(eff.get("effect_order") or 0) == 8:

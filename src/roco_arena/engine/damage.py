@@ -497,7 +497,8 @@ class DamageModel:
             power += _slot_p
         # 技能强化族（order 64 op=1）：威力平加（漫反射"威力+35"，E0 desc）
         from . import buff_orders as _bo
-        power += _bo.skill_power_add(self.data, ctx.attacker, move)
+        power += _bo.skill_power_add(self.data, ctx.attacker, move,
+                                     slot=getattr(ctx, "slot", None))
         # 投毒 7120310：敌方已≥2次中毒且目标带中毒 → 本技能威力 +25（E0 desc）
         power += _bo.poison_skill_power_add(self.data, ctx.attacker,
                                             ctx.defender, move)
