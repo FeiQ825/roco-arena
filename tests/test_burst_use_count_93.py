@@ -82,3 +82,17 @@ def test_overload_200278_burst_gives_enemy_cost_up_only_once(data):
     # 迸发已消耗，第二次使用不再叠加
     eng.step(Action("move", move_slot=0), Action("gather"))
     assert bm.get_buff(b, "20320240").stacks == 1
+
+
+def test_focus_200149_burst_effect_purges_attack_buff(data):
+    """专注力 200149：首次行动触发 order93 kind4 effect 1004021 清除 20010014。"""
+    import roco_arena.engine.buffs as bm
+    a = make_pet(data, SPECIES_NO_FEATURE, "a", ["7130100"], hp=5000,
+                 energy=10, ability_id="200149")
+    b = make_pet(data, SPECIES_NO_FEATURE, "b", [PLAIN], hp=50000, energy=10)
+    st, eng = make_battle(data, a, b)
+    assert bm.get_buff(a, "20010014") is not None
+    eng.step(Action("move", move_slot=0), Action("gather"))
+    assert bm.get_buff(a, "20010014") is None
+    assert any(e.get("kind") == "order93_burst_effect"
+               and e.get("effect_id") == "1004021" for e in st.events)

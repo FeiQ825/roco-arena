@@ -856,8 +856,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
     def _apply_burst_payloads(self, side_id: str, enemy_side_id: str,
                               actor: CombatantState, enemy: CombatantState,
-                              move) -> None:
-        """order 93 kind=4 迸发 payload buff（超负荷：敌方全技能能耗+1）。"""
+                              move, slot=None) -> None:
+        """order 93 kind=4 迸发 payload：buff（超负荷等）与即时 effect。"""
         from . import buff_orders as _bo
         for pid, target_code in _bo.burst_payload_buffs(
                 self.data, actor, move):
@@ -875,6 +875,23 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                       "skill": move.skill_id, "target": target.instance_id,
                       "buff_id": pid, "target_code": target_code,
                       "evidence": "E0 order93 kind4 payload"})
+        for eid, target_code in _bo.burst_payload_effects(
+                self.data, actor, move):
+            target = enemy if target_code == 3 else actor
+            if target is None or not target.is_alive():
+                continue
+            from .effects import EffectContext
+            ctx = EffectContext(
+                user=actor, target=target, move=move, slot=slot,
+                field=self.state.field, data=self.data, rng=self.rng,
+                log=lambda e, _s=side_id: self.log({**e, "side": _s}),
+                state=self.state, user_side=side_id,
+            )
+            self.effect_resolver.resolve(ctx, [{"effect_id": eid}], moment=None)
+            self.log({"kind": "order93_burst_effect", "side": side_id,
+                      "skill": move.skill_id, "target": target.instance_id,
+                      "effect_id": eid, "target_code": target_code,
+                      "evidence": "E0 order93 kind4 effect"})
 
     def _apply_order64_payloads(self, ctx, side_id: str,
                                 enemy_side_id: str, move,
@@ -1404,7 +1421,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         self._apply_order64_payloads(ectx, side_id, enemy_side_id, move,
                                      damage_result=last_result)
         # order 93 kind=4 迸发 payload（超负荷：敌方全技能能耗+1）
-        self._apply_burst_payloads(side_id, enemy_side_id, actor, enemy, move)
+        self._apply_burst_payloads(side_id, enemy_side_id, actor, enemy, move,
+                                   slot=slot)
         # 电子音乐 200303：雷鸣天气 + 电系技能 → 敌方获得引电
         if (damage > 0
                 and str(self._fid(self.data, actor) or "") == "200303"
@@ -1565,18 +1583,6 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                       "move_id": move.skill_id, "turns": _cd,
                       "evidence": "E0 order 62"})
 
-        # 全神贯注 280014：每次行动后物攻 -20%（20010015 每层 10% → 减 2 层）
-        if str(self._fid(self.data, actor) or "") == "280014":
-            _inst14 = bufmod.get_buff(actor, "20010015")
-            if _inst14 is not None:
-                _left14 = max(0, int(_inst14.stacks) - 2)
-                if _left14:
-                    _inst14.stacks = _left14
-                else:
-                    bufmod.remove_buff(actor, "20010015")
-                self.log({"kind": "order93_focus_decay", "side": side_id,
-                          "target": actor.instance_id, "stacks": _left14,
-                          "evidence": "E0 280014 desc 每次行动后-20%"})
         # 本次行动已消费 BRT_SKILL buff（连击整组 / 其他按 reduce_param 扣除）
         self._consume_skill_buffs(actor, _skill_buff_ids)
         # 生命格 / 强制换人

@@ -1463,7 +1463,10 @@ def _burst_groups(data: EngineData, actor: CombatantState, move):
         if elem not in (0, None):
             if data.element_zh2code.get(move.element or "") != elem:
                 continue
-        if skill_id not in (0, None) and str(skill_id) != move.skill_id:
+        # 7001200 是官方 dummy 技能（名「护主犬专用」/desc 空，不在任何技能池），
+        # order93 的 feature 行进（专注力/全神贯注）用它占位表示不限技能。
+        if (skill_id not in (0, None) and str(skill_id) != "7001200"
+                and str(skill_id) != move.skill_id):
             continue
         yield grp
 
@@ -1532,6 +1535,10 @@ def burst_use_count_add(data: EngineData, actor: CombatantState, move) -> int:
     return total
 
 
+def _burst_target_code(grp: list) -> int:
+    return grp[8] if len(grp) > 8 and isinstance(grp[8], int) else 0
+
+
 def burst_payload_buffs(data: EngineData, actor: CombatantState,
                         move) -> list[tuple[str, int]]:
     """order 93 类型 4：迸发施加的非使用次数 buff payload。
@@ -1550,10 +1557,34 @@ def burst_payload_buffs(data: EngineData, actor: CombatantState,
             continue
         if _burst_payload_use_count(data, grp[5]):
             continue                    # 使用次数+1 由 burst_use_count_add 处理
-        target_code = grp[8] if len(grp) > 8 and isinstance(grp[8], int) else 0
+        target_code = _burst_target_code(grp)
         if target_code == 3 and not move.is_attack():
             continue                    # 超负荷仅攻击技能
         out.append((pid, target_code))
+    return out
+
+
+def burst_payload_effects(data: EngineData, actor: CombatantState,
+                          move) -> list[tuple[str, int]]:
+    """order 93 类型 4 的 effect payload（grp[9]）：净化/衰减类即时效果。
+
+    E0 锚点：
+      专注力 200149 → 2093012 → 1004021（清除 20010014，目标自身）
+      全神贯注 280014 → 2093013 → 1004084（20010015 减 2 层）
+    """
+    if burst_left(actor) <= 0:
+        return []
+    out: list[tuple[str, int]] = []
+    for grp in _burst_groups(data, actor, move):
+        if grp[4] != 4 or len(grp) < 10 or not isinstance(grp[9], int) or not grp[9]:
+            continue
+        eid = str(grp[9])
+        if eid not in data.effects:
+            continue
+        target_code = _burst_target_code(grp)
+        if target_code == 3 and not move.is_attack():
+            continue
+        out.append((eid, target_code))
     return out
 
 
