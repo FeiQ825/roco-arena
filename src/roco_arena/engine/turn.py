@@ -939,6 +939,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             self.log({"kind": "invalid_action", "side": side_id, "reason": "no_slot"})
             return None
         move = slot.move
+        # BRT_SKILL 快照：只消耗本次行动开始前已存在的 buff。行动内临时挂载的
+        # 吸血/条件 buff（如困兽 20540023）由本次伤害消费，不在行动末误删。
+        _skill_buff_ids = self._skill_buffs_to_consume(actor)
 
         # 官方应对模式：技能转为"应对！X"变体执行（能耗按变体行，官方 0）
         variant = getattr(self, "_counter_variant", {}).pop(side_id, None)
@@ -1162,6 +1165,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
         # 连击段数（desc_id=3005 连击数 + 1032xxx 基础段数）
         segments = max(segments, self._total_segments(actor, enemy, move))
+        # order23 行动前施加的连击 buff（嫁祸 21080150）属于本次行动，需在
+        # 行动末消费；一并并入本次快照。
+        _skill_buff_ids |= self._combo_buff_ids(actor)
 
         self.log({"kind": "move_used", "side": side_id, "move_id": move.skill_id,
                   "name_zh": move.name_zh, "target": enemy.instance_id,
@@ -1508,8 +1514,8 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 self.log({"kind": "order93_focus_decay", "side": side_id,
                           "target": actor.instance_id, "stacks": _left14,
                           "evidence": "E0 280014 desc 每次行动后-20%"})
-        # 本回合使用的连击 buff 已参与段数计算，按 BRT_SKILL 消耗 1 层
-        self._consume_skill_combo_buffs(actor)
+        # 本次行动已消费 BRT_SKILL buff（连击整组 / 其他按 reduce_param 扣除）
+        self._consume_skill_buffs(actor, _skill_buff_ids)
         # 生命格 / 强制换人
         winner = self._after_action_faint(side_id, enemy_side_id)
         if winner:
@@ -1614,32 +1620,86 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                               source_uid=enemy.instance_id)
             self.log({"kind": "star_fall_gain", "side": side_id, "stacks": int(gain)})
 
-    def _consume_skill_combo_buffs(self, actor: CombatantState) -> None:
-        """BRT_SKILL（reduce_type=12）连击 buff：行动后消耗 1 层。"""
-        from . import buffs as _bufmod
-        for b in list(getattr(actor, "active_buffs", []) or []):
+    def _combo_buff_ids(self, actor: CombatantState) -> set[str]:
+        """当前挂载的 order108 属性码 3（连击）BRT_SKILL buff id。"""
+        out: set[str] = set()
+        for b in getattr(actor, "active_buffs", []) or []:
             bdef = self.data.buffs.get(b.buff_id)
             if not bdef:
                 continue
             if not any(int(r.get("reduce_type") or 0) == 12
                        for r in (bdef.get("buff_group_reduce") or [])):
                 continue
-            has_combo = False
             for bid in bdef.get("buff_base_ids") or []:
                 base = self.data.buff_bases.get(str(bid))
                 if not base or int(base.get("buffbase_order") or 0) != 108:
                     continue
                 groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
                 if groups and groups[0] and int(groups[0][0] or 0) == 3:
-                    has_combo = True
+                    out.add(b.buff_id)
                     break
-            if not has_combo:
+        return out
+
+    def _skill_buffs_to_consume(self, actor: CombatantState) -> set[str]:
+        """行动前快照：带 BRT_SKILL（reduce_type=12）的已挂载 buff id。"""
+        out: set[str] = set()
+        for b in getattr(actor, "active_buffs", []) or []:
+            bdef = self.data.buffs.get(b.buff_id)
+            if not bdef:
                 continue
-            used = int(b.stacks or 0)
-            _bufmod.remove_buff(actor, b.buff_id)
-            self.log({"kind": "combo_buff_consumed", "target": actor.instance_id,
-                      "buff_id": b.buff_id, "stacks": used,
-                      "evidence": "E0 order108 属性码3 + BRT_SKILL(12)"})
+            if any(int(r.get("reduce_type") or 0) == 12
+                   for r in (bdef.get("buff_group_reduce") or [])):
+                out.add(b.buff_id)
+        return out
+
+    def _consume_skill_buffs(self, actor: CombatantState,
+                             buff_ids: set[str]) -> None:
+        """行动后消耗 BRT_SKILL buff。
+
+        * order108 属性码 3（嫁祸/自由飘 21080150 等）：整组消耗并参与本次段数；
+        * 其他 BRT_SKILL（沙滩节拍 20642290 / 思维之盾 20320271）：按
+          reduce_param[0]（最少 1 层）扣减；本次技能后才挂上的不在此集合中，
+          因此「下次行动」类效果会保留到下一次行动。
+        """
+        from . import buffs as _bufmod
+        for bid in buff_ids:
+            b = _bufmod.get_buff(actor, bid)
+            if b is None:
+                continue
+            bdef = self.data.buffs.get(bid) or {}
+            red = next((r for r in (bdef.get("buff_group_reduce") or [])
+                        if int(r.get("reduce_type") or 0) == 12), None)
+            if red is None:
+                continue
+            is_combo = False
+            for base_id in bdef.get("buff_base_ids") or []:
+                base = self.data.buff_bases.get(str(base_id))
+                if not base or int(base.get("buffbase_order") or 0) != 108:
+                    continue
+                groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+                if groups and groups[0] and int(groups[0][0] or 0) == 3:
+                    is_combo = True
+                    break
+            stacks = int(getattr(b, "stacks", 0) or 0)
+            if is_combo:
+                _bufmod.remove_buff(actor, bid)
+                self.log({"kind": "combo_buff_consumed",
+                          "target": actor.instance_id, "buff_id": bid,
+                          "stacks": stacks,
+                          "evidence": "E0 order108 属性码3 + BRT_SKILL(12)"})
+                continue
+            amount = max(1, int((red.get("reduce_param") or [1])[0] or 1))
+            used = min(stacks, amount)
+            if stacks <= used:
+                _bufmod.remove_buff(actor, bid)
+                remaining = 0
+            else:
+                b.stacks = stacks - used
+                remaining = b.stacks
+            self.log({"kind": "skill_buff_consumed",
+                      "target": actor.instance_id, "buff_id": bid,
+                      "stacks_used": used, "remaining": remaining,
+                      "evidence": "E0 buff_group_reduce reduce_type=12 (BRT_SKILL)"})
 
     def _after_action_faint(self, actor_side: str, enemy_side: str) -> str | None:
         for sid in (enemy_side, actor_side):
