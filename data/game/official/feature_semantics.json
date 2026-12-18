@@ -7,9 +7,9 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 166,
+  "reachable_verified": 167,
   "reachable_family_verified": 18,
-  "reachable_numeric_verified": 70,
+  "reachable_numeric_verified": 69,
   "reachable_order_only": 10,
   "reachable_narrative": 1,
   "reachable_missing": 0,
@@ -20702,15 +20702,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     64
    ],
    "status": "covered",
-   "semantic": "numeric_verified",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {

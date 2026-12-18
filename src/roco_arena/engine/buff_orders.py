@@ -975,9 +975,17 @@ def qiaobian_order146_spec(data: EngineData, actor: CombatantState,
                             "pool_id": pool_id, "kind_code": kind,
                             "energy_delta": delta, "buff_id": b.buff_id}
             else:
-                ids = special.get(pool_id) or []
-                if not ids or getattr(move, "skill_id", None) not in set(ids):
-                    continue
+                if pool_id == 25:
+                    # 齐鸣 280034（E0 desc）：己方虫系技能巧变：虫鸣 → 唯一官方技能 7130160；
+                    # 触发条件是「虫系技能」，不要求当前技能就是虫鸣。
+                    if getattr(move, "element", None) != "虫":
+                        continue
+                    chirp = data.moves_by_name.get("虫鸣")
+                    ids = [chirp.skill_id] if chirp is not None else []
+                else:
+                    ids = special.get(pool_id) or []
+                    if not ids or getattr(move, "skill_id", None) not in set(ids):
+                        continue
                 pool = [sid for sid in ids
                         if sid != getattr(move, "skill_id", None)
                         and sid in data.moves

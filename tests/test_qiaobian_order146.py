@@ -75,3 +75,18 @@ def test_order146_buff_spec_matches_element_and_kind(data):
     spec = bo.qiaobian_order146_spec(data, a, fire_attack)
     assert spec and spec["pool_id"] == 4 and spec["kind_code"] == 1
     assert bo.qiaobian_order146_spec(data, a, fire_status) is None
+
+
+def test_qiming_turns_bug_skill_into_chirp_and_boosts_power(data):
+    """齐鸣 280034：虫系技能巧变：虫鸣；携带虫鸣威力 +20（15→35）。"""
+    a = _pet(data, "a", "280034", "7130100")   # 啃咬（虫）
+    b = _pet(data, "b", "none", "7020360")
+    st, eng = _battle(data, a, b)
+    eng.step(Action("move", move_slot=0), Action("gather"))
+    q = [e for e in st.events if e["kind"] == "qiaobian"]
+    assert q and q[0]["from"] == "7130100" and q[0]["to"] == "7130160"
+    assert a.move_slots[0].move.name_zh == "虫鸣"
+
+    eng.step(Action("move", move_slot=0), Action("gather"))
+    dmg = [e for e in st.events if e["kind"] == "damage_dealt"][-1]
+    assert dmg["power"] == pytest.approx(35.0)   # 15 + 齐鸣 20
