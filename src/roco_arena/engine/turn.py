@@ -1596,6 +1596,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
 
         # 1) 非幻系命中触发：消耗全部层数 → 幻系伤害（数值 E4）
         mark = next((b for b in enemy.active_buffs if b.buff_id in _mark_ids), None)
+        _had_mark = bool(mark and mark.stacks > 0)
         if mark and mark.stacks > 0 and move.element != "幻":
             fp_att = fp_table.get(fid(actor) or "", {})
             consume = max(1, mark.stacks // 2) if fp_att.get("star_consume_half") else mark.stacks
@@ -1626,6 +1627,18 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                               source_uid=actor.instance_id)
             self.log({"kind": "star_fall_grant", "side": enemy_side_id,
                       "stacks": int(stacks)})
+        # 2b) 条件施加（E0 desc）：量子涨落 7190500「若敌方没有星陨印记，则获得3层」
+        #     条件按命中前判断（_had_mark），被判定的已有印记仍按步骤1消耗。
+        if not _had_mark and stacks is None:
+            _cond_n = (sf.get("grant_if_absent") or {}).get(move.skill_id)
+            if _cond_n:
+                bufmod.apply_buff(enemy, mark_bdef, mark_bbase,
+                                  stacks=int(_cond_n),
+                                  source_uid=actor.instance_id)
+                self.log({"kind": "star_fall_grant", "side": enemy_side_id,
+                          "stacks": int(_cond_n), "condition": "absent",
+                          "skill": move.skill_id,
+                          "evidence": "E0 desc 若敌方没有星陨印记则获得3层"})
 
         # 3) 受击方被动：玳龟/乌龟塔 → 攻击方获得星陨层数
         gain = (fp_table.get(fid(enemy) or "", {})).get("gain_stacks_on_hit")
