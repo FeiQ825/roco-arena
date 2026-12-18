@@ -9,7 +9,8 @@ configs/pvp/
 ```
 
 - `config0_official` 是“百分百真实 PVP”口径：60 级、5 星、50 回合、
-  换人占本回合指令、力竭强制换人由玩家选择、玩家魔法仅 3 个已发布共鸣魔法。
+  换人占本回合指令、力竭强制换人由玩家选择、玩家魔法仅 3 个已发布共鸣魔法、
+  防御类技能不可连续两回合使用（`turn.defense_no_repeat`）。
 - 自定义配置复制 `example_custom.yaml` 改 `id`/`locked: false` 即可；
   `locked: true` 的配置 API/CLI 都拒绝修改和删除。
 - `extends: config0_official` 继承官方基准，再覆盖任意字段（示例配置已使用）。
@@ -27,7 +28,7 @@ configs/pvp/
 | 分区 | 字段 | 作用 |
 |---|---|---|
 | `team` | `level` / `star` / `growth_level` | 开局前校验；int 或 `[min,max]`；`null` = 不强制 |
-| `turn` | `max_turns` / `switch_ends_turn` / `forced_switch_selection` / `can_switch` / `can_escape` / `can_use_item` | 回合与换人流程 |
+| `turn` | `max_turns` / `switch_ends_turn` / `forced_switch_selection` / `can_switch` / `can_escape` / `can_use_item` / `defense_no_repeat` | 回合与换人流程；`defense_no_repeat` 禁止连续两回合使用防御类技能（Skill_Type=3） |
 | `damage` | `crit_enabled` / `accuracy_enabled` / `stab` | 伤害模型开关 |
 | `status` | `typed_damage` | 状态伤害是否走系别出口（官方抓包中毒 tick `dam_type=0`，config0=false） |
 | `energy` | `gather_amount` / `initial` / `max` | 聚能量/初始能量 |

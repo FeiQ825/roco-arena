@@ -24,6 +24,9 @@ turn:
   can_switch: true
   can_escape: true
   can_use_item: false
+  # PVP_MATCH_TIPS_CONF[4]（官方文本）：「如果精灵上回合用过防御的话，
+  # 本回合是一定无法防御的」。Skill_Type=3（ST_DEFEND）为防御类技能。
+  defense_no_repeat: true
 
 energy:
   gather_amount: 5

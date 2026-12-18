@@ -16,6 +16,8 @@
 | 同速 | 权重 3:2 | `BATTLE_GLOBAL_CONFIG.battle_Random_speed`（E0 字段；映射方向见未解事项） |
 | 应对 | 应对成功必定先手，技能转为应对变体 | 官方文本 + 179/179 配对（E0） |
 | 逃跑 | 允许 | `BATTLE_CONF.can_escape=1`（E0） |
+| 连续防御限制 | 上回合使用过防御类技能（`Skill_Type=3`）的精灵，本回合无法再选防御类技能 | `PVP_MATCH_TIPS_CONF[4]` 官方文本 |
+
 | 道具 | PVP 不开放 | `BATTLE_CONF` 无 `can_useitem_or_not`；规范化为 false |
 | 印记关闭 | 无字段；规范化为 false | `BATTLE_CONF` 无 `is_mark_close` |
 
@@ -54,6 +56,9 @@
 - 技能 carrier：cast_moment=24 的状态载体在入场挂载（orders 6/17/19/35/40/53/64/67/68/73/89/93/100/132/142/151/160；order17 中 tt=None 的入场展开、tt=7 的回合末展开；order64 scope=1 按 1–4 号位匹配；order150 选择分支与 order151 累计回复另有路径；117/52/43 等消费端自读 move.effects 不重复挂）。order68 按事件通知（冻结/中毒/减益/偷能/蓄力）驱动计数，覆盖冷冻、恋恋不舍、灵扰、深红龙击、画龙点睛、投毒。
 - 模式：team_num 强制、can_switch/can_escape/flee、同速权重、双方同时换人/应对、
   传动回合开始、面板公式进生产。
+- 防御类技能连续使用限制：`config0_official.turn.defense_no_repeat=true`；
+  `legal_actions` 过滤 + `_execute_action` 拦截（事件 `defense_blocked`），
+  换人/普通行动后解除（`last_turn_category`）。
 
 覆盖数字以 `data/game/official/player_gaps.json` 为准：**629 精灵 / 609/609 技能 / 251 特性 / 89 族**。
 

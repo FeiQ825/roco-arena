@@ -40,10 +40,15 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 pvp_config.get("turn.switch_ends_turn", self.switch_ends_turn))
             self.forced_switch_selection = bool(
                 pvp_config.get("turn.forced_switch_selection", False))
+            # 官方 PVP 文本（PVP_MATCH_TIPS_CONF[4]）：上回合用过防御的精灵，
+            # 本回合无法再使用防御类技能（Skill_Type=3）；由 config0 开启。
+            self.defense_no_repeat = bool(
+                pvp_config.get("turn.defense_no_repeat", False))
             self.gather_energy = int(pvp_config.get("energy.gather_amount",
                                                     self.gather_energy))
         else:
             self.forced_switch_selection = False
+            self.defense_no_repeat = False
         # 模式 profile：按 mode_id 匹配官方 BATTLE_CONF 流程行（PVP 1V1 优先）
         self.mode_profile = self._mode_profile()
         mode_battle = (self.mode_profile or {}).get("battle") or {}
@@ -230,6 +235,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 break
             if allowed_slots is not None and slot.slot_index not in allowed_slots:
                 continue
+            if (self.defense_no_repeat and cur.last_turn_category == "defense"
+                    and self._action_category(slot.move) == "defense"):
+                continue
             cd = cur.cooldowns.get(slot.slot_index, 0)
             cost = self._energy_cost(cur, slot.move, slot)
             # order 24（石头大餐）：能量不足时有抵押生命替代 → 仍可选
@@ -267,6 +275,10 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                     # 释放：不再检查能量（蓄力时已支付，E4 工程默认）
                     ch_actions.append(Action("move", move_slot=slot.slot_index))
                 elif slot.move.skill_id in exempt_ids:
+                    if (self.defense_no_repeat
+                            and cur.last_turn_category == "defense"
+                            and self._action_category(slot.move) == "defense"):
+                        continue
                     cd = cur.cooldowns.get(slot.slot_index, 0)
                     cost = self._energy_cost(cur, slot.move, slot)
                     if cur.energy >= cost and cd <= 0:
@@ -1035,6 +1047,16 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         # 天光 7060220：技能系别随天气（order85 标记，伤害前生效）
         move = self._weather_element_rewrite(move)
         _cat = self._action_category(move)
+        # 官方 PVP 文本：上回合用过防御类技能 → 本回合不能再防御
+        # （额外释放/强制释放不属于玩家主动选择防御，不拦截）
+        if (self.defense_no_repeat and not extra_release and not force_release
+                and actor.last_turn_category == "defense"
+                and _cat == "defense"):
+            self.log({"kind": "defense_blocked", "side": side_id,
+                      "skill_id": move.skill_id,
+                      "move_id": move.skill_id, "name_zh": move.name_zh,
+                      "evidence": "E0 PVP_MATCH_TIPS_CONF 4：上回合用过防御→本回合无法防御"})
+            return None
         _prev107 = bool((self._turn_meta.get(side_id) or {}).get("order107_applied"))
         self._turn_meta[side_id] = {
             "category": _cat,
