@@ -482,6 +482,23 @@ class EffectResolver:
 
         rt = ref.get("result_target_type", ref.get("target"))
         targets = self._targets(ctx, rt)
+        # 部分 target_code=1 的技能（嘲弄/快速移动等）在描述里明写「自己获得…」，
+        # 但 skill_result 无 result_target_type，不能一律按敌方目标施加 order1 属性 buff。
+        if (rt is None and ref.get("cast_moment") is not None
+                and int(getattr(ctx.move, "target_code", 1) or 0) == 1):
+            _attrs = [a for a in stat_attrs_of(ctx.data, buff_def)
+                      if int(a.get("per_level_bp") or 0)
+                      or a.get("flat_value")]
+            _signs = {int(a.get("sign", 1)) for a in _attrs}
+            _desc = str(getattr(ctx.move, "desc", "") or "")
+            if _signs == {1}:
+                if not (("敌方" in _desc or "对手" in _desc)
+                        and not ("自己" in _desc or "自身" in _desc)):
+                    targets = [ctx.user]
+            elif _signs == {-1}:
+                if (("自己" in _desc or "自身" in _desc)
+                        and not ("敌方" in _desc or "对手" in _desc)):
+                    targets = [ctx.user]
         # 官方 skill_result 无 result_target_type：焚身 7040650 desc 明示
         # 「自己下回合获得眩晕」→ 20060040 必须挂施法者而非攻击目标。
         _mdesc = getattr(getattr(ctx, "move", None), "desc", "") or ""
