@@ -96,22 +96,28 @@ def _move_from_db(conn, move_id: str, data, pool: list[str] | None = None):
 
 
 def blood_skill_allowed(data, petbase_id: str, bloodline: int, skill_id: str) -> bool:
-    """普通 1..18 系血脉只能携带对应系的 blood_skill_*。
+    """普通 1..18 系血脉只能携带对应系的 blood_skill_*；19..22 不带该池技能。
 
     LEVEL_SKILL_CONF 的 18 个 blood_skill_COMMON/GRASS/... 字段是「按当前血脉
     可学习」的血脉技能；`PetUtils.GetSkillBloodData(blood_id, LevelSkillConf)`
-    每次只返回当前血脉对应那一条，`GetHelpPetEquipSkills` 也只自动加入这一条。
-    19..24 特殊血脉（首领/巨兽/污染/奇异等）不走该映射，保持原口径。
+    每次只返回当前血脉 1..18 对应那一条，`GetHelpPetEquipSkills` 也只自动加入
+    这一条；19..22（首领/巨兽/黑魔法/异核）无映射，不会从该池自动装配。
+    23/24（污染/奇异）有独立特殊技能规则，暂保持原口径不猜。
     """
     try:
         blood = int(bloodline or 0)
     except (TypeError, ValueError):
         return True
-    if not 1 <= blood <= 18:
+    if blood == 0:
         return True
     bmap = (getattr(data, "pet_blood_skills", {}) or {}).get(str(petbase_id)) or {}
     blood_ids = {str(v) for v in bmap.values() if v}
     sid = str(skill_id)
+    if not 1 <= blood <= 18:
+        # 19..22 无 blood_skill 映射；23/24 特殊血脉留给专门规则/协议样本。
+        if blood > 22:
+            return True
+        return sid not in blood_ids
     if sid not in blood_ids:
         return True
     return sid == str(bmap.get(str(blood)) or "")

@@ -74,8 +74,9 @@
   先保证 `rule_num` 个匹配位，再填剩余位；`BattleService.start` 按**单队**再次
   校验（不合并双方计数），不满足返回 400。排位 5001 另按官方
   `IsBanFantasticSkillInRankPvp` 拦截 23/24 血脉精灵携带血脉技能（`PNSS_PET_BLOOD`）。
-- 普通 1..18 系血脉只能携带与当前血脉对应的 `blood_skill_<系别>`；自动队与手动建队
-  均按 `pet_blood_skills` 映射过滤，19..24 特殊血脉维持原有口径。
+- 普通 1..18 系血脉只能携带与当前血脉对应的 `blood_skill_<系别>`；19..22
+  （首领/巨兽/黑魔法/异核）不从该池装配；自动队与手动建队均按
+  `pet_blood_skills` 映射过滤，23/24 特殊血脉维持原口径待专门规则。
 - 防御类技能连续使用限制：`config0_official.turn.defense_no_repeat=true`；
   `legal_actions` 过滤 + `_execute_action` 拦截（事件 `defense_blocked`），
   换人/普通行动后解除（`last_turn_category`）。

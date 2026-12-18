@@ -27,8 +27,11 @@ def test_blood_skill_mapping_matches_elemental_bloodline():
     assert blood_skill_allowed(data, "3001", 2, bmap["2"])
     assert not blood_skill_allowed(data, "3001", 2, bmap["4"])
     assert not blood_skill_allowed(data, "3001", 4, bmap["2"])
-    # 特殊血脉不走 18 系映射，保持旧口径。
-    assert blood_skill_allowed(data, "3001", 19, bmap["4"])
+    # 首领/巨兽/黑魔法/异核无 18 系映射，不能从 blood_skill_* 池装配。
+    assert not blood_skill_allowed(data, "3001", 19, bmap["4"])
+    # 23/24 特殊血脉有独立规则，暂不误杀。
+    assert blood_skill_allowed(data, "3001", 23, bmap["4"])
+    assert blood_skill_allowed(data, "3001", 24, bmap["4"])
 
 
 def test_manual_team_rejects_mismatched_elemental_blood_skill(client):
