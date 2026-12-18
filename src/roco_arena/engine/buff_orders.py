@@ -2380,27 +2380,30 @@ def order141_cost_mult(data: EngineData, actor: CombatantState) -> int:
 
 
 # ---------------- 技能栏位限制族（order 6）----------------
-# 结构：[允许位次],[1],[buff],[禁止位次列表 1-based]
-# 锚点：正位宝剑 200208「仅可以使用1号位技能」
-#   → params[0]=1（允许第1位），params[3]=[2,3,4]（禁止第2~4位），两处互相印证
+# 结构：[模式],[1],[自身base],[禁止参数列表]
+# mode=1 禁止位次（1-based）：
+#   正位宝剑 200208 [1],[1],[2006004],[2,3,4] → 仅 1 号位
+#   宝剑王牌 280017 [1],[1],[2006005],[2,4]   → 仅 1、3 号位
+# 其它 mode（眩晕/封禁聚能等）不在此误读为「允许位次」。
 ORDER_SLOT_RESTRICT = 6
 
 
 def slot_restriction(data: EngineData, actor: CombatantState) -> set[int] | None:
     """返回允许的槽位索引集合（0-based）；无限制返回 None。"""
     allowed: set[int] | None = None
+    total = len(getattr(actor, "move_slots", []) or [])
     for base in _bases_of(data, actor, ORDER_SLOT_RESTRICT):
         groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
         if len(groups) < 4:
             continue
         try:
-            only = int((groups[0] or [0])[0] or 0)
+            mode = int((groups[0] or [0])[0] or 0)
         except (TypeError, ValueError, IndexError):
-            only = 0
+            mode = 0
+        if mode != 1:
+            continue
         banned = {int(v) - 1 for v in groups[3] if isinstance(v, int) and v > 0}
-        slots = {i for i in range(len(getattr(actor, "move_slots", []))) if i not in banned}
-        if only > 0:
-            slots &= {only - 1}
+        slots = {i for i in range(total) if i not in banned}
         allowed = slots if allowed is None else (allowed & slots)
     return allowed
 

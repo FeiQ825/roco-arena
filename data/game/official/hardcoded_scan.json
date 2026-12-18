@@ -25,7 +25,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3510,
+     "line": 3513,
      "code": "hp_bp = actor.hp * 10000 // max(1, actor.max_hp)",
      "official": [
       "ATTR_GLOBAL_CONFIG:restraint_percent / 万分比基数"
@@ -232,7 +232,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 3072,
+     "line": 3075,
      "code": "bp = value * 10 if str(base.get(\"id\")) in DRAIN_FULL_BP_BASES else value",
      "official": [
       "ATTR_GLOBAL_CONFIG:*_level_add / BATTLE_GLOBAL:character_max_energy"
@@ -366,7 +366,7 @@
    "hits": [
     {
      "file": "buff_orders.py",
-     "line": 2551,
+     "line": 2554,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"
@@ -374,7 +374,7 @@
     },
     {
      "file": "buff_orders.py",
-     "line": 2556,
+     "line": 2559,
      "code": "threshold = 5000",
      "official": [
       "ATTR_GLOBAL_CONFIG:restrained"

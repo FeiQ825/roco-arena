@@ -7,10 +7,10 @@
   "features": 598,
   "reachable": 265,
   "reachable_covered": 264,
-  "reachable_verified": 174,
+  "reachable_verified": 180,
   "reachable_family_verified": 17,
   "reachable_numeric_verified": 64,
-  "reachable_order_only": 9,
+  "reachable_order_only": 3,
   "reachable_narrative": 1,
   "reachable_missing": 0,
   "unreachable": 333,
@@ -22,15 +22,9 @@
  },
  "reachable_missing": [],
  "reachable_order_only": [
-  "200092",
-  "200105",
   "200137",
-  "200165",
-  "200220",
   "200290",
-  "280010",
-  "280017",
-  "280035"
+  "280010"
  ],
  "unreachable_ids": {
   "hidden_placeholder": [
@@ -4792,14 +4786,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     17
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -5510,14 +5504,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     35
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -8804,14 +8798,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     35
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -11782,14 +11776,14 @@
    "numeric": false,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     89
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -19453,15 +19447,15 @@
    ],
    "numeric": true,
    "mechanical": true,
-   "dedicated_handler": false,
-   "tested": false,
+   "dedicated_handler": true,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     6
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
@@ -20790,14 +20784,14 @@
    "numeric": true,
    "mechanical": true,
    "dedicated_handler": false,
-   "tested": false,
+   "tested": true,
    "order_covered": true,
    "order_entries": [
     4,
     92
    ],
    "status": "covered",
-   "semantic": "order_only",
+   "semantic": "verified",
    "unreachable_reason": null,
    "effects": [
     {
