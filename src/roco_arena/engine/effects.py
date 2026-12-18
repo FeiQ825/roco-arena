@@ -197,9 +197,30 @@ def stat_attrs_of(data: EngineData, buff_def: dict) -> list[dict]:
         per_level = 0
         if len(params) > 2:
             per_level = int(((params[2].get("params")) or [0])[0] or 0)
-        out.append({**info, "attr_code": str(p0), "per_level_bp": per_level,
+        # 官方 order1 小数值（<100）= 平加点：速度+50 / 双攻+30 等；
+        # 百分比如 1000=10% / 2000=20%。用 desc 对位，不把 10 读成 0.1%。
+        is_flat = 0 < abs(per_level) < 100
+        out.append({**info, "attr_code": str(p0),
+                    "per_level_bp": 0 if is_flat else per_level,
+                    "flat_value": per_level if is_flat else None,
                     "repeat": repeat})
     return out
+
+
+def apply_stat_attrs(target: CombatantState, attrs: list[dict], *,
+                     stacks: int = 1, sign: int = 1) -> None:
+    """按 stat_attrs_of 结果施加属性（平加点 / 百分比，sign=-1 撤销）。"""
+    for attr in attrs:
+        repeat = int(attr.get("repeat") or 1)
+        sgn = int(attr.get("sign", 1)) * int(sign)
+        flat = attr.get("flat_value")
+        if flat:
+            target.add_flat(attr["stat"], int(stacks) * repeat * int(flat) * sgn)
+            continue
+        pct = (int(stacks) * repeat * int(attr.get("per_level_bp") or 0)
+               / 10000.0 * sgn)
+        if pct:
+            target.add_stage(attr["stat"], pct)
 
 class EffectResolver:
     """官方数据解释器：按 skill_result[] → effect_id → EFFECT_CONF/BUFF_CONF 链执行。"""
@@ -328,10 +349,19 @@ class EffectResolver:
                           inst, before_stacks: int, attr: dict) -> None:
         """官方等级换算（E0）：强度 = 层数 × param[2]/10000，方向由属性码加成/削弱定。"""
         per_bp = attr.get("per_level_bp") or 0
-        if per_bp <= 0:
+        if per_bp <= 0 and not attr.get("flat_value"):
             return
         delta_levels = inst.stacks - before_stacks
         if delta_levels == 0:
+            return
+        if attr.get("flat_value"):
+            delta_flat = (delta_levels * int(attr.get("repeat") or 1)
+                          * int(attr["flat_value"]) * int(attr.get("sign", 1)))
+            target.add_flat(attr["stat"], delta_flat)
+            ctx.log({"kind": "flat_stat_changed", "target": target.instance_id,
+                     "stat": attr["stat"], "delta": delta_flat,
+                     "attr_code": attr["attr_code"], "attr_zh": attr.get("zh"),
+                     "levels": delta_levels, "evidence": "E0"})
             return
         pct = (delta_levels * int(attr.get("repeat") or 1) * per_bp
                / 10000.0 * attr.get("sign", 1))

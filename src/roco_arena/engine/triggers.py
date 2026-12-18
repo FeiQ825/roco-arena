@@ -271,11 +271,8 @@ class FeatureRuntime:
         inst = bufmod.apply_buff(owner, bdef, bbase, stacks=count,
                                  source_uid=owner.instance_id)
         if inst:
-            for attr in stat_attrs_of(data, bdef):
-                owner.add_stage(attr["stat"],
-                                count * int(attr.get("repeat") or 1)
-                                * attr["per_level_bp"] / 10000.0
-                                * attr.get("sign", 1))
+            from .effects import apply_stat_attrs
+            apply_stat_attrs(owner, stat_attrs_of(data, bdef), stacks=count)
             self.engine.log({"kind": "team_synergy", "side": side_id,
                              "element": zh, "members": count,
                              "buff_id": buff_id, "buff_name": bdef.get("name")})

@@ -3693,6 +3693,56 @@ def order40_watch_rules(data: EngineData, owner: CombatantState) -> list[dict]:
     return out
 
 
+# order40 天气条件监听（target=1）：watch 里的天气标记 buff 实际存在时，
+# 正规则 +1 施加 payload；天气消失时由本模块移除。锚点（E0 desc）：
+#   流沙统治者 200298 [20320490],[5,1] → 20641430 速度+50
+#   滴眼液     200144 [20230030],[5,1] → 20641440 水系吸血100%
+#   冰雪魂魄   200311 [20171230],[5,1] → 20231260 冰系威力+100%
+ORDER40_WEATHER_WATCH = {
+    "20230030": "rain",
+    "20320490": "sandstorm",
+    "20171230": "snowstorm",
+    # 20173420(雷鸣) 由 200303 专属分支处理，避免与 order64 目标码 2 重复施加
+}
+
+
+def order40_weather_rules(data: EngineData, owner: CombatantState) -> list[dict]:
+    out: list[dict] = []
+    for base in _bases_of(data, owner, ORDER_CHECK_BUFF_LAYER):
+        groups = [(bp.get("params") or []) for bp in base.get("buffbase_param") or []]
+        if len(groups) < 5:
+            continue
+        try:
+            target = int((groups[4] or [0])[0] or 0)
+            sign = int((groups[1] or [0])[1] or 1) if len(groups[1] or []) > 1 else 1
+        except (TypeError, ValueError, IndexError):
+            continue
+        if target != 1 or sign <= 0:
+            continue
+        watch = [str(v) for v in groups[0] if isinstance(v, int)]
+        weather = next((ORDER40_WEATHER_WATCH[x] for x in watch
+                        if x in ORDER40_WEATHER_WATCH), None)
+        if not weather:
+            continue
+        payloads = [str(v) for v in groups[2]
+                    if isinstance(v, int) and str(v) in data.buffs]
+        # 只接管简单自增益：payload 全是 buff，且不包含另一个 order40 规则容器
+        if not payloads or len(payloads) != len(groups[2]):
+            continue
+        has_rule_container = False
+        for pid in payloads:
+            for bid in (data.buffs.get(pid) or {}).get("buff_base_ids") or []:
+                b = data.buff_bases.get(str(bid)) or {}
+                if int(b.get("buffbase_order") or 0) == ORDER_CHECK_BUFF_LAYER:
+                    has_rule_container = True
+        if has_rule_container:
+            continue
+        out.append({"weather": weather, "payloads": payloads,
+                    "base_id": str(base.get("id") or ""),
+                    "watch": watch})
+    return out
+
+
 def watched_stacks(target: CombatantState | None, watch: list[str]) -> int:
     total = 0
     for b in getattr(target, "active_buffs", []) or []:

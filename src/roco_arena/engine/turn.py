@@ -2194,58 +2194,89 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                         self.features.on_enter(sid)
 
     def _apply_weather_buffs(self) -> None:
-        """order 39 天气条件增益（得寸进尺：雨天 → 双攻+100%，E0 desc）。
+        """order 39 / order 40 天气条件增益（E0 desc）。
 
-        条件成立时施加 payload；条件消失时移除同一 payload（避免永久挂着）。
-        客户端数据没有「水系环境」字段 → 只认雨天，环境部分记 pending。
+        - order39：得寸进尺雨天→双攻+100%（环境部分暂只认同名系别环境）；
+        - order40 target=1：流沙统治者沙暴→速度+50、滴眼液雨天→水系吸血、
+          冰雪魂魄暴风雪→冰系威力+100%。
+        条件成立时挂 payload；条件消失时移除并回滚属性层。
         """
         from . import buff_orders as _bo39
         from . import buffs as _bm39
-        from .effects import EffectContext
-        rain = self.state.field.weather == "rain"
-        envs = set(self.state.field.environments or set())
+        from .effects import EffectContext, apply_stat_attrs, stat_attrs_of
+
+        def _apply_buff(cur, sid, pid, weather, kind):
+            inst = _bm39.get_buff(cur, pid)
+            bdef = self.data.buffs.get(pid)
+            if not bdef:
+                return
+            if cur is not None and self.state.field.weather == weather and inst is None:
+                ctx = EffectContext(
+                    user=cur, target=cur, move=self.data.moves.get("7020360"),
+                    slot=None, field=self.state.field, data=self.data,
+                    rng=self.rng,
+                    log=lambda e, _s=sid: self.log({**e, "side": _s}),
+                    state=self.state, user_side=sid,
+                )
+                self.effect_resolver.resolve(ctx, [{"effect_id": str(pid)}],
+                                             moment=None)
+                self.log({"kind": f"{kind}_applied", "side": sid,
+                          "buff_id": pid, "weather": weather,
+                          "evidence": "E0 天气条件"})
+            elif inst is not None and self.state.field.weather != weather:
+                apply_stat_attrs(cur, stat_attrs_of(self.data, bdef),
+                                 stacks=int(inst.stacks or 1), sign=-1)
+                _bm39.remove_buff(cur, pid)
+                self.log({"kind": f"{kind}_removed", "side": sid,
+                          "buff_id": pid, "weather": weather,
+                          "evidence": "E0 天气条件"})
+
         for sid in self.state.side_ids():
             cur = self.state.sides[sid].active
             if cur is None or not cur.is_alive():
                 continue
+            # order39
             rule = _bo39.order39_weather_rule(self.data, cur)
-            if not rule:
-                continue
-            # 条件码：5=雨天/水系环境，16=霞光梦境，其余=同名系别环境
-            elem_zh = next((z for z, c in (self.data.element_zh2code or {}).items()
-                            if c == int(rule.get("element_code") or 0)), None)
-            active = _bo39.order39_condition_holds(
-                self.data, int(rule.get("element_code") or 0), self.state.field)
-            for pid in rule["payloads"]:
-                inst = _bm39.get_buff(cur, pid)
-                bdef = self.data.buffs.get(pid)
-                if not bdef:
-                    continue
-                if active and inst is None:
-                    ctx = EffectContext(
-                        user=cur, target=cur, move=self.data.moves.get("7020360"),
-                        slot=None, field=self.state.field, data=self.data,
-                        rng=self.rng,
-                        log=lambda e, _s=sid: self.log({**e, "side": _s}),
-                        state=self.state, user_side=sid,
-                    )
-                    self.effect_resolver.resolve(ctx, [{"effect_id": str(pid)}],
-                                                 moment=None)
-                    self.log({"kind": "weather_buff_applied", "side": sid,
-                              "buff_id": pid, "weather": "rain" if rain else "environment",
-                              "environment": elem_zh,
-                              "evidence": "E0 order 39"})
-                elif not active and inst is not None:
-                    # 条件消失：撤销同样的属性增量（层次用 repeat 计）
-                    from .effects import stat_attrs_of
-                    for attr in stat_attrs_of(self.data, bdef):
-                        pct = (int(attr.get("repeat") or 1)
-                               * float(attr.get("per_level_bp") or 0) / 10000.0
-                               * attr.get("sign", 1))
-                        cur.add_stage(attr["stat"], -pct * int(inst.stacks or 1))
-                    _bm39.remove_buff(cur, pid)
-                    self.log({"kind": "weather_buff_removed", "side": sid,
-                              "buff_id": pid, "evidence": "E0 order 39"})
+            if rule:
+                code = int(rule.get("element_code") or 0)
+                elem_zh = next((z for z, c in (self.data.element_zh2code or {}).items()
+                                if c == code), None)
+                active = _bo39.order39_condition_holds(
+                    self.data, code, self.state.field)
+                weather = (self.state.field.weather if active
+                           else "__inactive__")
+                for pid in rule["payloads"]:
+                    inst = _bm39.get_buff(cur, pid)
+                    bdef = self.data.buffs.get(pid)
+                    if not bdef:
+                        continue
+                    if active and inst is None:
+                        ctx = EffectContext(
+                            user=cur, target=cur,
+                            move=self.data.moves.get("7020360"),
+                            slot=None, field=self.state.field, data=self.data,
+                            rng=self.rng,
+                            log=lambda e, _s=sid: self.log({**e, "side": _s}),
+                            state=self.state, user_side=sid,
+                        )
+                        self.effect_resolver.resolve(
+                            ctx, [{"effect_id": str(pid)}], moment=None)
+                        self.log({"kind": "weather_buff_applied", "side": sid,
+                                  "buff_id": pid,
+                                  "weather": self.state.field.weather or "environment",
+                                  "environment": elem_zh,
+                                  "evidence": "E0 order 39"})
+                    elif not active and inst is not None:
+                        apply_stat_attrs(cur, stat_attrs_of(self.data, bdef),
+                                         stacks=int(inst.stacks or 1), sign=-1)
+                        _bm39.remove_buff(cur, pid)
+                        self.log({"kind": "weather_buff_removed", "side": sid,
+                                  "buff_id": pid, "evidence": "E0 order 39"})
+            # order40 target=1
+            for orule in _bo39.order40_weather_rules(self.data, cur):
+                for pid in orule["payloads"]:
+                    _apply_buff(cur, sid, pid, orule["weather"],
+                                "order40_weather")
 
     def _try_fatal_save(self, side_id: str, cur: CombatantState) -> bool:
         """order 38 致命伤害保命（不死鸟/化茧，desc E0）。

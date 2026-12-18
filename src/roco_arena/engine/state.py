@@ -76,6 +76,8 @@ class CombatantState:
 
     # 属性增减益：有符号乘区（+0.5 = +50%），换人清零
     stages: dict[str, float] = dfield(default_factory=dict)
+    # 平加属性（速度+50 / 双攻+30 等 order1 小数值 buff）：在乘区之后加到面板
+    flat_stats: dict[str, float] = dfield(default_factory=dict)
 
     statuses: dict[str, int] = dfield(default_factory=dict)
     # 官方冻结斩杀线（协议 instant_kill / kill_info.kill_at_hp，E2 实测）
@@ -118,6 +120,7 @@ class CombatantState:
             elements=list(self.elements),
             base_stats=replace(self.base_stats),
             stages=dict(self.stages),
+            flat_stats=dict(self.flat_stats),
             statuses=dict(self.statuses),
             cooldowns=dict(self.cooldowns),
             move_slots=[m.clone() for m in self.move_slots],
@@ -129,7 +132,7 @@ class CombatantState:
     # --- 查询 ---
     def stat(self, key: str) -> float:
         base = getattr(self.base_stats, key)
-        return base * (1.0 + self.stages.get(key, 0.0))
+        return base * (1.0 + self.stages.get(key, 0.0)) + self.flat_stats.get(key, 0.0)
 
     def effective_speed(self) -> float:
         return max(1.0, self.stat("speed"))
@@ -218,6 +221,10 @@ class CombatantState:
         self.energy -= actual
         return actual
 
+    def add_flat(self, stat: str, delta: float) -> None:
+        if delta:
+            self.flat_stats[stat] = self.flat_stats.get(stat, 0.0) + delta
+
     def add_stage(self, stat: str, delta: float) -> None:
         # 官方等级制：强度=层数×每级万分比（如物攻 12 级=+120%，骑士领域 魔防-150% 实测存在），
         # add_max=99 级；未发现官方上限常量，去掉自创 clamp（此前 ±90%/400% 与官方数据冲突）
@@ -225,6 +232,7 @@ class CombatantState:
 
     def reset_stages(self) -> None:
         self.stages.clear()
+        self.flat_stats.clear()
 
     def apply_status(self, status_id: str, stacks: int = 1) -> int:
         self.statuses[status_id] = self.statuses.get(status_id, 0) + max(0, stacks)
@@ -373,7 +381,8 @@ class BattleState:
                     "team": [
                         {
                             "id": c.instance_id, "hp": c.hp, "energy": c.energy,
-                            "stages": c.stages, "statuses": c.statuses,
+                            "stages": c.stages, "flat_stats": c.flat_stats,
+                            "statuses": c.statuses,
                             "fainted": c.fainted,
                             "moves": [
                                 {"id": m.move.skill_id, "uses": m.use_count,

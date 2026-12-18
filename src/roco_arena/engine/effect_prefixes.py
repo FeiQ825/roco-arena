@@ -145,19 +145,22 @@ def apply_prefix_effects(resolver, ctx, view, eff_def, ref: dict | None = None) 
                     inst.remaining_turns = dur
                 applied.append(rid)
                 if before == 0:
-                    # order1 属性族：apply_buff 只挂实例，等级换算在这里补
-                    for attr in stat_attrs_of(ctx.data, bdef):
-                        pct = (int(attr.get("repeat") or 1)
-                               * int(attr.get("per_level_bp") or 0) / 10000.0
-                               * int(attr.get("sign", 1)))
-                        if pct:
-                            ctx.user.add_stage(attr["stat"], pct)
-                            ctx.log({"kind": "stat_changed",
-                                     "target": ctx.user.instance_id,
-                                     "stat": attr["stat"], "delta": round(pct, 6),
-                                     "attr_code": attr.get("attr_code"),
-                                     "buff_id": rid, "effect_id": eid,
-                                     "evidence": "E0 order1 血脉强化"})
+                    # order1 属性族：apply_buff 只挂实例，等级/平加换算在这里补
+                    from .effects import apply_stat_attrs
+                    attrs_1038 = stat_attrs_of(ctx.data, bdef)
+                    apply_stat_attrs(ctx.user, attrs_1038)
+                    for attr in attrs_1038:
+                        delta = (attr.get("flat_value")
+                                 if attr.get("flat_value")
+                                 else (int(attr.get("repeat") or 1)
+                                       * int(attr.get("per_level_bp") or 0)
+                                       / 10000.0 * int(attr.get("sign", 1))))
+                        ctx.log({"kind": "stat_changed",
+                                 "target": ctx.user.instance_id,
+                                 "stat": attr["stat"], "delta": round(float(delta), 6),
+                                 "attr_code": attr.get("attr_code"),
+                                 "buff_id": rid, "effect_id": eid,
+                                 "evidence": "E0 order1 血脉强化"})
                     # order56 随机技能替换（噩梦纠缠 2056012 [2],[7],[4],[1]）
                     from . import buff_orders as _bo56
                     for _base in bdef.get("buff_base_ids") or []:
