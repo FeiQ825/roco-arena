@@ -211,3 +211,15 @@ def test_new_3v3_mode_battle_via_api(client):
     body = r.json()
     assert body["mode"] == "7001"
     assert body["winner"] in ("player", "opponent", None)
+
+
+def test_generated_team_roundtrips_through_manual_create(client):
+    """自动队成员的 NRC 技能 id 应能原样回传 /api/teams（create 兼容 NRC/官方 id）。"""
+    gen = client.post("/api/teams/generate", json={"seed": 31, "size": 6})
+    assert gen.status_code == 201, gen.text
+    team = gen.json()
+    r = client.post("/api/teams", json={"name": "回传队", "members": team["members"]})
+    assert r.status_code == 201, r.text
+    created = r.json()
+    assert [m["species_id"] for m in created["members"]] == \
+           [m["species_id"] for m in team["members"]]

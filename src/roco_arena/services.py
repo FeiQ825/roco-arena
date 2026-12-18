@@ -34,6 +34,66 @@ class DataService:
         return repo.health(self.conn)
 
 
+@staticmethod
+def _pick_official_variant(cands, row):
+    """同名官方技能里选与 NRC 行同型的变体（重名 407 组，不能按首条取）。"""
+    want_cat = row.get("category")
+    want_cost = int(row.get("energy_cost") or 0)
+    want_power = int(row.get("power") or 0)
+
+    def score(move) -> tuple:
+        cat = move.category
+        cat_ok = cat == want_cat or {str(cat), str(want_cat)} <= {"status", "defense"}
+        cost_ok = int(move.energy_cost or 0) == want_cost
+        power_ok = int((move.power_params or [0])[0] or 0) == want_power
+        sid = str(move.skill_id)
+        # 700xxxx 是系统/占位变体、788xxxx 是 boss/测试段；同分时优先正式技能
+        return (int(cat_ok), int(cost_ok), int(power_ok),
+                -int(sid.startswith("700")), -int(sid.startswith("788")),
+                -len(sid), sid)
+
+    return max(cands, key=score)
+
+def _move_from_db(conn, move_id: str, data, pool: list[str] | None = None):
+    from .engine.state import MoveDef
+    # 官方 skill id 直接命中（合法队伍可以直接携带官方 id，避免重名歧义）
+    direct = (getattr(data, "moves", {}) or {}).get(str(move_id))
+    if direct is not None:
+        return direct
+    row = repo.one(conn, "SELECT * FROM moves WHERE id=?", (move_id,))
+    if not row:
+        return None
+    name = row["name_zh"]
+    cands = []
+    if pool:
+        cands = [data.moves[x] for x in pool
+                 if x in data.moves and data.moves[x].name_zh == name]
+    if not cands:
+        cands = [m for m in data.moves.values() if m.name_zh == name]
+    if cands:
+        return _pick_official_variant(cands, row)
+    raw = {}
+    if row.get("raw_json"):
+        try:
+            raw = json.loads(row["raw_json"])
+        except json.JSONDecodeError:
+            raw = {}
+    return MoveDef(
+        skill_id=row["id"],
+        name_zh=row["name_zh"],
+        element=row["element"],
+        category=row["category"],
+        power_params=[row["power"] or 0],
+        energy_cost=row["energy_cost"],
+        priority=row["priority"],
+        accuracy_bp=10000,
+        target_code=None,
+        damage_rule=None,
+        effects=[],
+        plugin_effects=list(raw.get("effects") or []),
+    )
+
+
 class TeamService:
     def __init__(self, conn: sqlite3.Connection, data=None):
         self.conn = conn
@@ -341,7 +401,20 @@ class TeamService:
                 learnable = {str(r["move_id"]) for r in repo.rows(
                     self.conn, "SELECT move_id FROM learnsets WHERE species_id=?", (sp["id"],))}
             for mid in moves:
-                if str(mid) not in learnable:
+                # 兼容三种输入：
+                #   1) 自动队落库的 NRC 技能 id（如 mv0205）→ 按名称+同型选官方变体；
+                #   2) 手动/API 直接给官方 skill_id（如 7020780）；
+                #   3) 无官方池时回退 NRC learnsets。
+                resolved = _move_from_db(
+                    self.conn, str(mid), engine_data,
+                    pool=sorted(official_pool) if official_pool else None)
+                if resolved is None:
+                    raise ValidationError(f"{sp['name_zh']} cannot learn {mid} (official pool)")
+                if official_pool:
+                    if str(resolved.skill_id) not in learnable:
+                        raise ValidationError(
+                            f"{sp['name_zh']} cannot learn {mid} (official pool)")
+                elif str(mid) not in learnable:
                     raise ValidationError(
                         f"{sp['name_zh']} cannot learn {mid} (official pool)")
             form = repo.one(self.conn, "SELECT * FROM forms WHERE species_id=? ORDER BY is_default DESC LIMIT 1",
@@ -638,7 +711,7 @@ class BattleService:
         pool = list((getattr(data, "pet_skill_pools", {}) or {}).get(pb_id) or [])
         slots = []
         for i, mid in enumerate(m.get("moves") or []):
-            move = self._move_from_db(mid, data, pool=pool)
+            move = _move_from_db(self.conn, mid, data, pool=pool)
             if move is not None:
                 slots.append(MoveSlot(move, i))
         feature_id = (m.get("ability_id") or sp.get("ability_id")
@@ -673,65 +746,6 @@ class BattleService:
             max_energy=max_energy,
             consume_role_hp=consume_role_hp,
             move_slots=slots,
-        )
-
-    @staticmethod
-    def _pick_official_variant(cands, row):
-        """同名官方技能里选与 NRC 行同型的变体（重名 407 组，不能按首条取）。"""
-        want_cat = row.get("category")
-        want_cost = int(row.get("energy_cost") or 0)
-        want_power = int(row.get("power") or 0)
-
-        def score(move) -> tuple:
-            cat = move.category
-            cat_ok = cat == want_cat or {str(cat), str(want_cat)} <= {"status", "defense"}
-            cost_ok = int(move.energy_cost or 0) == want_cost
-            power_ok = int((move.power_params or [0])[0] or 0) == want_power
-            sid = str(move.skill_id)
-            # 700xxxx 是系统/占位变体、788xxxx 是 boss/测试段；同分时优先正式技能
-            return (int(cat_ok), int(cost_ok), int(power_ok),
-                    -int(sid.startswith("700")), -int(sid.startswith("788")),
-                    -len(sid), sid)
-
-        return max(cands, key=score)
-
-    def _move_from_db(self, move_id: str, data, pool: list[str] | None = None):
-        from .engine.state import MoveDef
-        # 官方 skill id 直接命中（合法队伍可以直接携带官方 id，避免重名歧义）
-        direct = (getattr(data, "moves", {}) or {}).get(str(move_id))
-        if direct is not None:
-            return direct
-        row = repo.one(self.conn, "SELECT * FROM moves WHERE id=?", (move_id,))
-        if not row:
-            return None
-        name = row["name_zh"]
-        cands = []
-        if pool:
-            cands = [data.moves[x] for x in pool
-                     if x in data.moves and data.moves[x].name_zh == name]
-        if not cands:
-            cands = [m for m in data.moves.values() if m.name_zh == name]
-        if cands:
-            return self._pick_official_variant(cands, row)
-        raw = {}
-        if row.get("raw_json"):
-            try:
-                raw = json.loads(row["raw_json"])
-            except json.JSONDecodeError:
-                raw = {}
-        return MoveDef(
-            skill_id=row["id"],
-            name_zh=row["name_zh"],
-            element=row["element"],
-            category=row["category"],
-            power_params=[row["power"] or 0],
-            energy_cost=row["energy_cost"],
-            priority=row["priority"],
-            accuracy_bp=10000,
-            target_code=None,
-            damage_rule=None,
-            effects=[],
-            plugin_effects=list(raw.get("effects") or []),
         )
 
     def _make_agent(self, name: str, side_id: str, seed: int):
