@@ -337,6 +337,9 @@ class EffectResolver:
                 if _eff6 and int(_eff6.get("effect_order") or 0) == 4 \
                         and int(_eff6.get("type") or 0) == 2:
                     _hit = True
+                elif str(eid) == "1042018":
+                    # 食腐：把敌方印记转为自身回复（E0 desc），在命中时结算。
+                    _hit = True
                 elif str(eid).startswith("1051"):
                     _hit = True
                 elif _buf6:

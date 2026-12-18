@@ -4173,7 +4173,8 @@ def order43_hp_rule(data: EngineData, move, *, moments=None) -> dict | None:
 # 结构：[范围码],[来源列表 or 模式],[payload],[上限],[0]
 # 已解子模式（毒雾 7120130「将敌方所有增益转化为相同层数中毒」）：
 #   [2],[1],[20070010],[99],[0] → 范围=敌方、模式 1=所有正向增益、payload=中毒
-# 未解：焚毁/焚尽/焚烧烙印/食腐（来源是印记 id 列表，且 payload 目标各不相同）
+# 印记转化：焚毁/焚尽/焚烧烙印由 effect_orders 通用分支处理；食腐 1042018
+# 按 desc 直接逐层回复自己（见 effect_orders 的 1042018 分支）。
 ORDER_BUFF_CONVERT = 42
 CONVERT_MODE_POSITIVE = 1
 

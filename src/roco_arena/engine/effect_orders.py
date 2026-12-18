@@ -363,7 +363,11 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
         for sid in dict.fromkeys(src_ids):
             holder = None
             inst = None
-            if ctx.payload_target is not None:
+            if eid == "1042018":
+                # 食腐 7130310：只取敌方（技能目标）的印记，不能误吃己方印记。
+                inst = bufmod.get_buff(ctx.target, sid)
+                holder = ctx.target if inst is not None else None
+            elif ctx.payload_target is not None:
                 # order23 触发式转化：如与星星同行 200217 只转化敌方印记
                 inst = bufmod.get_buff(ctx.payload_target, sid)
                 holder = ctx.payload_target if inst is not None else None
@@ -390,6 +394,21 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                 bufmod.remove_buff(holder, sid)
             else:
                 inst.stacks = have - layers * ratio
+            if eid == "1042018":
+                # 食腐：每驱散 1 层敌方印记，回复自己 10% 生命
+                # （官方链路 1042018 → 20011587 → 1053009 → 1005010；
+                # 这里直接按同源 effect 1005010 逐层执行，避免技能数组顺序
+                # 导致 1053009 先于 cm=6 的 1042018 跑空）。
+                heal_eff = ctx.data.effects.get("1005010")
+                if heal_eff:
+                    for _ in range(layers):
+                        resolver._apply_official_effect(ctx, heal_eff, ref)
+                converted += layers
+                ctx.log({"kind": "buff_converted", "effect_id": eid,
+                         "source": sid, "layers": layers,
+                         "payloads": ["1005010"], "applied": layers,
+                         "evidence": "E0 食腐 desc 每层印记回复10%生命"})
+                continue
             for pid in payloads:
                 bdef = ctx.data.buffs.get(pid)
                 if not bdef:
