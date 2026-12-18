@@ -22,6 +22,8 @@ class BuffInstance:
     max_stacks: int = 99
     source_uid: str | None = None
     remaining_turns: int | None = None  # None = 永续
+    # 当回合刚挂载：本回合末不计时，下一回合末才开始递减（BRT_ROUND 口径）
+    fresh: bool = True
     params: list[int] = dfield(default_factory=list)  # buffbase_param 解码后的数值
     immune_elements: list[str] = dfield(default_factory=list)
     metadata: dict[str, Any] = dfield(default_factory=dict)
@@ -29,7 +31,7 @@ class BuffInstance:
     def clone(self) -> "BuffInstance":
         return replace(self, params=list(self.params),
                        immune_elements=list(self.immune_elements),
-                       metadata=dict(self.metadata))
+                       metadata=dict(self.metadata), fresh=self.fresh)
 
     def tick_decay(self) -> None:
         """灼烧类：每回合层数减半。"""
@@ -49,6 +51,26 @@ def is_mark_buff(buff_def: dict[str, Any] | None) -> bool:
         return False
     return (str(buff_def.get("polarity") or "") == "mark"
             or str(buff_def.get("type_id") or "") == "4")
+
+
+def _round_duration(buff_def: dict[str, Any]) -> int | None:
+    """官方 BUFF_CONF.buff_group_reduce reduce_type=2（BRT_ROUND）的持续回合。
+
+    Enum.BuffReduceType: 2=BRT_ROUND；param[0] 为回合数，999 表示无限。
+    锚点：20040014 禁足 [3,99] ↔ 石锁 desc「3回合禁足」；
+    20642091 [1,999] ↔ 维管束重构每回合重新获得的 +3 能量载体。
+    """
+    for reduce in buff_def.get("buff_group_reduce") or []:
+        if int(reduce.get("reduce_type") or 0) != 2:
+            continue
+        params = reduce.get("reduce_param") or []
+        try:
+            turns = int(params[0] or 0)
+        except (TypeError, ValueError, IndexError):
+            continue
+        if 0 < turns < 999:
+            return turns
+    return None
 
 
 def apply_buff(target, buff_def: dict[str, Any], buff_base: dict[str, Any] | None,
@@ -113,7 +135,11 @@ def apply_buff(target, buff_def: dict[str, Any], buff_base: dict[str, Any] | Non
             existing.stacks = min(existing.stacks + stacks, max_stacks)
             if source_uid:
                 existing.source_uid = source_uid
-            if existing.remaining_turns is not None:
+            duration = _round_duration(buff_def)
+            if duration is not None:
+                existing.remaining_turns = duration
+                existing.fresh = True
+            elif existing.remaining_turns is not None:
                 existing.remaining_turns = max(existing.remaining_turns, 1)
             return existing
 
@@ -138,7 +164,8 @@ def apply_buff(target, buff_def: dict[str, Any], buff_base: dict[str, Any] | Non
     inst = BuffInstance(
         buff_id=bid, name_zh=name, polarity=polarity,
         stacks=stacks, max_stacks=max_stacks,
-        source_uid=source_uid, params=params,
+        source_uid=source_uid, remaining_turns=_round_duration(buff_def),
+        params=params,
     )
     target.active_buffs.append(inst)
     return inst
@@ -189,12 +216,15 @@ def tick_buffs(target, data, log_fn, heal_source=None) -> None:
         # 灼烧类衰减（buff_group_reduce reduce_type=6）
         # 简化：层数减半由 statuses.yaml 的 decay 控制，这里只做持续型伤害
 
-        # 回合数递减
+        # 回合数递减：当回合刚挂载的 buff 从下一回合末开始计时。
         if b.remaining_turns is not None:
-            b.remaining_turns -= 1
-            if b.remaining_turns <= 0:
-                expired.append(b)
-                continue
+            if b.fresh:
+                b.fresh = False
+            else:
+                b.remaining_turns -= 1
+                if b.remaining_turns <= 0:
+                    expired.append(b)
+                    continue
 
         # 伤害类 buff（中毒/灼烧/寄生）
         # 官方伤害类 buff 直接用 buffbase_param 的万分比数值

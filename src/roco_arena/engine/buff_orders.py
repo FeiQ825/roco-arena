@@ -2678,7 +2678,11 @@ def order151_rules(data: EngineData, actor: CombatantState) -> list[dict]:
         elif mode_b == 2 and mode_c == 2:
             out.append({"kind": "overheal", "threshold_bp": max(1, threshold),
                         "payloads": payloads, "reset_on_attack": False})
-        # 其他形态（阈值 99 = 累计回复类）：玩家池不可达，不施加
+        elif mode_b == 2 and mode_c == 1 and threshold == 99:
+            # 累计回复类（维管束重构 7030650）：每累计实际回复 1% 最大生命 +1 层 payload，
+            # payload 21510050(max40) 满 40 层 → order40 20401210 [5,40] 触发。
+            out.append({"kind": "total_heal", "threshold_bp": 100,
+                        "payloads": payloads, "reset_on_attack": False})
     return out
 
 

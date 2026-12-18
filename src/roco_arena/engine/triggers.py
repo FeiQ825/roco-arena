@@ -372,7 +372,7 @@ class FeatureRuntime:
     #   150 —— 选择分支载荷（choices.yaml 选择系统处理）；
     #   100/17/151 —— 需额外展开路径，见各自实现/未解事项。
     _SKILL_CARRIER_ORDERS = {
-        6, 17, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 100, 132, 142, 160,
+        6, 17, 19, 35, 40, 53, 64, 67, 68, 73, 89, 93, 100, 132, 142, 151, 160,
     }
 
     def _mount_skill_state_carriers(self, side_id: str,

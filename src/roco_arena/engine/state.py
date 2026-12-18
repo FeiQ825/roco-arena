@@ -185,6 +185,10 @@ class CombatantState:
             self.ability_state["overheal_bp"] = (
                 int(self.ability_state.get("overheal_bp") or 0) + over_bp)
         self.hp += actual
+        if actual > 0:
+            # order 151 累计回复类（维管束重构 7030650）：记录实际回复量
+            self.ability_state["healed_total"] = (
+                int(self.ability_state.get("healed_total") or 0) + actual)
         # order 109 系统发育：回复的生命也分一份给场下（回合末结算，E3 时机）
         if actual > 0 and self.ability_state.get("share_hp_to_bench"):
             self.ability_state["share_hp_pending"] = (

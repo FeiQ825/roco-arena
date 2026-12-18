@@ -886,6 +886,18 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                               "side": side_id, "target": target.instance_id,
                               "buff_id": sid, "skill": move.skill_id,
                               "evidence": "E2 order64 op3 奉献收益"})
+                    # payload 载体自带 order17 trigger_type=None 时，获得即展开
+                    # （维管束重构 20642091 → 1019003 +3 能量）；tt=7 留给回合末。
+                    if (self.features._prelude_parts(self.data, bdef)
+                            and self.features._base_trigger(
+                                self.data, {"effect_id": sid}) is None):
+                        tgt_side = next(
+                            (s for s in self.state.side_ids()
+                             if self.state.sides[s].active is target), side_id)
+                        foe_side = self.state.opponent_of(tgt_side)
+                        self.features._expand_prelude(
+                            tgt_side, target,
+                            self.state.sides[foe_side].active, bdef)
                 elif sid in self.data.effects:
                     self.effect_resolver.resolve(
                         ctx, [{"effect_id": sid}], moment=None)
@@ -3534,6 +3546,24 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                                 base_row = self.data.buff_bases.get(
                                     str((bdef.get("buff_base_ids") or [None])[0]))
                                 _bm151.apply_buff(tgt, bdef, base_row, stacks=1,
+                                                  source_uid=cur.instance_id)
+                                applied += 1
+                elif rule["kind"] == "total_heal":
+                    # 累计实际回复（维管束重构）：每 1% 最大生命给 payload +1 层
+                    total_hp = int(cur.ability_state.get("healed_total") or 0)
+                    total_bp = (total_hp * 10000 // max(1, int(cur.max_hp)))
+                    done = int(cur.ability_state.get("heal_processed_bp") or 0)
+                    times = max(0, (total_bp - done) // 100)
+                    if times:
+                        cur.ability_state["heal_processed_bp"] = done + times * 100
+                        for _ in range(times):
+                            for pid in rule["payloads"]:
+                                bdef = self.data.buffs.get(pid)
+                                if not bdef:
+                                    continue
+                                base_row = self.data.buff_bases.get(
+                                    str((bdef.get("buff_base_ids") or [None])[0]))
+                                _bm151.apply_buff(cur, bdef, base_row, stacks=1,
                                                   source_uid=cur.instance_id)
                                 applied += 1
                 else:
