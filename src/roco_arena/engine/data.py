@@ -60,7 +60,8 @@ class TypeChart:
     multipliers: dict[str, float] = field(default_factory=dict)
 
     def multiplier(self, attacker_zh: str | None, defender_zh: list[str],
-                   *, ignore_resistance: bool = False) -> float:
+                   *, ignore_resistance: bool = False,
+                   restraint_delta: int = 0) -> float:
         """官方多系叠加：按克制/抵抗“数量”取倍率常量，不是逐项相乘。
 
         BATTLE_GLOBAL_CONFIG（E0）：
@@ -72,7 +73,7 @@ class TypeChart:
         if not attacker_zh:
             return 1.0
         defs = [d for d in defender_zh if d]
-        if not defs:
+        if not defs and not restraint_delta:
             return 1.0
         ups = sum(1 for d in defs
                   if self.single.get(d, {}).get(attacker_zh, 1.0) > 1.0)
@@ -81,6 +82,12 @@ class TypeChart:
         if ignore_resistance:
             # order 8：无视敌方系别抵抗，但保留克制档
             downs = 0
+        # order 98 完全偏振：额外系别档位（-1 增加抵抗档，+1 增加克制档）
+        if restraint_delta:
+            if restraint_delta > 0:
+                ups += int(restraint_delta)
+            else:
+                downs += -int(restraint_delta)
         m = self.multipliers or {}
         up = {0: 1.0, 1: m.get("double_restraint", 2.0),
               2: m.get("triple_restraint", 3.0)}.get(ups, m.get("triple_restraint", 3.0))
@@ -136,6 +143,8 @@ class EngineData:
     blood_lines: dict[str, Any]                 # 血脉定义（PET_BLOOD_CONF，E0）
     player_magics: dict[str, Any]               # 玩家魔法（PLAYER_MAGIC_CONF，含 selectable/target_rule）
     pvp_random_skills: list[str]                # 官方 PVP 随机技能池（order56 噩梦纠缠）
+    pvp_random_skill_pools: dict[str, list[str]]  # 官方 61 组随机技能池（id → skills）
+    pvp_random_skill_library: dict[str, list[str]]  # battle_type → 4 条库行 id
     pvp_skill_bans: dict[str, Any]              # 排位赛 pet×skill 禁用组（PVP_RANK_SKILL_BAN_CONF）
     pvp_random_pets: dict[str, Any]             # 命运对决随机精灵池（PVP_RANDOM_PET_LIBRARY_CONF）
     gearshift: dict[str, Any]                   # 传动表（order 115，desc 数值 E0）
@@ -290,8 +299,16 @@ class EngineData:
         player_magics = (json_load(_pm_path).get("player_magics") or {}
                          if _pm_path.exists() else _bm.get("player_magics") or {})
         _prs_path = official / "pvp_random_skills.json"
-        pvp_random_skills = (json_load(_prs_path).get("skills") or []
-                             if _prs_path.exists() else [])
+        _prs_doc = json_load(_prs_path) if _prs_path.exists() else {}
+        pvp_random_skills = (_prs_doc.get("skills") or [])
+        pvp_random_skill_pools = {
+            str(k): [str(x) for x in (v or []) if str(x) in moves]
+            for k, v in (_prs_doc.get("pools") or {}).items()
+        }
+        pvp_random_skill_library = {
+            str(k): [str(x) for x in (v or [])]
+            for k, v in (_prs_doc.get("library") or {}).items()
+        }
         _psb_path = official / "pvp_skill_bans.json"
         pvp_skill_bans = (json_load(_psb_path).get("bans") or {}
                           if _psb_path.exists() else {})
@@ -384,6 +401,8 @@ class EngineData:
             blood_lines=blood_lines,
             player_magics=player_magics,
             pvp_random_skills=pvp_random_skills,
+            pvp_random_skill_pools=pvp_random_skill_pools,
+            pvp_random_skill_library=pvp_random_skill_library,
             pvp_skill_bans=pvp_skill_bans,
             pvp_random_pets=pvp_random_pets,
             gearshift=gearshift,

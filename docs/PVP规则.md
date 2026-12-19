@@ -13,7 +13,7 @@
 | 回合上限 | 50 | `BATTLE_CONF.max_round`（E0） |
 | 换人 | 换人占本回合指令（不再出招）；对手照常行动；迅捷入场自动释放 | 客户端 `BattleManager` 指令互斥 + desc_id=1005（E0） |
 | 行动顺序 | 先手度 > 应对成功 > 速度；完全同值走权重 | 官方文本 + `battle_Random_speed=[3,2]`（E0） |
-| 同速 | 权重 3:2 | `BATTLE_GLOBAL_CONFIG.battle_Random_speed`（E0 字段；映射方向见未解事项） |
+| 同速 | 权重 3:2：player/challenger=3，opponent/rival=2 | `BATTLE_GLOBAL_CONFIG.battle_Random_speed`（E0 字段；方向为 E3 设计口径） |
 | 应对 | 应对成功必定先手，技能转为应对变体 | 官方文本 + 179/179 配对（E0） |
 | 逃跑 | 允许 | `BATTLE_CONF.can_escape=1`（E0） |
 | 连续防御限制 | 上回合使用过防御类技能（`Skill_Type=3`）的精灵，本回合无法再选防御类技能 | `PVP_MATCH_TIPS_CONF[4]` 官方文本 |
@@ -42,6 +42,10 @@
 **3001 激流对决全队必须有水系**；
 **4001 虫虫对决全队必须有虫系**；9001/1001–6001 无额外限制。
 命运对决 **2001 / 9001** 的随机精灵从官方 `PVP_RANDOM_PET_LIBRARY_CONF`（176 池）抽取。
+2001/9001 自动队与 23/24 特殊血脉的随机技能按自研四槽口径抽取官方
+`PVP_RANDOM_SKILL_LIST_CONF`（61 池）：攻击槽 `1<主系>0001`、防御槽
+`2<副系/主系>0001`、变化槽 `3<主系>0001`、通用槽 `4001`，缺池回落
+`1001/2001/3001`。该算法为 E3 设计补全（官方服务器组合规则未下发）。
 排位模式 **5001** 开启 `pvp_rank_is_open_limit_pet_skill=1`：`PVP_RANK_SKILL_BAN_CONF`
 （如 水蓝蓝/波波拉/水灵 禁带 润泽 `7050220`；火羽/烈钻鸟/长尾火鸟 禁带 幽灵爆发 `7170170`）。
 同一模式还开启 `pvp_rank_is_open_limit_fantastic=1`：血脉 23（污染）/ 24（奇异）的精灵
@@ -76,7 +80,14 @@
   `IsBanFantasticSkillInRankPvp` 拦截 23/24 血脉精灵携带血脉技能（`PNSS_PET_BLOOD`）。
 - 普通 1..18 系血脉只能携带与当前血脉对应的 `blood_skill_<系别>`；19..22
   （首领/巨兽/黑魔法/异核）不从该池装配；自动队与手动建队均按
-  `pet_blood_skills` 映射过滤，23/24 特殊血脉维持原口径待专门规则。
+  `pet_blood_skills` 映射过滤。
+- 23 污染血脉：4 个技能全部从 PVP 随机池抽取（不重复）；24 奇异血脉：
+  3 个自身合法池技能 + 1 个常规状态无法学习的随机池技能。手动建队、
+  自动队和开战入口共用 `random_skills.special_bloodline_move_error` 校验（E3 设计口径）。
+- order98 完全偏振：按 `[系别码, -1]` 给受击侧增加 1 档抵抗（使用官方
+  克制/抵抗倍率常量），支持叠加并夹在 -3..3；事件/测试见 `test_pvp_design_completions.py`。
+- `damage_percent_limit=1000`：按「进攻乘区相对裸伤害最多 1000%（10×）」接入，
+  位于减伤乘区之前；`skill_damage_max=99999` 仍作为最终绝对上限。
 - 防御类技能连续使用限制：`config0_official.turn.defense_no_repeat=true`；
   `legal_actions` 过滤 + `_execute_action` 拦截（事件 `defense_blocked`），
   换人/普通行动后解除（`last_turn_category`）。
@@ -87,14 +98,17 @@
 
 | 项 | 状态 | 影响 |
 |---|---|---|
-| 同速权重方向 | `[3,2]` 按 side_a/side_b 顺序使用；官方未给方向字段 | 可能左右侧偏置，事件 `speed_tie` 可复核 |
-| 双方同时应对/换人 | 双方效果都生效，顺序按速度/同速权重；官方无并列字段 | 入场钩子顺序是引擎定案 |
+| 同速权重方向 | 已补全（E3 设计）：`player/challenger=3`、`opponent/rival=2`，不随调用顺序翻转 | 官方未给方向字段，保留事件 `speed_tie` 可复核 |
+| 双方同时应对/换人 | 已补全（E3 设计）：双方效果都生效，先比速度，完全同速走固定侧权重；事件 `switch_both` / `counter_both` / `speed_tie` | 官方无并列字段，属引擎定案 |
+| 2001/9001 随机技能 | 已补全（E3 设计）：官方 61 池按攻击/防御/变化/通用四槽抽取 | 官方服务器精确组合未下发；同 seed 可复现 |
+| 23/24 特殊血脉技能 | 已补全（E3 设计）：23=4 随机池技能；24=3 自身池+1 池外随机技能 | 手动/自动/开战入口统一校验 |
+| order98 完全偏振 | 已补全（E3 设计）：`-1` 视为额外 1 档抵抗，按官方倍率常量结算 | 缺协议直接样本 |
 | 传动方向/环绕 | 向下、末尾环绕 | E3 假设，有 desc 支持方向 |
 | order40 子模式 | target=1 天气、target=2 自身计数（未来可期/冷冻/恋恋不舍等）/海象冻结累计/守护者入场、target=4 敌方层数已实现；cond [1,0] 存在条件的通用化仍待补 | 投毒 7120310 +25、量子涨落 7190500「无星陨印记→+3层」已按 desc 落地；其他 cond[1,0] 走专门运行时 |
 | order68 特性同族 | 技能 carrier + 毒牙（mode=2 敌方减益）已事件化；洄游/游弋/傲慢/威慑/抓到你了/捉迷藏仍由 charge.yaml / interrupt / 特性专项逻辑处理 | 功能可用，但同族未完全统一到 order68_notify |
 | 环境 | order25 field id 无 FIELD_CONF 映射 | 依赖“水系环境”的族不触发 |
 | 50 回合判定 | 剩余魔力（`available_hp`）→ 全队剩余 HP 之和 → 平局；事件 `turn_limit_judgement` | 规则来自用户口径；`BATTLE_CONF` 仍无字段 |
-| `damage_percent_limit` | 语义与协议样本冲突，未接 | 只接了 `skill_damage_max` |
+| `damage_percent_limit` | 已补全（E3 设计）：1000% 裸伤害乘区上限；未改状态/百分比扣血与 `skill_damage_max` | 官方服务端精确口径未下发 |
 | 首领化/生成池 | 自动队只选 459 个有 NRC 映射的合法形态 | 约 100 个首领形态需变身流程 |
 | 全表 78 个 partial | 全部为非玩家段（boss/测试/剧情） | 不影响玩家 PVP；见 `full_coverage.summary` |
 

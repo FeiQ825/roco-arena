@@ -354,28 +354,54 @@ class TeamService:
         if len(chosen) < size:
             raise ValidationError(f"only {len(chosen)} legal evolution chains available")
         members = []
+        from .pvp import random_skills as _random_skills
+        _random_mode = _random_skills.mode_uses_random_skills(_mode_obj)
         for sid, pb, sp, usable in chosen:
             bloodline = rng.choice(_blood_pool)
             if _magic_blood_need and not members:
                 bloodline = _magic_blood_need[0]
             usable = [u for u in usable
                       if blood_skill_allowed(data, pb, bloodline, u[0])]
-            damaging = [u for u in usable
-                        if (u[2].power_params and (u[2].power_params[0] or 0) > 0)]
-            picked: list[tuple] = []
-            used_nrc: set[str] = set()
-            for u in rng.sample(damaging, min(2, len(damaging))):
-                picked.append(u)
-                used_nrc.add(u[1])
-            rest = [u for u in usable if u[1] not in used_nrc]
-            rng.shuffle(rest)
-            for u in rest:
-                if len(picked) >= 4:
-                    break
-                if u[1] in used_nrc:
-                    continue
-                picked.append(u)
-                used_nrc.add(u[1])
+            # 2001/9001 随机技能；23 污染血脉 4 个随机技能；24 奇异血脉 3 个
+            # 自身合法池技能 + 1 个常规状态无法学习的随机技能（设计口径，E3）。
+            if _random_mode or int(bloodline or 0) == _random_skills.BLOOD_POLLUTION:
+                _allowed = lambda _sid: blood_skill_allowed(data, pb, bloodline, _sid)
+                roster = _random_skills.random_skill_roster(
+                    data, pb, rng, allowed=_allowed)
+                if len(roster) < 4:
+                    raise ValidationError(
+                        f"{sp['name_zh']}: 官方 PVP 随机技能池不足 4 个"
+                        f"（mode={(_mode_obj or {}).get('pvp_mode_id')}，"
+                        f"bloodline={bloodline}）")
+                picked_moves = roster
+            else:
+                damaging = [u for u in usable
+                            if (u[2].power_params and (u[2].power_params[0] or 0) > 0)]
+                picked: list[tuple] = []
+                used_nrc: set[str] = set()
+                for u in rng.sample(damaging, min(2, len(damaging))):
+                    picked.append(u)
+                    used_nrc.add(u[1])
+                rest = [u for u in usable if u[1] not in used_nrc]
+                rng.shuffle(rest)
+                for u in rest:
+                    if len(picked) >= 4:
+                        break
+                    if u[1] in used_nrc:
+                        continue
+                    picked.append(u)
+                    used_nrc.add(u[1])
+                if int(bloodline or 0) == _random_skills.BLOOD_FANTASTIC:
+                    _allowed = lambda _sid: blood_skill_allowed(data, pb, bloodline, _sid)
+                    own_three = [u[0] for u in picked[:3]]
+                    special = _random_skills.special_fantastic_skill(
+                        data, pb, rng, used=own_three, allowed=_allowed)
+                    picked_moves = own_three + ([special] if special else [])
+                    if len(picked_moves) < 4:
+                        # 极端兜底：没有可抽的池外技能时保留自身第 4 个合法技能
+                        picked_moves = [u[0] for u in picked[:4]]
+                else:
+                    picked_moves = [u[1] for u in picked[:4]]
             form = repo.one(self.conn, "SELECT * FROM forms WHERE species_id=? ORDER BY is_default DESC LIMIT 1",
                             (sid,)) or {}
             weight = None
@@ -401,7 +427,7 @@ class TeamService:
                            "speed": rng.randint(0, 50)},
                 "bloodline_id": bloodline,
                 "ability_id": str(row.get("pet_feature") or "") or None,
-                "moves": [u[1] for u in picked[:4]],
+                "moves": picked_moves,
                 "weight_kg": weight, "height_m": height,
                 "source": "generated", "evidence": "E0 legal_petbase+PetSkillIndex",
             })
@@ -464,6 +490,9 @@ class TeamService:
         members = data.get("members") or []
         if not 1 <= len(members) <= 6:
             raise ValidationError("team must contain 1..6 members")
+        from .pvp import random_skills as _random_modes
+        _create_mode = str(data.get("mode") or "").strip()
+        _mode_random_ok = _create_mode in _random_modes.RANDOM_SKILL_MODES
         engine_data = self._engine_data()
         evo = self._evolution_chain_map()
         chains: set[str] = set()
@@ -504,6 +533,13 @@ class TeamService:
             else:
                 learnable = {str(r["move_id"]) for r in repo.rows(
                     self.conn, "SELECT move_id FROM learnsets WHERE species_id=?", (sp["id"],))}
+            from .pvp import random_skills as _random_skills
+            _random_pool = {str(x) for x in (engine_data.pvp_random_skills or [])}
+            # 自动队回传（source=generated）或显式随机模式建队：允许官方随机池技能；
+            # 普通手动队仍只认自身 PetSkillIndex 池，23/24 特殊血脉另按设计校验。
+            _random_skill_ok = (_mode_random_ok
+                                or str(m.get("source") or "") == "generated")
+            resolved_ids: list[str] = []
             for mid in moves:
                 # 兼容三种输入：
                 #   1) 自动队落库的 NRC 技能 id（如 mv0205）→ 按名称+同型选官方变体；
@@ -514,18 +550,26 @@ class TeamService:
                     pool=sorted(official_pool) if official_pool else None)
                 if resolved is None:
                     raise ValidationError(f"{sp['name_zh']} cannot learn {mid} (official pool)")
+                rid = str(resolved.skill_id)
+                resolved_ids.append(rid)
+                _special_ok = (rid in _random_pool and (
+                    bloodline in _random_skills.SPECIAL_BLOODLINES
+                    or _random_skill_ok))
                 if official_pool:
-                    if str(resolved.skill_id) not in learnable:
+                    if rid not in learnable and not _special_ok:
                         raise ValidationError(
                             f"{sp['name_zh']} cannot learn {mid} (official pool)")
-                    if not blood_skill_allowed(engine_data, pb_id, bloodline,
-                                               resolved.skill_id):
+                    if not blood_skill_allowed(engine_data, pb_id, bloodline, rid):
                         raise ValidationError(
                             f"{sp['name_zh']}: 血脉技能 {resolved.skill_id} 与血脉 "
                             f"{bloodline} 不匹配")
-                elif str(mid) not in learnable:
+                elif str(mid) not in learnable and not _special_ok:
                     raise ValidationError(
                         f"{sp['name_zh']} cannot learn {mid} (official pool)")
+            _blood_err = _random_skills.special_bloodline_move_error(
+                engine_data, pb_id, bloodline, resolved_ids)
+            if _blood_err:
+                raise ValidationError(f"{sp['name_zh']}: {_blood_err}")
             form = repo.one(self.conn, "SELECT * FROM forms WHERE species_id=? ORDER BY is_default DESC LIMIT 1",
                             (sp["id"],)) or {}
             nature = m.get("nature")
@@ -730,8 +774,10 @@ class BattleService:
                         f"{_hit.name_zh}（{_hit.skill_id}）")
         # 普通 1..18 血脉的血脉技能合法性必须在开战入口兜底，防止旧库/外部导入
         # 绕过 TeamService.create/generate 的过滤。
+        from .pvp import random_skills as _random_skills_bs
         for side in sides.values():
             for c in side.team:
+                _move_ids = [ms.move.skill_id for ms in c.move_slots]
                 for ms in c.move_slots:
                     if blood_skill_allowed(data, str(c.species_id),
                                            int(c.blood_id or 0),
@@ -741,6 +787,11 @@ class BattleService:
                         f"血脉技能不匹配：{c.name}（{c.species_id}）血脉 "
                         f"{c.blood_id or 0} 不能携带 {ms.move.name_zh}"
                         f"（{ms.move.skill_id}）")
+                _blood_err = _random_skills_bs.special_bloodline_move_error(
+                    data, str(c.species_id), int(c.blood_id or 0), _move_ids)
+                if _blood_err:
+                    raise ValidationError(
+                        f"{c.name}（{c.species_id}）: {_blood_err}")
         battle.sides = sides
         battle.field = FieldState()
 

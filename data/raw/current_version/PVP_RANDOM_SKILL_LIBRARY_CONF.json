@@ -1,0 +1,68 @@
+{
+ "RocoDataRows": {
+  "1": {
+   "id": 1,
+   "battle_type": 16
+  },
+  "2": {
+   "id": 2,
+   "battle_type": 16
+  },
+  "3": {
+   "id": 3,
+   "battle_type": 16
+  },
+  "4": {
+   "id": 4,
+   "battle_type": 16
+  },
+  "11": {
+   "id": 11,
+   "battle_type": 22
+  },
+  "12": {
+   "id": 12,
+   "battle_type": 22
+  },
+  "13": {
+   "id": 13,
+   "battle_type": 22
+  },
+  "14": {
+   "id": 14,
+   "battle_type": 22
+  },
+  "21": {
+   "id": 21,
+   "battle_type": 15
+  },
+  "22": {
+   "id": 22,
+   "battle_type": 15
+  },
+  "23": {
+   "id": 23,
+   "battle_type": 15
+  },
+  "24": {
+   "id": 24,
+   "battle_type": 15
+  },
+  "31": {
+   "id": 31,
+   "battle_type": 25
+  },
+  "32": {
+   "id": 32,
+   "battle_type": 25
+  },
+  "33": {
+   "id": 33,
+   "battle_type": 25
+  },
+  "34": {
+   "id": 34,
+   "battle_type": 25
+  }
+ }
+}

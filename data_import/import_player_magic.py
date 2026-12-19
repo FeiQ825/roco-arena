@@ -10,7 +10,8 @@
 
 产出：
 - `player_magics.json`：全部 33 行 + selectable/target_rule；
-- `pvp_random_skills.json`：去重后的官方随机技能 id 列表。
+- `pvp_random_skills.json`：去重后的官方随机技能 id 列表，并附官方池分组
+  （`pools`）与战斗类型索引（`library`），供 PVP 随机技能设计口径使用。
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ def main() -> int:
     magics = load_table("PLAYER_MAGIC_CONF")
     skills = load_table("SKILL_CONF")
     random_lists = load_table("PVP_RANDOM_SKILL_LIST_CONF")
+    random_library = load_table("PVP_RANDOM_SKILL_LIBRARY_CONF")
     rules = yaml.safe_load(RULES.read_text(encoding="utf-8")) or {}
     selectable = {str(x) for x in rules.get("selectable_ids") or []}
     released = {str(x) for x in rules.get("released_ids") or []}
@@ -67,20 +69,36 @@ def main() -> int:
     })
 
     ids: set[str] = set()
-    for row in random_lists.values():
+    pools: dict[str, list[str]] = {}
+    for row_id, row in sorted(random_lists.items(), key=lambda kv: str(kv[0])):
+        row_skills: list[str] = []
         for item in row.get("skills") or []:
             sid = str(item.get("skill") or "")
-            if sid in skills:
+            if sid in skills and sid not in row_skills:
+                row_skills.append(sid)
                 ids.add(sid)
+        if row_skills:
+            pools[str(row_id)] = row_skills
+    library: dict[str, list[str]] = {}
+    for row_id, row in sorted(random_library.items(), key=lambda kv: str(kv[0])):
+        try:
+            bt = str(int(row.get("battle_type")))
+        except (TypeError, ValueError):
+            continue
+        library.setdefault(bt, []).append(str(row_id))
     dump_official("pvp_random_skills.json", {
         "schema_version": 1,
-        "source": "PVP_RANDOM_SKILL_LIST_CONF（E0）",
-        "note": "官方 PVP 随机技能池；order56 按同系别+同类别过滤后随机。",
-        "counts": {"skills": len(ids)},
+        "source": "PVP_RANDOM_SKILL_LIST_CONF + PVP_RANDOM_SKILL_LIBRARY_CONF（E0）",
+        "note": "官方 PVP 随机技能池；skills 为去重并集（order56 使用），"
+                "pools 保留 61 组池，library 保留 battle_type→4 条库行。",
+        "counts": {"skills": len(ids), "pools": len(pools),
+                   "library_types": len(library)},
         "skills": sorted(ids),
+        "pools": pools,
+        "library": library,
     })
     print(f"player_magics={len(rows)} selectable={sum(1 for r in rows.values() if r['selectable'])} "
-          f"random_skills={len(ids)}")
+          f"random_skills={len(ids)} random_pools={len(pools)}")
     return 0
 
 

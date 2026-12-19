@@ -31,6 +31,7 @@ ORDER_SPIKES = 49
 ORDER_SKILL_CHANGE = 56
 ORDER_CHANGE_ENERGY_COST = 32
 ORDER_ADD_EXTRA_ENERGY = 20
+ORDER_RESTRAINT_MARK = 98
 
 
 def _base_params(data: EngineData, buff_def: dict, order: int) -> list | None:
@@ -85,6 +86,45 @@ def damage_taken_mult(data: EngineData, defender: CombatantState,
         change = -bp / 10000.0          # -9000 → +0.9 减伤
         mult *= max(0.0, 1.0 - change)
     return mult
+
+
+def order98_restraint_delta(data: EngineData, defender: CombatantState,
+                             move_element: str | None) -> int:
+    """order 98 完全偏振：对战系别标记 → 受击侧的额外克制/抵抗档位移。
+
+    官方结构：2098001x → base order98，`buffbase_param=[[系别码],[位移]]`，
+    当前 18 个变体均为 `[2..20],[-1]`。客户端 `SkillRestraintType` 定义
+    `SRT_RESTRAINTED_ONE=-1`（被抵抗一档）。
+
+    设计口径（E3）：命中受击者携带的系别标记时，把该次攻击的系别克制计算
+    增加对应档位（-1 = 抵抗档 +1；+1 = 克制档 +1），仍使用官方
+    `BATTLE_GLOBAL_CONFIG` 的档位倍率常量。支持叠加，但夹在 -3..3。
+    """
+    if not move_element:
+        return 0
+    code = (getattr(data, "element_zh2code", {}) or {}).get(str(move_element))
+    if code is None:
+        return 0
+    try:
+        code = int(code)
+    except (TypeError, ValueError):
+        return 0
+    delta = 0
+    for b in getattr(defender, "active_buffs", []) or []:
+        bdef = data.buffs.get(str(getattr(b, "buff_id", "")))
+        if not bdef:
+            continue
+        params = _base_params(data, bdef, ORDER_RESTRAINT_MARK)
+        if not params or len(params) < 2:
+            continue
+        try:
+            target_code = int(params[0])
+            shift = int(params[1])
+        except (TypeError, ValueError):
+            continue
+        if target_code == code:
+            delta += shift
+    return max(-3, min(3, delta))
 
 
 def explain_damage_change(data: EngineData, defender: CombatantState) -> list[dict]:

@@ -600,7 +600,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                 first, _, second, _ = self._determine_order(
                     "player", action_player, "opponent", action_opponent)
                 self.log({"kind": "switch_both", "first": first,
-                          "evidence": "同速权重=BATTLE_GLOBAL_CONFIG.battle_Random_speed；"
+                          "design": "双方同时换人：先比当前速度，完全同速按"
+                                    " player=3/opponent=2 权重（E3 补全）",
+                          "evidence": "BATTLE_GLOBAL_CONFIG.battle_Random_speed；"
                                       "官方无并列字段"})
                 self._resolve_switch(first, action_player if first == "player" else action_opponent)
                 self._resolve_switch(second, action_player if second == "player" else action_opponent)
@@ -2801,7 +2803,7 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         基础技能 desc 官方标签声明应对类型：1015 应对状态 / 1016 应对攻击 / 1017 应对防御。
         触发条件（E2 结构推导）：对手行动类别与应对类型匹配时应对成功，
         应对成功必定先手（官方游戏文本），技能转为变体执行。
-        双方同时成立时按速度判先（官方并列规则未解码，记事件）。
+        双方同时成立时按速度判先；完全同速按固定侧权重（player=w0/opponent=w1）。
         """
         def move_of(action):
             if not action.is_move:
@@ -2841,16 +2843,11 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
             pa = self.state.sides["player"].active
             pb = self.state.sides["opponent"].active
             self.log({"kind": "counter_both",
-                      "note": "双方应对均生效；行动顺序按速度，同速走 battle_Random_speed 权重",
+                      "note": "双方应对均生效；行动顺序按速度，同速走固定侧权重"
+                              "（player=w0, opponent=w1）",
                       "evidence": "E0 应对成功必定先手 + BATTLE_GLOBAL_CONFIG.battle_Random_speed"})
             if pa.effective_speed() == pb.effective_speed():
-                w = self.tie_weights
-                idx = self.rng.choices((0, 1), weights=w[:2])[0] if len(w) >= 2 else 0
-                self.log({"kind": "speed_tie", "weights": list(w),
-                          "first": "player" if idx == 0 else "opponent",
-                          "context": "counter_both",
-                          "evidence": "E0 BATTLE_GLOBAL_CONFIG.battle_Random_speed"})
-                return "player" if idx == 0 else "opponent"
+                return self._tie_break_first("player", "opponent", "counter_both")
             return "player" if pa.effective_speed() > pb.effective_speed() else "opponent"
         return "player" if p_counters else ("opponent" if o_counters else None)
 
@@ -2960,6 +2957,44 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
                       "evidence": "E0 变形活画 200243 desc"})
 
     # ---------------- 脱离（desc_id=1003，leave.yaml E0 锚定） ----------------
+    def _tie_weights_for_sides(self, side_a: str, side_b: str) -> tuple[int, int]:
+        """同速权重按固定阵营语义绑定：player/challenger=w0，opponent/rival=w1。
+
+        设计口径（E3）：BATTLE_GLOBAL_CONFIG.battle_Random_speed=[3,2] 固定解释为
+        玩家/挑战方 3、对手/应战方 2；不随 `_determine_order` 的实参顺序翻转。
+        未知侧名才回退到调用顺序。
+        """
+        w = list(getattr(self, "tie_weights", None) or [1, 1])
+        w0 = max(1, int(w[0])) if w else 1
+        w1 = max(1, int(w[1])) if len(w) > 1 else w0
+
+        def _for_side(side: str) -> int:
+            if side in ("player", "team_a", "a", "challenger"):
+                return w0
+            if side in ("opponent", "team_b", "b", "rival"):
+                return w1
+            return w0 if side == side_a else w1
+
+        return _for_side(side_a), _for_side(side_b)
+
+    def _tie_break_first(self, side_a: str, side_b: str,
+                         context: str | None = None) -> str:
+        """完全同速时按固定侧权重抽先手，并记录统一 speed_tie 事件。"""
+        wa, wb = self._tie_weights_for_sides(side_a, side_b)
+        first = self.rng.choices((side_a, side_b), weights=(wa, wb))[0]
+        payload = {
+            "kind": "speed_tie",
+            "weights": [wa, wb],
+            "side_order": [side_a, side_b],
+            "first": first,
+            "design": "player/challenger=w0, opponent/rival=w1",
+            "evidence": "E0 BATTLE_GLOBAL_CONFIG.battle_Random_speed；方向为 E3 设计口径",
+        }
+        if context:
+            payload["context"] = context
+        self.log(payload)
+        return first
+
     def _determine_order(self, side_a: str, action_a: Action,
                          side_b: str, action_b: Action):
         self._refresh_dynamic_ability_buffs()
@@ -2976,13 +3011,9 @@ class BattleEngine(MagicMixin, StatusMixin, SwitchMixin):
         if (pri_a, spd_a) < (pri_b, spd_b):
             return side_b, action_b, side_a, action_a
         # 同速：BATTLE_GLOBAL_CONFIG.battle_Random_speed=[3,2]（E0）。
-        # 权重按 side_a/side_b 顺序取；side_a 是调用方传入的玩家侧。
-        w = self.tie_weights
-        idx = self.rng.choices((0, 1), weights=w[:2])[0] if len(w) >= 2 else 0
-        first = side_a if idx == 0 else side_b
-        self.log({"kind": "speed_tie", "weights": list(w), "first": first,
-                  "evidence": "E0 BATTLE_GLOBAL_CONFIG.battle_Random_speed"})
-        if idx == 0:
+        # 权重绑定 player/challenger=3、opponent/rival=2（E3 方向设计）。
+        first = self._tie_break_first(side_a, side_b)
+        if first == side_a:
             return side_a, action_a, side_b, action_b
         return side_b, action_b, side_a, action_a
 

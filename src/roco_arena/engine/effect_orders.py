@@ -523,6 +523,34 @@ def apply_order_effects(resolver, ctx, view: EffectView, ref: dict | None = None
                      "evidence": "E0 desc 驱散双方所有印记"})
             return True
 
+    # ---- order 93 type3（1093001）：引力偏转触发目标星陨 ----
+    # 7190521「应对！引力偏转」→ buff 20190520（base order19）受击时把
+    # 1093001 施加给攻击者；参数 [2] 记触发模式。设计口径（E3）：
+    # 视为立即触发目标身上的星陨印记（消耗层数并记录 star_fall_trigger），
+    # 星陨伤害数值仍保持官方缺口的 E4（事件 damage=None）。
+    if order == 93 and etype == 3 and eid == "1093001":
+        sf = getattr(ctx.data, "star_fall", None) or {}
+        mark_id = str(sf.get("mark_buff_id", "20940010"))
+        try:
+            from . import buff_orders as _bo_pair
+            pair = (_bo_pair.mark_pairs_all(ctx.data).get(mark_id) or "")
+        except Exception:
+            pair = ""
+        mark_ids = {mark_id} | ({str(pair)} if pair else set())
+        consumed = 0
+        tgt = ctx.target
+        for b in list(getattr(tgt, "active_buffs", []) or []):
+            if str(b.buff_id) not in mark_ids:
+                continue
+            consumed += int(b.stacks or 0)
+            bufmod.remove_buff(tgt, b.buff_id)
+        ctx.log({"kind": "star_fall_trigger", "target": tgt.instance_id,
+                 "effect_id": eid, "trigger_mode": p0,
+                 "stacks_consumed": consumed,
+                 "damage_type": "幻系", "damage": None,
+                 "evidence": "E3 设计：1093001 触发目标星陨；伤害数值 E4"})
+        return True
+
     # ---- order 52：层数翻倍（增益/减益/指定 buff）----
     if order == 52 and len(groups) >= 2:
         tgt = ctx.target

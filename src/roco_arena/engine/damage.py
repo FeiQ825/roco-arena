@@ -637,16 +637,25 @@ class DamageModel:
             if fp_def.get("def_per_enemy_star"):
                 dfn = dfn * (1.0 + fp_def["def_per_enemy_star"] * star_att)
 
+        from . import buff_orders as _bo_restraint
+        _restraint_delta = _bo_restraint.order98_restraint_delta(
+            self.data, ctx.defender, move.element)
         type_mult = self.data.type_chart.multiplier(
             move.element, ctx.defender.elements,
-            ignore_resistance=bool(getattr(ctx, "ignore_resistance", False)))
+            ignore_resistance=bool(getattr(ctx, "ignore_resistance", False)),
+            restraint_delta=_restraint_delta)
         weather_mult = self._weather_power_mult(move)
         # 本系加成只由 PETBASE.*_enhance 承担（E2 实测 1.248）；配置里的 stab/stab_value
         # 若被设成非 1.0 会与强化叠乘（1.25×1.25），因此这里只取显式 stab 且限制 ≤1.0 以外
         # 的情况交给 element_enhance，不允许二次乘算
         stab = 1.0
 
-        dmg = (atk / dfn) * self._level_coeff(ctx) * power * type_mult * weather_mult * stab
+        raw_damage = (atk / dfn) * self._level_coeff(ctx) * power
+        dmg = raw_damage * type_mult * weather_mult * stab
+        # 官方 damage_percent_limit=1000（BATTLE_GLOBAL_CONFIG，E0 字段）：
+        # 设计口径（E3）按「最终进攻乘区相对裸伤害的百分比上限」解释：
+        # 1000 = 1000% = 10× raw_damage。放在减伤乘区之前，不改变减伤 Buff 语义。
+        dmg = self._apply_damage_percent_limit(raw_damage, dmg)
 
         # 减伤乘区：**按 Buff 族驱动**（BFT_DAMNUM_CHANGE order=11 的 params[4]）。
         # 族覆盖 114 行，远多于旧手工表 17 条；乘算（协议观测 93.2% > 加算 90% 上限）。
@@ -698,6 +707,23 @@ class DamageModel:
         par = ac.get(f"{pref}_dam_param") or ac.get("dam_param") or 41
         level = float(getattr(ctx.attacker, "level", 60) or 60)
         return (level * mag / 100.0 + add) / par
+
+    def _apply_damage_percent_limit(self, raw_damage: float, dmg: float) -> float:
+        """应用 BATTLE_GLOBAL_CONFIG.damage_percent_limit（E3 设计口径）。
+
+        `num=1000` 读作 1000%（10 倍）裸伤害上限；未配置/非正数时不限制。
+        只约束进攻乘区（克制/天气/本系等）叠加后的伤害，状态/百分比扣血效果
+        不走本函数，避免与抓包中 25% 最大生命等效果伤害冲突。
+        """
+        cfg = (getattr(self.data, "global_config", None) or {}).get(
+            "damage_percent_limit") or {}
+        try:
+            limit = int(cfg.get("num") or 0)
+        except (TypeError, ValueError):
+            return dmg
+        if limit <= 0 or raw_damage <= 0:
+            return dmg
+        return min(dmg, raw_damage * limit / 100.0)
 
     def _dam_floor(self) -> int:
         """官方最低伤害（E0：dam_floor / phy_dam_floor = 2）。"""
